@@ -1,0 +1,236 @@
+{
+ "case_id": "case_288",
+ "request": {
+  "case_id": "case_288",
+  "campaign_id": "campaign_06",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for households with four active lines and completed ports? Use delivery_2155 as the reference extract for this review. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-15",
+  "decision_deadline": "2026-03-19",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1220\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1220\"\n      },\n      \"note\": \"Lowest cost_per_outcome ($5.40) among eligible, fundable cells.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.4,\n        \"transfer_failure_rate\": 6.67\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_1220\"\n      },\n      \"note\": \"Higher cost_per_outcome ($6.66) than ad_28; not selected due to budget constraints.\",\n      \"extra\": {\n        \"cost_per_outcome\": 6.66,\n        \"transfer_failure_rate\": 6.67\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2155\",\n      \"detail\": \"Reference delivery provided in request; shows no qualifying outcomes or secondary metric data, making it unusable as a benchmark.\"\n    },\n    {\n      \"source_id\": \"scope_1220\",\n      \"detail\": \"Only eligible scope with confirmed outcomes and secondary metric meeting the <10% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4520\",\n      \"detail\": \"Confirmed 105 outcomes for ad_28 in scope_1220.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Delivery 2155 is not a usable benchmark because it lacks both qualifying outcomes and secondary metric data. Among eligible and fundable cells, ad_28 in scope_1220 offers the lowest cost per outcome ($5.40) and meets the transfer failure rate limit of 10%. The entire $145 budget is allocated to this cell, as it is the most efficient option. No other eligible scopes are available for funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6103,
+   "output_tokens": 587,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_06",
+    "campaign_briefs/att.md"
+   ],
+   "result_chars": 1178
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1219",
+    "scope_1220",
+    "scope_1221"
+   ],
+   "result_chars": 1172
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_28",
+    "ad_29",
+    "delivery_2152",
+    "delivery_2153",
+    "delivery_2154",
+    "delivery_2155",
+    "outcome-report_4520",
+    "outcome-report_4522",
+    "outcome-report_4524",
+    "scope_1219",
+    "scope_1220",
+    "scope_1221",
+    "secondary-report_2194",
+    "secondary-report_2195",
+    "secondary-report_2196"
+   ],
+   "result_chars": 4928
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_28",
+    "scope_1220"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_28",
+  "ad_29",
+  "campaign_06",
+  "campaign_briefs/att.md",
+  "delivery_2152",
+  "delivery_2153",
+  "delivery_2154",
+  "delivery_2155",
+  "outcome-report_4520",
+  "outcome-report_4522",
+  "outcome-report_4524",
+  "scope_1219",
+  "scope_1220",
+  "scope_1221",
+  "secondary-report_2194",
+  "secondary-report_2195",
+  "secondary-report_2196"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_288",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "spend_usd": 566.5,
+    "qualifying_outcomes": 105,
+    "delivery_ids": [
+     "delivery_2152"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 225
+    },
+    "secondary_margin_pp": 3.33,
+    "extra": {
+     "cost_per_outcome": 5.4,
+     "transfer_failure_rate": 6.67,
+     "note": "Lowest cost_per_outcome ($5.40) among eligible, fundable cells."
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "spend_usd": 566.5,
+    "qualifying_outcomes": 85,
+    "delivery_ids": [
+     "delivery_2153"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 300
+    },
+    "secondary_margin_pp": 3.33,
+    "extra": {
+     "cost_per_outcome": 6.66,
+     "transfer_failure_rate": 6.67,
+     "note": "Higher cost_per_outcome ($6.66) than ad_28; not selected due to budget constraints."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_288",
+    "detail": "Request: $145 budget, objective cost_per_outcome, secondary number_transfer_failure_rate <= 10%, cutoff 2026-03-15."
+   },
+   {
+    "source_id": "delivery_2155",
+    "detail": "Reference delivery provided in request; shows no qualifying outcomes or secondary metric data, making it unusable as a benchmark."
+   },
+   {
+    "source_id": "scope_1220",
+    "detail": "Only eligible scope with confirmed outcomes and secondary metric meeting the <10% limit."
+   },
+   {
+    "source_id": "outcome-report_4520",
+    "detail": "Confirmed 105 outcomes for ad_28 in scope_1220."
+   },
+   {
+    "source_id": "secondary-report_2194",
+    "detail": "ad_28 in scope_1220: number_transfer_failure_rate 15 of 225."
+   }
+  ],
+  "rationale": "Delivery 2155 is not a usable benchmark because it lacks both qualifying outcomes and secondary metric data. Among eligible and fundable cells, ad_28 in scope_1220 offers the lowest cost per outcome ($5.40) and meets the transfer failure rate limit of 10%. The entire $145 budget is allocated to this cell, as it is the most efficient option. No other eligible scopes are available for funding."
+ },
+ "seconds": 13.7,
+ "model_used": "gemini-3.1-flash-lite"
+}

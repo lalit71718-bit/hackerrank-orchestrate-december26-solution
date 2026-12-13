@@ -1,0 +1,240 @@
+{
+ "case_id": "case_314",
+ "request": {
+  "case_id": "case_314",
+  "campaign_id": "campaign_30",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified assigned workflows after install? Use delivery_2176 as the reference extract for this review. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+  "as_of": "2026-11-15",
+  "decision_deadline": "2026-11-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1235\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1235\"\n      },\n      \"note\": \"Most efficient fundable ad in the only eligible scope (scope_1235).\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.53,\n        \"workflow_verification_failure_rate\": 10.53\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_1235\"\n      },\n      \"note\": \"Fundable, but less efficient than ad_139 (CPO 6.04 vs 4.53).\",\n      \"extra\": {\n        \"cost_per_outcome\": 6.04,\n        \"workflow_verification_failure_rate\": 9.38\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2176\",\n      \"detail\": \"Reference delivery provided for benchmarking; however, it lacks qualifying outcomes and secondary metric data, making it unsuitable as a performance benchmark.\"\n    },\n    {\n      \"source_id\": \"scope_1235\",\n      \"detail\": \"Only eligible scope with available budget.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4564\",\n      \"detail\": \"Confirmed performance for ad_139 in scope_1235.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4566\",\n      \"detail\": \"Confirmed performance for ad_140 in scope_1235.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Delivery 2176 is not a usable benchmark because it lacks qualifying outcomes and secondary metric data. Only scope_1235 is eligible for funding. Between the two fundable ads in this scope, ad_139 is more efficient with a cost per outcome of $4.53 compared to $6.04 for ad_140. Therefore, the entire $130 budget is allocated to ad_139 in scope_1235.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6088,
+   "output_tokens": 641,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_30",
+    "campaign_briefs/github.md"
+   ],
+   "result_chars": 852
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1234",
+    "scope_1235",
+    "scope_1236"
+   ],
+   "result_chars": 1222
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_139",
+    "ad_140",
+    "delivery_2173",
+    "delivery_2174",
+    "delivery_2175",
+    "delivery_2176",
+    "outcome-report_4564",
+    "outcome-report_4566",
+    "outcome-report_4568",
+    "scope_1234",
+    "scope_1235",
+    "scope_1236",
+    "secondary-report_2212",
+    "secondary-report_2213",
+    "secondary-report_2214"
+   ],
+   "result_chars": 5047
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_139",
+    "scope_1235"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad_139",
+  "ad_140",
+  "campaign_30",
+  "campaign_briefs/github.md",
+  "delivery_2173",
+  "delivery_2174",
+  "delivery_2175",
+  "delivery_2176",
+  "outcome-report_4564",
+  "outcome-report_4566",
+  "outcome-report_4568",
+  "scope_1234",
+  "scope_1235",
+  "scope_1236",
+  "secondary-report_2212",
+  "secondary-report_2213",
+  "secondary-report_2214"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_314",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1235"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1235"
+    },
+    "spend_usd": 290.04,
+    "qualifying_outcomes": 64,
+    "delivery_ids": [
+     "delivery_2173"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.53,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 152
+    },
+    "secondary_margin_pp": 1.47,
+    "extra": {
+     "cost_per_outcome": 4.53,
+     "workflow_verification_failure_rate": 10.53,
+     "note": "Most efficient fundable ad in the only eligible scope (scope_1235)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1235"
+    },
+    "spend_usd": 290.04,
+    "qualifying_outcomes": 48,
+    "delivery_ids": [
+     "delivery_2174"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 224
+    },
+    "secondary_margin_pp": 2.62,
+    "extra": {
+     "cost_per_outcome": 6.04,
+     "workflow_verification_failure_rate": 9.38,
+     "note": "Fundable, but less efficient than ad_139 (CPO 6.04 vs 4.53)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_314",
+    "detail": "Request: $130 budget, objective cost_per_outcome, secondary workflow_verification_failure_rate <= 12%, cutoff 2026-11-15."
+   },
+   {
+    "source_id": "delivery_2176",
+    "detail": "Reference delivery provided for benchmarking; however, it lacks qualifying outcomes and secondary metric data, making it unsuitable as a performance benchmark."
+   },
+   {
+    "source_id": "scope_1235",
+    "detail": "Only eligible scope with available budget."
+   },
+   {
+    "source_id": "outcome-report_4564",
+    "detail": "Confirmed performance for ad_139 in scope_1235."
+   },
+   {
+    "source_id": "outcome-report_4566",
+    "detail": "Confirmed performance for ad_140 in scope_1235."
+   },
+   {
+    "source_id": "secondary-report_2212",
+    "detail": "ad_139 in scope_1235: workflow_verification_failure_rate 16 of 152."
+   }
+  ],
+  "rationale": "Delivery 2176 is not a usable benchmark because it lacks qualifying outcomes and secondary metric data. Only scope_1235 is eligible for funding. Between the two fundable ads in this scope, ad_139 is more efficient with a cost per outcome of $4.53 compared to $6.04 for ad_140. Therefore, the entire $130 budget is allocated to ad_139 in scope_1235."
+ },
+ "seconds": 13.6,
+ "model_used": "gemini-3.1-flash-lite"
+}

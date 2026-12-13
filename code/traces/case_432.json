@@ -1,0 +1,278 @@
+{
+ "case_id": "case_432",
+ "request": {
+  "case_id": "case_432",
+  "campaign_id": "campaign_04",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for confirmed free-gift claims. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-09",
+  "decision_deadline": "2026-12-11",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_552\"\n      },\n      \"allocation_usd\": 67\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_552\",\n        \"scope_spend_cap\": null\n      },\n      \"note\": \"Funded up to the ad spend limit of $67.00; achieved $8.13 cost per confirmed outcome with secondary rate 6.06% <= 8%.\",\n      \"extra\": {\n        \"qualifying_outcomes\": 50,\n        \"spend_usd\": 406.6,\n        \"primary_value\": 8.13,\n        \"secondary_value\": 6.06\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_552\"\n      },\n      \"note\": \"Not fundable at the cutoff because outcome status is pending (settles 2026-12-12).\",\n      \"extra\": {\n        \"outcome_status\": \"pending\",\n        \"secondary_value\": 5.97\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_553\"\n      },\n      \"note\": \"Not fundable because the scope is not eligible (eligible=0).\",\n      \"extra\": {\n        \"eligible\": 0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_432\",\n      \"detail\": \"Request parameters including budget $135, objective cost_per_outcome, success_event confirmed_eligible_gift_claim, secondary metric rejected_eligible_area_claim_rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_552\",\n      \"detail\": \"Greater London eligible scope with ad limit ad-limit_112 ($67.00 max spend) for ad_23.\"\n    },\n    {\n      \"source_id\": \"scope_553\",\n      \"detail\": \"West Midlands scope with eligible=0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2410\",\n      \"detail\": \"Confirmed 50 qualifying outcomes for ad_23 in scope_552 with cost per outcome $8.13.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1224\",\n      \"detail\": \"Confirmed secondary rate 6.06% for ad_23 in scope_552.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2411\",\n      \"detail\": \"Pending outcome count for ad_21 in scope_552, settling on 2026-12-12.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We commit $67.00 to ad_23 in scope_552, hitting its exact ad-specific spend limit while remaining within the total $135 budget. Ad_21 cannot be funded in Greater London because its outcome status is pending until 2026-12-12 (and West Midlands is ineligible). Regarding the account note about recommending a follow-up creative test for ad_21 only if the current cohort has a settled count of zero: since ad_21's outcome count is pending rather than settled at zero at the cutoff, we do not trigger a follow-up creative test today. USD 68.00 remains unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5719,
+   "output_tokens": 947,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_04",
+    "campaign_briefs/cadbury.md"
+   ],
+   "result_chars": 1158
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_112",
+    "ad_23",
+    "scope_552",
+    "scope_553"
+   ],
+   "result_chars": 1040
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_112",
+    "ad_21",
+    "ad_23",
+    "delivery_1154",
+    "delivery_1155",
+    "delivery_1156",
+    "outcome-report_2410",
+    "outcome-report_2411",
+    "outcome-report_2414",
+    "scope_552",
+    "scope_553",
+    "secondary-report_1223",
+    "secondary-report_1224",
+    "secondary-report_1225"
+   ],
+   "result_chars": 3904
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_23",
+    "scope_552"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_112",
+  "ad_21",
+  "ad_23",
+  "campaign_04",
+  "campaign_briefs/cadbury.md",
+  "delivery_1154",
+  "delivery_1155",
+  "delivery_1156",
+  "outcome-report_2410",
+  "outcome-report_2411",
+  "outcome-report_2414",
+  "scope_552",
+  "scope_553",
+  "secondary-report_1223",
+  "secondary-report_1224",
+  "secondary-report_1225"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_432",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "spend_usd": 406.6,
+    "qualifying_outcomes": 50,
+    "delivery_ids": [
+     "delivery_1155"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 495
+    },
+    "secondary_margin_pp": 1.94,
+    "extra": {
+     "qualifying_outcomes": 50,
+     "spend_usd": 406.6,
+     "primary_value": 8.13,
+     "secondary_value": 6.06,
+     "note": "Funded up to the ad spend limit of $67.00; achieved $8.13 cost per confirmed outcome with secondary rate 6.06% <= 8%."
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "spend_usd": 342.35,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_1154"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 670
+    },
+    "secondary_margin_pp": 2.03,
+    "extra": {
+     "outcome_status": "pending",
+     "secondary_value": 5.97,
+     "note": "Not fundable at the cutoff because outcome status is pending (settles 2026-12-12)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_553"
+    },
+    "spend_usd": 171.2,
+    "qualifying_outcomes": 10,
+    "delivery_ids": [
+     "delivery_1156"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 17.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 305
+    },
+    "secondary_margin_pp": 3.08,
+    "extra": {
+     "eligible": 0,
+     "note": "Not fundable because the scope is not eligible (eligible=0)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_432",
+    "detail": "Request parameters including budget $135, objective cost_per_outcome, success_event confirmed_eligible_gift_claim, secondary metric rejected_eligible_area_claim_rate <= 8%."
+   },
+   {
+    "source_id": "scope_552",
+    "detail": "Greater London eligible scope with ad limit ad-limit_112 ($67.00 max spend) for ad_23."
+   },
+   {
+    "source_id": "scope_553",
+    "detail": "West Midlands scope with eligible=0."
+   },
+   {
+    "source_id": "outcome-report_2410",
+    "detail": "Confirmed 50 qualifying outcomes for ad_23 in scope_552 with cost per outcome $8.13."
+   },
+   {
+    "source_id": "secondary-report_1224",
+    "detail": "Confirmed secondary rate 6.06% for ad_23 in scope_552."
+   },
+   {
+    "source_id": "outcome-report_2411",
+    "detail": "Pending outcome count for ad_21 in scope_552, settling on 2026-12-12."
+   },
+   {
+    "source_id": "ad-limit_112",
+    "detail": "ad_23 in scope_552 capped at $67: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "We commit $67.00 to ad_23 in scope_552, hitting its exact ad-specific spend limit while remaining within the total $135 budget. Ad_21 cannot be funded in Greater London because its outcome status is pending until 2026-12-12 (and West Midlands is ineligible). Regarding the account note about recommending a follow-up creative test for ad_21 only if the current cohort has a settled count of zero: since ad_21's outcome count is pending rather than settled at zero at the cutoff, we do not trigger a follow-up creative test today. USD 68.00 remains unallocated."
+ },
+ "seconds": 13.6,
+ "model_used": "gemini-2.5-flash"
+}

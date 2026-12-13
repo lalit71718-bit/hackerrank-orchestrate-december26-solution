@@ -1,0 +1,224 @@
+{
+ "case_id": "case_634",
+ "request": {
+  "case_id": "case_634",
+  "campaign_id": "campaign_08",
+  "question": "Can we commit the last $155 today? The client needs first completed eligible trade-in estimates and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-04",
+  "decision_deadline": "2026-11-08",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 8\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"scope\": {\n        \"scope_id\": \"scope_653\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"scope\": {\n        \"scope_id\": \"scope_653\"\n      },\n      \"note\": \"Most efficient performer (CPO $4.97) with 19 confirmed outcomes, meeting the secondary limit of 8% (actual 6.19%).\",\n      \"extra\": {\n        \"cpo_usd\": 4.97,\n        \"invalid_estimate_rate_pct\": 6.19\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_653\"\n      },\n      \"note\": \"Rejected due to lower efficiency (CPO $9.44) and an ad-specific spend limit of $77.00.\",\n      \"extra\": {\n        \"cpo_usd\": 9.44,\n        \"invalid_estimate_rate_pct\": 5.49\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_634\",\n      \"detail\": \"Client request to allocate $155 budget and require at least 8 confirmed outcomes.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data confirming ad_37 (19 outcomes, $4.97 CPO) and ad_38 (10 outcomes, $9.44 CPO) are both eligible and meet the secondary metric limit.\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Ad-specific limit of $77.00 for ad_38.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We are allocating the full $155 to ad_37 because it is the most efficient performer with a CPO of $4.97 and 19 confirmed outcomes, well above the 8-outcome minimum. Ad_38 was rejected due to its significantly higher CPO of $9.44 and an active ad-specific spend limit of $77.00. Both ads meet the secondary invalid estimate rate limit of 8%. No budget remains unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 4984,
+   "output_tokens": 646,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_08",
+    "campaign_briefs/apple.md"
+   ],
+   "result_chars": 800
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_129",
+    "ad_38",
+    "scope_653"
+   ],
+   "result_chars": 657
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_129",
+    "ad_37",
+    "ad_38",
+    "delivery_1310",
+    "delivery_1311",
+    "outcome-report_2759",
+    "outcome-report_2761",
+    "scope_653",
+    "secondary-report_1379",
+    "secondary-report_1380"
+   ],
+   "result_chars": 2630
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_37",
+    "scope_653"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_129",
+  "ad_37",
+  "ad_38",
+  "campaign_08",
+  "campaign_briefs/apple.md",
+  "delivery_1310",
+  "delivery_1311",
+  "outcome-report_2759",
+  "outcome-report_2761",
+  "scope_653",
+  "secondary-report_1379",
+  "secondary-report_1380"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 8
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 8
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_634",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_653"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_653"
+    },
+    "spend_usd": 94.36,
+    "qualifying_outcomes": 19,
+    "delivery_ids": [
+     "delivery_1310"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 6.19,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 97
+    },
+    "secondary_margin_pp": 1.81,
+    "extra": {
+     "cpo_usd": 4.97,
+     "invalid_estimate_rate_pct": 6.19,
+     "note": "Most efficient performer (CPO $4.97) with 19 confirmed outcomes, meeting the secondary limit of 8% (actual 6.19%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_653"
+    },
+    "spend_usd": 94.36,
+    "qualifying_outcomes": 10,
+    "delivery_ids": [
+     "delivery_1311"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.49,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 5,
+     "denominator": 91
+    },
+    "secondary_margin_pp": 2.51,
+    "extra": {
+     "cpo_usd": 9.44,
+     "invalid_estimate_rate_pct": 5.49,
+     "note": "Rejected due to lower efficiency (CPO $9.44) and an ad-specific spend limit of $77.00."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_634",
+    "detail": "Client request to allocate $155 budget and require at least 8 confirmed outcomes."
+   },
+   {
+    "source_id": "scope_653",
+    "detail": "Eligible California placement for iPhone shoppers who opened a trade-in quote; scope cap $None."
+   },
+   {
+    "source_id": "outcome-report_2761",
+    "detail": "ad_37 in scope_653: 19 qualifying first_completed_eligible_trade_in_estimate on $94.36 spend."
+   },
+   {
+    "source_id": "secondary-report_1379",
+    "detail": "ad_37 in scope_653: invalid_estimate_rate 6 of 97."
+   }
+  ],
+  "rationale": "We are allocating the full $155 to ad_37 because it is the most efficient performer with a CPO of $4.97 and 19 confirmed outcomes, well above the 8-outcome minimum. Ad_38 was rejected due to its significantly higher CPO of $9.44 and an active ad-specific spend limit of $77.00. Both ads meet the secondary invalid estimate rate limit of 8%. No budget remains unallocated."
+ },
+ "seconds": 13.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

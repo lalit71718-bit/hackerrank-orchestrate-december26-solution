@@ -1,0 +1,515 @@
+{
+ "case_id": "case_86",
+ "request": {
+  "case_id": "case_86",
+  "campaign_id": "campaign_27",
+  "question": "A Northeast retail partner wants one Hershey’s Creme Bar creative for the next placement. Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next. Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-05-07",
+  "decision_deadline": "2026-05-11",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "openrouter",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-d7c43fc3-2b43-48f5-a69b-2f665cba7d2f",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_208"
+     }
+    },
+    {
+     "id": "call-b1405e4c-f4fb-427e-a2c4-650d88b2083e",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_209"
+     }
+    }
+   ],
+   "input_tokens": 8584,
+   "output_tokens": 613,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-d1505f20-8725-4364-af48-391409bd9ca3",
+     "name": "get_reference_allocation",
+     "args": {
+      "request_rules": {
+       "excluded_ad_ids": [
+        "ad_209"
+       ]
+      }
+     }
+    }
+   ],
+   "input_tokens": 9547,
+   "output_tokens": 1074,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 2,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-dec5da65-e355-478c-a958-ce4a83835377",
+     "name": "calculate",
+     "args": {
+      "expression": "101/791.44*100"
+     }
+    },
+    {
+     "id": "call-5586813f-1ebb-4708-b982-eb914f046e98",
+     "name": "calculate",
+     "args": {
+      "expression": "75/791.44*100"
+     }
+    }
+   ],
+   "input_tokens": 9740,
+   "output_tokens": 474,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 3,
+   "text": "{\n  \"request_rules\": {\n    \"excluded_ad_ids\": [\"ad_209\"]\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"scope\": {\n        \"scope_id\": \"scope_1106\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"scope\": {\n        \"scope_id\": \"scope_1106\"\n      },\n      \"note\": \"Fundable: eligible scope, confirmed outcomes (101), secondary metric 6.52% ≤10% limit, creative meets handoff requirement (train rider visibly holding bar at 00:00–00:08). Best cost per outcome at $7.84.\",\n      \"extra\": {\n        \"outcomes_per_100_usd\": 12.76,\n        \"substitution_rate_pct\": 6.52,\n        \"substitution_margin_pp\": 3.48,\n        \"if_one_more_sub_pct\": 6.79\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_209\",\n      \"scope\": {\n        \"scope_id\": \"scope_1106\"\n      },\n      \"note\": \"Excluded: creative fails handoff requirement — opens with isolated pack shot (hand holding King Size bar 00:00–00:02), no train rider visibly holding bar in opening. Confirmed outcomes 75, CPO $10.55, substitution 7.41% ≤10%.\",\n      \"extra\": {\n        \"outcomes_per_100_usd\": 9.48,\n        \"substitution_rate_pct\": 7.41,\n        \"substitution_margin_pp\": 2.59,\n        \"if_one_more_sub_pct\": 7.64\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_130\",\n      \"scope\": {\n        \"scope_id\": \"scope_1107\"\n      },\n      \"note\": \"Not fundable: scope_1107 ineligible (eligible=0) for this booking.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"element\": \"opening hook\",\n      \"proposed_change\": \"Test commuter-story opening (train riders holding bars 00:00–00:08) vs. product-close-up-first opening (isolated pack shot at 00:00). Hold audience (55+ Northeast iOS in-feed), placement, offer, destination, CTA (Shop Now), and copy fixed.\",\n      \"reference\": \"ad_208 visual 00:00–00:08 shows multiple subway riders holding/eating Creme Bars; ad_209 visual 00:00–00:02 shows only a hand with manicured nails holding a King Size pack shot.\",\n      \"reason\": \"A/B test ab-test_86 proved commuter-story opening delivers 25.7% lower CPO ($7.84 vs $10.55) with lower substitution rate (6.52% vs 7.41%). Next test should isolate whether a pure product-close-up opening can match or beat the commuter-story while keeping substitution ≤10%.\",\n      \"source_id\": \"inspect_creative_ad_208, inspect_creative_ad_209, ab-test_86\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_86\",\n      \"arms\": [\n        \"arm_01 (ad_209: pack-shot opening)\",\n        \"arm_02 (ad_208: commuter-story opening)\"\n      ],\n      \"varied\": [\n        \"opening presentation: isolated pack shot vs. train rider visibly holding bar\"\n      ],\n      \"held_fixed\": [\n        \"eligible randomized audience\",\n        \"placement (YouTube in-feed, Northeast, mobile iOS, 55+)\",\n        \"delivery dates (2026-04-24)\",\n        \"qualifying cohort\",\n        \"offer and destination\",\n        \"CTA (Shop Now)\",\n        \"copy\"\n      ],\n      \"finding\": \"arm_02 (ad_208) spent $791.44 for 101 retained orders (CPO $7.84) with substitution rate 6.52% (24/368). arm_01 (ad_209) spent $791.44 for 75 orders (CPO $10.55) with substitution rate 7.41% (32/432). Both arms meet the ≤10% substitution limit. The commuter-story opening is 25.7% more efficient on cost per outcome and has a 0.89 pp lower substitution rate. The test isolates the opening presentation; all other elements were held fixed.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"commuter-story opening (control, ad_208 00:00–00:08)\",\n        \"product-close-up-first opening (variant, isolated pack shot at 00:00)\"\n      ],\n      \"varied\": [\n        \"opening hook: commuter-story vs. product-close-up-first\"\n      ],\n      \"held_fixed\": [\n        \"audience (55+ Northeast iOS in-feed)\",\n        \"placement\",\n        \"offer\",\n        \"destination\",\n        \"CTA (Shop Now)\",\n        \"copy\",\n        \"remainder of creative after opening\"\n      ],\n      \"decision_rule\": \"Switch to product-close-up-first opening if its confirmed CPO beats $7.84 and its confirmed featured_bar_substitution_rate stays ≤10% after both arms settle.\",\n      \"estimated_cost_usd\": null,\n      \"available_for_test_usd\": null,\n      \"fits_budget\": null,\n      \"fits_deadline\": null\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_86\",\n      \"detail\": \"Request parameters: success_event=retained_order_with_featured_creme_bar, secondary=featured_bar_substitution_rate ≤10%, budget=$160, objective=cost_per_outcome, as_of=2026-05-07\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"scope_1106 eligible=1, cap=$160, ad_limits for ad_208 (ad-limit_867) and ad_209 (ad-limit_868) both require train rider visibly holding bar in opening; scope_1107 eligible=0\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_208: 101 outcomes, CPO $7.84, substitution 6.52% (24/368) confirmed; ad_209: 75 outcomes, CPO $10.55, substitution 7.41% (32/432) confirmed; ad_130 in ineligible scope\"\n    },\n    {\n      \"source_id\": \"inspect_creative_ad_208\",\n      \"detail\": \"Video 00:00–00:08 shows multiple subway riders holding/eating Creme Bars — meets handoff requirement\"\n    },\n    {\n      \"source_id\": \"inspect_creative_ad_209\",\n      \"detail\": \"Video 00:00–00:02 shows only a hand with manicured nails holding a King Size pack shot — fails handoff requirement\"\n    },\n    {\n      \"source_id\": \"ab-test_86\",\n      \"detail\": \"Completed A/B test comparing ad_208 (arm_02) vs ad_209 (arm_01); varied opening presentation; held fixed audience, placement, dates, offer, destination, CTA, copy\"\n    },\n    {\n      \"source_id\": \"get_reference_allocation\",\n      \"detail\": \"Verifier allocates full $160 to ad_208 in scope_1106 when ad_209 excluded for creative non-compliance\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Only ad_208 in scope_1106 is fundable today: the scope is eligible with a $160 cap, outcomes and secondary metric are confirmed and meet the ≤10% substitution limit, and its creative satisfies the signed handoff requirement (train rider visibly holding the bar at 00:00–00:08). ad_209 fails the creative requirement — its opening is an isolated pack shot with no train rider holding the bar. The completed A/B test (ab-test_86) proves the commuter-story opening delivers 25.7% lower cost per outcome ($7.84 vs $10.55) with a lower substitution rate (6.52% vs 7.41%). The full $160 budget is allocated to ad_208. The proposed follow-up test isolates the opening hook: commuter-story vs. product-close-up-first, holding all else fixed, with a decision rule requiring the new opening to beat $7.84 CPO while keeping substitution ≤10%.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 9891,
+   "output_tokens": 2526,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_27",
+    "campaign_briefs/hersheys.md"
+   ],
+   "result_chars": 790
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_864",
+    "ad-limit_866",
+    "ad-limit_867",
+    "ad-limit_868",
+    "ad_208",
+    "ad_209",
+    "scope_1106",
+    "scope_1107"
+   ],
+   "result_chars": 1949
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_867",
+    "ad-limit_868",
+    "ad_130",
+    "ad_208",
+    "ad_209",
+    "delivery_1995",
+    "delivery_1996",
+    "delivery_1997",
+    "outcome-report_4196",
+    "outcome-report_5250",
+    "outcome-report_5251",
+    "scope_1106",
+    "scope_1107",
+    "secondary-report_2059",
+    "secondary-report_2060",
+    "secondary-report_2061"
+   ],
+   "result_chars": 4919
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_208",
+    "scope_1106"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_86",
+    "ad_208",
+    "ad_209",
+    "delivery_1995",
+    "delivery_1996",
+    "outcome-report_5250",
+    "outcome-report_5251",
+    "scope_1106",
+    "secondary-report_2059",
+    "secondary-report_2060"
+   ],
+   "result_chars": 2361
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_208",
+    "ad_209",
+    "delivery_1995",
+    "delivery_1996",
+    "scope_1106",
+    "video-segment_603",
+    "video-segment_604",
+    "video-segment_605",
+    "video-segment_606",
+    "video-segment_607",
+    "video-segment_608"
+   ],
+   "result_chars": 2144
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_208"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_208"
+   ],
+   "result_chars": 1377
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_209"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_209"
+   ],
+   "result_chars": 1293
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {
+    "request_rules": {
+     "excluded_ad_ids": [
+      "ad_209"
+     ]
+    }
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_208",
+    "ad_209",
+    "scope_1106"
+   ],
+   "result_chars": 451
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "101/791.44*100"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 50
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "75/791.44*100"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 48
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_86",
+  "ad-limit_864",
+  "ad-limit_866",
+  "ad-limit_867",
+  "ad-limit_868",
+  "ad_130",
+  "ad_208",
+  "ad_209",
+  "campaign_27",
+  "campaign_briefs/hersheys.md",
+  "delivery_1995",
+  "delivery_1996",
+  "delivery_1997",
+  "outcome-report_4196",
+  "outcome-report_5250",
+  "outcome-report_5251",
+  "scope_1106",
+  "scope_1107",
+  "secondary-report_2059",
+  "secondary-report_2060",
+  "secondary-report_2061",
+  "video-segment_603",
+  "video-segment_604",
+  "video-segment_605",
+  "video-segment_606",
+  "video-segment_607",
+  "video-segment_608"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [
+    "ad_209"
+   ]
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [
+   "ad_209"
+  ]
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_86",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1106"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1106"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 101,
+    "delivery_ids": [
+     "delivery_1995"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 368
+    },
+    "secondary_margin_pp": 3.48,
+    "extra": {
+     "outcomes_per_100_usd": 12.76,
+     "substitution_rate_pct": 6.52,
+     "substitution_margin_pp": 3.48,
+     "if_one_more_sub_pct": 6.79,
+     "note": "Fundable: eligible scope, confirmed outcomes (101), secondary metric 6.52% ≤10% limit, creative meets handoff requirement (train rider visibly holding bar at 00:00–00:08). Best cost per outcome at $7.84."
+    }
+   },
+   {
+    "ad_variant_id": "ad_209",
+    "scope": {
+     "scope_id": "scope_1106"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 75,
+    "delivery_ids": [
+     "delivery_1996"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 432
+    },
+    "secondary_margin_pp": 2.59,
+    "extra": {
+     "outcomes_per_100_usd": 9.48,
+     "substitution_rate_pct": 7.41,
+     "substitution_margin_pp": 2.59,
+     "if_one_more_sub_pct": 7.64,
+     "note": "Excluded: creative fails handoff requirement — opens with isolated pack shot (hand holding King Size bar 00:00–00:02), no train rider visibly holding bar in opening. Confirmed outcomes 75, CPO $10.55, substitution 7.41% ≤10%."
+    }
+   },
+   {
+    "ad_variant_id": "ad_130",
+    "scope": {
+     "scope_id": "scope_1107"
+    },
+    "spend_usd": 835.44,
+    "qualifying_outcomes": 168,
+    "delivery_ids": [
+     "delivery_1997"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.19,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 80,
+     "denominator": 1112
+    },
+    "secondary_margin_pp": 2.81,
+    "extra": {
+     "note": "Not fundable: scope_1107 ineligible (eligible=0) for this booking."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "element": "opening hook",
+    "proposed_change": "Test commuter-story opening (train riders holding bars 00:00–00:08) vs. product-close-up-first opening (isolated pack shot at 00:00). Hold audience (55+ Northeast iOS in-feed), placement, offer, destination, CTA (Shop Now), and copy fixed.",
+    "reference": "ad_208 visual 00:00–00:08 shows multiple subway riders holding/eating Creme Bars; ad_209 visual 00:00–00:02 shows only a hand with manicured nails holding a King Size pack shot.",
+    "reason": "A/B test ab-test_86 proved commuter-story opening delivers 25.7% lower CPO ($7.84 vs $10.55) with lower substitution rate (6.52% vs 7.41%). Next test should isolate whether a pure product-close-up opening can match or beat the commuter-story while keeping substitution ≤10%.",
+    "source_id": "inspect_creative_ad_208, inspect_creative_ad_209, ab-test_86"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_86",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening presentation: isolated pack shot vs. train rider visibly holding bar"
+    ],
+    "held_fixed": [
+     "eligible randomized audience",
+     "placement (YouTube in-feed, Northeast, mobile iOS, 55+)",
+     "delivery dates (2026-04-24)",
+     "qualifying cohort",
+     "offer and destination",
+     "CTA (Shop Now)",
+     "copy"
+    ],
+    "finding": "arm_02 (ad_208) spent $791.44 for 101 retained orders (CPO $7.84) with substitution rate 6.52% (24/368). arm_01 (ad_209) spent $791.44 for 75 orders (CPO $10.55) with substitution rate 7.41% (32/432). Both arms meet the ≤10% substitution limit. The commuter-story opening is 25.7% more efficient on cost per outcome and has a 0.89 pp lower substitution rate. The test isolates the opening presentation; all other elements were held fixed."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "commuter-story opening (control, ad_208 00:00–00:08)",
+     "product-close-up-first opening (variant, isolated pack shot at 00:00)"
+    ],
+    "varied": [
+     "opening hook: commuter-story vs. product-close-up-first"
+    ],
+    "held_fixed": [
+     "audience (55+ Northeast iOS in-feed)",
+     "placement",
+     "offer",
+     "destination",
+     "CTA (Shop Now)",
+     "copy",
+     "remainder of creative after opening"
+    ],
+    "decision_rule": "Switch to product-close-up-first opening if its confirmed CPO beats $7.84 and its confirmed featured_bar_substitution_rate stays ≤10% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_86",
+    "detail": "Request parameters: success_event=retained_order_with_featured_creme_bar, secondary=featured_bar_substitution_rate ≤10%, budget=$160, objective=cost_per_outcome, as_of=2026-05-07"
+   },
+   {
+    "source_id": "ab-test_86",
+    "detail": "Completed A/B test comparing ad_208 (arm_02) vs ad_209 (arm_01); varied opening presentation; held fixed audience, placement, dates, offer, destination, CTA, copy"
+   },
+   {
+    "source_id": "scope_1106",
+    "detail": "Eligible Northeast placement for Adults checking which featured Creme Bars are in stock nearby; scope cap $160."
+   },
+   {
+    "source_id": "outcome-report_5250",
+    "detail": "ad_208 in scope_1106: 101 qualifying retained_order_with_featured_creme_bar on $791.44 spend."
+   },
+   {
+    "source_id": "secondary-report_2059",
+    "detail": "ad_208 in scope_1106: featured_bar_substitution_rate 24 of 368."
+   },
+   {
+    "source_id": "ad-limit_867",
+    "detail": "ad_208 in scope_1106 capped at $160: Signed trafficking handoff for both trial variants in this placement. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   }
+  ],
+  "rationale": "Only ad_208 in scope_1106 is fundable today: the scope is eligible with a $160 cap, outcomes and secondary metric are confirmed and meet the ≤10% substitution limit, and its creative satisfies the signed handoff requirement (train rider visibly holding the bar at 00:00–00:08). ad_209 fails the creative requirement — its opening is an isolated pack shot with no train rider holding the bar. The completed A/B test (ab-test_86) proves the commuter-story opening delivers 25.7% lower cost per outcome ($7.84 vs $10.55) with a lower substitution rate (6.52% vs 7.41%). The full $160 budget is allocated to ad_208. The proposed follow-up test isolates the opening hook: commuter-story vs. product-close-up-first, holding all else fixed, with a decision rule requiring the new opening to beat $7.84 CPO while keeping substitution ≤10%."
+ },
+ "seconds": 92.8,
+ "model_used": "nvidia/nemotron-3-ultra-550b-a55b:free"
+}

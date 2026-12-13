@@ -1,0 +1,258 @@
+{
+ "case_id": "case_462",
+ "request": {
+  "case_id": "case_462",
+  "campaign_id": "campaign_02",
+  "question": "Which additional spend can we actually use for net fulfilled featured Apple units before the next operating cutoff? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_938\"\n      },\n      \"allocation_usd\": 10\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_939\"\n      },\n      \"allocation_usd\": 62\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_938\"\n      },\n      \"note\": \"Highest efficiency (17.7 outcomes per $100), funded up to scope cap.\",\n      \"extra\": {\n        \"outcomes_per_100_usd\": 17.7\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_939\"\n      },\n      \"note\": \"Second highest efficiency (11.06 outcomes per $100), funded up to ad limit.\",\n      \"extra\": {\n        \"outcomes_per_100_usd\": 11.06\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Scope 938 has a $10.0 max spend; Ad 11 in Scope 939 has a $62.0 ad limit.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Ad 09 (17.7 outcomes/$100) and Ad 11 (11.06 outcomes/$100) are both confirmed and meet the secondary metric limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the full $10 available in scope_938 to ad_09, which is the most efficient performer at 17.7 outcomes per $100. I then allocated the remaining $62 to ad_11 in scope_939, adhering to its specific ad limit. This exhausts the available capacity for these ads, leaving $53 of the $125 budget unallocated as no further fundable capacity exists under the current constraints.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5337,
+   "output_tokens": 607,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_02",
+    "campaign_briefs/target.md"
+   ],
+   "result_chars": 1004
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_356",
+    "ad-limit_357",
+    "ad_09",
+    "ad_11",
+    "scope_938",
+    "scope_939"
+   ],
+   "result_chars": 1270
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_356",
+    "ad-limit_357",
+    "ad_09",
+    "ad_11",
+    "delivery_1751",
+    "delivery_1752",
+    "outcome-report_3680",
+    "outcome-report_3682",
+    "scope_938",
+    "scope_939",
+    "secondary-report_1820",
+    "secondary-report_1821"
+   ],
+   "result_chars": 2806
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_09",
+    "ad_11",
+    "scope_938",
+    "scope_939"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_356",
+  "ad-limit_357",
+  "ad_09",
+  "ad_11",
+  "campaign_02",
+  "campaign_briefs/target.md",
+  "delivery_1751",
+  "delivery_1752",
+  "outcome-report_3680",
+  "outcome-report_3682",
+  "scope_938",
+  "scope_939",
+  "secondary-report_1820",
+  "secondary-report_1821"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_462",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_938"
+    },
+    "allocation_usd": 10
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_939"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 53,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_938"
+    },
+    "spend_usd": 994.18,
+    "qualifying_outcomes": 176,
+    "delivery_ids": [
+     "delivery_1751"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 176,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 17.7
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 1.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 11,
+     "denominator": 561
+    },
+    "secondary_margin_pp": 4.04,
+    "extra": {
+     "outcomes_per_100_usd": 17.7,
+     "note": "Highest efficiency (17.7 outcomes per $100), funded up to scope cap."
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_939"
+    },
+    "spend_usd": 994.18,
+    "qualifying_outcomes": 110,
+    "delivery_ids": [
+     "delivery_1752"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 110,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 11.06
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 711
+    },
+    "secondary_margin_pp": 3.47,
+    "extra": {
+     "outcomes_per_100_usd": 11.06,
+     "note": "Second highest efficiency (11.06 outcomes per $100), funded up to ad limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_462",
+    "detail": "Request: $125 budget, objective max_confirmed_outcomes, secondary late_gift_fulfillment_rate <= 6%, cutoff 2026-12-17."
+   },
+   {
+    "source_id": "scope_938",
+    "detail": "Eligible Twin Cities placement for Gift buyers checking local pickup dates for Apple products; scope cap $10."
+   },
+   {
+    "source_id": "outcome-report_3680",
+    "detail": "ad_09 in scope_938: 176 qualifying net_fulfilled_featured_apple_unit on $994.18 spend."
+   },
+   {
+    "source_id": "secondary-report_1820",
+    "detail": "ad_09 in scope_938: late_gift_fulfillment_rate 11 of 561."
+   },
+   {
+    "source_id": "ad-limit_356",
+    "detail": "ad_09 in scope_938 capped at $125: Next release for eligible SKU units with a holiday pickup promise."
+   },
+   {
+    "source_id": "scope_939",
+    "detail": "Eligible Chicago placement for Gift buyers checking local pickup dates for Apple products; scope cap $None."
+   },
+   {
+    "source_id": "outcome-report_3682",
+    "detail": "ad_11 in scope_939: 110 qualifying net_fulfilled_featured_apple_unit on $994.18 spend."
+   },
+   {
+    "source_id": "secondary-report_1821",
+    "detail": "ad_11 in scope_939: late_gift_fulfillment_rate 18 of 711."
+   },
+   {
+    "source_id": "ad-limit_357",
+    "detail": "ad_11 in scope_939 capped at $62: Approved local backup capacity."
+   }
+  ],
+  "rationale": "I allocated the full $10 available in scope_938 to ad_09, which is the most efficient performer at 17.7 outcomes per $100. I then allocated the remaining $62 to ad_11 in scope_939, adhering to its specific ad limit. This exhausts the available capacity for these ads, leaving $53 of the $125 budget unallocated as no further fundable capacity exists under the current constraints."
+ },
+ "seconds": 12.7,
+ "model_used": "gemini-3.1-flash-lite"
+}

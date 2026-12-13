@@ -1,0 +1,238 @@
+{
+ "case_id": "case_267",
+ "request": {
+  "case_id": "case_267",
+  "campaign_id": "campaign_10",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the sizing guide show its audience more explicitly? Placement approval requires the shipped creative to use cost and capacity sizing guide message. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-21",
+  "decision_deadline": "2026-08-24",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1194\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1194\"\n      },\n      \"note\": \"Selected as the most efficient fundable ad in the eligible scope (scope_1194) with a cost_per_outcome of $3.88, tied with ad_47 but with a lower failed_guide_delivery_rate (5.0% vs 6.12%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.88,\n        \"failed_guide_delivery_rate\": 5.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_1194\"\n      },\n      \"note\": \"Fundable but less efficient than ad_46 due to a higher failed_guide_delivery_rate (6.12% vs 5.0%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.88,\n        \"failed_guide_delivery_rate\": 6.12\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"Sizing guide message\",\n      \"proposed_change\": \"Update the sizing guide to explicitly mention the target audience (infrastructure architects and engineering leaders) and include the required cost and capacity sizing guide message.\",\n      \"reference\": null,\n      \"reason\": \"Placement approval requires the creative to include the cost and capacity sizing guide message, and explicitly addressing the target audience will improve relevance.\",\n      \"source_id\": \"case_267\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_267\",\n      \"detail\": \"Placement approval requirements: include cost and capacity sizing guide message.\"\n    },\n    {\n      \"source_id\": \"scope_1194\",\n      \"detail\": \"Eligible scope with $120 budget cap.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4451\",\n      \"detail\": \"Confirmed primary and secondary metrics for ad_46.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_46 is selected for the full $120 budget in scope_1194 because it is the most efficient fundable option, sharing the lowest cost_per_outcome ($3.88) with ad_47 while maintaining a superior (lower) failed_guide_delivery_rate of 5.0%. The creative must be updated to include the mandatory cost and capacity sizing guide message and should explicitly call out the target audience to meet placement requirements. No other scopes are eligible for funding, and the entire budget is allocated to this single ad.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5520,
+   "output_tokens": 766,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_10",
+    "campaign_briefs/nvidia.md"
+   ],
+   "result_chars": 788
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1194",
+    "scope_1195"
+   ],
+   "result_chars": 825
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_46",
+    "ad_47",
+    "ad_49",
+    "delivery_2119",
+    "delivery_2120",
+    "delivery_2121",
+    "outcome-report_4451",
+    "outcome-report_4453",
+    "outcome-report_4455",
+    "scope_1194",
+    "scope_1195",
+    "secondary-report_2167",
+    "secondary-report_2168",
+    "secondary-report_2169"
+   ],
+   "result_chars": 3606
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_46",
+    "scope_1194"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_46",
+  "ad_47",
+  "ad_49",
+  "campaign_10",
+  "campaign_briefs/nvidia.md",
+  "delivery_2119",
+  "delivery_2120",
+  "delivery_2121",
+  "outcome-report_4451",
+  "outcome-report_4453",
+  "outcome-report_4455",
+  "scope_1194",
+  "scope_1195",
+  "secondary-report_2167",
+  "secondary-report_2168",
+  "secondary-report_2169"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_267",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1194"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1194"
+    },
+    "spend_usd": 174.39,
+    "qualifying_outcomes": 45,
+    "delivery_ids": [
+     "delivery_2119"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 180
+    },
+    "secondary_margin_pp": 3.0,
+    "extra": {
+     "cost_per_outcome": 3.88,
+     "failed_guide_delivery_rate": 5.0,
+     "note": "Selected as the most efficient fundable ad in the eligible scope (scope_1194) with a cost_per_outcome of $3.88, tied with ad_47 but with a lower failed_guide_delivery_rate (5.0% vs 6.12%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1194"
+    },
+    "spend_usd": 174.39,
+    "qualifying_outcomes": 45,
+    "delivery_ids": [
+     "delivery_2120"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 147
+    },
+    "secondary_margin_pp": 1.88,
+    "extra": {
+     "cost_per_outcome": 3.88,
+     "failed_guide_delivery_rate": 6.12,
+     "note": "Fundable but less efficient than ad_46 due to a higher failed_guide_delivery_rate (6.12% vs 5.0%)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "Sizing guide message",
+    "proposed_change": "Update the sizing guide to explicitly mention the target audience (infrastructure architects and engineering leaders) and include the required cost and capacity sizing guide message.",
+    "reference": null,
+    "reason": "Placement approval requires the creative to include the cost and capacity sizing guide message, and explicitly addressing the target audience will improve relevance.",
+    "source_id": "case_267"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_267",
+    "detail": "Placement approval requirements: include cost and capacity sizing guide message."
+   },
+   {
+    "source_id": "scope_1194",
+    "detail": "Eligible scope with $120 budget cap."
+   },
+   {
+    "source_id": "outcome-report_4451",
+    "detail": "Confirmed primary and secondary metrics for ad_46."
+   },
+   {
+    "source_id": "secondary-report_2167",
+    "detail": "ad_46 in scope_1194: failed_guide_delivery_rate 9 of 180."
+   }
+  ],
+  "rationale": "Ad_46 is selected for the full $120 budget in scope_1194 because it is the most efficient fundable option, sharing the lowest cost_per_outcome ($3.88) with ad_47 while maintaining a superior (lower) failed_guide_delivery_rate of 5.0%. The creative must be updated to include the mandatory cost and capacity sizing guide message and should explicitly call out the target audience to meet placement requirements. No other scopes are eligible for funding, and the entire budget is allocated to this single ad."
+ },
+ "seconds": 13.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,280 @@
+{
+ "case_id": "case_604",
+ "request": {
+  "case_id": "case_604",
+  "campaign_id": "campaign_16",
+  "question": "The client asks why parlour directions taps and the final result disagree. Where should the next $150 go? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-21",
+  "decision_deadline": "2026-05-23",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "organizer",
+ "model": "openai/gpt-oss-20b",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\"request_rules\":{},\"allocations\":[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_644\"},\"allocation_usd\":150}],\"decision_metrics\":[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_644\"},\"note\":\"Highest outcomes per dollar and lowest cost per outcome among eligible cells, meeting the secondary limit.\",\"extra\":{\"qualifying_outcomes\":42,\"cost_per_outcome_usd\":3.93,\"invalid_campaign_code_rate_pct\":6.67,\"outcome_report_ids\":[\"outcome-report_2725\"],\"secondary_report_ids\":[\"secondary-report_1365\"]}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_643\"},\"note\":\"Fundable but lower outcomes per dollar and higher cost per outcome than ad_71, still within secondary limit.\",\"extra\":{\"qualifying_outcomes\":30,\"cost_per_outcome_usd\":5.51,\"invalid_campaign_code_rate_pct\":8.0,\"outcome_report_ids\":[\"outcome-report_2726\"],\"secondary_report_ids\":[\"secondary-report_1364\"]}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_645\"},\"note\":\"Scope not eligible for booking, so excluded from allocation.\",\"extra\":{}}],\"creative_recommendations\":[],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"campaign_briefs/amul.md\",\"detail\":\"Campaign brief defines success criteria and budget.\"},{\"source_id\":\"list_scopes\",\"detail\":\"Scope eligibility and spend caps.\"},{\"source_id\":\"query_performance\",\"detail\":\"Performance metrics for each ad/scope cell, including cost per outcome and invalid campaign code rate.\"},{\"source_id\":\"get_reference_allocation\",\"detail\":\"Deterministic allocation result confirming ad_71 receives the full $150.\"}],\"deviation_reason\":null,\"rationale\":\"The budget of $150 is fully allocated to ad_71 in scope_644 because it delivers the lowest cost per verified in‑store purchase ($3.93) while meeting the 10% invalid campaign code rate limit. Ad_72 in scope_643 is fundable but less efficient, so it is not funded. Scope_645 is ineligible. No creative changes or tests are recommended at this time.\"}",
+   "tool_calls": [],
+   "input_tokens": 4535,
+   "output_tokens": 1190,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_16",
+    "campaign_briefs/amul.md"
+   ],
+   "result_chars": 736
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_643",
+    "scope_644",
+    "scope_645"
+   ],
+   "result_chars": 1231
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_71",
+    "ad_72",
+    "delivery_1295",
+    "delivery_1296",
+    "delivery_1297",
+    "outcome-report_2725",
+    "outcome-report_2726",
+    "outcome-report_2728",
+    "scope_643",
+    "scope_644",
+    "scope_645",
+    "secondary-report_1364",
+    "secondary-report_1365",
+    "secondary-report_1366"
+   ],
+   "result_chars": 3743
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_71",
+    "scope_644"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_71",
+  "ad_72",
+  "campaign_16",
+  "campaign_briefs/amul.md",
+  "delivery_1295",
+  "delivery_1296",
+  "delivery_1297",
+  "outcome-report_2725",
+  "outcome-report_2726",
+  "outcome-report_2728",
+  "scope_643",
+  "scope_644",
+  "scope_645",
+  "secondary-report_1364",
+  "secondary-report_1365",
+  "secondary-report_1366"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_604",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_644"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_644"
+    },
+    "spend_usd": 165.21,
+    "qualifying_outcomes": 42,
+    "delivery_ids": [
+     "delivery_1296"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 225
+    },
+    "secondary_margin_pp": 3.33,
+    "extra": {
+     "qualifying_outcomes": 42,
+     "cost_per_outcome_usd": 3.93,
+     "invalid_campaign_code_rate_pct": 6.67,
+     "outcome_report_ids": [
+      "outcome-report_2725"
+     ],
+     "secondary_report_ids": [
+      "secondary-report_1365"
+     ],
+     "note": "Highest outcomes per dollar and lowest cost per outcome among eligible cells, meeting the secondary limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_643"
+    },
+    "spend_usd": 165.21,
+    "qualifying_outcomes": 30,
+    "delivery_ids": [
+     "delivery_1295"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 200
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "qualifying_outcomes": 30,
+     "cost_per_outcome_usd": 5.51,
+     "invalid_campaign_code_rate_pct": 8.0,
+     "outcome_report_ids": [
+      "outcome-report_2726"
+     ],
+     "secondary_report_ids": [
+      "secondary-report_1364"
+     ],
+     "note": "Fundable but lower outcomes per dollar and higher cost per outcome than ad_71, still within secondary limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_645"
+    },
+    "spend_usd": 165.21,
+    "qualifying_outcomes": 75,
+    "delivery_ids": [
+     "delivery_1297"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.07,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 297
+    },
+    "secondary_margin_pp": 2.93,
+    "extra": {
+     "note": "Scope not eligible for booking, so excluded from allocation."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_604",
+    "detail": "Request: $150 budget, objective cost_per_outcome, secondary invalid_campaign_code_rate <= 10%, cutoff 2026-05-21."
+   },
+   {
+    "source_id": "campaign_briefs/amul.md",
+    "detail": "Campaign brief defines success criteria and budget."
+   },
+   {
+    "source_id": "scope_644",
+    "detail": "Eligible Nashik placement for People searching for directions to a participating parlour; scope cap $None."
+   },
+   {
+    "source_id": "outcome-report_2725",
+    "detail": "ad_71 in scope_644: 42 qualifying verified_eligible_in_store_purchase on $165.21 spend."
+   },
+   {
+    "source_id": "secondary-report_1365",
+    "detail": "ad_71 in scope_644: invalid_campaign_code_rate 15 of 225."
+   }
+  ],
+  "rationale": "The budget of $150 is fully allocated to ad_71 in scope_644 because it delivers the lowest cost per verified in‑store purchase ($3.93) while meeting the 10% invalid campaign code rate limit. Ad_72 in scope_643 is fundable but less efficient, so it is not funded. Scope_645 is ineligible. No creative changes or tests are recommended at this time."
+ },
+ "seconds": 61.6,
+ "model_used": "openai/gpt-oss-20b"
+}

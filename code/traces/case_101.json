@@ -1,0 +1,258 @@
+{
+ "case_id": "case_101",
+ "request": {
+  "case_id": "case_101",
+  "campaign_id": "campaign_22",
+  "question": "LA store ops has sent the final pickup availability note for CHAGEE. Which image can we put into the placement today, and what visual element should carry over to a refresh? Use the current cancellation review as well. A paid order counts once after a shop fulfills the featured tiramisu drink.",
+  "as_of": "2026-07-24",
+  "decision_deadline": "2026-07-26",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_1113\"\n      },\n      \"allocation_usd\": 135\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_1113\"\n      },\n      \"note\": \"Selected for funding due to lower cancellation rate (5.17%) compared to ad_102 (5.88%), while both share the same cost per outcome ($4.40).\",\n      \"extra\": {\n        \"cancellation_rate\": 5.17,\n        \"cost_per_outcome\": 4.4\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1113\"\n      },\n      \"note\": \"Rejected as an alternative; higher cancellation rate (5.88%) than ad_101.\",\n      \"extra\": {\n        \"cancellation_rate\": 5.88,\n        \"cost_per_outcome\": 4.4\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"element\": \"Visual composition\",\n      \"proposed_change\": \"Maintain the single served cocoa-topped cup and ingredient inset for the refresh.\",\n      \"reference\": \"ad-limit_653\",\n      \"reason\": \"The LA store ops note explicitly mandates the Da Hong Pao with Cap, a single served cocoa-topped cup, and allows an ingredient inset, while prohibiting two served drinks or matcha heroes.\",\n      \"source_id\": \"ad-limit_653\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_653\",\n      \"detail\": \"Mandates the use of a single served cocoa-topped cup and Da Hong Pao with Cap for the placement.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2069\",\n      \"detail\": \"Confirms ad_101 has a 5.17% cancellation rate, meeting the <= 8% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2068\",\n      \"detail\": \"Confirms ad_102 has a 5.88% cancellation rate, meeting the <= 8% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the full $135 budget to ad_101 in scope_1113. While both ad_101 and ad_102 have an identical cost per outcome of $4.40, ad_101 is preferred because it demonstrates a lower paid pickup cancellation rate (5.17%) compared to ad_102 (5.88%). Both ads comply with the store operations requirement to feature only the Da Hong Pao with Cap as a single served cocoa-topped cup. For the creative refresh, the single served cocoa-topped cup and ingredient inset should be carried over, as these are the approved visual elements.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5938,
+   "output_tokens": 808,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_22",
+    "campaign_briefs/chagee.md"
+   ],
+   "result_chars": 777
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_650",
+    "ad-limit_651",
+    "ad-limit_653",
+    "ad-limit_654",
+    "ad_101",
+    "ad_102",
+    "scope_1113",
+    "scope_1114"
+   ],
+   "result_chars": 1671
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_650",
+    "ad-limit_653",
+    "ad_101",
+    "ad_102",
+    "ad_106",
+    "delivery_2005",
+    "delivery_2006",
+    "delivery_2007",
+    "outcome-report_4213",
+    "outcome-report_4215",
+    "outcome-report_4217",
+    "scope_1113",
+    "scope_1114",
+    "secondary-report_2068",
+    "secondary-report_2069",
+    "secondary-report_2070"
+   ],
+   "result_chars": 4319
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_101",
+    "scope_1113"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_650",
+  "ad-limit_651",
+  "ad-limit_653",
+  "ad-limit_654",
+  "ad_101",
+  "ad_102",
+  "ad_106",
+  "campaign_22",
+  "campaign_briefs/chagee.md",
+  "delivery_2005",
+  "delivery_2006",
+  "delivery_2007",
+  "outcome-report_4213",
+  "outcome-report_4215",
+  "outcome-report_4217",
+  "scope_1113",
+  "scope_1114",
+  "secondary-report_2068",
+  "secondary-report_2069",
+  "secondary-report_2070"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_101",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1113"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1113"
+    },
+    "spend_usd": 709.17,
+    "qualifying_outcomes": 161,
+    "delivery_ids": [
+     "delivery_2006"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 406
+    },
+    "secondary_margin_pp": 2.83,
+    "extra": {
+     "cancellation_rate": 5.17,
+     "cost_per_outcome": 4.4,
+     "note": "Selected for funding due to lower cancellation rate (5.17%) compared to ad_102 (5.88%), while both share the same cost per outcome ($4.40)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1113"
+    },
+    "spend_usd": 709.17,
+    "qualifying_outcomes": 161,
+    "delivery_ids": [
+     "delivery_2005"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 357
+    },
+    "secondary_margin_pp": 2.12,
+    "extra": {
+     "cancellation_rate": 5.88,
+     "cost_per_outcome": 4.4,
+     "note": "Rejected as an alternative; higher cancellation rate (5.88%) than ad_101."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "element": "Visual composition",
+    "proposed_change": "Maintain the single served cocoa-topped cup and ingredient inset for the refresh.",
+    "reference": "ad-limit_653",
+    "reason": "The LA store ops note explicitly mandates the Da Hong Pao with Cap, a single served cocoa-topped cup, and allows an ingredient inset, while prohibiting two served drinks or matcha heroes.",
+    "source_id": "ad-limit_653"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_101",
+    "detail": "Request: $135 budget, objective cost_per_outcome, secondary paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24."
+   },
+   {
+    "source_id": "ad-limit_653",
+    "detail": "Mandates the use of a single served cocoa-topped cup and Da Hong Pao with Cap for the placement."
+   },
+   {
+    "source_id": "secondary-report_2069",
+    "detail": "Confirms ad_101 has a 5.17% cancellation rate, meeting the <= 8% limit."
+   },
+   {
+    "source_id": "secondary-report_2068",
+    "detail": "Confirms ad_102 has a 5.88% cancellation rate, meeting the <= 8% limit."
+   },
+   {
+    "source_id": "scope_1113",
+    "detail": "Eligible Los Angeles placement for Local tea shoppers checking what they can order for pickup; scope cap $135."
+   },
+   {
+    "source_id": "outcome-report_4215",
+    "detail": "ad_101 in scope_1113: 161 qualifying fulfilled_paid_featured_tiramisu_drink_order on $709.17 spend."
+   }
+  ],
+  "rationale": "I have allocated the full $135 budget to ad_101 in scope_1113. While both ad_101 and ad_102 have an identical cost per outcome of $4.40, ad_101 is preferred because it demonstrates a lower paid pickup cancellation rate (5.17%) compared to ad_102 (5.88%). Both ads comply with the store operations requirement to feature only the Da Hong Pao with Cap as a single served cocoa-topped cup. For the creative refresh, the single served cocoa-topped cup and ingredient inset should be carried over, as these are the approved visual elements."
+ },
+ "seconds": 14.6,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,229 @@
+{
+ "case_id": "case_522",
+ "request": {
+  "case_id": "case_522",
+  "campaign_id": "campaign_20",
+  "question": "Can we commit the last $125 today? The client needs retained eligible Air Monarch IV orders and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+  "as_of": "2026-09-23",
+  "decision_deadline": "2026-09-26",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 8\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_600\"\n      },\n      \"allocation_usd\": 62\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_600\"\n      },\n      \"note\": \"Funded up to the ad-specific limit of $62.00; confirmed 10 outcomes with a return rate of 7.69% (meets <10% limit).\",\n      \"extra\": {\n        \"cost_per_outcome\": 8.2\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_600\"\n      },\n      \"note\": \"Rejected; primary outcome is pending until 2026-09-27, failing the requirement for confirmed outcomes.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_522\",\n      \"detail\": \"Client request to commit $125 budget and require 8 confirmed outcomes.\"\n    },\n    {\n      \"source_id\": \"ad-limit_116\",\n      \"detail\": \"Ad-specific spend limit of $62.00 for ad_93.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2569\",\n      \"detail\": \"Confirmed 10 outcomes for ad_93.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1297\",\n      \"detail\": \"Confirmed 7.69% return rate for ad_93, meeting the <10% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2570\",\n      \"detail\": \"Pending outcomes for ad_92.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We can commit $62.00 to ad_93, which is the only fundable option as it has 10 confirmed outcomes and meets the secondary return rate limit. Ad_92 is not fundable because its primary outcomes are pending. The remaining $63.00 of the requested $125.00 cannot be allocated today due to the ad-specific spend limit on ad_93 and the lack of other qualified, confirmed options.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5020,
+   "output_tokens": 655,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_20",
+    "campaign_briefs/nike.md"
+   ],
+   "result_chars": 751
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_116",
+    "ad_93",
+    "scope_600"
+   ],
+   "result_chars": 658
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_116",
+    "ad_92",
+    "ad_93",
+    "delivery_1227",
+    "delivery_1228",
+    "outcome-report_2569",
+    "outcome-report_2570",
+    "scope_600",
+    "secondary-report_1296",
+    "secondary-report_1297"
+   ],
+   "result_chars": 2712
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_93",
+    "scope_600"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_116",
+  "ad_92",
+  "ad_93",
+  "campaign_20",
+  "campaign_briefs/nike.md",
+  "delivery_1227",
+  "delivery_1228",
+  "outcome-report_2569",
+  "outcome-report_2570",
+  "scope_600",
+  "secondary-report_1296",
+  "secondary-report_1297"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 8
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 8
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_522",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_600"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_600"
+    },
+    "spend_usd": 81.98,
+    "qualifying_outcomes": 10,
+    "delivery_ids": [
+     "delivery_1228"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 52
+    },
+    "secondary_margin_pp": 2.31,
+    "extra": {
+     "cost_per_outcome": 8.2,
+     "note": "Funded up to the ad-specific limit of $62.00; confirmed 10 outcomes with a return rate of 7.69% (meets <10% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_600"
+    },
+    "spend_usd": 81.98,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_1227"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 76
+    },
+    "secondary_margin_pp": 2.11,
+    "extra": {
+     "note": "Rejected; primary outcome is pending until 2026-09-27, failing the requirement for confirmed outcomes."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_522",
+    "detail": "Client request to commit $125 budget and require 8 confirmed outcomes."
+   },
+   {
+    "source_id": "ad-limit_116",
+    "detail": "Ad-specific spend limit of $62.00 for ad_93."
+   },
+   {
+    "source_id": "outcome-report_2569",
+    "detail": "Confirmed 10 outcomes for ad_93."
+   },
+   {
+    "source_id": "secondary-report_1297",
+    "detail": "Confirmed 7.69% return rate for ad_93, meeting the <10% limit."
+   },
+   {
+    "source_id": "outcome-report_2570",
+    "detail": "Pending outcomes for ad_92."
+   },
+   {
+    "source_id": "scope_600",
+    "detail": "Eligible California placement for Air Monarch IV visitors who opened the size guide; scope cap $None."
+   }
+  ],
+  "rationale": "We can commit $62.00 to ad_93, which is the only fundable option as it has 10 confirmed outcomes and meets the secondary return rate limit. Ad_92 is not fundable because its primary outcomes are pending. The remaining $63.00 of the requested $125.00 cannot be allocated today due to the ad-specific spend limit on ad_93 and the lack of other qualified, confirmed options."
+ },
+ "seconds": 12.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

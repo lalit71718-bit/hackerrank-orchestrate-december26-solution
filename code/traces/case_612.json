@@ -1,0 +1,362 @@
+{
+ "case_id": "case_612",
+ "request": {
+  "case_id": "case_612",
+  "campaign_id": "campaign_06",
+  "question": "AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff. Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve. Explain the historical result and design a useful next test. Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-03-13",
+  "decision_deadline": "2026-03-17",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"scope\": {\n        \"scope_id\": \"scope_1371\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"scope\": {\n        \"scope_id\": \"scope_1371\"\n      },\n      \"note\": \"Selected as the winner of the pilot (ab-test_612) with a lower cost_per_outcome ($23.07 vs $31.57) and lower transfer failure rate (6.45% vs 7.35%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 23.07,\n        \"transfer_failure_rate\": 6.45\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_196\",\n      \"scope\": {\n        \"scope_id\": \"scope_1371\"\n      },\n      \"note\": \"Rejected due to higher cost_per_outcome and higher transfer failure rate compared to ad_197.\",\n      \"extra\": {\n        \"cost_per_outcome\": 31.57,\n        \"transfer_failure_rate\": 7.35\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"element\": \"CTA\",\n      \"proposed_change\": \"Test 'Learn More' vs current 'Shop Now'\",\n      \"reference\": \"CTA button at 00:11\",\n      \"reason\": \"The current 'Shop Now' CTA is performing well, but testing 'Learn More' could optimize for the household decision-making process required for a four-line switch.\",\n      \"source_id\": \"ab-test_612\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_612\",\n      \"arms\": [\n        \"ad_197\",\n        \"ad_196\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Delivery dates\",\n        \"Offer\",\n        \"Destination\"\n      ],\n      \"finding\": \"ad_197 (Shop Now) achieved 26 outcomes at $23.07/outcome with a 6.45% failure rate. ad_196 (Learn More) achieved 19 outcomes at $31.57/outcome with a 7.35% failure rate. Both met the <10% failure rate limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Shop Now (Current)\",\n        \"Learn More (Proposed)\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"Creative visual\",\n        \"Offer\",\n        \"Audience\",\n        \"Placement\"\n      ],\n      \"decision_rule\": \"Switch to 'Learn More' if the cost_per_outcome decreases and the transfer failure rate remains <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_612\",\n      \"detail\": \"Request for Dallas–Fort Worth four-line placement.\"\n    },\n    {\n      \"source_id\": \"ad-limit_802\",\n      \"detail\": \"Ad limit for ad_197 in scope_1371.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2372\",\n      \"detail\": \"Confirmed secondary metric for ad_197.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_197 is the clear winner from the completed A/B test (ab-test_612), delivering a lower cost per outcome and a lower transfer failure rate while meeting all eligibility criteria. I have allocated the full $145 budget to ad_197 in scope_1371. The proposed follow-up test will isolate the CTA to determine if 'Learn More' can further improve performance over the current 'Shop Now' button.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 9055,
+   "output_tokens": 1078,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_06",
+    "campaign_briefs/att.md"
+   ],
+   "result_chars": 1178
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_798",
+    "ad-limit_800",
+    "ad-limit_801",
+    "ad-limit_802",
+    "ad_196",
+    "ad_197",
+    "scope_1371",
+    "scope_1372"
+   ],
+   "result_chars": 1920
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_801",
+    "ad-limit_802",
+    "ad_151",
+    "ad_196",
+    "ad_197",
+    "delivery_2360",
+    "delivery_2361",
+    "delivery_2362",
+    "outcome-report_4960",
+    "outcome-report_5228",
+    "outcome-report_5229",
+    "scope_1371",
+    "scope_1372",
+    "secondary-report_2371",
+    "secondary-report_2372",
+    "secondary-report_2373"
+   ],
+   "result_chars": 4864
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_197",
+    "scope_1371"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_612",
+    "ad_196",
+    "ad_197",
+    "delivery_2360",
+    "delivery_2361",
+    "outcome-report_5228",
+    "outcome-report_5229",
+    "scope_1371",
+    "secondary-report_2371",
+    "secondary-report_2372"
+   ],
+   "result_chars": 2464
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_196",
+    "ad_197",
+    "delivery_2360",
+    "delivery_2361",
+    "scope_1371",
+    "video-segment_537",
+    "video-segment_538",
+    "video-segment_539",
+    "video-segment_540",
+    "video-segment_541",
+    "video-segment_542"
+   ],
+   "result_chars": 2154
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_196"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_196"
+   ],
+   "result_chars": 1109
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_197"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_197"
+   ],
+   "result_chars": 1107
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_612",
+  "ad-limit_798",
+  "ad-limit_800",
+  "ad-limit_801",
+  "ad-limit_802",
+  "ad_151",
+  "ad_196",
+  "ad_197",
+  "campaign_06",
+  "campaign_briefs/att.md",
+  "delivery_2360",
+  "delivery_2361",
+  "delivery_2362",
+  "outcome-report_4960",
+  "outcome-report_5228",
+  "outcome-report_5229",
+  "scope_1371",
+  "scope_1372",
+  "secondary-report_2371",
+  "secondary-report_2372",
+  "secondary-report_2373",
+  "video-segment_537",
+  "video-segment_538",
+  "video-segment_539",
+  "video-segment_540",
+  "video-segment_541",
+  "video-segment_542"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_612",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1371"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1371"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 26,
+    "delivery_ids": [
+     "delivery_2361"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 23.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 372
+    },
+    "secondary_margin_pp": 3.55,
+    "extra": {
+     "cost_per_outcome": 23.07,
+     "transfer_failure_rate": 6.45,
+     "note": "Selected as the winner of the pilot (ab-test_612) with a lower cost_per_outcome ($23.07 vs $31.57) and lower transfer failure rate (6.45% vs 7.35%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_196",
+    "scope": {
+     "scope_id": "scope_1371"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 19,
+    "delivery_ids": [
+     "delivery_2360"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 31.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 340
+    },
+    "secondary_margin_pp": 2.65,
+    "extra": {
+     "cost_per_outcome": 31.57,
+     "transfer_failure_rate": 7.35,
+     "note": "Rejected due to higher cost_per_outcome and higher transfer failure rate compared to ad_197."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_197",
+    "element": "CTA",
+    "proposed_change": "Test 'Learn More' vs current 'Shop Now'",
+    "reference": "CTA button at 00:11",
+    "reason": "The current 'Shop Now' CTA is performing well, but testing 'Learn More' could optimize for the household decision-making process required for a four-line switch.",
+    "source_id": "ab-test_612"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_612",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "CTA"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Delivery dates",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "ad_197 (Shop Now) achieved 26 outcomes at $23.07/outcome with a 6.45% failure rate. ad_196 (Learn More) achieved 19 outcomes at $31.57/outcome with a 7.35% failure rate. Both met the <10% failure rate limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Shop Now (Current)",
+     "Learn More (Proposed)"
+    ],
+    "varied": [
+     "CTA"
+    ],
+    "held_fixed": [
+     "Creative visual",
+     "Offer",
+     "Audience",
+     "Placement"
+    ],
+    "decision_rule": "Switch to 'Learn More' if the cost_per_outcome decreases and the transfer failure rate remains <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_612",
+    "detail": "Request for Dallas–Fort Worth four-line placement."
+   },
+   {
+    "source_id": "ad-limit_802",
+    "detail": "Ad limit for ad_197 in scope_1371."
+   },
+   {
+    "source_id": "secondary-report_2372",
+    "detail": "Confirmed secondary metric for ad_197."
+   },
+   {
+    "source_id": "scope_1371",
+    "detail": "Eligible Dallas–Fort Worth placement for Households pricing a switch while keeping their four phones; scope cap $145."
+   },
+   {
+    "source_id": "outcome-report_5229",
+    "detail": "ad_197 in scope_1371: 26 qualifying four_distinct_lines_active_and_ports_complete on $599.76 spend."
+   }
+  ],
+  "rationale": "Ad_197 is the clear winner from the completed A/B test (ab-test_612), delivering a lower cost per outcome and a lower transfer failure rate while meeting all eligibility criteria. I have allocated the full $145 budget to ad_197 in scope_1371. The proposed follow-up test will isolate the CTA to determine if 'Learn More' can further improve performance over the current 'Shop Now' button."
+ },
+ "seconds": 13.7,
+ "model_used": "gemini-3.1-flash-lite"
+}

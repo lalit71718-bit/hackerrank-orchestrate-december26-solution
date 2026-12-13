@@ -1,0 +1,293 @@
+{
+ "case_id": "case_620",
+ "request": {
+  "case_id": "case_620",
+  "campaign_id": "campaign_14",
+  "question": "The latest performance deck credits one creative for eligible attributed first app opens. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-16",
+  "decision_deadline": "2026-09-18",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 5
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_1068\"\n      },\n      \"allocation_usd\": 70\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_1069\"\n      },\n      \"allocation_usd\": 35\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_1068\"\n      },\n      \"note\": \"Most efficient ad (CPO $5.84) in scope 1068; funded to ad limit.\",\n      \"extra\": {\n        \"cpo_usd\": 5.84,\n        \"rejection_rate_pct\": 2.61\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_1069\"\n      },\n      \"note\": \"Only eligible ad in scope 1069; funded to scope cap.\",\n      \"extra\": {\n        \"cpo_usd\": 15.51,\n        \"rejection_rate_pct\": 1.89\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_1068\"\n      },\n      \"note\": \"Rejected in favor of ad_64 due to higher CPO ($9.73 vs $5.84).\",\n      \"extra\": {\n        \"cpo_usd\": 9.73,\n        \"rejection_rate_pct\": 2.56\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_620\",\n      \"detail\": \"Request to fund eligible attributed first app opens.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data confirming ad_64 as the most efficient variant across scopes.\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Scope caps and ad limits for budget allocation.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I am funding ad_64 in both scopes because it is the most efficient variant, achieving a cost per outcome of $5.84 in scope 1068 compared to $9.73 for ad_63. In scope 1068, I allocated the full $70 ad limit to ad_64. In scope 1069, I allocated the full $35 scope cap to ad_64 as it is the only eligible ad. All funded cells meet the secondary metric requirement of an install eligibility rejection rate <= 5%. $35 of the total $140 budget remains unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5778,
+   "output_tokens": 762,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_14",
+    "campaign_briefs/draftkings.md"
+   ],
+   "result_chars": 771
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_473",
+    "ad-limit_474",
+    "ad_63",
+    "ad_64",
+    "scope_1068",
+    "scope_1069"
+   ],
+   "result_chars": 1277
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_473",
+    "ad-limit_474",
+    "ad_63",
+    "ad_64",
+    "delivery_1942",
+    "delivery_1943",
+    "delivery_1944",
+    "outcome-report_4082",
+    "outcome-report_4084",
+    "outcome-report_4086",
+    "scope_1068",
+    "scope_1069",
+    "secondary-report_2011",
+    "secondary-report_2012",
+    "secondary-report_2013"
+   ],
+   "result_chars": 3964
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_64",
+    "scope_1068",
+    "scope_1069"
+   ],
+   "result_chars": 529
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_473",
+  "ad-limit_474",
+  "ad_63",
+  "ad_64",
+  "campaign_14",
+  "campaign_briefs/draftkings.md",
+  "delivery_1942",
+  "delivery_1943",
+  "delivery_1944",
+  "outcome-report_4082",
+  "outcome-report_4084",
+  "outcome-report_4086",
+  "scope_1068",
+  "scope_1069",
+  "secondary-report_2011",
+  "secondary-report_2012",
+  "secondary-report_2013"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_620",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1068"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1069"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 35,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1068"
+    },
+    "spend_usd": 700.8,
+    "qualifying_outcomes": 120,
+    "delivery_ids": [
+     "delivery_1943"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 920
+    },
+    "secondary_margin_pp": 2.39,
+    "extra": {
+     "cpo_usd": 5.84,
+     "rejection_rate_pct": 2.61,
+     "note": "Most efficient ad (CPO $5.84) in scope 1068; funded to ad limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1069"
+    },
+    "spend_usd": 744.56,
+    "qualifying_outcomes": 48,
+    "delivery_ids": [
+     "delivery_1944"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 1.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 424
+    },
+    "secondary_margin_pp": 3.11,
+    "extra": {
+     "cpo_usd": 15.51,
+     "rejection_rate_pct": 1.89,
+     "note": "Only eligible ad in scope 1069; funded to scope cap."
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1068"
+    },
+    "spend_usd": 700.8,
+    "qualifying_outcomes": 72,
+    "delivery_ids": [
+     "delivery_1942"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 312
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "cpo_usd": 9.73,
+     "rejection_rate_pct": 2.56,
+     "note": "Rejected in favor of ad_64 due to higher CPO ($9.73 vs $5.84)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_620",
+    "detail": "Request to fund eligible attributed first app opens."
+   },
+   {
+    "source_id": "scope_1068",
+    "detail": "Eligible designated area A placement for Eligible adults exploring their first fantasy football app; scope cap $70."
+   },
+   {
+    "source_id": "outcome-report_4084",
+    "detail": "ad_64 in scope_1068: 120 qualifying eligible_attributed_first_app_open on $700.8 spend."
+   },
+   {
+    "source_id": "secondary-report_2012",
+    "detail": "ad_64 in scope_1068: install_eligibility_rejection_rate 24 of 920."
+   },
+   {
+    "source_id": "ad-limit_474",
+    "detail": "ad_64 in scope_1068 capped at $70: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "scope_1069",
+    "detail": "Eligible designated area B placement for Eligible adults exploring their first fantasy football app; scope cap $35."
+   },
+   {
+    "source_id": "outcome-report_4086",
+    "detail": "ad_64 in scope_1069: 48 qualifying eligible_attributed_first_app_open on $744.56 spend."
+   },
+   {
+    "source_id": "secondary-report_2013",
+    "detail": "ad_64 in scope_1069: install_eligibility_rejection_rate 8 of 424."
+   }
+  ],
+  "rationale": "I am funding ad_64 in both scopes because it is the most efficient variant, achieving a cost per outcome of $5.84 in scope 1068 compared to $9.73 for ad_63. In scope 1068, I allocated the full $70 ad limit to ad_64. In scope 1069, I allocated the full $35 scope cap to ad_64 as it is the only eligible ad. All funded cells meet the secondary metric requirement of an install eligibility rejection rate <= 5%. $35 of the total $140 budget remains unallocated."
+ },
+ "seconds": 12.5,
+ "model_used": "gemini-3.1-flash-lite"
+}

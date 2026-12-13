@@ -1,0 +1,338 @@
+{
+ "case_id": "case_221",
+ "request": {
+  "case_id": "case_221",
+  "campaign_id": "campaign_30",
+  "question": "The client has $130 left. How many dollars can go into next week’s budget to support first verified assigned workflows after install, and how would you test the second variant later? The shared cap covers ad_139 and ad_140 together. The shared cap published and effective on 2026-11-04 was $138. The shared cap published and effective on 2026-11-10 is $115. The draft creative question is ‘can a result verification cue improve completed practice runs?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+  "as_of": "2026-11-11",
+  "decision_deadline": "2026-11-14",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_9163759930522880800",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_139"
+     }
+    }
+   ],
+   "input_tokens": 5443,
+   "output_tokens": 22,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_14476211579029365165",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_140"
+     }
+    }
+   ],
+   "input_tokens": 5955,
+   "output_tokens": 22,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1396\"\n      },\n      \"allocation_usd\": 90\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_1397\"\n      },\n      \"allocation_usd\": 40\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1396\"\n      },\n      \"note\": \"Most efficient eligible cell (cost per outcome $5.97, secondary failure rate 9.15%). Allocated up to scope max spend cap ($90.0).\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_1397\"\n      },\n      \"note\": \"Second most efficient eligible cell (cost per outcome $7.97, secondary failure rate 8.93%). Allocated remaining $40 of the $130 budget (respecting the effective ad limit of $55).\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"element\": \"cta_and_verification_cue\",\n      \"proposed_change\": \"Incorporate a clear visual result verification cue in the opening seconds to test whether explicit verification prompts improve completed practice runs.\",\n      \"reference\": \"00:00-00:03\",\n      \"reason\": \"Addresses the draft creative question ‘can a result verification cue improve completed practice runs?’ by testing variant 2 enhancements against baseline execution.\",\n      \"source_id\": \"case_221\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Baseline ad_140\",\n        \"Result-verification-cue variant\"\n      ],\n      \"varied\": [\n        \"Result verification cue in the creative opening\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Platform\",\n        \"Placement\",\n        \"Target action\"\n      ],\n      \"decision_rule\": \"Switch rollout to the second variant if cost per qualifying outcome improves and the workflow verification failure rate stays <= 12% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_221\",\n      \"detail\": \"Request parameters, remaining budget $130, shared cap details, and draft creative question.\"\n    },\n    {\n      \"source_id\": \"scope_1396\",\n      \"detail\": \"Eligible scope with max spend cap $90.0 and ad limit ad-limit_520.\"\n    },\n    {\n      \"source_id\": \"scope_1397\",\n      \"detail\": \"Eligible scope with max spend cap $75.0 and ad limit ad-limit_519 ($55.0).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5026\",\n      \"detail\": \"Confirmed outcomes and primary cost per outcome ($5.97) for ad_139.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5028\",\n      \"detail\": \"Confirmed outcomes and primary cost per outcome ($7.97) for ad_140.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2406\",\n      \"detail\": \"Confirmed secondary workflow verification failure rate (9.15%) for ad_139 meeting the <= 12% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2407\",\n      \"detail\": \"Confirmed secondary workflow verification failure rate (8.93%) for ad_140 meeting the <= 12% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the remaining $130 budget by ranking eligible fundable cells on cost per outcome. ad_139 (scope_1396) receives its full scope spend cap of $90.0 at $5.97 per outcome, and ad_140 (scope_1397) receives the remaining $40.0 (fully respecting its $55 signed spend clearance) at $7.97 per outcome. Both ads comfortably meet the secondary workflow verification failure rate limit of <= 12% (9.15% and 8.93% respectively). To test the second variant addressing the draft creative question regarding verification cues, we recommend an A/B comparison testing a visual result verification cue in the creative opening, switching rollout if primary efficiency improves while keeping failure rates below 12%.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6422,
+   "output_tokens": 1205,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_30",
+    "campaign_briefs/github.md"
+   ],
+   "result_chars": 852
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_519",
+    "ad-limit_520",
+    "ad_139",
+    "ad_140",
+    "scope_1396",
+    "scope_1397"
+   ],
+   "result_chars": 1263
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_519",
+    "ad-limit_520",
+    "ad_139",
+    "ad_140",
+    "delivery_2395",
+    "delivery_2396",
+    "outcome-report_5026",
+    "outcome-report_5028",
+    "scope_1396",
+    "scope_1397",
+    "secondary-report_2406",
+    "secondary-report_2407"
+   ],
+   "result_chars": 2833
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_139",
+    "ad_140",
+    "scope_1396",
+    "scope_1397"
+   ],
+   "result_chars": 530
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_139"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_139"
+   ],
+   "result_chars": 1654
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_140"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_140"
+   ],
+   "result_chars": 1450
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_519",
+  "ad-limit_520",
+  "ad_139",
+  "ad_140",
+  "campaign_30",
+  "campaign_briefs/github.md",
+  "delivery_2395",
+  "delivery_2396",
+  "outcome-report_5026",
+  "outcome-report_5028",
+  "scope_1396",
+  "scope_1397",
+  "secondary-report_2406",
+  "secondary-report_2407"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_221",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1396"
+    },
+    "allocation_usd": 90
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1397"
+    },
+    "allocation_usd": 40
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1396"
+    },
+    "spend_usd": 717,
+    "qualifying_outcomes": 120,
+    "delivery_ids": [
+     "delivery_2395"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 9.15,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 70,
+     "denominator": 765
+    },
+    "secondary_margin_pp": 2.85,
+    "extra": {
+     "note": "Most efficient eligible cell (cost per outcome $5.97, secondary failure rate 9.15%). Allocated up to scope max spend cap ($90.0)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1397"
+    },
+    "spend_usd": 717,
+    "qualifying_outcomes": 90,
+    "delivery_ids": [
+     "delivery_2396"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.93,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 280
+    },
+    "secondary_margin_pp": 3.07,
+    "extra": {
+     "note": "Second most efficient eligible cell (cost per outcome $7.97, secondary failure rate 8.93%). Allocated remaining $40 of the $130 budget (respecting the effective ad limit of $55)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_140",
+    "element": "cta_and_verification_cue",
+    "proposed_change": "Incorporate a clear visual result verification cue in the opening seconds to test whether explicit verification prompts improve completed practice runs.",
+    "reference": "00:00-00:03",
+    "reason": "Addresses the draft creative question ‘can a result verification cue improve completed practice runs?’ by testing variant 2 enhancements against baseline execution.",
+    "source_id": "case_221"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Baseline ad_140",
+     "Result-verification-cue variant"
+    ],
+    "varied": [
+     "Result verification cue in the creative opening"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Platform",
+     "Placement",
+     "Target action"
+    ],
+    "decision_rule": "Switch rollout to the second variant if cost per qualifying outcome improves and the workflow verification failure rate stays <= 12% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_221",
+    "detail": "Request parameters, remaining budget $130, shared cap details, and draft creative question."
+   },
+   {
+    "source_id": "scope_1396",
+    "detail": "Eligible scope with max spend cap $90.0 and ad limit ad-limit_520."
+   },
+   {
+    "source_id": "scope_1397",
+    "detail": "Eligible scope with max spend cap $75.0 and ad limit ad-limit_519 ($55.0)."
+   },
+   {
+    "source_id": "outcome-report_5026",
+    "detail": "Confirmed outcomes and primary cost per outcome ($5.97) for ad_139."
+   },
+   {
+    "source_id": "outcome-report_5028",
+    "detail": "Confirmed outcomes and primary cost per outcome ($7.97) for ad_140."
+   },
+   {
+    "source_id": "secondary-report_2406",
+    "detail": "Confirmed secondary workflow verification failure rate (9.15%) for ad_139 meeting the <= 12% limit."
+   },
+   {
+    "source_id": "secondary-report_2407",
+    "detail": "Confirmed secondary workflow verification failure rate (8.93%) for ad_140 meeting the <= 12% limit."
+   },
+   {
+    "source_id": "ad-limit_520",
+    "detail": "ad_139 in scope_1396 capped at $130: Next allocation window after the current booking closes."
+   },
+   {
+    "source_id": "ad-limit_519",
+    "detail": "ad_140 in scope_1397 capped at $55: Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "We allocate the remaining $130 budget by ranking eligible fundable cells on cost per outcome. ad_139 (scope_1396) receives its full scope spend cap of $90.0 at $5.97 per outcome, and ad_140 (scope_1397) receives the remaining $40.0 (fully respecting its $55 signed spend clearance) at $7.97 per outcome. Both ads comfortably meet the secondary workflow verification failure rate limit of <= 12% (9.15% and 8.93% respectively). To test the second variant addressing the draft creative question regarding verification cues, we recommend an A/B comparison testing a visual result verification cue in the creative opening, switching rollout if primary efficiency improves while keeping failure rates below 12%."
+ },
+ "seconds": 40.9,
+ "model_used": "gemini-2.5-flash"
+}

@@ -1,0 +1,233 @@
+{
+ "case_id": "case_514",
+ "request": {
+  "case_id": "case_514",
+  "campaign_id": "campaign_20",
+  "question": "Which additional spend can we actually use for retained eligible Air Monarch IV orders before the next operating cutoff? An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+  "as_of": "2026-09-24",
+  "decision_deadline": "2026-09-27",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_982\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_982\"\n      },\n      \"note\": \"Most efficient cell (CPO $4.10) selected to fill the $125 budget.\",\n      \"extra\": {\n        \"cpo_usd\": 4.1,\n        \"return_rate_pct\": 7.41\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_983\"\n      },\n      \"note\": \"Rejected due to higher CPO ($6.15) and limited remaining budget.\",\n      \"extra\": {\n        \"cpo_usd\": 6.15,\n        \"return_rate_pct\": 7.64\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_514\",\n      \"detail\": \"Request for additional spend allocation for retained Air Monarch IV orders.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data confirms ad_92 (CPO $4.10) is more efficient than ad_93 (CPO $6.15).\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"ad_92 has an ad-specific limit of $125.00.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the full $125 budget to ad_92 in scope_982 because it is the most efficient cell with a confirmed CPO of $4.10 and a return rate of 7.41%, which is well within the 10% limit. Ad_93 in scope_983 was not funded as the budget was exhausted by the more efficient ad_92. No further spend can be used for this campaign before the next cutoff as the budget is fully allocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5260,
+   "output_tokens": 602,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_20",
+    "campaign_briefs/nike.md"
+   ],
+   "result_chars": 751
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_402",
+    "ad-limit_403",
+    "ad_92",
+    "ad_93",
+    "scope_982",
+    "scope_983"
+   ],
+   "result_chars": 1248
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_402",
+    "ad-limit_403",
+    "ad_92",
+    "ad_93",
+    "delivery_1812",
+    "delivery_1813",
+    "outcome-report_3807",
+    "outcome-report_3809",
+    "scope_982",
+    "scope_983",
+    "secondary-report_1881",
+    "secondary-report_1882"
+   ],
+   "result_chars": 2772
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_92",
+    "scope_982"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_402",
+  "ad-limit_403",
+  "ad_92",
+  "ad_93",
+  "campaign_20",
+  "campaign_briefs/nike.md",
+  "delivery_1812",
+  "delivery_1813",
+  "outcome-report_3807",
+  "outcome-report_3809",
+  "scope_982",
+  "scope_983",
+  "secondary-report_1881",
+  "secondary-report_1882"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_514",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_982"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_982"
+    },
+    "spend_usd": 811.25,
+    "qualifying_outcomes": 198,
+    "delivery_ids": [
+     "delivery_1812"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 66,
+     "denominator": 891
+    },
+    "secondary_margin_pp": 2.59,
+    "extra": {
+     "cpo_usd": 4.1,
+     "return_rate_pct": 7.41,
+     "note": "Most efficient cell (CPO $4.10) selected to fill the $125 budget."
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_983"
+    },
+    "spend_usd": 811.25,
+    "qualifying_outcomes": 132,
+    "delivery_ids": [
+     "delivery_1813"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.64,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 942
+    },
+    "secondary_margin_pp": 2.36,
+    "extra": {
+     "cpo_usd": 6.15,
+     "return_rate_pct": 7.64,
+     "note": "Rejected due to higher CPO ($6.15) and limited remaining budget."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_514",
+    "detail": "Request for additional spend allocation for retained Air Monarch IV orders."
+   },
+   {
+    "source_id": "scope_982",
+    "detail": "Eligible California placement for Shoppers comparing everyday trainers for long shifts; scope cap $None."
+   },
+   {
+    "source_id": "outcome-report_3807",
+    "detail": "ad_92 in scope_982: 198 qualifying retained_eligible_air_monarch_iv_order on $811.25 spend."
+   },
+   {
+    "source_id": "secondary-report_1881",
+    "detail": "ad_92 in scope_982: eligible_air_monarch_iv_return_rate 66 of 891."
+   },
+   {
+    "source_id": "ad-limit_402",
+    "detail": "ad_92 in scope_982 capped at $125: Next release for approved colorway and sizes available to ship."
+   }
+  ],
+  "rationale": "I allocated the full $125 budget to ad_92 in scope_982 because it is the most efficient cell with a confirmed CPO of $4.10 and a return rate of 7.41%, which is well within the 10% limit. Ad_93 in scope_983 was not funded as the budget was exhausted by the more efficient ad_92. No further spend can be used for this campaign before the next cutoff as the budget is fully allocated."
+ },
+ "seconds": 12.9,
+ "model_used": "gemini-3.1-flash-lite"
+}

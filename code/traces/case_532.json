@@ -1,0 +1,352 @@
+{
+ "case_id": "case_532",
+ "request": {
+  "case_id": "case_532",
+  "campaign_id": "campaign_02",
+  "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_2970187322981312210",
+     "name": "calculate",
+     "args": {
+      "expression": "240*18-1261.56"
+     }
+    },
+    {
+     "id": "call_2970187322981311985",
+     "name": "calculate",
+     "args": {
+      "expression": "192*25-1261.56"
+     }
+    }
+   ],
+   "input_tokens": 4984,
+   "output_tokens": 54,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_4840508607318212621",
+     "name": "calculate",
+     "args": {
+      "expression": "3058.44/1261.56"
+     }
+    },
+    {
+     "id": "call_4840508607318213496",
+     "name": "calculate",
+     "args": {
+      "expression": "3538.44/1261.56"
+     }
+    }
+   ],
+   "input_tokens": 5120,
+   "output_tokens": 56,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_11444033536376772579",
+     "name": "calculate",
+     "args": {
+      "expression": "240/1261.56"
+     }
+    },
+    {
+     "id": "call_11444033536376773460",
+     "name": "calculate",
+     "args": {
+      "expression": "192/1261.56"
+     }
+    }
+   ],
+   "input_tokens": 5258,
+   "output_tokens": 48,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 3,
+   "text": "{\n  \"request_rules\": {\n    \"unit_value_usd_by_ad\": {\n      \"ad_09\": 18,\n      \"ad_11\": 25\n    }\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_1441\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_1441\"\n      },\n      \"note\": \"Highest net value per dollar (2.80) based on $25 contribution per unit.\",\n      \"extra\": {\n        \"net_value_per_usd\": 2.8048\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1441\"\n      },\n      \"note\": \"Lower net value per dollar (2.42) based on $18 contribution per unit.\",\n      \"extra\": {\n        \"net_value_per_usd\": 2.4243\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_532\",\n      \"detail\": \"Request to maximize net contribution using specified unit values.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5136\",\n      \"detail\": \"Confirmed outcomes for ad_11.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2461\",\n      \"detail\": \"Confirmed secondary metric for ad_11 (3.85% <= 6%).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I calculated the net contribution for each ad using the provided unit values ($18 for ad_09, $25 for ad_11) and historical performance. Ad_11 yields a higher net value per dollar (2.80) compared to ad_09 (2.42). Both ads meet the secondary metric limit of 6%. Therefore, I allocated the full $125 block to ad_11 to maximize the campaign's net contribution.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5380,
+   "output_tokens": 591,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_02",
+    "campaign_briefs/target.md"
+   ],
+   "result_chars": 1004
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1441"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_09",
+    "ad_11",
+    "delivery_2449",
+    "delivery_2450",
+    "outcome-report_5134",
+    "outcome-report_5136",
+    "scope_1441",
+    "secondary-report_2460",
+    "secondary-report_2461"
+   ],
+   "result_chars": 2635
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 358
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "240*18-1261.56"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 50
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "192*25-1261.56"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 50
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "3058.44/1261.56"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 50
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "3538.44/1261.56"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 50
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "240/1261.56"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 46
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "192/1261.56"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 46
+  }
+ ],
+ "retrieved_ids": [
+  "ad_09",
+  "ad_11",
+  "campaign_02",
+  "campaign_briefs/target.md",
+  "delivery_2449",
+  "delivery_2450",
+  "outcome-report_5134",
+  "outcome-report_5136",
+  "scope_1441",
+  "secondary-report_2460",
+  "secondary-report_2461"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "unit_value_usd_by_ad": {
+    "ad_09": 18.0,
+    "ad_11": 25.0
+   }
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "unit_value_usd_by_ad": {
+   "ad_09": 18.0,
+   "ad_11": 25.0
+  }
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_532",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1441"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1441"
+    },
+    "spend_usd": 1261.56,
+    "qualifying_outcomes": 192,
+    "delivery_ids": [
+     "delivery_2450"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 2.8048,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 3538.44
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 624
+    },
+    "secondary_margin_pp": 2.15,
+    "extra": {
+     "net_value_per_usd": 2.8048,
+     "note": "Highest net value per dollar (2.80) based on $25 contribution per unit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1441"
+    },
+    "spend_usd": 1261.56,
+    "qualifying_outcomes": 240,
+    "delivery_ids": [
+     "delivery_2449"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 2.4243,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 3058.44
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 913
+    },
+    "secondary_margin_pp": 2.39,
+    "extra": {
+     "net_value_per_usd": 2.4243,
+     "note": "Lower net value per dollar (2.42) based on $18 contribution per unit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_532",
+    "detail": "Request to maximize net contribution using specified unit values."
+   },
+   {
+    "source_id": "outcome-report_5136",
+    "detail": "Confirmed outcomes for ad_11."
+   },
+   {
+    "source_id": "secondary-report_2461",
+    "detail": "Confirmed secondary metric for ad_11 (3.85% <= 6%)."
+   },
+   {
+    "source_id": "scope_1441",
+    "detail": "Eligible Twin Cities placement for Holiday shoppers browsing Apple gifts at Target; scope cap $125."
+   }
+  ],
+  "rationale": "I calculated the net contribution for each ad using the provided unit values ($18 for ad_09, $25 for ad_11) and historical performance. Ad_11 yields a higher net value per dollar (2.80) compared to ad_09 (2.42). Both ads meet the secondary metric limit of 6%. Therefore, I allocated the full $125 block to ad_11 to maximize the campaign's net contribution."
+ },
+ "seconds": 66.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

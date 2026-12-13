@@ -1,0 +1,285 @@
+{
+ "case_id": "case_479",
+ "request": {
+  "case_id": "case_479",
+  "campaign_id": "campaign_25",
+  "question": "Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California before the next flight? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-17",
+  "decision_deadline": "2026-07-20",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_181\",\n      \"scope\": {\n        \"scope_id\": \"scope_227\"\n      },\n      \"allocation_usd\": 150\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_227\"\n      },\n      \"note\": \"Control ad (ad_117 / arm_01) in California (scope_227): $1,109.88 spend, 108 confirmed outcomes, cost per outcome $10.28, secondary return rate 9.32% (44/472), meeting the <=10% limit.\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_181\",\n      \"scope\": {\n        \"scope_id\": \"scope_227\"\n      },\n      \"note\": \"Treatment ad (ad_181 / arm_02) in California (scope_227): $1,109.88 spend, 189 confirmed outcomes, cost per outcome $5.87, secondary return rate 8.74% (54/618), meeting the <=10% limit and fully funding within the $150 budget.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_181\",\n      \"element\": \"Caption opening line\",\n      \"proposed_change\": \"Use the successful creative edit tested in Arm B opening with “See how the clip sits around your ear before choosing a pair.”\",\n      \"reference\": \"ab-test_479\",\n      \"reason\": \"Arm B delivered 189 confirmed retained orders at $5.87 per outcome compared to the control's 108 orders at $10.28, while keeping the return rate well within the 10% limit at 8.74%.\",\n      \"source_id\": \"ab-test_479\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_479\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Caption opening line: Arm A used 'Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.', Arm B used 'See how the clip sits around your ear before choosing a pair.'\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"CTA label\",\n        \"Total arm spend ($1,109.88)\"\n      ],\n      \"finding\": \"Arm A (ad_117) spent $1,109.88 for 108 outcomes ($10.28 per outcome) with a 9.32% secondary return rate (44/472). Arm B (ad_181) spent $1,109.88 for 189 outcomes ($5.87 per outcome) with an 8.74% secondary return rate (54/618). Both arms met the <=10% return rate limit, and Arm B significantly improved cost-per-outcome.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_479\",\n      \"detail\": \"Request parameters including budget $150, as_of date 2026-07-17, objective cost_per_outcome, success_event retained_eligible_soundgear_clips_order, and secondary metric eligible_soundgear_clips_return_rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_227\",\n      \"detail\": \"California Instagram feed scope eligible with max spend $150.\"\n    },\n    {\n      \"source_id\": \"ab-test_479\",\n      \"detail\": \"Completed A/B test comparing control ad_117 and treatment ad_181 in California.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1406\",\n      \"detail\": \"Confirmed outcome report for ad_117 (108 outcomes).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1408\",\n      \"detail\": \"Confirmed outcome report for ad_181 (189 outcomes).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Yes, the team can apply the proposed creative edit (ad_181) in California before the next flight. The analyzed A/B test (ab-test_479) demonstrates that the creative edit in Arm B successfully lowers the cost per retained Soundgear Clips order to $5.87 (from $10.28) while maintaining a healthy return rate of 8.74%, comfortably below the 10% limit. The full $150 budget is allocated to ad_181 in California (scope_227), leaving $0 unallocated. No budget remains for Florida (scope_228) as it is ineligible for this booking.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6299,
+   "output_tokens": 1307,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_25",
+    "campaign_briefs/jbl.md"
+   ],
+   "result_chars": 719
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_227",
+    "scope_228"
+   ],
+   "result_chars": 807
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_117",
+    "ad_118",
+    "ad_181",
+    "delivery_675",
+    "delivery_676",
+    "delivery_677",
+    "outcome-report_1406",
+    "outcome-report_1408",
+    "outcome-report_1410",
+    "scope_227",
+    "scope_228",
+    "secondary-report_770",
+    "secondary-report_771",
+    "secondary-report_772"
+   ],
+   "result_chars": 3667
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_181",
+    "scope_227"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_479",
+    "ad_117",
+    "ad_181",
+    "delivery_675",
+    "delivery_676",
+    "outcome-report_1406",
+    "outcome-report_1408",
+    "scope_227",
+    "secondary-report_770",
+    "secondary-report_771"
+   ],
+   "result_chars": 2552
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_479",
+  "ad_117",
+  "ad_118",
+  "ad_181",
+  "campaign_25",
+  "campaign_briefs/jbl.md",
+  "delivery_675",
+  "delivery_676",
+  "delivery_677",
+  "outcome-report_1406",
+  "outcome-report_1408",
+  "outcome-report_1410",
+  "scope_227",
+  "scope_228",
+  "secondary-report_770",
+  "secondary-report_771",
+  "secondary-report_772"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_479",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "spend_usd": 1109.88,
+    "qualifying_outcomes": 108,
+    "delivery_ids": [
+     "delivery_675"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 9.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 472
+    },
+    "secondary_margin_pp": 0.68,
+    "extra": {
+     "note": "Control ad (ad_117 / arm_01) in California (scope_227): $1,109.88 spend, 108 confirmed outcomes, cost per outcome $10.28, secondary return rate 9.32% (44/472), meeting the <=10% limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "spend_usd": 1109.88,
+    "qualifying_outcomes": 189,
+    "delivery_ids": [
+     "delivery_676"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.87,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 8.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 54,
+     "denominator": 618
+    },
+    "secondary_margin_pp": 1.26,
+    "extra": {
+     "note": "Treatment ad (ad_181 / arm_02) in California (scope_227): $1,109.88 spend, 189 confirmed outcomes, cost per outcome $5.87, secondary return rate 8.74% (54/618), meeting the <=10% limit and fully funding within the $150 budget."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_181",
+    "element": "Caption opening line",
+    "proposed_change": "Use the successful creative edit tested in Arm B opening with “See how the clip sits around your ear before choosing a pair.”",
+    "reference": "ab-test_479",
+    "reason": "Arm B delivered 189 confirmed retained orders at $5.87 per outcome compared to the control's 108 orders at $10.28, while keeping the return rate well within the 10% limit at 8.74%.",
+    "source_id": "ab-test_479"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_479",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening line: Arm A used 'Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.', Arm B used 'See how the clip sits around your ear before choosing a pair.'"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend ($1,109.88)"
+    ],
+    "finding": "Arm A (ad_117) spent $1,109.88 for 108 outcomes ($10.28 per outcome) with a 9.32% secondary return rate (44/472). Arm B (ad_181) spent $1,109.88 for 189 outcomes ($5.87 per outcome) with an 8.74% secondary return rate (54/618). Both arms met the <=10% return rate limit, and Arm B significantly improved cost-per-outcome."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_479",
+    "detail": "Request parameters including budget $150, as_of date 2026-07-17, objective cost_per_outcome, success_event retained_eligible_soundgear_clips_order, and secondary metric eligible_soundgear_clips_return_rate <= 10%."
+   },
+   {
+    "source_id": "scope_227",
+    "detail": "California Instagram feed scope eligible with max spend $150."
+   },
+   {
+    "source_id": "ab-test_479",
+    "detail": "Completed A/B test comparing control ad_117 and treatment ad_181 in California."
+   },
+   {
+    "source_id": "outcome-report_1406",
+    "detail": "Confirmed outcome report for ad_117 (108 outcomes)."
+   },
+   {
+    "source_id": "outcome-report_1408",
+    "detail": "Confirmed outcome report for ad_181 (189 outcomes)."
+   },
+   {
+    "source_id": "secondary-report_771",
+    "detail": "ad_181 in scope_227: eligible_soundgear_clips_return_rate 54 of 618."
+   }
+  ],
+  "rationale": "Yes, the team can apply the proposed creative edit (ad_181) in California before the next flight. The analyzed A/B test (ab-test_479) demonstrates that the creative edit in Arm B successfully lowers the cost per retained Soundgear Clips order to $5.87 (from $10.28) while maintaining a healthy return rate of 8.74%, comfortably below the 10% limit. The full $150 budget is allocated to ad_181 in California (scope_227), leaving $0 unallocated. No budget remains for Florida (scope_228) as it is ineligible for this booking."
+ },
+ "seconds": 13.0,
+ "model_used": "gemini-2.5-flash"
+}

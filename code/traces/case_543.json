@@ -1,0 +1,260 @@
+{
+ "case_id": "case_543",
+ "request": {
+  "case_id": "case_543",
+  "campaign_id": "campaign_19",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for first paid delivered eligible app orders? Explain which breakdown matters. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-20",
+  "decision_deadline": "2026-11-23",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "organizer",
+ "model": "openai/gpt-oss-20b",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\"request_rules\": {}, \"allocations\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1003\"}, \"allocation_usd\": 120}], \"decision_metrics\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1003\"}, \"note\": \"Best cost per outcome (USD 5.01) and highest outcomes per $ (1.27). Meets delivery failure limit 7.38% <=10%.\", \"extra\": {\"cost_per_outcome_usd\": 5.01, \"qualifying_outcomes\": 152, \"outcomes_per_dollar\": 1.267, \"delivery_failure_rate_pct\": 7.38}}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_1003\"}, \"note\": \"Higher cost per outcome (USD 8.65) and lower outcomes per $ (0.73). Still meets delivery failure limit 7.32% <=10%.\", \"extra\": {\"cost_per_outcome_usd\": 8.65, \"qualifying_outcomes\": 88, \"outcomes_per_dollar\": 0.733, \"delivery_failure_rate_pct\": 7.32}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"case_543\", \"detail\": \"Request budget and objective.\"}, {\"source_id\": \"scope_1003\", \"detail\": \"Eligible scope with max spend 120 USD.\"}, {\"source_id\": \"ad_85\", \"detail\": \"Cost per outcome 5.01 USD, 152 outcomes, 7.38% delivery failure rate, meets limit.\"}, {\"source_id\": \"ad_86\", \"detail\": \"Cost per outcome 8.65 USD, 88 outcomes, 7.32% delivery failure rate, meets limit.\"}], \"deviation_reason\": null, \"rationale\": \"Only scope_1003 is eligible and has a spend cap of 120 USD. Within that scope, ad_85 delivers the lowest cost per first paid delivered eligible app order (USD 5.01) and the highest outcomes per dollar, while still keeping the delivery failure rate below the 10% threshold. Ad_86, though also eligible, has a higher cost per outcome and fewer outcomes per dollar, so it is not chosen. The entire 120 USD budget is allocated to ad_85, leaving no unallocated money. No creative changes or tests are recommended because the best-performing ad already meets all constraints.\"}",
+   "tool_calls": [],
+   "input_tokens": 5684,
+   "output_tokens": 1347,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_19",
+    "campaign_briefs/flipkart.md"
+   ],
+   "result_chars": 755
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1003",
+    "scope_1004",
+    "scope_1005"
+   ],
+   "result_chars": 1185
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_85",
+    "ad_86",
+    "delivery_1841",
+    "delivery_1842",
+    "delivery_1843",
+    "delivery_1844",
+    "delivery_1845",
+    "delivery_1846",
+    "outcome-report_3870",
+    "outcome-report_3872",
+    "outcome-report_3874",
+    "outcome-report_3876",
+    "outcome-report_3878",
+    "outcome-report_3880",
+    "scope_1003",
+    "scope_1004",
+    "scope_1005",
+    "secondary-report_1910",
+    "secondary-report_1911",
+    "secondary-report_1912",
+    "secondary-report_1913",
+    "secondary-report_1914",
+    "secondary-report_1915"
+   ],
+   "result_chars": 7188
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_85",
+    "scope_1003"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_85",
+  "ad_86",
+  "campaign_19",
+  "campaign_briefs/flipkart.md",
+  "delivery_1841",
+  "delivery_1842",
+  "delivery_1843",
+  "delivery_1844",
+  "delivery_1845",
+  "delivery_1846",
+  "outcome-report_3870",
+  "outcome-report_3872",
+  "outcome-report_3874",
+  "outcome-report_3876",
+  "outcome-report_3878",
+  "outcome-report_3880",
+  "scope_1003",
+  "scope_1004",
+  "scope_1005",
+  "secondary-report_1910",
+  "secondary-report_1911",
+  "secondary-report_1912",
+  "secondary-report_1913",
+  "secondary-report_1914",
+  "secondary-report_1915"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_543",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1003"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1003"
+    },
+    "spend_usd": 761.2,
+    "qualifying_outcomes": 152,
+    "delivery_ids": [
+     "delivery_1841"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 976
+    },
+    "secondary_margin_pp": 2.62,
+    "extra": {
+     "cost_per_outcome_usd": 5.01,
+     "qualifying_outcomes": 152,
+     "outcomes_per_dollar": 1.267,
+     "delivery_failure_rate_pct": 7.38,
+     "note": "Best cost per outcome (USD 5.01) and highest outcomes per $ (1.27). Meets delivery failure limit 7.38% <=10%."
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1003"
+    },
+    "spend_usd": 761.2,
+    "qualifying_outcomes": 88,
+    "delivery_ids": [
+     "delivery_1842"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.65,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 533
+    },
+    "secondary_margin_pp": 2.68,
+    "extra": {
+     "cost_per_outcome_usd": 8.65,
+     "qualifying_outcomes": 88,
+     "outcomes_per_dollar": 0.733,
+     "delivery_failure_rate_pct": 7.32,
+     "note": "Higher cost per outcome (USD 8.65) and lower outcomes per $ (0.73). Still meets delivery failure limit 7.32% <=10%."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_543",
+    "detail": "Request budget and objective."
+   },
+   {
+    "source_id": "scope_1003",
+    "detail": "Eligible scope with max spend 120 USD."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Cost per outcome 5.01 USD, 152 outcomes, 7.38% delivery failure rate, meets limit."
+   },
+   {
+    "source_id": "ad_86",
+    "detail": "Cost per outcome 8.65 USD, 88 outcomes, 7.32% delivery failure rate, meets limit."
+   },
+   {
+    "source_id": "outcome-report_3870",
+    "detail": "ad_85 in scope_1003: 152 qualifying first_paid_delivered_eligible_app_order on $761.2 spend."
+   },
+   {
+    "source_id": "secondary-report_1910",
+    "detail": "ad_85 in scope_1003: first_order_delivery_failure_rate 72 of 976."
+   }
+  ],
+  "rationale": "Only scope_1003 is eligible and has a spend cap of 120 USD. Within that scope, ad_85 delivers the lowest cost per first paid delivered eligible app order (USD 5.01) and the highest outcomes per dollar, while still keeping the delivery failure rate below the 10% threshold. Ad_86, though also eligible, has a higher cost per outcome and fewer outcomes per dollar, so it is not chosen. The entire 120 USD budget is allocated to ad_85, leaving no unallocated money. No creative changes or tests are recommended because the best-performing ad already meets all constraints."
+ },
+ "seconds": 59.4,
+ "model_used": "openai/gpt-oss-20b"
+}

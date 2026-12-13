@@ -1,0 +1,254 @@
+{
+ "case_id": "case_375",
+ "request": {
+  "case_id": "case_375",
+  "campaign_id": "campaign_24",
+  "question": "The client has $145 left. How many dollars can go into next week’s budget to support verified first published working projects, and how would you test the second variant later? The shared cap covers ad_113 and ad_114 together. The shared cap published and effective on 2026-01-28 was $153. The shared cap published and effective on 2026-02-03 is $130. The draft creative question is ‘when should the workflow check appear in the ad?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-04",
+  "decision_deadline": "2026-02-07",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_1415\"\n      },\n      \"allocation_usd\": 110.0\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_1416\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_1415\"\n      },\n      \"note\": \"Most efficient fundable cell; scoped cap is $110, fully allocated.\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_1416\"\n      },\n      \"note\": \"Second most efficient fundable cell; remaining budget of $35 is allocated here (out of scope cap of $90 and ad limit of $63).\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_375\",\n      \"detail\": \"Client request with $145 budget and questions on next week's allocation and test.\"\n    },\n    {\n      \"source_id\": \"scope_1415\",\n      \"detail\": \"Scope 1415 eligible with max spend $110.\"\n    },\n    {\n      \"source_id\": \"scope_1416\",\n      \"detail\": \"Scope 1416 eligible with max spend $90 and ad limit $63.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance metrics for ad_113 and ad_114 confirming outcomes and secondary metric compliance.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"With a remaining budget of $145, we allocate $110 to ad_113 in scope_1415 (reaching the scope cap) and the remaining $35 to ad_114 in scope_1416 (within its $63 ad limit and $90 scope cap). Both ads have confirmed outcomes and meet the secondary metric limit. The total budget of $145 is fully allocated with zero unallocated dollars.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5423,
+   "output_tokens": 636,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_24",
+    "campaign_briefs/lovable.md"
+   ],
+   "result_chars": 761
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_555",
+    "ad-limit_556",
+    "ad_113",
+    "ad_114",
+    "scope_1415",
+    "scope_1416"
+   ],
+   "result_chars": 1270
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_555",
+    "ad-limit_556",
+    "ad_113",
+    "ad_114",
+    "delivery_2420",
+    "delivery_2421",
+    "outcome-report_5076",
+    "outcome-report_5078",
+    "scope_1415",
+    "scope_1416",
+    "secondary-report_2431",
+    "secondary-report_2432"
+   ],
+   "result_chars": 2798
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_113",
+    "ad_114",
+    "scope_1415",
+    "scope_1416"
+   ],
+   "result_chars": 531
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_555",
+  "ad-limit_556",
+  "ad_113",
+  "ad_114",
+  "campaign_24",
+  "campaign_briefs/lovable.md",
+  "delivery_2420",
+  "delivery_2421",
+  "outcome-report_5076",
+  "outcome-report_5078",
+  "scope_1415",
+  "scope_1416",
+  "secondary-report_2431",
+  "secondary-report_2432"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_375",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1415"
+    },
+    "allocation_usd": 110
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1416"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1415"
+    },
+    "spend_usd": 664.2,
+    "qualifying_outcomes": 102,
+    "delivery_ids": [
+     "delivery_2420"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 546
+    },
+    "secondary_margin_pp": 2.31,
+    "extra": {
+     "note": "Most efficient fundable cell; scoped cap is $110, fully allocated."
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1416"
+    },
+    "spend_usd": 664.2,
+    "qualifying_outcomes": 66,
+    "delivery_ids": [
+     "delivery_2421"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.06,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 564
+    },
+    "secondary_margin_pp": 2.55,
+    "extra": {
+     "note": "Second most efficient fundable cell; remaining budget of $35 is allocated here (out of scope cap of $90 and ad limit of $63)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_375",
+    "detail": "Client request with $145 budget and questions on next week's allocation and test."
+   },
+   {
+    "source_id": "scope_1415",
+    "detail": "Scope 1415 eligible with max spend $110."
+   },
+   {
+    "source_id": "scope_1416",
+    "detail": "Scope 1416 eligible with max spend $90 and ad limit $63."
+   },
+   {
+    "source_id": "outcome-report_5076",
+    "detail": "ad_113 in scope_1415: 102 qualifying verified_first_published_working_project on $664.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2431",
+    "detail": "ad_113 in scope_1415: post_publish_verification_failure_rate 42 of 546."
+   },
+   {
+    "source_id": "ad-limit_556",
+    "detail": "ad_113 in scope_1415 capped at $145: Next allocation window after the current booking closes."
+   },
+   {
+    "source_id": "outcome-report_5078",
+    "detail": "ad_114 in scope_1416: 66 qualifying verified_first_published_working_project on $664.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2432",
+    "detail": "ad_114 in scope_1416: post_publish_verification_failure_rate 42 of 564."
+   },
+   {
+    "source_id": "ad-limit_555",
+    "detail": "ad_114 in scope_1416 capped at $63: Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "With a remaining budget of $145, we allocate $110 to ad_113 in scope_1415 (reaching the scope cap) and the remaining $35 to ad_114 in scope_1416 (within its $63 ad limit and $90 scope cap). Both ads have confirmed outcomes and meet the secondary metric limit. The total budget of $145 is fully allocated with zero unallocated dollars."
+ },
+ "seconds": 12.5,
+ "model_used": "gemini-2.5-flash"
+}

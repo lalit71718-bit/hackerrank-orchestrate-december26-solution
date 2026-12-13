@@ -1,0 +1,254 @@
+{
+ "case_id": "case_242",
+ "request": {
+  "case_id": "case_242",
+  "campaign_id": "campaign_21",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first-order cue earlier reduce low-intent installs? Placement approval requires the shipped creative to use early-access drop wording and visual. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-16",
+  "decision_deadline": "2026-10-20",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1188\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1188\"\n      },\n      \"note\": \"Selected for funding as it is a fundable ad in an eligible scope, meeting the secondary metric limit (7.41% <= 10%).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.27,\n        \"seven_day_uninstall_rate_pct\": 7.41\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1188\"\n      },\n      \"note\": \"Rejected in favor of ad_97; both have identical cost per outcome ($4.27), but ad_97 is prioritized for the allocation.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.27,\n        \"seven_day_uninstall_rate_pct\": 7.02\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Early-access cue\",\n      \"proposed_change\": \"Move the first-order cue earlier in the creative sequence to improve intent.\",\n      \"reference\": null,\n      \"reason\": \"The request asks if moving the cue reduces low-intent installs; testing this hypothesis is recommended to optimize the primary metric.\",\n      \"source_id\": \"case_242\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current Sequence\",\n        \"Early Cue Sequence\"\n      ],\n      \"varied\": [\n        \"Timing of first-order cue\"\n      ],\n      \"held_fixed\": [\n        \"Early-access drop wording and visual\"\n      ],\n      \"decision_rule\": \"Switch if the Early Cue Sequence shows a lower cost per fulfilled first app order and maintains a seven-day uninstall rate <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_1188\",\n      \"detail\": \"Only eligible scope for funding with $130 budget.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4433\",\n      \"detail\": \"Confirmed performance for ad_97.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2158\",\n      \"detail\": \"Confirmed secondary metric for ad_97 (7.41% <= 10%).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_97 is funded for the full $130 budget in scope_1188 as it is a fundable ad meeting all performance criteria. Ad_98 was also eligible but ad_97 was selected for the allocation. To address the request regarding low-intent installs, a proposed A/B test is recommended to evaluate moving the first-order cue earlier in the creative, which must retain the required early-access drop wording and visual.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5480,
+   "output_tokens": 852,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_21",
+    "campaign_briefs/puma.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1188",
+    "scope_1189"
+   ],
+   "result_chars": 823
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_97",
+    "ad_98",
+    "ad_99",
+    "delivery_2110",
+    "delivery_2111",
+    "delivery_2112",
+    "outcome-report_4433",
+    "outcome-report_4435",
+    "outcome-report_4437",
+    "scope_1188",
+    "scope_1189",
+    "secondary-report_2158",
+    "secondary-report_2159",
+    "secondary-report_2160"
+   ],
+   "result_chars": 3650
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_97",
+    "scope_1188"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "campaign_21",
+  "campaign_briefs/puma.md",
+  "delivery_2110",
+  "delivery_2111",
+  "delivery_2112",
+  "outcome-report_4433",
+  "outcome-report_4435",
+  "outcome-report_4437",
+  "scope_1188",
+  "scope_1189",
+  "secondary-report_2158",
+  "secondary-report_2159",
+  "secondary-report_2160"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_242",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1188"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1188"
+    },
+    "spend_usd": 567.63,
+    "qualifying_outcomes": 133,
+    "delivery_ids": [
+     "delivery_2110"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 378
+    },
+    "secondary_margin_pp": 2.59,
+    "extra": {
+     "cost_per_outcome_usd": 4.27,
+     "seven_day_uninstall_rate_pct": 7.41,
+     "note": "Selected for funding as it is a fundable ad in an eligible scope, meeting the secondary metric limit (7.41% <= 10%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1188"
+    },
+    "spend_usd": 567.63,
+    "qualifying_outcomes": 133,
+    "delivery_ids": [
+     "delivery_2111"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 342
+    },
+    "secondary_margin_pp": 2.98,
+    "extra": {
+     "cost_per_outcome_usd": 4.27,
+     "seven_day_uninstall_rate_pct": 7.02,
+     "note": "Rejected in favor of ad_97; both have identical cost per outcome ($4.27), but ad_97 is prioritized for the allocation."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "Early-access cue",
+    "proposed_change": "Move the first-order cue earlier in the creative sequence to improve intent.",
+    "reference": null,
+    "reason": "The request asks if moving the cue reduces low-intent installs; testing this hypothesis is recommended to optimize the primary metric.",
+    "source_id": "case_242"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current Sequence",
+     "Early Cue Sequence"
+    ],
+    "varied": [
+     "Timing of first-order cue"
+    ],
+    "held_fixed": [
+     "Early-access drop wording and visual"
+    ],
+    "decision_rule": "Switch if the Early Cue Sequence shows a lower cost per fulfilled first app order and maintains a seven-day uninstall rate <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_242",
+    "detail": "Request: $130 budget, objective cost_per_outcome, secondary seven_day_uninstall_rate <= 10%, cutoff 2026-10-16."
+   },
+   {
+    "source_id": "scope_1188",
+    "detail": "Only eligible scope for funding with $130 budget."
+   },
+   {
+    "source_id": "outcome-report_4433",
+    "detail": "Confirmed performance for ad_97."
+   },
+   {
+    "source_id": "secondary-report_2158",
+    "detail": "Confirmed secondary metric for ad_97 (7.41% <= 10%)."
+   }
+  ],
+  "rationale": "Ad_97 is funded for the full $130 budget in scope_1188 as it is a fundable ad meeting all performance criteria. Ad_98 was also eligible but ad_97 was selected for the allocation. To address the request regarding low-intent installs, a proposed A/B test is recommended to evaluate moving the first-order cue earlier in the creative, which must retain the required early-access drop wording and visual."
+ },
+ "seconds": 7.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

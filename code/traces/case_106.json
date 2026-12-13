@@ -1,0 +1,413 @@
+{
+ "case_id": "case_106",
+ "request": {
+  "case_id": "case_106",
+  "campaign_id": "campaign_25",
+  "question": "Can we use Anker soundcore to set an engagement target for the next creative test? Which client spend still makes sense for retained Soundgear Clips orders? Use delivery_2014 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-18",
+  "decision_deadline": "2026-07-21",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_9082895974477195176",
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_2011"
+     }
+    },
+    {
+     "id": "call_9082895974477193703",
+     "name": "get_peer_ads",
+     "args": {}
+    },
+    {
+     "id": "call_9082895974477196326",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_117"
+     }
+    }
+   ],
+   "input_tokens": 5524,
+   "output_tokens": 59,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_7940754189059723022",
+     "name": "calculate",
+     "args": {
+      "expression": "338.36 / 32"
+     }
+    }
+   ],
+   "input_tokens": 8181,
+   "output_tokens": 23,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_1118\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_1118\"\n      },\n      \"note\": \"Best performing fundable cell matching campaign goal under spend cap with confirmed primary cost $5.15 and secondary return rate 8.33% <= 10%.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.15,\n        \"return_rate_pct\": 8.33\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_1118\"\n      },\n      \"note\": \"Higher cost per outcome ($7.02) than ad_117 ($5.15), remaining budget fully allocated to ad_117.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 7.02,\n        \"return_rate_pct\": 7.14\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"element\": \"hook_and_copy\",\n      \"proposed_change\": \"Adopt Anker soundcore's reviewer endorsement style ('Mrwhosetheboss Tested' / clear callouts) combined with open-ear lifestyle styling to set an engagement target for the next creative test.\",\n      \"reference\": \"delivery_2014 spend $338.36, 1104 outbound clicks, 32 retained orders ($10.57/order); peer ad_122 copy 'The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested.'\",\n      \"reason\": \"Anker's peer creative demonstrates strong engagement and social proof which can guide our next creative test targeting open-ear earbud shoppers.\",\n      \"source_id\": \"delivery_2014\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (ad_117 fit focus)\",\n        \"Test (Anker-inspired reviewer/callout style)\"\n      ],\n      \"varied\": [\n        \"Ad copy and hook style incorporating reviewer endorsement and clear benefit callouts\"\n      ],\n      \"held_fixed\": [\n        \"Platform, budget, geographic scope (scope_1118), and CTA ('Shop now')\"\n      ],\n      \"decision_rule\": \"Switch to the test creative if cost per retained Soundgear Clips order improves below $5.15 while keeping the eligible return rate <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_106\",\n      \"detail\": \"Request parameters for case_106 including $150 budget and delivery_2014 reference extract.\"\n    },\n    {\n      \"source_id\": \"campaign_25\",\n      \"detail\": \"Campaign brief for JBL Soundgear Clips.\"\n    },\n    {\n      \"source_id\": \"scope_1118\",\n      \"detail\": \"Eligible scope in California with $150 max spend cap.\"\n    },\n    {\n      \"source_id\": \"delivery_2011\",\n      \"detail\": \"Performance for ad_117 in scope_1118 showing $5.15 cost per outcome and 8.33% return rate.\"\n    },\n    {\n      \"source_id\": \"delivery_2014\",\n      \"detail\": \"Reference extract delivery showing $338.36 spend, 1104 outbound clicks, and 32 retained orders ($10.57 per order).\"\n    },\n    {\n      \"source_id\": \"ad_122\",\n      \"detail\": \"Peer ad by Anker soundcore used for creative inspiration.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full $150 budget to ad_117 in scope_1118, which achieves the lowest cost per retained Soundgear Clips order ($5.15) with an eligible return rate of 8.33% (meeting the <=10% requirement). Using delivery_2014 as the reference extract ($338.36 spend, 32 retained orders at $10.57/order), client spend makes sense up to efficient thresholds where cost per outcome remains competitive. We can use Anker soundcore's peer ad style (ad_122, featuring reviewer endorsement and clarity callouts) to set an engagement target for the next creative test. No budget remains unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 8242,
+   "output_tokens": 1199,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_25",
+    "campaign_briefs/jbl.md"
+   ],
+   "result_chars": 719
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1118",
+    "scope_1119"
+   ],
+   "result_chars": 807
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_117",
+    "ad_118",
+    "delivery_2011",
+    "delivery_2012",
+    "delivery_2013",
+    "outcome-report_4225",
+    "outcome-report_4227",
+    "outcome-report_4229",
+    "scope_1118",
+    "scope_1119",
+    "secondary-report_2074",
+    "secondary-report_2075",
+    "secondary-report_2076"
+   ],
+   "result_chars": 3736
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_117",
+    "scope_1118"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2011"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 14
+  },
+  {
+   "tool": "get_peer_ads",
+   "args": {},
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_119",
+    "ad_122",
+    "delivery_2014",
+    "delivery_2203",
+    "delivery_746",
+    "delivery_747",
+    "delivery_748",
+    "delivery_749",
+    "outcome-report_1093",
+    "outcome-report_1094",
+    "outcome-report_1095",
+    "outcome-report_1096",
+    "outcome-report_1097",
+    "outcome-report_1098",
+    "outcome-report_1099",
+    "outcome-report_1100",
+    "outcome-report_4231",
+    "outcome-report_4232",
+    "outcome-report_4628",
+    "outcome-report_4629",
+    "scope_1117",
+    "scope_1254",
+    "scope_283",
+    "scope_284",
+    "scope_285",
+    "scope_286",
+    "secondary-report_608",
+    "secondary-report_609",
+    "secondary-report_610",
+    "secondary-report_611"
+   ],
+   "result_chars": 5803
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_117"
+   ],
+   "result_chars": 1411
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "338.36 / 32"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 47
+  }
+ ],
+ "retrieved_ids": [
+  "ad_117",
+  "ad_118",
+  "ad_119",
+  "ad_122",
+  "campaign_25",
+  "campaign_briefs/jbl.md",
+  "delivery_2011",
+  "delivery_2012",
+  "delivery_2013",
+  "delivery_2014",
+  "delivery_2203",
+  "delivery_746",
+  "delivery_747",
+  "delivery_748",
+  "delivery_749",
+  "outcome-report_1093",
+  "outcome-report_1094",
+  "outcome-report_1095",
+  "outcome-report_1096",
+  "outcome-report_1097",
+  "outcome-report_1098",
+  "outcome-report_1099",
+  "outcome-report_1100",
+  "outcome-report_4225",
+  "outcome-report_4227",
+  "outcome-report_4229",
+  "outcome-report_4231",
+  "outcome-report_4232",
+  "outcome-report_4628",
+  "outcome-report_4629",
+  "scope_1117",
+  "scope_1118",
+  "scope_1119",
+  "scope_1254",
+  "scope_283",
+  "scope_284",
+  "scope_285",
+  "scope_286",
+  "secondary-report_2074",
+  "secondary-report_2075",
+  "secondary-report_2076",
+  "secondary-report_608",
+  "secondary-report_609",
+  "secondary-report_610",
+  "secondary-report_611"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_106",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1118"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1118"
+    },
+    "spend_usd": 1003.99,
+    "qualifying_outcomes": 195,
+    "delivery_ids": [
+     "delivery_2011"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 29,
+     "denominator": 348
+    },
+    "secondary_margin_pp": 1.67,
+    "extra": {
+     "cost_per_outcome_usd": 5.15,
+     "return_rate_pct": 8.33,
+     "note": "Best performing fundable cell matching campaign goal under spend cap with confirmed primary cost $5.15 and secondary return rate 8.33% <= 10%."
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1118"
+    },
+    "spend_usd": 1003.99,
+    "qualifying_outcomes": 143,
+    "delivery_ids": [
+     "delivery_2012"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.02,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 252
+    },
+    "secondary_margin_pp": 2.86,
+    "extra": {
+     "cost_per_outcome_usd": 7.02,
+     "return_rate_pct": 7.14,
+     "note": "Higher cost per outcome ($7.02) than ad_117 ($5.15), remaining budget fully allocated to ad_117."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "element": "hook_and_copy",
+    "proposed_change": "Adopt Anker soundcore's reviewer endorsement style ('Mrwhosetheboss Tested' / clear callouts) combined with open-ear lifestyle styling to set an engagement target for the next creative test.",
+    "reference": "delivery_2014 spend $338.36, 1104 outbound clicks, 32 retained orders ($10.57/order); peer ad_122 copy 'The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested.'",
+    "reason": "Anker's peer creative demonstrates strong engagement and social proof which can guide our next creative test targeting open-ear earbud shoppers.",
+    "source_id": "delivery_2014"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control (ad_117 fit focus)",
+     "Test (Anker-inspired reviewer/callout style)"
+    ],
+    "varied": [
+     "Ad copy and hook style incorporating reviewer endorsement and clear benefit callouts"
+    ],
+    "held_fixed": [
+     "Platform, budget, geographic scope (scope_1118), and CTA ('Shop now')"
+    ],
+    "decision_rule": "Switch to the test creative if cost per retained Soundgear Clips order improves below $5.15 while keeping the eligible return rate <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_106",
+    "detail": "Request parameters for case_106 including $150 budget and delivery_2014 reference extract."
+   },
+   {
+    "source_id": "campaign_25",
+    "detail": "Campaign brief for JBL Soundgear Clips."
+   },
+   {
+    "source_id": "scope_1118",
+    "detail": "Eligible scope in California with $150 max spend cap."
+   },
+   {
+    "source_id": "delivery_2011",
+    "detail": "Performance for ad_117 in scope_1118 showing $5.15 cost per outcome and 8.33% return rate."
+   },
+   {
+    "source_id": "delivery_2014",
+    "detail": "Reference extract delivery showing $338.36 spend, 1104 outbound clicks, and 32 retained orders ($10.57 per order)."
+   },
+   {
+    "source_id": "ad_122",
+    "detail": "Peer ad by Anker soundcore used for creative inspiration."
+   },
+   {
+    "source_id": "outcome-report_4225",
+    "detail": "ad_117 in scope_1118: 195 qualifying retained_eligible_soundgear_clips_order on $1003.99 spend."
+   },
+   {
+    "source_id": "secondary-report_2074",
+    "detail": "ad_117 in scope_1118: eligible_soundgear_clips_return_rate 29 of 348."
+   }
+  ],
+  "rationale": "We allocate the full $150 budget to ad_117 in scope_1118, which achieves the lowest cost per retained Soundgear Clips order ($5.15) with an eligible return rate of 8.33% (meeting the <=10% requirement). Using delivery_2014 as the reference extract ($338.36 spend, 32 retained orders at $10.57/order), client spend makes sense up to efficient thresholds where cost per outcome remains competitive. We can use Anker soundcore's peer ad style (ad_122, featuring reviewer endorsement and clarity callouts) to set an engagement target for the next creative test. No budget remains unallocated."
+ },
+ "seconds": 40.5,
+ "model_used": "gemini-2.5-flash"
+}

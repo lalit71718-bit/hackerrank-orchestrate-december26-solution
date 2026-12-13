@@ -1,0 +1,368 @@
+{
+ "case_id": "case_246",
+ "request": {
+  "case_id": "case_246",
+  "campaign_id": "campaign_29",
+  "question": "The Northeast Cursor account is choosing which starter exercise promo can be booked. Check the portion viewers saw and the current production clearance. Interpret the existing experiment and propose one change the client could actually test. Count one first submitted review of the assigned agent change after it passes the starter tests. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-10-08",
+  "decision_deadline": "2026-10-11",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_207\",\n      \"scope\": {\n        \"scope_id\": \"scope_1190\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_207\",\n      \"scope\": {\n        \"scope_id\": \"scope_1190\"\n      },\n      \"note\": \"Highest performing ad (CPO $11.27) within the eligible scope, meeting the secondary failure rate limit of 8.7% (<= 12%).\",\n      \"extra\": {\n        \"cpo_usd\": 11.27,\n        \"failure_rate_pct\": 8.7\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_206\",\n      \"scope\": {\n        \"scope_id\": \"scope_1190\"\n      },\n      \"note\": \"Rejected alternative; higher CPO ($15.26) than ad_207.\",\n      \"extra\": {\n        \"cpo_usd\": 15.26,\n        \"failure_rate_pct\": 8.96\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_207\",\n      \"element\": \"Opening Hook\",\n      \"proposed_change\": \"Test a new opening segment using the high-performing 00:01-00:02 window from the current creative.\",\n      \"reference\": \"00:01-00:02\",\n      \"reason\": \"The 00:01-00:02 segment in ad_207 shows the highest engagement (0.73 CTA clicks per 100 playbacks), suggesting it is the most effective hook for the audience.\",\n      \"source_id\": \"video-segment_592\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_246\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"presentation\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery_dates\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"ad_207 (arm_01) outperformed ad_206 (arm_02) with a CPO of $11.27 vs $15.26, both meeting the secondary failure rate limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current Hook\",\n        \"Optimized Hook\"\n      ],\n      \"varied\": [\n        \"Opening segment (00:00-00:01)\"\n      ],\n      \"held_fixed\": [\n        \"CTA\",\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\"\n      ],\n      \"decision_rule\": \"Switch to the optimized hook if the primary CPO improves and the secondary failure rate remains <= 12%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_246\",\n      \"detail\": \"Request for starter exercise promo booking.\"\n    },\n    {\n      \"source_id\": \"ad-limit_856\",\n      \"detail\": \"Ad limit for ad_207 in scope_1190.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2162\",\n      \"detail\": \"Confirmed secondary metric for ad_207.\"\n    },\n    {\n      \"source_id\": \"video-segment_592\",\n      \"detail\": \"Highest engagement segment for ad_207.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_207 is the most efficient performer with a CPO of $11.27 and a failure rate of 8.7%, well within the 12% limit. It is approved for the full $125 budget in the Northeast scope. The A/B test comparison confirms ad_207's superiority over ad_206. A follow-up test is proposed to optimize the opening hook based on the high engagement observed in the 00:01-00:02 segment of the current creative.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 8911,
+   "output_tokens": 1127,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_29",
+    "campaign_briefs/cursor.md"
+   ],
+   "result_chars": 799
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_852",
+    "ad-limit_854",
+    "ad-limit_855",
+    "ad-limit_856",
+    "ad_206",
+    "ad_207",
+    "scope_1190",
+    "scope_1191"
+   ],
+   "result_chars": 1985
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_855",
+    "ad-limit_856",
+    "ad_137",
+    "ad_206",
+    "ad_207",
+    "delivery_2113",
+    "delivery_2114",
+    "delivery_2115",
+    "outcome-report_4443",
+    "outcome-report_5246",
+    "outcome-report_5247",
+    "scope_1190",
+    "scope_1191",
+    "secondary-report_2161",
+    "secondary-report_2162",
+    "secondary-report_2163"
+   ],
+   "result_chars": 4921
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_207",
+    "scope_1190"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_246",
+    "ad_206",
+    "ad_207",
+    "delivery_2113",
+    "delivery_2114",
+    "outcome-report_5246",
+    "outcome-report_5247",
+    "scope_1190",
+    "secondary-report_2161",
+    "secondary-report_2162"
+   ],
+   "result_chars": 2461
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_206",
+    "ad_207",
+    "delivery_2113",
+    "delivery_2114",
+    "scope_1190",
+    "video-segment_591",
+    "video-segment_592",
+    "video-segment_593",
+    "video-segment_594",
+    "video-segment_595",
+    "video-segment_596"
+   ],
+   "result_chars": 2142
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_206"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_206"
+   ],
+   "result_chars": 1233
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_207"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_207"
+   ],
+   "result_chars": 1049
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_246",
+  "ad-limit_852",
+  "ad-limit_854",
+  "ad-limit_855",
+  "ad-limit_856",
+  "ad_137",
+  "ad_206",
+  "ad_207",
+  "campaign_29",
+  "campaign_briefs/cursor.md",
+  "delivery_2113",
+  "delivery_2114",
+  "delivery_2115",
+  "outcome-report_4443",
+  "outcome-report_5246",
+  "outcome-report_5247",
+  "scope_1190",
+  "scope_1191",
+  "secondary-report_2161",
+  "secondary-report_2162",
+  "secondary-report_2163",
+  "video-segment_591",
+  "video-segment_592",
+  "video-segment_593",
+  "video-segment_594",
+  "video-segment_595",
+  "video-segment_596"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_246",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_207",
+    "scope": {
+     "scope_id": "scope_1190"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_207",
+    "scope": {
+     "scope_id": "scope_1190"
+    },
+    "spend_usd": 473.16,
+    "qualifying_outcomes": 42,
+    "delivery_ids": [
+     "delivery_2114"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 8.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 414
+    },
+    "secondary_margin_pp": 3.3,
+    "extra": {
+     "cpo_usd": 11.27,
+     "failure_rate_pct": 8.7,
+     "note": "Highest performing ad (CPO $11.27) within the eligible scope, meeting the secondary failure rate limit of 8.7% (<= 12%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_206",
+    "scope": {
+     "scope_id": "scope_1190"
+    },
+    "spend_usd": 473.16,
+    "qualifying_outcomes": 31,
+    "delivery_ids": [
+     "delivery_2113"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 8.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 402
+    },
+    "secondary_margin_pp": 3.04,
+    "extra": {
+     "cpo_usd": 15.26,
+     "failure_rate_pct": 8.96,
+     "note": "Rejected alternative; higher CPO ($15.26) than ad_207."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_207",
+    "element": "Opening Hook",
+    "proposed_change": "Test a new opening segment using the high-performing 00:01-00:02 window from the current creative.",
+    "reference": "00:01-00:02",
+    "reason": "The 00:01-00:02 segment in ad_207 shows the highest engagement (0.73 CTA clicks per 100 playbacks), suggesting it is the most effective hook for the audience.",
+    "source_id": "video-segment_592"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_246",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation",
+     "CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery_dates",
+     "offer",
+     "destination"
+    ],
+    "finding": "ad_207 (arm_01) outperformed ad_206 (arm_02) with a CPO of $11.27 vs $15.26, both meeting the secondary failure rate limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current Hook",
+     "Optimized Hook"
+    ],
+    "varied": [
+     "Opening segment (00:00-00:01)"
+    ],
+    "held_fixed": [
+     "CTA",
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination"
+    ],
+    "decision_rule": "Switch to the optimized hook if the primary CPO improves and the secondary failure rate remains <= 12%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_246",
+    "detail": "Request for starter exercise promo booking."
+   },
+   {
+    "source_id": "ad-limit_856",
+    "detail": "Ad limit for ad_207 in scope_1190."
+   },
+   {
+    "source_id": "secondary-report_2162",
+    "detail": "Confirmed secondary metric for ad_207."
+   },
+   {
+    "source_id": "video-segment_592",
+    "detail": "Highest engagement segment for ad_207."
+   },
+   {
+    "source_id": "scope_1190",
+    "detail": "Eligible Northeast placement for Developers reviewing their first passing change in the starter repo; scope cap $125."
+   },
+   {
+    "source_id": "outcome-report_5247",
+    "detail": "ad_207 in scope_1190: 42 qualifying first_submitted_review_of_passing_agent_change on $473.16 spend."
+   }
+  ],
+  "rationale": "Ad_207 is the most efficient performer with a CPO of $11.27 and a failure rate of 8.7%, well within the 12% limit. It is approved for the full $125 budget in the Northeast scope. The A/B test comparison confirms ad_207's superiority over ad_206. A follow-up test is proposed to optimize the opening hook based on the high engagement observed in the 00:01-00:02 segment of the current creative."
+ },
+ "seconds": 27.5,
+ "model_used": "gemini-3.1-flash-lite"
+}

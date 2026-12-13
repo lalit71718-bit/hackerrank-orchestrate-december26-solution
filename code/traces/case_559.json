@@ -1,0 +1,228 @@
+{
+ "case_id": "case_559",
+ "request": {
+  "case_id": "case_559",
+  "campaign_id": "campaign_11",
+  "question": "Can we commit the last $125 today? The client needs net contribution from retained eligible playsets and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 11\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_622\"\n      },\n      \"allocation_usd\": 62\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_622\"\n      },\n      \"note\": \"Funded up to the ad-specific limit of $62.00. This ad has 13 confirmed outcomes (meeting the 11-outcome minimum) and a confirmed late_gift_delivery_rate of 5.68%, which is within the 8% limit.\",\n      \"extra\": {\n        \"net_value_per_usd\": 1.9376,\n        \"confirmed_outcomes\": 13\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_622\"\n      },\n      \"note\": \"Rejected: Primary outcome is pending until 2026-12-20, which is after the decision deadline.\",\n      \"extra\": {\n        \"status\": \"pending\"\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_559\",\n      \"detail\": \"Request requires at least 11 confirmed outcomes and a net contribution objective.\"\n    },\n    {\n      \"source_id\": \"ad-limit_121\",\n      \"detail\": \"Ad ad_51 is capped at $62.00.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2650\",\n      \"detail\": \"Ad ad_51 has 13 confirmed outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1332\",\n      \"detail\": \"Ad ad_51 has a confirmed late_gift_delivery_rate of 5.68%.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated $62.00 to ad_51, which is the maximum allowed by its ad-specific limit. This ad meets the requirement of at least 11 confirmed outcomes and maintains a late_gift_delivery_rate of 5.68%, well within the 8% threshold. Ad_50 was rejected because its primary outcome is pending until after the decision deadline. The remaining $63.00 of the requested $125.00 cannot be allocated because no other fundable options exist.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5075,
+   "output_tokens": 677,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_11",
+    "campaign_briefs/barnes-and-noble.md"
+   ],
+   "result_chars": 920
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_121",
+    "ad_51",
+    "scope_622"
+   ],
+   "result_chars": 670
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_121",
+    "ad_50",
+    "ad_51",
+    "delivery_1262",
+    "delivery_1263",
+    "outcome-report_2650",
+    "outcome-report_2651",
+    "scope_622",
+    "secondary-report_1331",
+    "secondary-report_1332"
+   ],
+   "result_chars": 2725
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_51",
+    "scope_622"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_121",
+  "ad_50",
+  "ad_51",
+  "campaign_11",
+  "campaign_briefs/barnes-and-noble.md",
+  "delivery_1262",
+  "delivery_1263",
+  "outcome-report_2650",
+  "outcome-report_2651",
+  "scope_622",
+  "secondary-report_1331",
+  "secondary-report_1332"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 11
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 11
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_559",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_622"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_622"
+    },
+    "spend_usd": 115.06,
+    "qualifying_outcomes": 13,
+    "delivery_ids": [
+     "delivery_1263"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 1.9376,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 222.94
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 5,
+     "denominator": 88
+    },
+    "secondary_margin_pp": 2.32,
+    "extra": {
+     "net_value_per_usd": 1.9376,
+     "confirmed_outcomes": 13,
+     "note": "Funded up to the ad-specific limit of $62.00. This ad has 13 confirmed outcomes (meeting the 11-outcome minimum) and a confirmed late_gift_delivery_rate of 5.68%, which is within the 8% limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_622"
+    },
+    "spend_usd": 115.06,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_1262"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": null,
+     "unit": "USD per USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 99
+    },
+    "secondary_margin_pp": 1.94,
+    "extra": {
+     "status": "pending",
+     "note": "Rejected: Primary outcome is pending until 2026-12-20, which is after the decision deadline."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_559",
+    "detail": "Request requires at least 11 confirmed outcomes and a net contribution objective."
+   },
+   {
+    "source_id": "ad-limit_121",
+    "detail": "Ad ad_51 is capped at $62.00."
+   },
+   {
+    "source_id": "outcome-report_2650",
+    "detail": "Ad ad_51 has 13 confirmed outcomes."
+   },
+   {
+    "source_id": "secondary-report_1332",
+    "detail": "Ad ad_51 has a confirmed late_gift_delivery_rate of 5.68%."
+   },
+   {
+    "source_id": "scope_622",
+    "detail": "Eligible Northeast placement for Adults comparing Cozy Cottage and Country Home as gifts; scope cap $125."
+   }
+  ],
+  "rationale": "I have allocated $62.00 to ad_51, which is the maximum allowed by its ad-specific limit. This ad meets the requirement of at least 11 confirmed outcomes and maintains a late_gift_delivery_rate of 5.68%, well within the 8% threshold. Ad_50 was rejected because its primary outcome is pending until after the decision deadline. The remaining $63.00 of the requested $125.00 cannot be allocated because no other fundable options exist."
+ },
+ "seconds": 13.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

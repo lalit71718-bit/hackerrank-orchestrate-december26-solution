@@ -1,0 +1,295 @@
+{
+ "case_id": "case_565",
+ "request": {
+  "case_id": "case_565",
+  "campaign_id": "campaign_28",
+  "question": "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check. Say how to revise the comparison or what to wait for if the edit is not ready. Count one first sandbox campaign that passes publication verification per eligible marketer.",
+  "as_of": "2026-08-28",
+  "decision_deadline": "2026-08-31",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 1\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_184\",\n      \"scope\": {\n        \"scope_id\": \"scope_239\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_184\",\n      \"scope\": {\n        \"scope_id\": \"scope_239\"\n      },\n      \"note\": \"Selected for funding due to superior cost_per_outcome ($5.60) compared to ad_131 ($11.20) and meeting the secondary failure rate limit (8.77% <= 10%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.6,\n        \"secondary_failure_rate\": 8.77\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_239\"\n      },\n      \"note\": \"Rejected; higher cost_per_outcome ($11.20) than ad_184.\",\n      \"extra\": {\n        \"cost_per_outcome\": 11.2,\n        \"secondary_failure_rate\": 8.89\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_565\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption text\"\n      ],\n      \"held_fixed\": [\n        \"offer\",\n        \"CTA\",\n        \"media\",\n        \"body copy\",\n        \"market\",\n        \"channel\",\n        \"delivery dates\"\n      ],\n      \"finding\": \"Arm 02 (ad_184) achieved a lower cost per outcome ($5.60) compared to Arm 01 (ad_131, $11.20) while maintaining a secondary failure rate of 8.77%, which meets the <10% limit. The test confirms ad_184 is the more efficient variant.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_565\",\n      \"detail\": \"Request to decide funding for Texas sandbox ad.\"\n    },\n    {\n      \"source_id\": \"ab-test_565\",\n      \"detail\": \"Comparison of ad_131 and ad_184 showing ad_184 efficiency.\"\n    },\n    {\n      \"source_id\": \"secondary-report_792\",\n      \"detail\": \"Confirmed secondary metric for ad_184.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Texas (scope_239) is the only eligible market. Between the two ads tested, ad_184 significantly outperformed ad_131 with a cost per outcome of $5.60 versus $11.20, while both met the secondary failure rate limit of <10%. I have allocated the full $120 budget to ad_184 as it is the most efficient variant. No further budget remains for other ads.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6613,
+   "output_tokens": 821,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_28",
+    "campaign_briefs/linkedin.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_239",
+    "scope_240"
+   ],
+   "result_chars": 817
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_131",
+    "ad_132",
+    "ad_184",
+    "delivery_693",
+    "delivery_694",
+    "delivery_695",
+    "delivery_696",
+    "outcome-report_1442",
+    "outcome-report_1444",
+    "outcome-report_1446",
+    "outcome-report_1448",
+    "scope_239",
+    "scope_240",
+    "secondary-report_791",
+    "secondary-report_792",
+    "secondary-report_793",
+    "secondary-report_794"
+   ],
+   "result_chars": 4101
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_184",
+    "scope_239"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_565",
+    "ad_131",
+    "ad_184",
+    "delivery_693",
+    "delivery_694",
+    "delivery_695",
+    "outcome-report_1442",
+    "outcome-report_1444",
+    "outcome-report_1446",
+    "scope_239",
+    "secondary-report_791",
+    "secondary-report_792",
+    "secondary-report_793"
+   ],
+   "result_chars": 3070
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_565",
+  "ad_131",
+  "ad_132",
+  "ad_184",
+  "campaign_28",
+  "campaign_briefs/linkedin.md",
+  "delivery_693",
+  "delivery_694",
+  "delivery_695",
+  "delivery_696",
+  "outcome-report_1442",
+  "outcome-report_1444",
+  "outcome-report_1446",
+  "outcome-report_1448",
+  "scope_239",
+  "scope_240",
+  "secondary-report_791",
+  "secondary-report_792",
+  "secondary-report_793",
+  "secondary-report_794"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 1
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 1
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_565",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_184",
+    "scope": {
+     "scope_id": "scope_239"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_184",
+    "scope": {
+     "scope_id": "scope_239"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": 110,
+    "delivery_ids": [
+     "delivery_694",
+     "delivery_695"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 50,
+     "denominator": 570
+    },
+    "secondary_margin_pp": 1.23,
+    "extra": {
+     "cost_per_outcome": 5.6,
+     "secondary_failure_rate": 8.77,
+     "note": "Selected for funding due to superior cost_per_outcome ($5.60) compared to ad_131 ($11.20) and meeting the secondary failure rate limit (8.77% <= 10%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_239"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": 55,
+    "delivery_ids": [
+     "delivery_693"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 315
+    },
+    "secondary_margin_pp": 1.11,
+    "extra": {
+     "cost_per_outcome": 11.2,
+     "secondary_failure_rate": 8.89,
+     "note": "Rejected; higher cost_per_outcome ($11.20) than ad_184."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_565",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption text"
+    ],
+    "held_fixed": [
+     "offer",
+     "CTA",
+     "media",
+     "body copy",
+     "market",
+     "channel",
+     "delivery dates"
+    ],
+    "finding": "Arm 02 (ad_184) achieved a lower cost per outcome ($5.60) compared to Arm 01 (ad_131, $11.20) while maintaining a secondary failure rate of 8.77%, which meets the <10% limit. The test confirms ad_184 is the more efficient variant."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_565",
+    "detail": "Request to decide funding for Texas sandbox ad."
+   },
+   {
+    "source_id": "ab-test_565",
+    "detail": "Comparison of ad_131 and ad_184 showing ad_184 efficiency."
+   },
+   {
+    "source_id": "secondary-report_792",
+    "detail": "Confirmed secondary metric for ad_184."
+   },
+   {
+    "source_id": "scope_239",
+    "detail": "Eligible Texas placement for B2B marketers building their first Campaign Manager draft; scope cap $120."
+   },
+   {
+    "source_id": "outcome-report_1444",
+    "detail": "ad_184 in scope_239: 110 qualifying verified_first_sandbox_campaign_published on $615.9 spend."
+   },
+   {
+    "source_id": "outcome-report_1446",
+    "detail": "ad_184 in scope_239: 110 qualifying verified_first_sandbox_campaign_published on $615.9 spend."
+   },
+   {
+    "source_id": "secondary-report_793",
+    "detail": "ad_184 in scope_239: first_sandbox_publish_failure_rate 50 of 570."
+   }
+  ],
+  "rationale": "Texas (scope_239) is the only eligible market. Between the two ads tested, ad_184 significantly outperformed ad_131 with a cost per outcome of $5.60 versus $11.20, while both met the secondary failure rate limit of <10%. I have allocated the full $120 budget to ad_184 as it is the most efficient variant. No further budget remains for other ads."
+ },
+ "seconds": 16.8,
+ "model_used": "gemini-3.1-flash-lite"
+}

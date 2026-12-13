@@ -1,0 +1,290 @@
+{
+ "case_id": "case_100",
+ "request": {
+  "case_id": "case_100",
+  "campaign_id": "campaign_27",
+  "question": "How should we split $160 across the two approved markets for retained orders containing a featured Creme Bar? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘could an isolated first-flavor shot improve qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-05",
+  "decision_deadline": "2026-05-09",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1383\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1383\"\n      },\n      \"note\": \"Funded up to the $160 budget limit in scope_1383 (ad_127); cost per outcome is $4.73 and substitution rate is 7.98% (meeting the <= 10% limit).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.73,\n        \"secondary_rate_pct\": 7.98\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_1384\"\n      },\n      \"note\": \"Second-ranked fundable cell in scope_1384 with cost per outcome of $7.27 and 7.62% substitution rate; no budget remaining after allocating $160 to ad_127.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 7.27,\n        \"secondary_rate_pct\": 7.62\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_129\",\n      \"scope\": {\n        \"scope_id\": \"scope_1383\"\n      },\n      \"note\": \"Rejected because its secondary substitution rate of 15.38% fails the <= 10% limit.\",\n      \"extra\": {\n        \"secondary_rate_pct\": 15.38\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_100\",\n      \"detail\": \"Request parameters including $160 budget and success event.\"\n    },\n    {\n      \"source_id\": \"scope_1383\",\n      \"detail\": \"Eligible scope in Northeast with spend cap of $160.\"\n    },\n    {\n      \"source_id\": \"scope_1384\",\n      \"detail\": \"Eligible scope in Midwest with spend cap of $90 and ad limit ad-limit_495.\"\n    },\n    {\n      \"source_id\": \"delivery_2378\",\n      \"detail\": \"Performance and secondary metric results for ad_127 in scope_1383.\"\n    },\n    {\n      \"source_id\": \"delivery_2379\",\n      \"detail\": \"Performance and secondary metric results for ad_128 in scope_1384.\"\n    },\n    {\n      \"source_id\": \"delivery_2380\",\n      \"detail\": \"Performance results for ad_129 showing failure on secondary substitution rate.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We split the $160 budget entirely into ad_127 within scope_1383 (Northeast), as it is the most efficient fundable cell with a cost per outcome of $4.73 and a compliant secondary substitution rate of 7.98% (meeting the <= 10% limit). Ad_128 in scope_1384 is also fundable at $7.27 per outcome with a 7.62% substitution rate, but the $160 budget is fully exhausted by ad_127 before reaching scope_1384. Ad_129 is excluded due to failing the secondary limit (15.38% substitution rate). The proposed creative comparison is awaiting approval and does not affect today's spend rollout.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5814,
+   "output_tokens": 951,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_27",
+    "campaign_briefs/hersheys.md"
+   ],
+   "result_chars": 790
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_495",
+    "ad-limit_496",
+    "ad_127",
+    "ad_128",
+    "scope_1383",
+    "scope_1384"
+   ],
+   "result_chars": 1258
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_495",
+    "ad-limit_496",
+    "ad_127",
+    "ad_128",
+    "ad_129",
+    "delivery_2378",
+    "delivery_2379",
+    "delivery_2380",
+    "outcome-report_4992",
+    "outcome-report_4994",
+    "outcome-report_4996",
+    "scope_1383",
+    "scope_1384",
+    "secondary-report_2389",
+    "secondary-report_2390",
+    "secondary-report_2391"
+   ],
+   "result_chars": 3956
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_127",
+    "scope_1383"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_495",
+  "ad-limit_496",
+  "ad_127",
+  "ad_128",
+  "ad_129",
+  "campaign_27",
+  "campaign_briefs/hersheys.md",
+  "delivery_2378",
+  "delivery_2379",
+  "delivery_2380",
+  "outcome-report_4992",
+  "outcome-report_4994",
+  "outcome-report_4996",
+  "scope_1383",
+  "scope_1384",
+  "secondary-report_2389",
+  "secondary-report_2390",
+  "secondary-report_2391"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_100",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1383"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1383"
+    },
+    "spend_usd": 661.71,
+    "qualifying_outcomes": 140,
+    "delivery_ids": [
+     "delivery_2378"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.98,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 65,
+     "denominator": 815
+    },
+    "secondary_margin_pp": 2.02,
+    "extra": {
+     "cost_per_outcome_usd": 4.73,
+     "secondary_rate_pct": 7.98,
+     "note": "Funded up to the $160 budget limit in scope_1383 (ad_127); cost per outcome is $4.73 and substitution rate is 7.98% (meeting the <= 10% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1384"
+    },
+    "spend_usd": 661.71,
+    "qualifying_outcomes": 91,
+    "delivery_ids": [
+     "delivery_2379"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 840
+    },
+    "secondary_margin_pp": 2.38,
+    "extra": {
+     "cost_per_outcome_usd": 7.27,
+     "secondary_rate_pct": 7.62,
+     "note": "Second-ranked fundable cell in scope_1384 with cost per outcome of $7.27 and 7.62% substitution rate; no budget remaining after allocating $160 to ad_127."
+    }
+   },
+   {
+    "ad_variant_id": "ad_129",
+    "scope": {
+     "scope_id": "scope_1383"
+    },
+    "spend_usd": 661.71,
+    "qualifying_outcomes": 196,
+    "delivery_ids": [
+     "delivery_2380"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 15.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 78,
+     "denominator": 507
+    },
+    "secondary_margin_pp": -5.38,
+    "extra": {
+     "secondary_rate_pct": 15.38,
+     "note": "Rejected because its secondary substitution rate of 15.38% fails the <= 10% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_100",
+    "detail": "Request parameters including $160 budget and success event."
+   },
+   {
+    "source_id": "scope_1383",
+    "detail": "Eligible scope in Northeast with spend cap of $160."
+   },
+   {
+    "source_id": "scope_1384",
+    "detail": "Eligible scope in Midwest with spend cap of $90 and ad limit ad-limit_495."
+   },
+   {
+    "source_id": "delivery_2378",
+    "detail": "Performance and secondary metric results for ad_127 in scope_1383."
+   },
+   {
+    "source_id": "delivery_2379",
+    "detail": "Performance and secondary metric results for ad_128 in scope_1384."
+   },
+   {
+    "source_id": "delivery_2380",
+    "detail": "Performance results for ad_129 showing failure on secondary substitution rate."
+   },
+   {
+    "source_id": "outcome-report_4992",
+    "detail": "ad_127 in scope_1383: 140 qualifying retained_order_with_featured_creme_bar on $661.71 spend."
+   },
+   {
+    "source_id": "secondary-report_2389",
+    "detail": "ad_127 in scope_1383: featured_bar_substitution_rate 65 of 815."
+   },
+   {
+    "source_id": "ad-limit_496",
+    "detail": "ad_127 in scope_1383 capped at $160: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "We split the $160 budget entirely into ad_127 within scope_1383 (Northeast), as it is the most efficient fundable cell with a cost per outcome of $4.73 and a compliant secondary substitution rate of 7.98% (meeting the <= 10% limit). Ad_128 in scope_1384 is also fundable at $7.27 per outcome with a 7.62% substitution rate, but the $160 budget is fully exhausted by ad_127 before reaching scope_1384. Ad_129 is excluded due to failing the secondary limit (15.38% substitution rate). The proposed creative comparison is awaiting approval and does not affect today's spend rollout."
+ },
+ "seconds": 12.9,
+ "model_used": "gemini-2.5-flash"
+}

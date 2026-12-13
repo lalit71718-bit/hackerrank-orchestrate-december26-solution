@@ -1,0 +1,205 @@
+{
+ "case_id": "case_617",
+ "request": {
+  "case_id": "case_617",
+  "campaign_id": "campaign_20",
+  "question": "Which additional spend can we actually use for retained eligible Air Monarch IV orders before the next operating cutoff? An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+  "as_of": "2026-09-24",
+  "decision_deadline": "2026-09-27",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "organizer",
+ "model": "openai/gpt-oss-20b",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\"request_rules\":{},\"allocations\":[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1066\"},\"allocation_usd\":125}],\"decision_metrics\":[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1066\"},\"note\":\"Ad 92 in California has the lowest cost per retained order (USD 3.96) and meets the return‑rate limit (7.41 % ≤ 10 %). It is fully fundable under its $125 ad limit and the scope cap, so the entire budget can be allocated here.\",\"extra\":{\"cost_per_outcome_usd\":3.96,\"eligible_return_rate_pct\":7.41,\"max_events_within_limit\":62,\"remaining_budget_usd\":0}}],\"creative_recommendations\":[],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"campaign_briefs/nike.md\",\"detail\":\"Campaign brief defines retained Air Monarch IV order as the qualifying outcome and cost per outcome as the objective.\"},{\"source_id\":\"case_617\",\"detail\":\"Scopes list shows scope_1066 and scope_1067 with eligible status and spend caps.\"},{\"source_id\":\"query_performance\",\"detail\":\"Performance data confirms ad_92 cost per outcome USD 3.96, return rate 7.41 % and meets the limit; ad_93 cost per outcome USD 5.95.\"},{\"source_id\":\"get_reference_allocation\",\"detail\":\"Reference allocation allocates the full $125 to ad_92, respecting ad and scope limits.\"}],\"deviation_reason\":null,\"rationale\":\"The only fundable cell that maximizes cost‑efficiency is ad_92 in California, which has the lowest cost per retained order and satisfies the 10 % return‑rate cap. Its ad limit and scope cap allow the full $125 budget to be spent, leaving no unallocated money. Ad_93 could be funded up to $62, but that would exceed the remaining budget after allocating to ad_92, so it is not chosen. Thus the additional spend we can actually use before the next cutoff is $125 on ad_92.\"}",
+   "tool_calls": [],
+   "input_tokens": 4254,
+   "output_tokens": 1068,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_20",
+    "campaign_briefs/nike.md"
+   ],
+   "result_chars": 751
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_471",
+    "ad-limit_472",
+    "ad_92",
+    "ad_93",
+    "scope_1066",
+    "scope_1067"
+   ],
+   "result_chars": 1251
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_471",
+    "ad-limit_472",
+    "ad_92",
+    "ad_93",
+    "delivery_1940",
+    "delivery_1941",
+    "outcome-report_4078",
+    "outcome-report_4080",
+    "scope_1066",
+    "scope_1067",
+    "secondary-report_2009",
+    "secondary-report_2010"
+   ],
+   "result_chars": 2776
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_92",
+    "scope_1066"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_471",
+  "ad-limit_472",
+  "ad_92",
+  "ad_93",
+  "campaign_20",
+  "campaign_briefs/nike.md",
+  "delivery_1940",
+  "delivery_1941",
+  "outcome-report_4078",
+  "outcome-report_4080",
+  "scope_1066",
+  "scope_1067",
+  "secondary-report_2009",
+  "secondary-report_2010"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_617",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1066"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1066"
+    },
+    "spend_usd": 642.24,
+    "qualifying_outcomes": 162,
+    "delivery_ids": [
+     "delivery_1940"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.96,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 46,
+     "denominator": 621
+    },
+    "secondary_margin_pp": 2.59,
+    "extra": {
+     "cost_per_outcome_usd": 3.96,
+     "eligible_return_rate_pct": 7.41,
+     "max_events_within_limit": 62,
+     "remaining_budget_usd": 0,
+     "note": "Ad 92 in California has the lowest cost per retained order (USD 3.96) and meets the return‑rate limit (7.41 % ≤ 10 %). It is fully fundable under its $125 ad limit and the scope cap, so the entire budget can be allocated here."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "campaign_briefs/nike.md",
+    "detail": "Campaign brief defines retained Air Monarch IV order as the qualifying outcome and cost per outcome as the objective."
+   },
+   {
+    "source_id": "case_617",
+    "detail": "Scopes list shows scope_1066 and scope_1067 with eligible status and spend caps."
+   },
+   {
+    "source_id": "scope_1066",
+    "detail": "Eligible California placement for Shoppers comparing everyday trainers for long shifts; scope cap $125."
+   },
+   {
+    "source_id": "outcome-report_4078",
+    "detail": "ad_92 in scope_1066: 162 qualifying retained_eligible_air_monarch_iv_order on $642.24 spend."
+   },
+   {
+    "source_id": "secondary-report_2009",
+    "detail": "ad_92 in scope_1066: eligible_air_monarch_iv_return_rate 46 of 621."
+   },
+   {
+    "source_id": "ad-limit_471",
+    "detail": "ad_92 in scope_1066 capped at $125: Next release for approved colorway and sizes available to ship."
+   }
+  ],
+  "rationale": "The only fundable cell that maximizes cost‑efficiency is ad_92 in California, which has the lowest cost per retained order and satisfies the 10 % return‑rate cap. Its ad limit and scope cap allow the full $125 budget to be spent, leaving no unallocated money. Ad_93 could be funded up to $62, but that would exceed the remaining budget after allocating to ad_92, so it is not chosen. Thus the additional spend we can actually use before the next cutoff is $125 on ad_92."
+ },
+ "seconds": 58.8,
+ "model_used": "openai/gpt-oss-20b"
+}

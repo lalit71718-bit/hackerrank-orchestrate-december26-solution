@@ -1,0 +1,237 @@
+{
+ "case_id": "case_400",
+ "request": {
+  "case_id": "case_400",
+  "campaign_id": "campaign_10",
+  "question": "Which additional spend can we actually use for unique confirmed AI factory guide downloads before the next operating cutoff? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-20",
+  "decision_deadline": "2026-08-23",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_902\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_902\"\n      },\n      \"note\": \"Most efficient performer (CPO $5.85) with available capacity.\",\n      \"extra\": {\n        \"cpo_usd\": 5.85,\n        \"failed_guide_delivery_rate_pct\": 5.56\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_903\"\n      },\n      \"note\": \"Less efficient (CPO $8.78) and ad-specific limit of $60.00 is already exceeded by historical spend ($631.86).\",\n      \"extra\": {\n        \"cpo_usd\": 8.78,\n        \"failed_guide_delivery_rate_pct\": 5.73\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_400\",\n      \"detail\": \"Request for additional spend allocation for AI factory guide downloads.\"\n    },\n    {\n      \"source_id\": \"scope_902\",\n      \"detail\": \"Eligible scope with $120.00 ad-specific limit for ad_46.\"\n    },\n    {\n      \"source_id\": \"scope_903\",\n      \"detail\": \"Eligible scope with $60.00 ad-specific limit for ad_47, already exceeded.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3569\",\n      \"detail\": \"Confirmed primary outcomes for ad_46.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1767\",\n      \"detail\": \"Confirmed secondary metric for ad_46 (5.56% <= 8%).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the full $120 budget to ad_46 in scope_902, as it is the most efficient performer with a confirmed CPO of $5.85 and meets the secondary metric requirement. Ad_47 in scope_903 was excluded because its historical spend of $631.86 already exceeds its $60 ad-specific limit. No further budget is available for additional spend.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5219,
+   "output_tokens": 691,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_10",
+    "campaign_briefs/nvidia.md"
+   ],
+   "result_chars": 788
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_326",
+    "ad-limit_327",
+    "ad_46",
+    "ad_47",
+    "scope_902",
+    "scope_903"
+   ],
+   "result_chars": 1265
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_326",
+    "ad-limit_327",
+    "ad_46",
+    "ad_47",
+    "delivery_1698",
+    "delivery_1699",
+    "outcome-report_3569",
+    "outcome-report_3571",
+    "scope_902",
+    "scope_903",
+    "secondary-report_1767",
+    "secondary-report_1768"
+   ],
+   "result_chars": 2733
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_46",
+    "scope_902"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_326",
+  "ad-limit_327",
+  "ad_46",
+  "ad_47",
+  "campaign_10",
+  "campaign_briefs/nvidia.md",
+  "delivery_1698",
+  "delivery_1699",
+  "outcome-report_3569",
+  "outcome-report_3571",
+  "scope_902",
+  "scope_903",
+  "secondary-report_1767",
+  "secondary-report_1768"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_400",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_902"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_902"
+    },
+    "spend_usd": 631.86,
+    "qualifying_outcomes": 108,
+    "delivery_ids": [
+     "delivery_1698"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.85,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 432
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "cpo_usd": 5.85,
+     "failed_guide_delivery_rate_pct": 5.56,
+     "note": "Most efficient performer (CPO $5.85) with available capacity."
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_903"
+    },
+    "spend_usd": 631.86,
+    "qualifying_outcomes": 72,
+    "delivery_ids": [
+     "delivery_1699"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 576
+    },
+    "secondary_margin_pp": 2.27,
+    "extra": {
+     "cpo_usd": 8.78,
+     "failed_guide_delivery_rate_pct": 5.73,
+     "note": "Less efficient (CPO $8.78) and ad-specific limit of $60.00 is already exceeded by historical spend ($631.86)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_400",
+    "detail": "Request for additional spend allocation for AI factory guide downloads."
+   },
+   {
+    "source_id": "scope_902",
+    "detail": "Eligible scope with $120.00 ad-specific limit for ad_46."
+   },
+   {
+    "source_id": "scope_903",
+    "detail": "Eligible scope with $60.00 ad-specific limit for ad_47, already exceeded."
+   },
+   {
+    "source_id": "outcome-report_3569",
+    "detail": "Confirmed primary outcomes for ad_46."
+   },
+   {
+    "source_id": "secondary-report_1767",
+    "detail": "Confirmed secondary metric for ad_46 (5.56% <= 8%)."
+   },
+   {
+    "source_id": "ad-limit_326",
+    "detail": "ad_46 in scope_902 capped at $120: Next release for verified response capacity for the assigned guide."
+   }
+  ],
+  "rationale": "I have allocated the full $120 budget to ad_46 in scope_902, as it is the most efficient performer with a confirmed CPO of $5.85 and meets the secondary metric requirement. Ad_47 in scope_903 was excluded because its historical spend of $631.86 already exceeds its $60 ad-specific limit. No further budget is available for additional spend."
+ },
+ "seconds": 12.8,
+ "model_used": "gemini-3.1-flash-lite"
+}

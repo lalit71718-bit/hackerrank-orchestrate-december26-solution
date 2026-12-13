@@ -1,0 +1,239 @@
+{
+ "case_id": "case_115",
+ "request": {
+  "case_id": "case_115",
+  "campaign_id": "campaign_02",
+  "question": "Which additional spend can we actually use for net fulfilled featured Apple units before the next operating cutoff? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_704\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_704\"\n      },\n      \"note\": \"Highest efficiency (15.97 outcomes per $100) and meets secondary limit.\",\n      \"extra\": {\n        \"outcomes_per_100_usd\": 15.97,\n        \"late_gift_fulfillment_rate\": 1.96\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_705\"\n      },\n      \"note\": \"Lower efficiency (9.98 outcomes per $100) and ad limit of $62 is already fully utilized by previous spend.\",\n      \"extra\": {\n        \"outcomes_per_100_usd\": 9.98,\n        \"late_gift_fulfillment_rate\": 2.53\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_115\",\n      \"detail\": \"Request for additional spend allocation for net fulfilled featured Apple units.\"\n    },\n    {\n      \"source_id\": \"scope_704\",\n      \"detail\": \"Ad ad_09 has an ad-limit of $125.00.\"\n    },\n    {\n      \"source_id\": \"scope_705\",\n      \"detail\": \"Ad ad_11 has an ad-limit of $62.00, which is already fully spent.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2930\",\n      \"detail\": \"Confirmed 128 outcomes for ad_09.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1460\",\n      \"detail\": \"Confirmed late_gift_fulfillment_rate of 1.96% for ad_09, meeting the <= 6% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the full $125 budget to ad_09 in scope_704 because it has the highest efficiency (15.97 outcomes per $100) and meets the secondary fulfillment rate limit. Ad_11 in scope_705 was not funded because its ad-limit of $62 was already fully exhausted by previous spend. No additional budget is available for further allocation.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5293,
+   "output_tokens": 688,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_02",
+    "campaign_briefs/target.md"
+   ],
+   "result_chars": 1004
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_156",
+    "ad-limit_157",
+    "ad_09",
+    "ad_11",
+    "scope_704",
+    "scope_705"
+   ],
+   "result_chars": 1270
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_156",
+    "ad-limit_157",
+    "ad_09",
+    "ad_11",
+    "delivery_1391",
+    "delivery_1392",
+    "outcome-report_2930",
+    "outcome-report_2932",
+    "scope_704",
+    "scope_705",
+    "secondary-report_1460",
+    "secondary-report_1461"
+   ],
+   "result_chars": 2803
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_09",
+    "scope_704"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_156",
+  "ad-limit_157",
+  "ad_09",
+  "ad_11",
+  "campaign_02",
+  "campaign_briefs/target.md",
+  "delivery_1391",
+  "delivery_1392",
+  "outcome-report_2930",
+  "outcome-report_2932",
+  "scope_704",
+  "scope_705",
+  "secondary-report_1460",
+  "secondary-report_1461"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_115",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_704"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_704"
+    },
+    "spend_usd": 801.44,
+    "qualifying_outcomes": 128,
+    "delivery_ids": [
+     "delivery_1391"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 128,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 15.97
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 1.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 408
+    },
+    "secondary_margin_pp": 4.04,
+    "extra": {
+     "outcomes_per_100_usd": 15.97,
+     "late_gift_fulfillment_rate": 1.96,
+     "note": "Highest efficiency (15.97 outcomes per $100) and meets secondary limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_705"
+    },
+    "spend_usd": 801.44,
+    "qualifying_outcomes": 80,
+    "delivery_ids": [
+     "delivery_1392"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 80,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 9.98
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 14,
+     "denominator": 553
+    },
+    "secondary_margin_pp": 3.47,
+    "extra": {
+     "outcomes_per_100_usd": 9.98,
+     "late_gift_fulfillment_rate": 2.53,
+     "note": "Lower efficiency (9.98 outcomes per $100) and ad limit of $62 is already fully utilized by previous spend."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_115",
+    "detail": "Request for additional spend allocation for net fulfilled featured Apple units."
+   },
+   {
+    "source_id": "scope_704",
+    "detail": "Ad ad_09 has an ad-limit of $125.00."
+   },
+   {
+    "source_id": "scope_705",
+    "detail": "Ad ad_11 has an ad-limit of $62.00, which is already fully spent."
+   },
+   {
+    "source_id": "outcome-report_2930",
+    "detail": "Confirmed 128 outcomes for ad_09."
+   },
+   {
+    "source_id": "secondary-report_1460",
+    "detail": "Confirmed late_gift_fulfillment_rate of 1.96% for ad_09, meeting the <= 6% limit."
+   },
+   {
+    "source_id": "ad-limit_156",
+    "detail": "ad_09 in scope_704 capped at $125: Next release for eligible SKU units with a holiday pickup promise."
+   }
+  ],
+  "rationale": "I allocated the full $125 budget to ad_09 in scope_704 because it has the highest efficiency (15.97 outcomes per $100) and meets the secondary fulfillment rate limit. Ad_11 in scope_705 was not funded because its ad-limit of $62 was already fully exhausted by previous spend. No additional budget is available for further allocation."
+ },
+ "seconds": 9.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

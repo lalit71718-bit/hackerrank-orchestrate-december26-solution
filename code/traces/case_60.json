@@ -1,0 +1,228 @@
+{
+ "case_id": "case_60",
+ "request": {
+  "case_id": "case_60",
+  "campaign_id": "campaign_16",
+  "question": "Which creative earns the next $150 when the client is optimizing for receipt-verified eligible in-store purchases and caps the invalid campaign-code rate at 10%? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-23",
+  "decision_deadline": "2026-05-25",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_343\"\n      },\n      \"allocation_usd\": 150\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_343\"\n      },\n      \"note\": \"Only fundable cell that meets the secondary metric limit (8.0% <= 10%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 9.34\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_342\"\n      },\n      \"note\": \"Rejected: secondary metric (11.0%) exceeds the 10% limit.\",\n      \"extra\": {\n        \"invalid_campaign_code_rate\": 11.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_60\",\n      \"detail\": \"Budget of $150 and secondary metric limit of 10%.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_71 in scope_343 is the only fundable ad variant meeting the secondary metric limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The client's objective is to optimize for cost per verified in-store purchase while maintaining an invalid campaign-code rate of 10% or less. Only ad_71 in scope_343 is currently fundable, as it is the only variant that meets the secondary metric limit (8.0% <= 10%). Ad_72 in scope_342 was rejected due to its 11.0% invalid rate. Therefore, the entire $150 budget is allocated to ad_71 in scope_343.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5551,
+   "output_tokens": 522,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_16",
+    "campaign_briefs/amul.md"
+   ],
+   "result_chars": 736
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_342",
+    "scope_343",
+    "scope_344"
+   ],
+   "result_chars": 1196
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_71",
+    "ad_72",
+    "delivery_834",
+    "delivery_835",
+    "delivery_836",
+    "outcome-report_1673",
+    "outcome-report_1675",
+    "outcome-report_1677",
+    "scope_342",
+    "scope_343",
+    "scope_344",
+    "secondary-report_903",
+    "secondary-report_904",
+    "secondary-report_905"
+   ],
+   "result_chars": 3628
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_71",
+    "scope_343"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_71",
+  "ad_72",
+  "campaign_16",
+  "campaign_briefs/amul.md",
+  "delivery_834",
+  "delivery_835",
+  "delivery_836",
+  "outcome-report_1673",
+  "outcome-report_1675",
+  "outcome-report_1677",
+  "scope_342",
+  "scope_343",
+  "scope_344",
+  "secondary-report_903",
+  "secondary-report_904",
+  "secondary-report_905"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_60",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_343"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_343"
+    },
+    "spend_usd": 373.48,
+    "qualifying_outcomes": 40,
+    "delivery_ids": [
+     "delivery_835"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 400
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 9.34,
+     "note": "Only fundable cell that meets the secondary metric limit (8.0% <= 10%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_342"
+    },
+    "spend_usd": 373.48,
+    "qualifying_outcomes": 60,
+    "delivery_ids": [
+     "delivery_834"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 11.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 44,
+     "denominator": 400
+    },
+    "secondary_margin_pp": -1.0,
+    "extra": {
+     "invalid_campaign_code_rate": 11.0,
+     "note": "Rejected: secondary metric (11.0%) exceeds the 10% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_60",
+    "detail": "Budget of $150 and secondary metric limit of 10%."
+   },
+   {
+    "source_id": "scope_343",
+    "detail": "Eligible Nashik placement for People searching for directions to a participating parlour; scope cap $150."
+   },
+   {
+    "source_id": "outcome-report_1675",
+    "detail": "ad_71 in scope_343: 40 qualifying verified_eligible_in_store_purchase on $373.48 spend."
+   },
+   {
+    "source_id": "secondary-report_904",
+    "detail": "ad_71 in scope_343: invalid_campaign_code_rate 32 of 400."
+   }
+  ],
+  "rationale": "The client's objective is to optimize for cost per verified in-store purchase while maintaining an invalid campaign-code rate of 10% or less. Only ad_71 in scope_343 is currently fundable, as it is the only variant that meets the secondary metric limit (8.0% <= 10%). Ad_72 in scope_342 was rejected due to its 11.0% invalid rate. Therefore, the entire $150 budget is allocated to ad_71 in scope_343."
+ },
+ "seconds": 12.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,4 @@
+google-genai>=1.0      # Gemini provider
+openai>=1.40           # organizer / OpenAI-compatible provider
+anthropic>=0.40        # Anthropic provider
+opencv-python-headless # video frame extraction for creative inspection (free, Apache-2.0)

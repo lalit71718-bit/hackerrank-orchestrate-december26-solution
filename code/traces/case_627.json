@@ -1,0 +1,365 @@
+{
+ "case_id": "case_627",
+ "request": {
+  "case_id": "case_627",
+  "campaign_id": "campaign_30",
+  "question": "The Northeast GitHub Copilot exercise has an available creative slot. Reconcile the served cut with the live brief, summarize the completed comparison, and propose a clean next edit that keeps the required screen. Credit the first verified assigned workflow result after installation, once per eligible developer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-11-13",
+  "decision_deadline": "2026-11-16",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_203\",\n      \"scope\": {\n        \"scope_id\": \"scope_1377\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_203\",\n      \"scope\": {\n        \"scope_id\": \"scope_1377\"\n      },\n      \"note\": \"Selected as the winner of the completed A/B test (ab-test_627) due to lower cost per outcome ($6.55 vs $8.92) and meeting the secondary failure rate limit (8.16% < 12%).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.55,\n        \"workflow_verification_failure_rate_pct\": 8.16\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_202\",\n      \"scope\": {\n        \"scope_id\": \"scope_1377\"\n      },\n      \"note\": \"Rejected alternative; higher cost per outcome ($8.92).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 8.92,\n        \"workflow_verification_failure_rate_pct\": 8.2\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_203\",\n      \"element\": \"Video pacing\",\n      \"proposed_change\": \"Trim the initial setup phase (00:00-00:06) to accelerate the transition to the workflow execution and final output.\",\n      \"reference\": \"00:11\",\n      \"reason\": \"The final output (Highlights section) is required by the brief. Engagement data shows high retention and CTA clicks in the final seconds (00:11-00:12), suggesting users respond well to the completed result.\",\n      \"source_id\": \"video-segment_578\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_627\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"presentation\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"dates\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"ad_203 (arm_02) outperformed ad_202 (arm_01) with a $6.55 CPO vs $8.92 CPO. Both met the secondary failure rate limit (<12%).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Original Pacing\",\n        \"Accelerated Pacing\"\n      ],\n      \"varied\": [\n        \"Video duration/pacing\"\n      ],\n      \"held_fixed\": [\n        \"Creative assets\",\n        \"CTA\",\n        \"Copy\"\n      ],\n      \"decision_rule\": \"Switch to Accelerated Pacing if the cost per outcome decreases and the workflow verification failure rate remains <= 12%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"campaign_30\",\n      \"detail\": \"Campaign brief defining the success criteria and qualifying outcome.\"\n    },\n    {\n      \"source_id\": \"ad-limit_838\",\n      \"detail\": \"Ad limit for ad_203 in scope_1377.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5241\",\n      \"detail\": \"Confirmed outcomes for ad_203.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2381\",\n      \"detail\": \"Confirmed secondary metric for ad_203.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the full $130 budget to ad_203 in the Northeast placement (scope_1377) because it demonstrated superior efficiency ($6.55 CPO) compared to ad_202 in the completed A/B test. Both ads met the secondary verification failure rate requirement. The creative inspection confirms ad_203 correctly displays the required 'Highlights' section at 00:11. I recommend trimming the setup phase to reach this result faster, as engagement data shows peak interest in the final seconds of the video.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 9186,
+   "output_tokens": 1129,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_30",
+    "campaign_briefs/github.md"
+   ],
+   "result_chars": 852
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_834",
+    "ad-limit_836",
+    "ad-limit_837",
+    "ad-limit_838",
+    "ad_202",
+    "ad_203",
+    "scope_1377",
+    "scope_1378"
+   ],
+   "result_chars": 1931
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_837",
+    "ad-limit_838",
+    "ad_141",
+    "ad_202",
+    "ad_203",
+    "delivery_2369",
+    "delivery_2370",
+    "delivery_2371",
+    "outcome-report_4978",
+    "outcome-report_5240",
+    "outcome-report_5241",
+    "scope_1377",
+    "scope_1378",
+    "secondary-report_2380",
+    "secondary-report_2381",
+    "secondary-report_2382"
+   ],
+   "result_chars": 4967
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_203",
+    "scope_1377"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_627",
+    "ad_202",
+    "ad_203",
+    "delivery_2369",
+    "delivery_2370",
+    "outcome-report_5240",
+    "outcome-report_5241",
+    "scope_1377",
+    "secondary-report_2380",
+    "secondary-report_2381"
+   ],
+   "result_chars": 2358
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_202",
+    "ad_203",
+    "delivery_2369",
+    "delivery_2370",
+    "scope_1377",
+    "video-segment_573",
+    "video-segment_574",
+    "video-segment_575",
+    "video-segment_576",
+    "video-segment_577",
+    "video-segment_578"
+   ],
+   "result_chars": 2159
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_202"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_202"
+   ],
+   "result_chars": 1629
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_203"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_203"
+   ],
+   "result_chars": 1629
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_627",
+  "ad-limit_834",
+  "ad-limit_836",
+  "ad-limit_837",
+  "ad-limit_838",
+  "ad_141",
+  "ad_202",
+  "ad_203",
+  "campaign_30",
+  "campaign_briefs/github.md",
+  "delivery_2369",
+  "delivery_2370",
+  "delivery_2371",
+  "outcome-report_4978",
+  "outcome-report_5240",
+  "outcome-report_5241",
+  "scope_1377",
+  "scope_1378",
+  "secondary-report_2380",
+  "secondary-report_2381",
+  "secondary-report_2382",
+  "video-segment_573",
+  "video-segment_574",
+  "video-segment_575",
+  "video-segment_576",
+  "video-segment_577",
+  "video-segment_578"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_627",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "spend_usd": 419.46,
+    "qualifying_outcomes": 64,
+    "delivery_ids": [
+     "delivery_2370"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 294
+    },
+    "secondary_margin_pp": 3.84,
+    "extra": {
+     "cost_per_outcome_usd": 6.55,
+     "workflow_verification_failure_rate_pct": 8.16,
+     "note": "Selected as the winner of the completed A/B test (ab-test_627) due to lower cost per outcome ($6.55 vs $8.92) and meeting the secondary failure rate limit (8.16% < 12%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_202",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "spend_usd": 419.46,
+    "qualifying_outcomes": 47,
+    "delivery_ids": [
+     "delivery_2369"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 305
+    },
+    "secondary_margin_pp": 3.8,
+    "extra": {
+     "cost_per_outcome_usd": 8.92,
+     "workflow_verification_failure_rate_pct": 8.2,
+     "note": "Rejected alternative; higher cost per outcome ($8.92)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_203",
+    "element": "Video pacing",
+    "proposed_change": "Trim the initial setup phase (00:00-00:06) to accelerate the transition to the workflow execution and final output.",
+    "reference": "00:11",
+    "reason": "The final output (Highlights section) is required by the brief. Engagement data shows high retention and CTA clicks in the final seconds (00:11-00:12), suggesting users respond well to the completed result.",
+    "source_id": "video-segment_578"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_627",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "dates",
+     "offer",
+     "destination"
+    ],
+    "finding": "ad_203 (arm_02) outperformed ad_202 (arm_01) with a $6.55 CPO vs $8.92 CPO. Both met the secondary failure rate limit (<12%)."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Original Pacing",
+     "Accelerated Pacing"
+    ],
+    "varied": [
+     "Video duration/pacing"
+    ],
+    "held_fixed": [
+     "Creative assets",
+     "CTA",
+     "Copy"
+    ],
+    "decision_rule": "Switch to Accelerated Pacing if the cost per outcome decreases and the workflow verification failure rate remains <= 12%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_627",
+    "detail": "Request: $130 budget, objective cost_per_outcome, secondary workflow_verification_failure_rate <= 12%, cutoff 2026-11-13."
+   },
+   {
+    "source_id": "campaign_30",
+    "detail": "Campaign brief defining the success criteria and qualifying outcome."
+   },
+   {
+    "source_id": "ad-limit_838",
+    "detail": "Ad limit for ad_203 in scope_1377."
+   },
+   {
+    "source_id": "outcome-report_5241",
+    "detail": "Confirmed outcomes for ad_203."
+   },
+   {
+    "source_id": "secondary-report_2381",
+    "detail": "Confirmed secondary metric for ad_203."
+   },
+   {
+    "source_id": "scope_1377",
+    "detail": "Eligible Northeast placement for New Copilot app users checking their first workflow result; scope cap $130."
+   }
+  ],
+  "rationale": "I have allocated the full $130 budget to ad_203 in the Northeast placement (scope_1377) because it demonstrated superior efficiency ($6.55 CPO) compared to ad_202 in the completed A/B test. Both ads met the secondary verification failure rate requirement. The creative inspection confirms ad_203 correctly displays the required 'Highlights' section at 00:11. I recommend trimming the setup phase to reach this result faster, as engagement data shows peak interest in the final seconds of the video."
+ },
+ "seconds": 11.8,
+ "model_used": "gemini-3.1-flash-lite"
+}

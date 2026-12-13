@@ -1,0 +1,266 @@
+{
+ "case_id": "case_599",
+ "request": {
+  "case_id": "case_599",
+  "campaign_id": "campaign_13",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the instruction point to the preview and both publishing statuses? Placement approval requires the shipped creative to use calendar-first text proof with no checklist. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-09",
+  "decision_deadline": "2026-04-12",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_1358\"\n      },\n      \"allocation_usd\": 135\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_1358\"\n      },\n      \"note\": \"Selected due to lower failure rate (8.2%) compared to ad_58 (9.68%), providing a better buffer against the 12% limit while maintaining the same cost per outcome.\",\n      \"extra\": {\n        \"failure_rate\": \"8.2%\",\n        \"cost_per_outcome\": 5.54\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1358\"\n      },\n      \"note\": \"Rejected in favor of ad_61 due to higher failure rate.\",\n      \"extra\": {\n        \"failure_rate\": \"9.68%\",\n        \"cost_per_outcome\": 5.54\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"element\": \"Creative content\",\n      \"proposed_change\": \"Update creative to use calendar-first text proof and remove any checklist elements.\",\n      \"reference\": null,\n      \"reason\": \"Placement approval requires the shipped creative to use calendar-first text proof with no checklist.\",\n      \"source_id\": \"case_599\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_599\",\n      \"detail\": \"Placement approval requires the shipped creative to use calendar-first text proof with no checklist.\"\n    },\n    {\n      \"source_id\": \"scope_1358\",\n      \"detail\": \"Eligible scope with $135 budget cap.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2357\",\n      \"detail\": \"ad_61 failure rate 8.2% (meets <12% limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2356\",\n      \"detail\": \"ad_58 failure rate 9.68% (meets <12% limit).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I am allocating the full $135 budget to ad_61 in scope_1358. While both ad_58 and ad_61 have the same cost per outcome ($5.54), ad_61 has a lower two-channel publication failure rate (8.2% vs 9.68%), making it the more efficient choice to stay under the 12% limit. The creative must be updated to use calendar-first text proof and remove any checklist elements to meet the placement approval requirements. The instruction should point to the preview and both publishing statuses to ensure clarity for the user.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5463,
+   "output_tokens": 767,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": "repair",
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1358\"\n      },\n      \"allocation_usd\": 135\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1358\"\n      },\n      \"note\": \"Funded based on the reference allocation ranking; meets all performance criteria.\",\n      \"extra\": {\n        \"failure_rate\": \"9.68%\",\n        \"cost_per_outcome\": 5.54\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_1358\"\n      },\n      \"note\": \"Eligible, but not selected for funding due to reference allocation ranking.\",\n      \"extra\": {\n        \"failure_rate\": \"8.2%\",\n        \"cost_per_outcome\": 5.54\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"Creative content\",\n      \"proposed_change\": \"Update creative to use calendar-first text proof and remove any checklist elements.\",\n      \"reference\": null,\n      \"reason\": \"Placement approval requires the shipped creative to use calendar-first text proof with no checklist.\",\n      \"source_id\": \"case_599\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_599\",\n      \"detail\": \"Placement approval requires the shipped creative to use calendar-first text proof with no checklist.\"\n    },\n    {\n      \"source_id\": \"scope_1358\",\n      \"detail\": \"Eligible scope with $135 budget cap.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2356\",\n      \"detail\": \"ad_58 failure rate 9.68% (meets <12% limit).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I am allocating the full $135 budget to ad_58 in scope_1358, consistent with the reference allocation. Both ad_58 and ad_61 meet the performance criteria, including the secondary metric limit of 12%. The creative must be updated to use calendar-first text proof and remove any checklist elements to meet the placement approval requirements. The instruction should point to the preview and both publishing statuses to ensure clarity for the user.\"\n}",
+   "input_tokens": 6400,
+   "output_tokens": 658
+  }
+ ],
+ "repair": {
+  "problems": [
+   "Your allocation differs from the verified reference allocation (check ranking order, caps and remaining budget)."
+  ],
+  "first_allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "second_allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "allocation_usd": 135
+   }
+  ]
+ },
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_13",
+    "campaign_briefs/fanout.md"
+   ],
+   "result_chars": 803
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1358",
+    "scope_1359"
+   ],
+   "result_chars": 840
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_58",
+    "ad_59",
+    "ad_61",
+    "delivery_2342",
+    "delivery_2343",
+    "delivery_2344",
+    "outcome-report_4918",
+    "outcome-report_4920",
+    "outcome-report_4922",
+    "scope_1358",
+    "scope_1359",
+    "secondary-report_2356",
+    "secondary-report_2357",
+    "secondary-report_2358"
+   ],
+   "result_chars": 3672
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_58",
+    "scope_1358"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_58",
+  "ad_59",
+  "ad_61",
+  "campaign_13",
+  "campaign_briefs/fanout.md",
+  "delivery_2342",
+  "delivery_2343",
+  "delivery_2344",
+  "outcome-report_4918",
+  "outcome-report_4920",
+  "outcome-report_4922",
+  "scope_1358",
+  "scope_1359",
+  "secondary-report_2356",
+  "secondary-report_2357",
+  "secondary-report_2358"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_599",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "spend_usd": 581.98,
+    "qualifying_outcomes": 105,
+    "delivery_ids": [
+     "delivery_2342"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 434
+    },
+    "secondary_margin_pp": 2.32,
+    "extra": {
+     "failure_rate": "9.68%",
+     "cost_per_outcome": 5.54,
+     "note": "Funded based on the reference allocation ranking; meets all performance criteria."
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "spend_usd": 581.98,
+    "qualifying_outcomes": 105,
+    "delivery_ids": [
+     "delivery_2343"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 8.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 427
+    },
+    "secondary_margin_pp": 3.8,
+    "extra": {
+     "failure_rate": "8.2%",
+     "cost_per_outcome": 5.54,
+     "note": "Eligible, but not selected for funding due to reference allocation ranking."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "element": "Creative content",
+    "proposed_change": "Update creative to use calendar-first text proof and remove any checklist elements.",
+    "reference": null,
+    "reason": "Placement approval requires the shipped creative to use calendar-first text proof with no checklist.",
+    "source_id": "case_599"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_599",
+    "detail": "Placement approval requires the shipped creative to use calendar-first text proof with no checklist."
+   },
+   {
+    "source_id": "scope_1358",
+    "detail": "Eligible scope with $135 budget cap."
+   },
+   {
+    "source_id": "secondary-report_2356",
+    "detail": "ad_58 failure rate 9.68% (meets <12% limit)."
+   },
+   {
+    "source_id": "outcome-report_4918",
+    "detail": "ad_58 in scope_1358: 105 qualifying first_confirmed_two_channel_cross_post on $581.98 spend."
+   }
+  ],
+  "rationale": "I am allocating the full $135 budget to ad_58 in scope_1358, consistent with the reference allocation. Both ad_58 and ad_61 meet the performance criteria, including the secondary metric limit of 12%. The creative must be updated to use calendar-first text proof and remove any checklist elements to meet the placement approval requirements. The instruction should point to the preview and both publishing statuses to ensure clarity for the user."
+ },
+ "seconds": 25.8,
+ "model_used": "gemini-3.1-flash-lite"
+}

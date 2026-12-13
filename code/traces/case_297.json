@@ -1,0 +1,248 @@
+{
+ "case_id": "case_297",
+ "request": {
+  "case_id": "case_297",
+  "campaign_id": "campaign_27",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for retained orders containing a featured Creme Bar? Explain which breakdown matters. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-08",
+  "decision_deadline": "2026-05-12",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_831\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_831\"\n      },\n      \"note\": \"Most efficient eligible cell: $6.28 cost per outcome with a 8.21% substitution rate (below 10% limit).\",\n      \"extra\": {\n        \"cost_per_outcome\": 6.28,\n        \"substitution_rate\": 8.21\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_831\"\n      },\n      \"note\": \"Less efficient alternative in the same scope: $11.86 cost per outcome.\",\n      \"extra\": {\n        \"cost_per_outcome\": 11.86,\n        \"substitution_rate\": 7.14\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_831\",\n      \"detail\": \"Only eligible scope with available spend cap ($160).\"\n    },\n    {\n      \"source_id\": \"outcome-report_3349\",\n      \"detail\": \"Confirmed performance for ad_127 in scope_831.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1661\",\n      \"detail\": \"Confirmed substitution rate for ad_127 in scope_831 (8.21% <= 10%).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The entire $160 budget is allocated to ad_127 in scope_831, as it is the most efficient eligible cell with a confirmed cost per outcome of $6.28 and a substitution rate of 8.21%, which meets the secondary requirement of <= 10%. Other scopes were either ineligible or had a $0 spend cap. Ad_128 in the same scope was rejected due to its higher cost per outcome of $11.86.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7035,
+   "output_tokens": 597,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_27",
+    "campaign_briefs/hersheys.md"
+   ],
+   "result_chars": 790
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_831",
+    "scope_832",
+    "scope_833"
+   ],
+   "result_chars": 1186
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_127",
+    "ad_128",
+    "delivery_1592",
+    "delivery_1593",
+    "delivery_1594",
+    "delivery_1595",
+    "delivery_1596",
+    "delivery_1597",
+    "outcome-report_3349",
+    "outcome-report_3351",
+    "outcome-report_3353",
+    "outcome-report_3355",
+    "outcome-report_3357",
+    "outcome-report_3359",
+    "scope_831",
+    "scope_832",
+    "scope_833",
+    "secondary-report_1661",
+    "secondary-report_1662",
+    "secondary-report_1663",
+    "secondary-report_1664",
+    "secondary-report_1665",
+    "secondary-report_1666"
+   ],
+   "result_chars": 7203
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_127",
+    "scope_831"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_127",
+  "ad_128",
+  "campaign_27",
+  "campaign_briefs/hersheys.md",
+  "delivery_1592",
+  "delivery_1593",
+  "delivery_1594",
+  "delivery_1595",
+  "delivery_1596",
+  "delivery_1597",
+  "outcome-report_3349",
+  "outcome-report_3351",
+  "outcome-report_3353",
+  "outcome-report_3355",
+  "outcome-report_3357",
+  "outcome-report_3359",
+  "scope_831",
+  "scope_832",
+  "scope_833",
+  "secondary-report_1661",
+  "secondary-report_1662",
+  "secondary-report_1663",
+  "secondary-report_1664",
+  "secondary-report_1665",
+  "secondary-report_1666"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_297",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_831"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_831"
+    },
+    "spend_usd": 1494.22,
+    "qualifying_outcomes": 238,
+    "delivery_ids": [
+     "delivery_1592"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.21,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 154,
+     "denominator": 1876
+    },
+    "secondary_margin_pp": 1.79,
+    "extra": {
+     "cost_per_outcome": 6.28,
+     "substitution_rate": 8.21,
+     "note": "Most efficient eligible cell: $6.28 cost per outcome with a 8.21% substitution rate (below 10% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_831"
+    },
+    "spend_usd": 1494.22,
+    "qualifying_outcomes": 126,
+    "delivery_ids": [
+     "delivery_1593"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 84,
+     "denominator": 1176
+    },
+    "secondary_margin_pp": 2.86,
+    "extra": {
+     "cost_per_outcome": 11.86,
+     "substitution_rate": 7.14,
+     "note": "Less efficient alternative in the same scope: $11.86 cost per outcome."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_297",
+    "detail": "Request: $160 budget, objective cost_per_outcome, secondary featured_bar_substitution_rate <= 10%, cutoff 2026-05-08."
+   },
+   {
+    "source_id": "scope_831",
+    "detail": "Only eligible scope with available spend cap ($160)."
+   },
+   {
+    "source_id": "outcome-report_3349",
+    "detail": "Confirmed performance for ad_127 in scope_831."
+   },
+   {
+    "source_id": "secondary-report_1661",
+    "detail": "Confirmed substitution rate for ad_127 in scope_831 (8.21% <= 10%)."
+   }
+  ],
+  "rationale": "The entire $160 budget is allocated to ad_127 in scope_831, as it is the most efficient eligible cell with a confirmed cost per outcome of $6.28 and a substitution rate of 8.21%, which meets the secondary requirement of <= 10%. Other scopes were either ineligible or had a $0 spend cap. Ad_128 in the same scope was rejected due to its higher cost per outcome of $11.86."
+ },
+ "seconds": 13.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

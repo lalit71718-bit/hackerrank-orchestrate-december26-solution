@@ -1,0 +1,298 @@
+{
+ "case_id": "case_330",
+ "request": {
+  "case_id": "case_330",
+  "campaign_id": "campaign_04",
+  "question": "The latest performance deck credits one creative for confirmed free-gift claims. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-10",
+  "decision_deadline": "2026-12-12",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_848\"\n      },\n      \"allocation_usd\": 67.0\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_849\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_848\"\n      },\n      \"note\": \"Most efficient fundable cell on cost per outcome ($6.47/outcome) with confirmed outcome and secondary rate (4.08% <= 8%).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.47,\n        \"secondary_rate_pct\": 4.08\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_848\"\n      },\n      \"note\": \"Less efficient than ad_21 in scope_848 ($11.32 per outcome vs $6.47); ad_21 exhausts scope_848 cap ($67).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 11.32,\n        \"secondary_rate_pct\": 5.26\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_849\"\n      },\n      \"note\": \"Only fundable cell in West Midlands (scope_849), fills remaining eligible budget up to the $35 cap.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 19.24,\n        \"secondary_rate_pct\": 6.12\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_330\",\n      \"detail\": \"Request parameters including budget $135 and success event confirmed_eligible_gift_claim.\"\n    },\n    {\n      \"source_id\": \"campaign_briefs/cadbury.md\",\n      \"detail\": \"Campaign definitions for Cadbury Secret Santa Postal Service.\"\n    },\n    {\n      \"source_id\": \"scope_848\",\n      \"detail\": \"Greater London scope eligibility and spend cap of $67.\"\n    },\n    {\n      \"source_id\": \"scope_849\",\n      \"detail\": \"West Midlands scope eligibility and spend cap of $35.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3392\",\n      \"detail\": \"Confirmed outcomes for ad_21 in scope_848.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3396\",\n      \"detail\": \"Confirmed outcomes for ad_23 in scope_849.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the budget by ranking fundable cells by cost per outcome. Ad_21 in Greater London (scope_848) is the most efficient variant ($6.47 per confirmed claim) and takes the full $67 scope cap. Ad_23 in West Midlands (scope_849) is funded up to its $35 cap. Ad_23 in Greater London is bypassed because ad_21 achieves superior efficiency in the same scope. This leaves $33 unallocated due to strict scope spending caps.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5879,
+   "output_tokens": 922,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_04",
+    "campaign_briefs/cadbury.md"
+   ],
+   "result_chars": 1158
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_278",
+    "ad-limit_279",
+    "ad_21",
+    "ad_23",
+    "scope_848",
+    "scope_849"
+   ],
+   "result_chars": 1266
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_278",
+    "ad-limit_279",
+    "ad_21",
+    "ad_23",
+    "delivery_1613",
+    "delivery_1614",
+    "delivery_1615",
+    "outcome-report_3392",
+    "outcome-report_3394",
+    "outcome-report_3396",
+    "scope_848",
+    "scope_849",
+    "secondary-report_1682",
+    "secondary-report_1683",
+    "secondary-report_1684"
+   ],
+   "result_chars": 3941
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_21",
+    "ad_23",
+    "scope_848",
+    "scope_849"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_278",
+  "ad-limit_279",
+  "ad_21",
+  "ad_23",
+  "campaign_04",
+  "campaign_briefs/cadbury.md",
+  "delivery_1613",
+  "delivery_1614",
+  "delivery_1615",
+  "outcome-report_3392",
+  "outcome-report_3394",
+  "outcome-report_3396",
+  "scope_848",
+  "scope_849",
+  "secondary-report_1682",
+  "secondary-report_1683",
+  "secondary-report_1684"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_330",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_848"
+    },
+    "allocation_usd": 67
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_849"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 33,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_848"
+    },
+    "spend_usd": 905.5,
+    "qualifying_outcomes": 140,
+    "delivery_ids": [
+     "delivery_1613"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 490
+    },
+    "secondary_margin_pp": 3.92,
+    "extra": {
+     "cost_per_outcome_usd": 6.47,
+     "secondary_rate_pct": 4.08,
+     "note": "Most efficient fundable cell on cost per outcome ($6.47/outcome) with confirmed outcome and secondary rate (4.08% <= 8%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_848"
+    },
+    "spend_usd": 905.5,
+    "qualifying_outcomes": 80,
+    "delivery_ids": [
+     "delivery_1614"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 760
+    },
+    "secondary_margin_pp": 2.74,
+    "extra": {
+     "cost_per_outcome_usd": 11.32,
+     "secondary_rate_pct": 5.26,
+     "note": "Less efficient than ad_21 in scope_848 ($11.32 per outcome vs $6.47); ad_21 exhausts scope_848 cap ($67)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_849"
+    },
+    "spend_usd": 962.1,
+    "qualifying_outcomes": 50,
+    "delivery_ids": [
+     "delivery_1615"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 19.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 490
+    },
+    "secondary_margin_pp": 1.88,
+    "extra": {
+     "cost_per_outcome_usd": 19.24,
+     "secondary_rate_pct": 6.12,
+     "note": "Only fundable cell in West Midlands (scope_849), fills remaining eligible budget up to the $35 cap."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_330",
+    "detail": "Request parameters including budget $135 and success event confirmed_eligible_gift_claim."
+   },
+   {
+    "source_id": "campaign_briefs/cadbury.md",
+    "detail": "Campaign definitions for Cadbury Secret Santa Postal Service."
+   },
+   {
+    "source_id": "scope_848",
+    "detail": "Greater London scope eligibility and spend cap of $67."
+   },
+   {
+    "source_id": "scope_849",
+    "detail": "West Midlands scope eligibility and spend cap of $35."
+   },
+   {
+    "source_id": "outcome-report_3392",
+    "detail": "Confirmed outcomes for ad_21 in scope_848."
+   },
+   {
+    "source_id": "outcome-report_3396",
+    "detail": "Confirmed outcomes for ad_23 in scope_849."
+   },
+   {
+    "source_id": "secondary-report_1682",
+    "detail": "ad_21 in scope_848: rejected_eligible_area_claim_rate 20 of 490."
+   },
+   {
+    "source_id": "ad-limit_278",
+    "detail": "ad_21 in scope_848 capped at $67: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "secondary-report_1684",
+    "detail": "ad_23 in scope_849: rejected_eligible_area_claim_rate 30 of 490."
+   }
+  ],
+  "rationale": "We allocate the budget by ranking fundable cells by cost per outcome. Ad_21 in Greater London (scope_848) is the most efficient variant ($6.47 per confirmed claim) and takes the full $67 scope cap. Ad_23 in West Midlands (scope_849) is funded up to its $35 cap. Ad_23 in Greater London is bypassed because ad_21 achieves superior efficiency in the same scope. This leaves $33 unallocated due to strict scope spending caps."
+ },
+ "seconds": 13.0,
+ "model_used": "gemini-2.5-flash"
+}

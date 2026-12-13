@@ -1,0 +1,280 @@
+{
+ "case_id": "case_89",
+ "request": {
+  "case_id": "case_89",
+  "campaign_id": "campaign_07",
+  "question": "Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before the next flight? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-16",
+  "decision_deadline": "2026-05-18",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_154\"\n      },\n      \"allocation_usd\": 150\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_154\"\n      },\n      \"note\": \"Only fundable ad in Mumbai; meets secondary return rate limit (8.74% <= 10%).\",\n      \"extra\": {\n        \"eligible_retained_orders\": 84\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_153\",\n      \"scope\": {\n        \"scope_id\": \"scope_154\"\n      },\n      \"note\": \"Pending secondary metric (return rate) prevents funding at this time.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_153\",\n      \"element\": \"Caption opening line\",\n      \"proposed_change\": \"Use the opening line: 'Check your iPhone model before choosing a Stack Leatherette color.'\",\n      \"reference\": null,\n      \"reason\": \"The treatment (ad_153) shows a lower cost per outcome ($4.97 vs $8.17) compared to the control (ad_33).\",\n      \"source_id\": \"ab-test_89\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_89\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Caption opening line\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Platform\",\n        \"Placement\",\n        \"Media asset\",\n        \"Offer\",\n        \"Body copy\",\n        \"CTA label\"\n      ],\n      \"finding\": \"Arm A (ad_33) had 84 outcomes at $8.17 CPO and 8.74% return rate (met limit). Arm B (ad_153) had 138 outcomes at $4.97 CPO, but the return rate is pending until 2026-05-19. We cannot apply the edit until the return rate confirms it meets the <10% limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_89\",\n      \"detail\": \"Request for Mumbai creative edit and eligible order count.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Confirmed 84 retained eligible Stack Leatherette orders for ad_33 in Mumbai.\"\n    },\n    {\n      \"source_id\": \"ab-test_89\",\n      \"detail\": \"A/B test results for Mumbai showing pending secondary metric for the treatment ad.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The team cannot apply the proposed creative edit in Mumbai yet because the treatment ad (ad_153) has a pending secondary metric (return rate) that does not settle until 2026-05-19. I have allocated the full $150 budget to the control ad (ad_33), which is the only fundable ad in Mumbai as it has a confirmed return rate of 8.74%, meeting the 10% limit. There were 84 eligible Stack Leatherette orders for ad_33. Once the return rate for ad_153 settles and confirms it meets the limit, the team can proceed with the edit.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6211,
+   "output_tokens": 927,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_07",
+    "campaign_briefs/dailyobjects.md"
+   ],
+   "result_chars": 787
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_154",
+    "scope_155"
+   ],
+   "result_chars": 800
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_153",
+    "ad_33",
+    "ad_34",
+    "delivery_564",
+    "delivery_565",
+    "delivery_566",
+    "outcome-report_1184",
+    "outcome-report_1186",
+    "outcome-report_1188",
+    "scope_154",
+    "scope_155",
+    "secondary-report_654",
+    "secondary-report_655",
+    "secondary-report_657"
+   ],
+   "result_chars": 3558
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_33",
+    "scope_154"
+   ],
+   "result_chars": 441
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_89",
+    "ad_153",
+    "ad_33",
+    "delivery_564",
+    "delivery_565",
+    "outcome-report_1184",
+    "outcome-report_1186",
+    "scope_154",
+    "secondary-report_654",
+    "secondary-report_655"
+   ],
+   "result_chars": 2566
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_89",
+  "ad_153",
+  "ad_33",
+  "ad_34",
+  "campaign_07",
+  "campaign_briefs/dailyobjects.md",
+  "delivery_564",
+  "delivery_565",
+  "delivery_566",
+  "outcome-report_1184",
+  "outcome-report_1186",
+  "outcome-report_1188",
+  "scope_154",
+  "scope_155",
+  "secondary-report_654",
+  "secondary-report_655",
+  "secondary-report_657"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_89",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_154"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_154"
+    },
+    "spend_usd": 686.16,
+    "qualifying_outcomes": 84,
+    "delivery_ids": [
+     "delivery_564"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 54,
+     "denominator": 618
+    },
+    "secondary_margin_pp": 1.26,
+    "extra": {
+     "eligible_retained_orders": 84,
+     "note": "Only fundable ad in Mumbai; meets secondary return rate limit (8.74% <= 10%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_154"
+    },
+    "spend_usd": 686.16,
+    "qualifying_outcomes": 138,
+    "delivery_ids": [
+     "delivery_565"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": null,
+     "numerator": null,
+     "denominator": 522
+    },
+    "extra": {
+     "note": "Pending secondary metric (return rate) prevents funding at this time."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_153",
+    "element": "Caption opening line",
+    "proposed_change": "Use the opening line: 'Check your iPhone model before choosing a Stack Leatherette color.'",
+    "reference": null,
+    "reason": "The treatment (ad_153) shows a lower cost per outcome ($4.97 vs $8.17) compared to the control (ad_33).",
+    "source_id": "ab-test_89"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_89",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening line"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Platform",
+     "Placement",
+     "Media asset",
+     "Offer",
+     "Body copy",
+     "CTA label"
+    ],
+    "finding": "Arm A (ad_33) had 84 outcomes at $8.17 CPO and 8.74% return rate (met limit). Arm B (ad_153) had 138 outcomes at $4.97 CPO, but the return rate is pending until 2026-05-19. We cannot apply the edit until the return rate confirms it meets the <10% limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_89",
+    "detail": "Request for Mumbai creative edit and eligible order count."
+   },
+   {
+    "source_id": "ab-test_89",
+    "detail": "A/B test results for Mumbai showing pending secondary metric for the treatment ad."
+   },
+   {
+    "source_id": "scope_154",
+    "detail": "Eligible Mumbai placement for iPhone owners browsing Stack Leatherette colors; scope cap $150."
+   },
+   {
+    "source_id": "outcome-report_1184",
+    "detail": "ad_33 in scope_154: 84 qualifying retained_eligible_stack_case_order on $686.16 spend."
+   },
+   {
+    "source_id": "secondary-report_654",
+    "detail": "ad_33 in scope_154: eligible_case_return_rate 54 of 618."
+   }
+  ],
+  "rationale": "The team cannot apply the proposed creative edit in Mumbai yet because the treatment ad (ad_153) has a pending secondary metric (return rate) that does not settle until 2026-05-19. I have allocated the full $150 budget to the control ad (ad_33), which is the only fundable ad in Mumbai as it has a confirmed return rate of 8.74%, meeting the 10% limit. There were 84 eligible Stack Leatherette orders for ad_33. Once the return rate for ad_153 settles and confirms it meets the limit, the team can proceed with the edit."
+ },
+ "seconds": 14.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

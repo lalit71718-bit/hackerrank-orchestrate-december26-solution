@@ -1,0 +1,239 @@
+{
+ "case_id": "case_519",
+ "request": {
+  "case_id": "case_519",
+  "campaign_id": "campaign_05",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for unique intended PDF downloads? Explain which breakdown matters. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-21",
+  "decision_deadline": "2026-02-24",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_984\"\n      },\n      \"allocation_usd\": 140\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_984\"\n      },\n      \"note\": \"Most efficient fundable cell (Cost per Outcome: $2.73).\",\n      \"extra\": {\n        \"cost_per_outcome\": 2.73,\n        \"failed_guide_delivery_rate\": 6.35\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_986\"\n      },\n      \"note\": \"Fundable alternative, but less efficient (Cost per Outcome: $3.49).\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.49,\n        \"failed_guide_delivery_rate\": 5.77\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_519\",\n      \"detail\": \"Request for efficient allocation of $140 budget.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data confirming ad_24/scope_984 as the most efficient ($2.73 CPO) and ad_25/scope_986 as the second ($3.49 CPO).\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Scope eligibility and spend caps.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The budget of $140 is allocated entirely to ad_24 in scope_984, which is the most efficient fundable cell with a cost per outcome of $2.73 and a failed delivery rate of 6.35% (well within the 8% limit). The only other fundable cell, ad_25 in scope_986, is less efficient at $3.49 per outcome. The breakdown by cost per outcome is the primary driver for this decision, as it directly aligns with the campaign's objective.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6160,
+   "output_tokens": 601,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_05",
+    "campaign_briefs/postman.md"
+   ],
+   "result_chars": 1106
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_984",
+    "scope_985",
+    "scope_986",
+    "scope_987"
+   ],
+   "result_chars": 1560
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_24",
+    "ad_25",
+    "delivery_1814",
+    "delivery_1815",
+    "delivery_1816",
+    "delivery_1817",
+    "outcome-report_3811",
+    "outcome-report_3813",
+    "outcome-report_3815",
+    "outcome-report_3817",
+    "scope_984",
+    "scope_985",
+    "scope_986",
+    "scope_987",
+    "secondary-report_1883",
+    "secondary-report_1884",
+    "secondary-report_1885",
+    "secondary-report_1886"
+   ],
+   "result_chars": 4750
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_24",
+    "scope_984"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_24",
+  "ad_25",
+  "campaign_05",
+  "campaign_briefs/postman.md",
+  "delivery_1814",
+  "delivery_1815",
+  "delivery_1816",
+  "delivery_1817",
+  "outcome-report_3811",
+  "outcome-report_3813",
+  "outcome-report_3815",
+  "outcome-report_3817",
+  "scope_984",
+  "scope_985",
+  "scope_986",
+  "scope_987",
+  "secondary-report_1883",
+  "secondary-report_1884",
+  "secondary-report_1885",
+  "secondary-report_1886"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_519",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_984"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_984"
+    },
+    "spend_usd": 376.56,
+    "qualifying_outcomes": 138,
+    "delivery_ids": [
+     "delivery_1814"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 189
+    },
+    "secondary_margin_pp": 1.65,
+    "extra": {
+     "cost_per_outcome": 2.73,
+     "failed_guide_delivery_rate": 6.35,
+     "note": "Most efficient fundable cell (Cost per Outcome: $2.73)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_986"
+    },
+    "spend_usd": 376.56,
+    "qualifying_outcomes": 108,
+    "delivery_ids": [
+     "delivery_1816"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.49,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 312
+    },
+    "secondary_margin_pp": 2.23,
+    "extra": {
+     "cost_per_outcome": 3.49,
+     "failed_guide_delivery_rate": 5.77,
+     "note": "Fundable alternative, but less efficient (Cost per Outcome: $3.49)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_519",
+    "detail": "Request for efficient allocation of $140 budget."
+   },
+   {
+    "source_id": "scope_984",
+    "detail": "Eligible United States placement for Platform leads building a shortlist for their API catalog; scope cap $140."
+   },
+   {
+    "source_id": "outcome-report_3811",
+    "detail": "ad_24 in scope_984: 138 qualifying unique_confirmed_intended_guide_download on $376.56 spend."
+   },
+   {
+    "source_id": "secondary-report_1883",
+    "detail": "ad_24 in scope_984: failed_guide_delivery_rate 12 of 189."
+   }
+  ],
+  "rationale": "The budget of $140 is allocated entirely to ad_24 in scope_984, which is the most efficient fundable cell with a cost per outcome of $2.73 and a failed delivery rate of 6.35% (well within the 8% limit). The only other fundable cell, ad_25 in scope_986, is less efficient at $3.49 per outcome. The breakdown by cost per outcome is the primary driver for this decision, as it directly aligns with the campaign's objective."
+ },
+ "seconds": 13.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

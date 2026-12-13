@@ -1,0 +1,233 @@
+{
+ "case_id": "case_431",
+ "request": {
+  "case_id": "case_431",
+  "campaign_id": "campaign_05",
+  "question": "Which Postman guide ad can we reserve against the signed US audience audit today? Rank ads that pass the floor by cost per confirmed intended-guide download. The general and finance guides each count only when the advertised PDF is delivered once to an eligible person. The audited rate must be at least 84%. Divide audited successful PDF deliveries to people whose role fits the advertised guide by all audited successful PDF deliveries. The audit combines role verification with the guide’s audience list. It excludes failed deliveries from the denominator.",
+  "as_of": "2026-02-20",
+  "decision_deadline": "2026-02-23",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "intended_audience_share_of_delivered_guides",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": 84
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_550\"\n      },\n      \"allocation_usd\": 140\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_550\"\n      },\n      \"note\": \"Funded: passes secondary limit (85.71% >= 84%) with 55 confirmed outcomes at $9.44 per outcome.\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_550\"\n      },\n      \"note\": \"Rejected: secondary metric 78.69% fails the >= 84% floor.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_431\",\n      \"detail\": \"Request for case_431 with budget USD 140 and success event unique_confirmed_intended_guide_download\"\n    },\n    {\n      \"source_id\": \"scope_550\",\n      \"detail\": \"Eligible US scope with max spend cap USD 140\"\n    },\n    {\n      \"source_id\": \"scope_551\",\n      \"detail\": \"Ineligible DE scope\"\n    },\n    {\n      \"source_id\": \"ad_24\",\n      \"detail\": \"Ad 24 performance on scope_550: USD 518.95 spend, 55 confirmed outcomes, cost per outcome $9.44, secondary share 85.71% (meets >= 84% floor)\"\n    },\n    {\n      \"source_id\": \"ad_25\",\n      \"detail\": \"Ad 25 performance on scope_550: USD 518.95 spend, 75 confirmed outcomes, secondary share 78.69% (fails >= 84% floor)\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 24 is the only fundable Postman guide ad meeting both the eligibility criteria and the secondary audit threshold of at least 84% intended audience share (85.71% actual vs 84% required) in the US audience scope (scope_550). Ad 25 is rejected because its secondary share of 78.69% fails the audit floor. Allocating the full $140 budget to ad_24 completely fills the available spend cap for scope_550, leaving $0 unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5525,
+   "output_tokens": 686,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_05",
+    "campaign_briefs/postman.md"
+   ],
+   "result_chars": 1106
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_550",
+    "scope_551"
+   ],
+   "result_chars": 827
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_24",
+    "ad_25",
+    "delivery_1151",
+    "delivery_1152",
+    "delivery_1153",
+    "outcome-report_2404",
+    "outcome-report_2405",
+    "outcome-report_2407",
+    "scope_550",
+    "scope_551",
+    "secondary-report_2503",
+    "secondary-report_2504"
+   ],
+   "result_chars": 3745
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_24",
+    "scope_550"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_24",
+  "ad_25",
+  "campaign_05",
+  "campaign_briefs/postman.md",
+  "delivery_1151",
+  "delivery_1152",
+  "delivery_1153",
+  "outcome-report_2404",
+  "outcome-report_2405",
+  "outcome-report_2407",
+  "scope_550",
+  "scope_551",
+  "secondary-report_2503",
+  "secondary-report_2504"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_431",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_550"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_550"
+    },
+    "spend_usd": 518.95,
+    "qualifying_outcomes": 55,
+    "delivery_ids": [
+     "delivery_1151"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "value": 85.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 84,
+     "meets_limit": true,
+     "numerator": 108,
+     "denominator": 126
+    },
+    "secondary_margin_pp": 1.71,
+    "extra": {
+     "note": "Funded: passes secondary limit (85.71% >= 84%) with 55 confirmed outcomes at $9.44 per outcome."
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_550"
+    },
+    "spend_usd": 518.95,
+    "qualifying_outcomes": 75,
+    "delivery_ids": [
+     "delivery_1152"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "value": 78.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 84,
+     "meets_limit": false,
+     "numerator": 96,
+     "denominator": 122
+    },
+    "secondary_margin_pp": -5.31,
+    "extra": {
+     "note": "Rejected: secondary metric 78.69% fails the >= 84% floor."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_431",
+    "detail": "Request for case_431 with budget USD 140 and success event unique_confirmed_intended_guide_download"
+   },
+   {
+    "source_id": "scope_550",
+    "detail": "Eligible US scope with max spend cap USD 140"
+   },
+   {
+    "source_id": "scope_551",
+    "detail": "Ineligible DE scope"
+   },
+   {
+    "source_id": "ad_24",
+    "detail": "Ad 24 performance on scope_550: USD 518.95 spend, 55 confirmed outcomes, cost per outcome $9.44, secondary share 85.71% (meets >= 84% floor)"
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "Ad 25 performance on scope_550: USD 518.95 spend, 75 confirmed outcomes, secondary share 78.69% (fails >= 84% floor)"
+   },
+   {
+    "source_id": "outcome-report_2405",
+    "detail": "ad_24 in scope_550: 55 qualifying unique_confirmed_intended_guide_download on $518.95 spend."
+   },
+   {
+    "source_id": "secondary-report_2503",
+    "detail": "ad_24 in scope_550: intended_audience_share_of_delivered_guides 108 of 126."
+   }
+  ],
+  "rationale": "Ad 24 is the only fundable Postman guide ad meeting both the eligibility criteria and the secondary audit threshold of at least 84% intended audience share (85.71% actual vs 84% required) in the US audience scope (scope_550). Ad 25 is rejected because its secondary share of 78.69% fails the audit floor. Allocating the full $140 budget to ad_24 completely fills the available spend cap for scope_550, leaving $0 unallocated."
+ },
+ "seconds": 12.2,
+ "model_used": "gemini-2.5-flash"
+}

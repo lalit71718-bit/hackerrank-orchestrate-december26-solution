@@ -1,0 +1,364 @@
+{
+ "case_id": "case_388",
+ "request": {
+  "case_id": "case_388",
+  "campaign_id": "campaign_19",
+  "question": "The Hyderabad account has two near-identical first-order assets. Check the actual delivered message and the current placement handoff before releasing the budget. State what the comparison supports and a useful next test inside the approved language. Credit one first app order once it is paid, delivered, and eligible for the campaign. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-11-19",
+  "decision_deadline": "2026-11-22",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "organizer",
+ "model": "openai/gpt-oss-20b",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "fc_38e0fda0-90bd-4b43-89fb-98a40295c5da",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_216"
+     }
+    }
+   ],
+   "input_tokens": 5894,
+   "output_tokens": 384,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "fc_30ae6891-1d52-4f44-aa63-6ff51899993f",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_217"
+     }
+    }
+   ],
+   "input_tokens": 6217,
+   "output_tokens": 383,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 2,
+   "text": "{\"request_rules\":{\"excluded_ad_ids\":[\"ad_217\"]},\"allocations\":[{\"ad_variant_id\":\"ad_216\",\"scope\":{\"scope_id\":\"scope_1273\"},\"allocation_usd\":120}],\"decision_metrics\":[{\"ad_variant_id\":\"ad_216\",\"scope\":{\"scope_id\":\"scope_1273\"},\"note\":\"Funded: meets cost per outcome ($5.47) and secondary limit (7.46% ≤10%) within budget and scope cap.\",\"extra\":{\"cost_per_outcome_usd\":5.47,\"secondary_rate_pct\":7.46,\"qualifying_outcomes\":93,\"spend_usd\":509.04}},{\"ad_variant_id\":\"ad_217\",\"scope\":{\"scope_id\":\"scope_1273\"},\"note\":\"Excluded: copy language not approved per signed handoff; only English body copy is cleared.\",\"extra\":{\"cost_per_outcome_usd\":7.38,\"secondary_rate_pct\":7.81,\"qualifying_outcomes\":69,\"spend_usd\":509.04}}],\"creative_recommendations\":[],\"comparisons\":[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_388\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption language\"],\"held_fixed\":[\"audience, placement, offer, destination, CTA\"],\"finding\":\"Arm 01 (Telugu caption) spent $509.04, 69 outcomes, cost per outcome $7.38, secondary rate 7.81% (meets limit). Arm 02 (English caption) spent $509.04, 93 outcomes, cost per outcome $5.47, secondary rate 7.46% (meets limit). Arm 02 delivers lower cost per outcome and is preferred for rollout.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"arm_A\",\"arm_B\"],\"varied\":[\"image: new model vs current\"],\"held_fixed\":[\"cue, audience, placement, offer, destination, CTA\"],\"decision_rule\":\"Switch to arm_B if cost per outcome is lower and secondary rate ≤10% after settlement.\"}],\"evidence_refs\":[{\"source_id\":\"campaign_briefs/flipkart.md\",\"detail\":\"Campaign brief defines primary metric and success event.\"},{\"source_id\":\"list_scopes\",\"detail\":\"Scope eligibility, cap, and ad limits.\"},{\"source_id\":\"query_performance\",\"detail\":\"Confirmed outcomes, cost per outcome, secondary rate, and fundability.\"},{\"source_id\":\"get_ab_tests\",\"detail\":\"AB test arms, changed element, held fixed, outcomes, cost per outcome, secondary rate.\"},{\"source_id\":\"inspect_creative_ad_216\",\"detail\":\"Ad copy line: \\\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\\\"\"}],\"deviation_reason\":null,\"rationale\":\"Only ad_216 is approved for the Hyderabad placement because the signed handoff allows only the English body copy; ad_217 is excluded for using Telugu copy. The AB test confirms that the English caption (arm_02) yields a lower cost per outcome while staying within the 10% delivery failure limit, so ad_216 is funded with the full $120 budget. A follow‑up test is proposed to swap the image while keeping all other creative elements fixed, with a decision rule that favors the image that lowers cost per outcome and maintains the secondary limit. The remaining budget is fully allocated; no additional spend is possible today.\"}",
+   "tool_calls": [],
+   "input_tokens": 6580,
+   "output_tokens": 2855,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_19",
+    "campaign_briefs/flipkart.md"
+   ],
+   "result_chars": 755
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_912",
+    "ad-limit_914",
+    "ad-limit_915",
+    "ad-limit_916",
+    "ad_216",
+    "ad_217",
+    "scope_1273",
+    "scope_1274"
+   ],
+   "result_chars": 1929
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_915",
+    "ad-limit_916",
+    "ad_216",
+    "ad_217",
+    "ad_90",
+    "delivery_2226",
+    "delivery_2227",
+    "delivery_2228",
+    "outcome-report_4683",
+    "outcome-report_5266",
+    "outcome-report_5267",
+    "scope_1273",
+    "scope_1274",
+    "secondary-report_2254",
+    "secondary-report_2255",
+    "secondary-report_2256"
+   ],
+   "result_chars": 4881
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_216",
+    "scope_1273"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_388",
+    "ad_216",
+    "ad_217",
+    "delivery_2226",
+    "delivery_2227",
+    "outcome-report_5266",
+    "outcome-report_5267",
+    "scope_1273",
+    "secondary-report_2254",
+    "secondary-report_2255"
+   ],
+   "result_chars": 2436
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_216"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_216"
+   ],
+   "result_chars": 1190
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_217"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_217"
+   ],
+   "result_chars": 1191
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_388",
+  "ad-limit_912",
+  "ad-limit_914",
+  "ad-limit_915",
+  "ad-limit_916",
+  "ad_216",
+  "ad_217",
+  "ad_90",
+  "campaign_19",
+  "campaign_briefs/flipkart.md",
+  "delivery_2226",
+  "delivery_2227",
+  "delivery_2228",
+  "outcome-report_4683",
+  "outcome-report_5266",
+  "outcome-report_5267",
+  "scope_1273",
+  "scope_1274",
+  "secondary-report_2254",
+  "secondary-report_2255",
+  "secondary-report_2256"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [
+    "ad_217"
+   ]
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [
+   "ad_217"
+  ]
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_388",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 93,
+    "delivery_ids": [
+     "delivery_2226"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 469
+    },
+    "secondary_margin_pp": 2.54,
+    "extra": {
+     "cost_per_outcome_usd": 5.47,
+     "secondary_rate_pct": 7.46,
+     "qualifying_outcomes": 93,
+     "spend_usd": 509.04,
+     "note": "Funded: meets cost per outcome ($5.47) and secondary limit (7.46% ≤10%) within budget and scope cap."
+    }
+   },
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 69,
+    "delivery_ids": [
+     "delivery_2227"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.81,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 448
+    },
+    "secondary_margin_pp": 2.19,
+    "extra": {
+     "cost_per_outcome_usd": 7.38,
+     "secondary_rate_pct": 7.81,
+     "qualifying_outcomes": 69,
+     "spend_usd": 509.04,
+     "note": "Excluded: copy language not approved per signed handoff; only English body copy is cleared."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_388",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption language"
+    ],
+    "held_fixed": [
+     "audience, placement, offer, destination, CTA"
+    ],
+    "finding": "Arm 01 (Telugu caption) spent $509.04, 69 outcomes, cost per outcome $7.38, secondary rate 7.81% (meets limit). Arm 02 (English caption) spent $509.04, 93 outcomes, cost per outcome $5.47, secondary rate 7.46% (meets limit). Arm 02 delivers lower cost per outcome and is preferred for rollout."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "arm_A",
+     "arm_B"
+    ],
+    "varied": [
+     "image: new model vs current"
+    ],
+    "held_fixed": [
+     "cue, audience, placement, offer, destination, CTA"
+    ],
+    "decision_rule": "Switch to arm_B if cost per outcome is lower and secondary rate ≤10% after settlement."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_388",
+    "detail": "Request: $120 budget, objective cost_per_outcome, secondary first_order_delivery_failure_rate <= 10%, cutoff 2026-11-19."
+   },
+   {
+    "source_id": "campaign_briefs/flipkart.md",
+    "detail": "Campaign brief defines primary metric and success event."
+   },
+   {
+    "source_id": "scope_1273",
+    "detail": "Eligible Hyderabad placement for Shoppers comparing styles eligible for their first Flipkart order; scope cap $120."
+   },
+   {
+    "source_id": "outcome-report_5266",
+    "detail": "ad_216 in scope_1273: 93 qualifying first_paid_delivered_eligible_app_order on $509.04 spend."
+   },
+   {
+    "source_id": "secondary-report_2254",
+    "detail": "ad_216 in scope_1273: first_order_delivery_failure_rate 35 of 469."
+   },
+   {
+    "source_id": "ad-limit_915",
+    "detail": "ad_216 in scope_1273 capped at $120: Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   }
+  ],
+  "rationale": "Only ad_216 is approved for the Hyderabad placement because the signed handoff allows only the English body copy; ad_217 is excluded for using Telugu copy. The AB test confirms that the English caption (arm_02) yields a lower cost per outcome while staying within the 10% delivery failure limit, so ad_216 is funded with the full $120 budget. A follow‑up test is proposed to swap the image while keeping all other creative elements fixed, with a decision rule that favors the image that lowers cost per outcome and maintains the secondary limit. The remaining budget is fully allocated; no additional spend is possible today."
+ },
+ "seconds": 183.3,
+ "model_used": "openai/gpt-oss-20b"
+}

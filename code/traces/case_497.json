@@ -1,0 +1,231 @@
+{
+ "case_id": "case_497",
+ "request": {
+  "case_id": "case_497",
+  "campaign_id": "campaign_24",
+  "question": "Which creative earns the next $145 when the client is optimizing for verified first published working projects and caps the post-publish verification failure rate at 10%? Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-08",
+  "decision_deadline": "2026-02-11",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_581\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_581\"\n      },\n      \"note\": \"Most efficient fundable ad in the eligible scope (scope_581).\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.48,\n        \"post_publish_verification_failure_rate\": 10.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_581\"\n      },\n      \"note\": \"Fundable but less efficient than ad_113.\",\n      \"extra\": {\n        \"cost_per_outcome\": 6.08,\n        \"post_publish_verification_failure_rate\": 8.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_497\",\n      \"detail\": \"The request objective is cost_per_outcome with a secondary limit of <= 10% failure rate.\"\n    },\n    {\n      \"source_id\": \"scope_581\",\n      \"detail\": \"Only scope_581 is eligible for funding.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2506\",\n      \"detail\": \"ad_113 in scope_581 has a confirmed cost_per_outcome of 4.48 and a 10% failure rate.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2508\",\n      \"detail\": \"ad_114 in scope_581 has a confirmed cost_per_outcome of 6.08 and an 8% failure rate.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 113 is the most efficient option in the only eligible scope (scope_581), with a cost per outcome of $4.48 compared to $6.08 for ad 114. Both ads meet the secondary metric requirement of a <= 10% post-publish verification failure rate. Therefore, the entire $145 budget is allocated to ad 113 to maximize the number of verified first published working projects.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5451,
+   "output_tokens": 651,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_24",
+    "campaign_briefs/lovable.md"
+   ],
+   "result_chars": 761
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_581",
+    "scope_582"
+   ],
+   "result_chars": 820
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_113",
+    "ad_114",
+    "delivery_1198",
+    "delivery_1199",
+    "delivery_1200",
+    "outcome-report_2506",
+    "outcome-report_2508",
+    "outcome-report_2510",
+    "scope_581",
+    "scope_582",
+    "secondary-report_1267",
+    "secondary-report_1268",
+    "secondary-report_1269"
+   ],
+   "result_chars": 3685
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_113",
+    "scope_581"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_113",
+  "ad_114",
+  "campaign_24",
+  "campaign_briefs/lovable.md",
+  "delivery_1198",
+  "delivery_1199",
+  "delivery_1200",
+  "outcome-report_2506",
+  "outcome-report_2508",
+  "outcome-report_2510",
+  "scope_581",
+  "scope_582",
+  "secondary-report_1267",
+  "secondary-report_1268",
+  "secondary-report_1269"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_497",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "spend_usd": 680.48,
+    "qualifying_outcomes": 152,
+    "delivery_ids": [
+     "delivery_1198"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 80,
+     "denominator": 800
+    },
+    "secondary_margin_pp": 0.0,
+    "extra": {
+     "cost_per_outcome": 4.48,
+     "post_publish_verification_failure_rate": 10.0,
+     "note": "Most efficient fundable ad in the eligible scope (scope_581)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "spend_usd": 680.48,
+    "qualifying_outcomes": 112,
+    "delivery_ids": [
+     "delivery_1199"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 500
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 6.08,
+     "post_publish_verification_failure_rate": 8.0,
+     "note": "Fundable but less efficient than ad_113."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_497",
+    "detail": "The request objective is cost_per_outcome with a secondary limit of <= 10% failure rate."
+   },
+   {
+    "source_id": "scope_581",
+    "detail": "Only scope_581 is eligible for funding."
+   },
+   {
+    "source_id": "outcome-report_2506",
+    "detail": "ad_113 in scope_581 has a confirmed cost_per_outcome of 4.48 and a 10% failure rate."
+   },
+   {
+    "source_id": "outcome-report_2508",
+    "detail": "ad_114 in scope_581 has a confirmed cost_per_outcome of 6.08 and an 8% failure rate."
+   },
+   {
+    "source_id": "secondary-report_1267",
+    "detail": "ad_113 in scope_581: post_publish_verification_failure_rate 80 of 800."
+   }
+  ],
+  "rationale": "Ad 113 is the most efficient option in the only eligible scope (scope_581), with a cost per outcome of $4.48 compared to $6.08 for ad 114. Both ads meet the secondary metric requirement of a <= 10% post-publish verification failure rate. Therefore, the entire $145 budget is allocated to ad 113 to maximize the number of verified first published working projects."
+ },
+ "seconds": 13.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,335 @@
+{
+ "case_id": "case_579",
+ "request": {
+  "case_id": "case_579",
+  "campaign_id": "campaign_05",
+  "question": "Postman needs one guide placement for its US engineering audience. The two thumbnails look almost the same at a glance. Inspect their covers and the active handoff, explain the completed comparison, and propose a clean audience-message test. Credit the first successful delivery of the exact guide advertised to each eligible person. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-02-20",
+  "decision_deadline": "2026-02-23",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_210\",\n      \"scope\": {\n        \"scope_id\": \"scope_1342\"\n      },\n      \"allocation_usd\": 140\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_210\",\n      \"scope\": {\n        \"scope_id\": \"scope_1342\"\n      },\n      \"note\": \"Selected for lowest cost_per_outcome ($6.07 vs $8.21) while meeting the secondary limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 6.07,\n        \"failed_guide_delivery_rate\": 5.88\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_211\",\n      \"scope\": {\n        \"scope_id\": \"scope_1342\"\n      },\n      \"note\": \"Rejected due to higher cost_per_outcome ($8.21).\",\n      \"extra\": {\n        \"cost_per_outcome\": 8.21,\n        \"failed_guide_delivery_rate\": 5.56\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_210\",\n      \"element\": \"Headline\",\n      \"proposed_change\": \"Test a headline focused on 'Financial Services' specifically to match the guide content.\",\n      \"reference\": \"Headline: 'A faster way to tame API sprawl.'\",\n      \"reason\": \"The current ad promotes a financial services guide but uses a generic headline; aligning the headline with the specific niche may improve relevance and conversion.\",\n      \"source_id\": \"ad_210\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_579\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Advertised PDF edition\",\n        \"Destination\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Delivery dates\"\n      ],\n      \"finding\": \"Ad 210 (arm_02) achieved a lower cost per outcome ($6.07) compared to Ad 211 ($8.21). Both met the secondary limit of <8% failed delivery rate.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Generic Headline\",\n        \"Niche-Specific Headline\"\n      ],\n      \"varied\": [\n        \"Headline text\"\n      ],\n      \"held_fixed\": [\n        \"Creative imagery\",\n        \"CTA\",\n        \"Audience\",\n        \"Placement\"\n      ],\n      \"decision_rule\": \"Switch to the Niche-Specific Headline if the cost_per_outcome decreases and the failed_guide_delivery_rate remains <= 8%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_579\",\n      \"detail\": \"Request for US engineering audience placement.\"\n    },\n    {\n      \"source_id\": \"scope_1342\",\n      \"detail\": \"Eligible scope for US engineering managers with $140 budget.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5257\",\n      \"detail\": \"Confirmed 92 outcomes for ad_210.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2339\",\n      \"detail\": \"Confirmed 5.88% failed delivery rate for ad_210.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 210 is the most efficient performer with a cost per outcome of $6.07, significantly lower than Ad 211's $8.21. Both ads meet the secondary metric requirement of a failed delivery rate below 8%. I have allocated the full $140 budget to Ad 210 in scope 1342. A follow-up A/B test is proposed to refine the headline to better match the financial services guide content, which is currently promoted with a generic headline.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7764,
+   "output_tokens": 1051,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_05",
+    "campaign_briefs/postman.md"
+   ],
+   "result_chars": 1106
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_882",
+    "ad-limit_884",
+    "ad-limit_885",
+    "ad-limit_886",
+    "ad_210",
+    "ad_211",
+    "scope_1342",
+    "scope_1343"
+   ],
+   "result_chars": 1947
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_885",
+    "ad-limit_886",
+    "ad_210",
+    "ad_211",
+    "ad_26",
+    "delivery_2322",
+    "delivery_2323",
+    "delivery_2324",
+    "outcome-report_4881",
+    "outcome-report_5256",
+    "outcome-report_5257",
+    "scope_1342",
+    "scope_1343",
+    "secondary-report_2338",
+    "secondary-report_2339",
+    "secondary-report_2340"
+   ],
+   "result_chars": 4863
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_210",
+    "scope_1342"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_579",
+    "ad_210",
+    "ad_211",
+    "delivery_2322",
+    "delivery_2323",
+    "outcome-report_5256",
+    "outcome-report_5257",
+    "scope_1342",
+    "secondary-report_2338",
+    "secondary-report_2339"
+   ],
+   "result_chars": 2540
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_210"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_210"
+   ],
+   "result_chars": 1126
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_211"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_211"
+   ],
+   "result_chars": 1027
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_579",
+  "ad-limit_882",
+  "ad-limit_884",
+  "ad-limit_885",
+  "ad-limit_886",
+  "ad_210",
+  "ad_211",
+  "ad_26",
+  "campaign_05",
+  "campaign_briefs/postman.md",
+  "delivery_2322",
+  "delivery_2323",
+  "delivery_2324",
+  "outcome-report_4881",
+  "outcome-report_5256",
+  "outcome-report_5257",
+  "scope_1342",
+  "scope_1343",
+  "secondary-report_2338",
+  "secondary-report_2339",
+  "secondary-report_2340"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_579",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "spend_usd": 558.46,
+    "qualifying_outcomes": 92,
+    "delivery_ids": [
+     "delivery_2323"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 17,
+     "denominator": 289
+    },
+    "secondary_margin_pp": 2.12,
+    "extra": {
+     "cost_per_outcome": 6.07,
+     "failed_guide_delivery_rate": 5.88,
+     "note": "Selected for lowest cost_per_outcome ($6.07 vs $8.21) while meeting the secondary limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_211",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "spend_usd": 558.46,
+    "qualifying_outcomes": 68,
+    "delivery_ids": [
+     "delivery_2322"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 360
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "cost_per_outcome": 8.21,
+     "failed_guide_delivery_rate": 5.56,
+     "note": "Rejected due to higher cost_per_outcome ($8.21)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_210",
+    "element": "Headline",
+    "proposed_change": "Test a headline focused on 'Financial Services' specifically to match the guide content.",
+    "reference": "Headline: 'A faster way to tame API sprawl.'",
+    "reason": "The current ad promotes a financial services guide but uses a generic headline; aligning the headline with the specific niche may improve relevance and conversion.",
+    "source_id": "ad_210"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_579",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Advertised PDF edition",
+     "Destination"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Delivery dates"
+    ],
+    "finding": "Ad 210 (arm_02) achieved a lower cost per outcome ($6.07) compared to Ad 211 ($8.21). Both met the secondary limit of <8% failed delivery rate."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Generic Headline",
+     "Niche-Specific Headline"
+    ],
+    "varied": [
+     "Headline text"
+    ],
+    "held_fixed": [
+     "Creative imagery",
+     "CTA",
+     "Audience",
+     "Placement"
+    ],
+    "decision_rule": "Switch to the Niche-Specific Headline if the cost_per_outcome decreases and the failed_guide_delivery_rate remains <= 8%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_579",
+    "detail": "Request for US engineering audience placement."
+   },
+   {
+    "source_id": "scope_1342",
+    "detail": "Eligible scope for US engineering managers with $140 budget."
+   },
+   {
+    "source_id": "outcome-report_5257",
+    "detail": "Confirmed 92 outcomes for ad_210."
+   },
+   {
+    "source_id": "secondary-report_2339",
+    "detail": "Confirmed 5.88% failed delivery rate for ad_210."
+   },
+   {
+    "source_id": "ad-limit_886",
+    "detail": "ad_210 in scope_1342 capped at $140: Signed trafficking handoff for both trial variants in this placement. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   }
+  ],
+  "rationale": "Ad 210 is the most efficient performer with a cost per outcome of $6.07, significantly lower than Ad 211's $8.21. Both ads meet the secondary metric requirement of a failed delivery rate below 8%. I have allocated the full $140 budget to Ad 210 in scope 1342. A follow-up A/B test is proposed to refine the headline to better match the financial services guide content, which is currently promoted with a generic headline."
+ },
+ "seconds": 14.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

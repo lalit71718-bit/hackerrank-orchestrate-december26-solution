@@ -1,0 +1,227 @@
+{
+ "case_id": "case_209",
+ "request": {
+  "case_id": "case_209",
+  "campaign_id": "campaign_12",
+  "question": "Ramp’s Northeast team is nearly out of demo slots. Reserve the ad that buys attended Token Spend Management demos most efficiently after checking whether the audited bookings reached the intended buyers. Count one attended demo per eligible company. The audited rate must be at least 80%. Divide audited bookings from companies with at least two supported AI providers and an attending budget owner identified at booking by all audited demo bookings. This booking audit includes people who later did not attend.",
+  "as_of": "2026-01-15",
+  "decision_deadline": "2026-01-19",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "target_company_share_of_booked_demos",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": 80
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_425\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_425\"\n      },\n      \"note\": \"Only fundable ad in the Northeast scope; meets the >= 80% target company share requirement (82.5%).\",\n      \"extra\": {\n        \"audited_rate_pct\": 82.5\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_425\"\n      },\n      \"note\": \"Rejected; secondary metric (77.5%) fails the 80% requirement.\",\n      \"extra\": {\n        \"audited_rate_pct\": 77.5\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_209\",\n      \"detail\": \"Request to reserve the ad that buys attended demos most efficiently in the Northeast while meeting an 80% audited booking rate.\"\n    },\n    {\n      \"source_id\": \"scope_425\",\n      \"detail\": \"Eligible scope for the Northeast with a $130 spend cap.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2508\",\n      \"detail\": \"Confirms ad_55 meets the 80% target company share requirement (82.5%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2506\",\n      \"detail\": \"Confirms ad_54 fails the 80% target company share requirement (77.5%).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 55 is the only ad in the Northeast scope that meets the required 80% target company share of booked demos (82.5%). Ad 54 was rejected because its audited rate of 77.5% falls below the required threshold. The full $130 budget is allocated to ad 55 in scope 425 to maximize attended demos within the remaining constraints.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5419,
+   "output_tokens": 618,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_12",
+    "campaign_briefs/ramp.md"
+   ],
+   "result_chars": 831
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_425",
+    "scope_426"
+   ],
+   "result_chars": 824
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_54",
+    "ad_55",
+    "delivery_961",
+    "delivery_962",
+    "delivery_963",
+    "outcome-report_1966",
+    "outcome-report_1968",
+    "outcome-report_1971",
+    "scope_425",
+    "scope_426",
+    "secondary-report_2506",
+    "secondary-report_2508"
+   ],
+   "result_chars": 3519
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_55",
+    "scope_425"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_54",
+  "ad_55",
+  "campaign_12",
+  "campaign_briefs/ramp.md",
+  "delivery_961",
+  "delivery_962",
+  "delivery_963",
+  "outcome-report_1966",
+  "outcome-report_1968",
+  "outcome-report_1971",
+  "scope_425",
+  "scope_426",
+  "secondary-report_2506",
+  "secondary-report_2508"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_209",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_425"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_425"
+    },
+    "spend_usd": 425.46,
+    "qualifying_outcomes": 114,
+    "delivery_ids": [
+     "delivery_962"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "value": 82.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80,
+     "meets_limit": true,
+     "numerator": 99,
+     "denominator": 120
+    },
+    "secondary_margin_pp": 2.5,
+    "extra": {
+     "audited_rate_pct": 82.5,
+     "note": "Only fundable ad in the Northeast scope; meets the >= 80% target company share requirement (82.5%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_425"
+    },
+    "spend_usd": 425.46,
+    "qualifying_outcomes": 150,
+    "delivery_ids": [
+     "delivery_961"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "value": 77.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80,
+     "meets_limit": false,
+     "numerator": 93,
+     "denominator": 120
+    },
+    "secondary_margin_pp": -2.5,
+    "extra": {
+     "audited_rate_pct": 77.5,
+     "note": "Rejected; secondary metric (77.5%) fails the 80% requirement."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_209",
+    "detail": "Request to reserve the ad that buys attended demos most efficiently in the Northeast while meeting an 80% audited booking rate."
+   },
+   {
+    "source_id": "scope_425",
+    "detail": "Eligible scope for the Northeast with a $130 spend cap."
+   },
+   {
+    "source_id": "secondary-report_2508",
+    "detail": "Confirms ad_55 meets the 80% target company share requirement (82.5%)."
+   },
+   {
+    "source_id": "secondary-report_2506",
+    "detail": "Confirms ad_54 fails the 80% target company share requirement (77.5%)."
+   },
+   {
+    "source_id": "outcome-report_1968",
+    "detail": "ad_55 in scope_425: 114 qualifying attended_qualified_token_spend_demo on $425.46 spend."
+   }
+  ],
+  "rationale": "Ad 55 is the only ad in the Northeast scope that meets the required 80% target company share of booked demos (82.5%). Ad 54 was rejected because its audited rate of 77.5% falls below the required threshold. The full $130 budget is allocated to ad 55 in scope 425 to maximize attended demos within the remaining constraints."
+ },
+ "seconds": 11.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

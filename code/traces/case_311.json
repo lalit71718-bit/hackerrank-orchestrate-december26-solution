@@ -1,0 +1,231 @@
+{
+ "case_id": "case_311",
+ "request": {
+  "case_id": "case_311",
+  "campaign_id": "campaign_28",
+  "question": "Can we commit the last $120 today? The client needs verified first sandbox campaigns published and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-25",
+  "decision_deadline": "2026-08-28",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 8\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_486\"\n      },\n      \"allocation_usd\": 60\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_486\"\n      },\n      \"note\": \"Funded up to the ad-specific limit of $60.00 as it has confirmed outcomes and meets the secondary failure rate limit.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 10.47,\n        \"secondary_failure_rate_pct\": 8.14\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_486\"\n      },\n      \"note\": \"Rejected: primary outcomes are pending and cannot be funded.\",\n      \"extra\": {\n        \"secondary_failure_rate_pct\": 7.28\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_311\",\n      \"detail\": \"The request asks to commit the remaining $120 budget.\"\n    },\n    {\n      \"source_id\": \"ad-limit_102\",\n      \"detail\": \"Ad ad_132 is capped at $60.00.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2182\",\n      \"detail\": \"Ad ad_132 has 10 confirmed outcomes.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2183\",\n      \"detail\": \"Ad ad_131 has pending outcomes.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We can only commit $60 of the requested $120 because ad_132 is restricted by a $60 ad-specific limit and ad_131 has pending outcomes that cannot be funded. Ad_132 meets the secondary failure rate requirement of <= 10% with a confirmed rate of 8.14%. The remaining $60 is unallocated because no other fundable options exist within the eligible scope.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5007,
+   "output_tokens": 612,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_28",
+    "campaign_briefs/linkedin.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_102",
+    "ad_132",
+    "scope_486"
+   ],
+   "result_chars": 656
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_102",
+    "ad_131",
+    "ad_132",
+    "delivery_1054",
+    "delivery_1055",
+    "outcome-report_2182",
+    "outcome-report_2183",
+    "scope_486",
+    "secondary-report_1123",
+    "secondary-report_1124"
+   ],
+   "result_chars": 2745
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_132",
+    "scope_486"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_102",
+  "ad_131",
+  "ad_132",
+  "campaign_28",
+  "campaign_briefs/linkedin.md",
+  "delivery_1054",
+  "delivery_1055",
+  "outcome-report_2182",
+  "outcome-report_2183",
+  "scope_486",
+  "secondary-report_1123",
+  "secondary-report_1124"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 8
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 8
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_311",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_486"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_486"
+    },
+    "spend_usd": 104.7,
+    "qualifying_outcomes": 10,
+    "delivery_ids": [
+     "delivery_1055"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 7,
+     "denominator": 86
+    },
+    "secondary_margin_pp": 1.86,
+    "extra": {
+     "cost_per_outcome_usd": 10.47,
+     "secondary_failure_rate_pct": 8.14,
+     "note": "Funded up to the ad-specific limit of $60.00 as it has confirmed outcomes and meets the secondary failure rate limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_486"
+    },
+    "spend_usd": 104.7,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_1054"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.28,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 11,
+     "denominator": 151
+    },
+    "secondary_margin_pp": 2.72,
+    "extra": {
+     "secondary_failure_rate_pct": 7.28,
+     "note": "Rejected: primary outcomes are pending and cannot be funded."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_311",
+    "detail": "The request asks to commit the remaining $120 budget."
+   },
+   {
+    "source_id": "ad-limit_102",
+    "detail": "Ad ad_132 is capped at $60.00."
+   },
+   {
+    "source_id": "outcome-report_2182",
+    "detail": "Ad ad_132 has 10 confirmed outcomes."
+   },
+   {
+    "source_id": "outcome-report_2183",
+    "detail": "Ad ad_131 has pending outcomes."
+   },
+   {
+    "source_id": "scope_486",
+    "detail": "Eligible Texas placement for Agency buyers with a first Campaign Manager draft; scope cap $120."
+   },
+   {
+    "source_id": "secondary-report_1124",
+    "detail": "ad_132 in scope_486: first_sandbox_publish_failure_rate 7 of 86."
+   }
+  ],
+  "rationale": "We can only commit $60 of the requested $120 because ad_132 is restricted by a $60 ad-specific limit and ad_131 has pending outcomes that cannot be funded. Ad_132 meets the secondary failure rate requirement of <= 10% with a confirmed rate of 8.14%. The remaining $60 is unallocated because no other fundable options exist within the eligible scope."
+ },
+ "seconds": 11.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

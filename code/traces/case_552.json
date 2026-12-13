@@ -1,0 +1,294 @@
+{
+ "case_id": "case_552",
+ "request": {
+  "case_id": "case_552",
+  "campaign_id": "campaign_14",
+  "question": "The latest performance deck credits one creative for eligible attributed first app opens. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-16",
+  "decision_deadline": "2026-09-18",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 5
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_1013\"\n      },\n      \"allocation_usd\": 70\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_1014\"\n      },\n      \"allocation_usd\": 35\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_1013\"\n      },\n      \"note\": \"Most efficient ad ($5.33 CPO) in scope 1013; funded to its $70 ad limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.33,\n        \"secondary_rate\": 2.56\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_1013\"\n      },\n      \"note\": \"Less efficient ($8.88 CPO) than ad_63 in this scope; not funded.\",\n      \"extra\": {\n        \"cost_per_outcome\": 8.88,\n        \"secondary_rate\": 2.61\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_1014\"\n      },\n      \"note\": \"Only ad available in scope 1014; funded to its $35 scope cap.\",\n      \"extra\": {\n        \"cost_per_outcome\": 14.15,\n        \"secondary_rate\": 1.89\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_552\",\n      \"detail\": \"Request to fund eligible attributed first app opens with a secondary limit of <= 5% install eligibility rejection rate.\"\n    },\n    {\n      \"source_id\": \"scope_1013\",\n      \"detail\": \"Scope 1013 has a $70 max spend and ad-limit_424 for ad_63 and ad-limit_425 for ad_64.\"\n    },\n    {\n      \"source_id\": \"scope_1014\",\n      \"detail\": \"Scope 1014 has a $35 max spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3905\",\n      \"detail\": \"Confirmed performance for ad_63 in scope 1013.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3909\",\n      \"detail\": \"Confirmed performance for ad_64 in scope 1014.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I prioritized ad_63 in scope 1013 due to its superior cost-per-outcome ($5.33) compared to ad_64 ($8.88), funding it to its $70 ad limit. In scope 1014, ad_64 is the only available option and was funded to its $35 scope cap. Both selections meet the secondary install eligibility rejection rate limit of <= 5%. $35 of the $140 budget remains unallocated as all applicable scope caps and ad limits have been reached.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5793,
+   "output_tokens": 879,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_14",
+    "campaign_briefs/draftkings.md"
+   ],
+   "result_chars": 771
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_424",
+    "ad-limit_425",
+    "ad_63",
+    "ad_64",
+    "scope_1013",
+    "scope_1014"
+   ],
+   "result_chars": 1277
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_424",
+    "ad-limit_425",
+    "ad_63",
+    "ad_64",
+    "delivery_1858",
+    "delivery_1859",
+    "delivery_1860",
+    "outcome-report_3905",
+    "outcome-report_3907",
+    "outcome-report_3909",
+    "scope_1013",
+    "scope_1014",
+    "secondary-report_1927",
+    "secondary-report_1928",
+    "secondary-report_1929"
+   ],
+   "result_chars": 3979
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_63",
+    "ad_64",
+    "scope_1013",
+    "scope_1014"
+   ],
+   "result_chars": 529
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_424",
+  "ad-limit_425",
+  "ad_63",
+  "ad_64",
+  "campaign_14",
+  "campaign_briefs/draftkings.md",
+  "delivery_1858",
+  "delivery_1859",
+  "delivery_1860",
+  "outcome-report_3905",
+  "outcome-report_3907",
+  "outcome-report_3909",
+  "scope_1013",
+  "scope_1014",
+  "secondary-report_1927",
+  "secondary-report_1928",
+  "secondary-report_1929"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_552",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1014"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 35,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "spend_usd": 1118.74,
+    "qualifying_outcomes": 210,
+    "delivery_ids": [
+     "delivery_1858"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 14,
+     "denominator": 546
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "cost_per_outcome": 5.33,
+     "secondary_rate": 2.56,
+     "note": "Most efficient ad ($5.33 CPO) in scope 1013; funded to its $70 ad limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "spend_usd": 1118.74,
+    "qualifying_outcomes": 126,
+    "delivery_ids": [
+     "delivery_1859"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 1150
+    },
+    "secondary_margin_pp": 2.39,
+    "extra": {
+     "cost_per_outcome": 8.88,
+     "secondary_rate": 2.61,
+     "note": "Less efficient ($8.88 CPO) than ad_63 in this scope; not funded."
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1014"
+    },
+    "spend_usd": 1188.6,
+    "qualifying_outcomes": 84,
+    "delivery_ids": [
+     "delivery_1860"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 14.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 1.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 14,
+     "denominator": 742
+    },
+    "secondary_margin_pp": 3.11,
+    "extra": {
+     "cost_per_outcome": 14.15,
+     "secondary_rate": 1.89,
+     "note": "Only ad available in scope 1014; funded to its $35 scope cap."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_552",
+    "detail": "Request to fund eligible attributed first app opens with a secondary limit of <= 5% install eligibility rejection rate."
+   },
+   {
+    "source_id": "scope_1013",
+    "detail": "Scope 1013 has a $70 max spend and ad-limit_424 for ad_63 and ad-limit_425 for ad_64."
+   },
+   {
+    "source_id": "scope_1014",
+    "detail": "Scope 1014 has a $35 max spend."
+   },
+   {
+    "source_id": "outcome-report_3905",
+    "detail": "Confirmed performance for ad_63 in scope 1013."
+   },
+   {
+    "source_id": "outcome-report_3909",
+    "detail": "Confirmed performance for ad_64 in scope 1014."
+   },
+   {
+    "source_id": "secondary-report_1927",
+    "detail": "ad_63 in scope_1013: install_eligibility_rejection_rate 14 of 546."
+   },
+   {
+    "source_id": "ad-limit_424",
+    "detail": "ad_63 in scope_1013 capped at $70: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "secondary-report_1929",
+    "detail": "ad_64 in scope_1014: install_eligibility_rejection_rate 14 of 742."
+   }
+  ],
+  "rationale": "I prioritized ad_63 in scope 1013 due to its superior cost-per-outcome ($5.33) compared to ad_64 ($8.88), funding it to its $70 ad limit. In scope 1014, ad_64 is the only available option and was funded to its $35 scope cap. Both selections meet the secondary install eligibility rejection rate limit of <= 5%. $35 of the $140 budget remains unallocated as all applicable scope caps and ad limits have been reached."
+ },
+ "seconds": 13.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

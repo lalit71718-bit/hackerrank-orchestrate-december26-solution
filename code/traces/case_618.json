@@ -1,0 +1,268 @@
+{
+ "case_id": "case_618",
+ "request": {
+  "case_id": "case_618",
+  "campaign_id": "campaign_09",
+  "question": "How should we split $160 across the two approved markets for retained Fold8 switcher orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would showing the exact workflow earlier change qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-24",
+  "decision_deadline": "2026-03-27",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_1447\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_1447\"\n      },\n      \"note\": \"Lowest cost per outcome ($5.43) among fundable ads.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.43,\n        \"return_rate\": 5.56\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_1448\"\n      },\n      \"note\": \"Fundable, but higher cost per outcome ($7.96) than ad_41.\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.96,\n        \"return_rate\": 6.67\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Workflow demonstration\",\n      \"proposed_change\": \"Move the exact workflow demonstration to the beginning of the video.\",\n      \"reference\": null,\n      \"reason\": \"Addresses the draft creative question regarding whether showing the workflow earlier improves qualified orders.\",\n      \"source_id\": \"case_618\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current Workflow\",\n        \"Early Workflow\"\n      ],\n      \"varied\": [\n        \"Workflow demonstration timing\"\n      ],\n      \"held_fixed\": [\n        \"Messaging\",\n        \"CTA\",\n        \"Targeting\"\n      ],\n      \"decision_rule\": \"Switch to 'Early Workflow' if cost per retained Fold8 switcher order decreases and the eligible_fold8_return_rate remains <= 10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_618\",\n      \"detail\": \"Budget of $160 and success criteria.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data for ad_41 and ad_42 confirming eligibility and secondary metric compliance.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_41 in scope_1447 is the most efficient fundable option with a cost per outcome of $5.43, compared to $7.96 for ad_42 in scope_1448. The entire $160 budget is allocated to ad_41 to maximize outcomes. The proposed creative comparison should not affect today's spend as it is currently awaiting approval; once approved, it should be tested to determine if moving the workflow demonstration earlier improves performance.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5826,
+   "output_tokens": 749,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_09",
+    "campaign_briefs/samsung.md"
+   ],
+   "result_chars": 850
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_615",
+    "ad-limit_616",
+    "ad_41",
+    "ad_42",
+    "scope_1447",
+    "scope_1448"
+   ],
+   "result_chars": 1274
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_615",
+    "ad-limit_616",
+    "ad_41",
+    "ad_42",
+    "ad_45",
+    "delivery_2459",
+    "delivery_2460",
+    "delivery_2461",
+    "outcome-report_5154",
+    "outcome-report_5156",
+    "outcome-report_5158",
+    "scope_1447",
+    "scope_1448",
+    "secondary-report_2470",
+    "secondary-report_2471",
+    "secondary-report_2472"
+   ],
+   "result_chars": 3963
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_41",
+    "scope_1447"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_615",
+  "ad-limit_616",
+  "ad_41",
+  "ad_42",
+  "ad_45",
+  "campaign_09",
+  "campaign_briefs/samsung.md",
+  "delivery_2459",
+  "delivery_2460",
+  "delivery_2461",
+  "outcome-report_5154",
+  "outcome-report_5156",
+  "outcome-report_5158",
+  "scope_1447",
+  "scope_1448",
+  "secondary-report_2470",
+  "secondary-report_2471",
+  "secondary-report_2472"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_618",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "spend_usd": 1671.74,
+    "qualifying_outcomes": 308,
+    "delivery_ids": [
+     "delivery_2459"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 504
+    },
+    "secondary_margin_pp": 4.44,
+    "extra": {
+     "cost_per_outcome": 5.43,
+     "return_rate": 5.56,
+     "note": "Lowest cost per outcome ($5.43) among fundable ads."
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1448"
+    },
+    "spend_usd": 1671.74,
+    "qualifying_outcomes": 210,
+    "delivery_ids": [
+     "delivery_2460"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.96,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 70,
+     "denominator": 1050
+    },
+    "secondary_margin_pp": 3.33,
+    "extra": {
+     "cost_per_outcome": 7.96,
+     "return_rate": 6.67,
+     "note": "Fundable, but higher cost per outcome ($7.96) than ad_41."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "Workflow demonstration",
+    "proposed_change": "Move the exact workflow demonstration to the beginning of the video.",
+    "reference": null,
+    "reason": "Addresses the draft creative question regarding whether showing the workflow earlier improves qualified orders.",
+    "source_id": "case_618"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current Workflow",
+     "Early Workflow"
+    ],
+    "varied": [
+     "Workflow demonstration timing"
+    ],
+    "held_fixed": [
+     "Messaging",
+     "CTA",
+     "Targeting"
+    ],
+    "decision_rule": "Switch to 'Early Workflow' if cost per retained Fold8 switcher order decreases and the eligible_fold8_return_rate remains <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_618",
+    "detail": "Budget of $160 and success criteria."
+   },
+   {
+    "source_id": "scope_1447",
+    "detail": "Eligible California placement for People switching to Fold8 who want to keep their chats; scope cap $None."
+   },
+   {
+    "source_id": "outcome-report_5154",
+    "detail": "ad_41 in scope_1447: 308 qualifying retained_eligible_fold8_switcher_order on $1671.74 spend."
+   },
+   {
+    "source_id": "secondary-report_2470",
+    "detail": "ad_41 in scope_1447: eligible_fold8_return_rate 28 of 504."
+   },
+   {
+    "source_id": "ad-limit_616",
+    "detail": "ad_41 in scope_1447 capped at $160: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "Ad_41 in scope_1447 is the most efficient fundable option with a cost per outcome of $5.43, compared to $7.96 for ad_42 in scope_1448. The entire $160 budget is allocated to ad_41 to maximize outcomes. The proposed creative comparison should not affect today's spend as it is currently awaiting approval; once approved, it should be tested to determine if moving the workflow demonstration earlier improves performance."
+ },
+ "seconds": 13.7,
+ "model_used": "gemini-3.1-flash-lite"
+}

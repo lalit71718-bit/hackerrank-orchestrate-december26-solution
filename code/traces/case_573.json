@@ -1,0 +1,238 @@
+{
+ "case_id": "case_573",
+ "request": {
+  "case_id": "case_573",
+  "campaign_id": "campaign_24",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first published working projects? Use delivery_2321 as the reference extract for this review. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-08",
+  "decision_deadline": "2026-02-11",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 1\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_1340\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_1340\"\n      },\n      \"note\": \"Most efficient fundable ad in the only eligible scope.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.26,\n        \"post_publish_verification_failure_rate_pct\": 7.32\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_1340\"\n      },\n      \"note\": \"Fundable, but less efficient than ad_113.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.57,\n        \"post_publish_verification_failure_rate_pct\": 6.38\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2321\",\n      \"detail\": \"Reference delivery provided in request; shows no qualifying outcomes or verification data, making it an unusable benchmark.\"\n    },\n    {\n      \"source_id\": \"scope_1340\",\n      \"detail\": \"Only eligible scope with a spend cap; limits funding to this market.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data for ad_113 and ad_114 in scope_1340; ad_113 is more efficient (4.26 vs 5.57 cost_per_outcome).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Delivery 2321 is not a usable benchmark as it lacks verified outcomes and secondary metric data. Within the only eligible scope (scope_1340), ad_113 is the most efficient option with a cost per outcome of $4.26 and a verification failure rate of 7.32%, which is well within the 10% limit. I have allocated the full $145 budget to ad_113 in this scope. No other scopes are eligible for funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6042,
+   "output_tokens": 632,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_24",
+    "campaign_briefs/lovable.md"
+   ],
+   "result_chars": 761
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1339",
+    "scope_1340",
+    "scope_1341"
+   ],
+   "result_chars": 1183
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_113",
+    "ad_114",
+    "delivery_2318",
+    "delivery_2319",
+    "delivery_2320",
+    "delivery_2321",
+    "outcome-report_4869",
+    "outcome-report_4871",
+    "outcome-report_4873",
+    "scope_1339",
+    "scope_1340",
+    "scope_1341",
+    "secondary-report_2335",
+    "secondary-report_2336",
+    "secondary-report_2337"
+   ],
+   "result_chars": 4932
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_113",
+    "scope_1340"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad_113",
+  "ad_114",
+  "campaign_24",
+  "campaign_briefs/lovable.md",
+  "delivery_2318",
+  "delivery_2319",
+  "delivery_2320",
+  "delivery_2321",
+  "outcome-report_4869",
+  "outcome-report_4871",
+  "outcome-report_4873",
+  "scope_1339",
+  "scope_1340",
+  "scope_1341",
+  "secondary-report_2335",
+  "secondary-report_2336",
+  "secondary-report_2337"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 1
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 1
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_573",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1340"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1340"
+    },
+    "spend_usd": 869.64,
+    "qualifying_outcomes": 204,
+    "delivery_ids": [
+     "delivery_2318"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 492
+    },
+    "secondary_margin_pp": 2.68,
+    "extra": {
+     "cost_per_outcome_usd": 4.26,
+     "post_publish_verification_failure_rate_pct": 7.32,
+     "note": "Most efficient fundable ad in the only eligible scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1340"
+    },
+    "spend_usd": 869.64,
+    "qualifying_outcomes": 156,
+    "delivery_ids": [
+     "delivery_2319"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 564
+    },
+    "secondary_margin_pp": 3.62,
+    "extra": {
+     "cost_per_outcome_usd": 5.57,
+     "post_publish_verification_failure_rate_pct": 6.38,
+     "note": "Fundable, but less efficient than ad_113."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_573",
+    "detail": "Request: $145 budget, objective cost_per_outcome, secondary post_publish_verification_failure_rate <= 10%, cutoff 2026-02-08."
+   },
+   {
+    "source_id": "delivery_2321",
+    "detail": "Reference delivery provided in request; shows no qualifying outcomes or verification data, making it an unusable benchmark."
+   },
+   {
+    "source_id": "scope_1340",
+    "detail": "Only eligible scope with a spend cap; limits funding to this market."
+   },
+   {
+    "source_id": "outcome-report_4869",
+    "detail": "ad_113 in scope_1340: 204 qualifying verified_first_published_working_project on $869.64 spend."
+   },
+   {
+    "source_id": "secondary-report_2335",
+    "detail": "ad_113 in scope_1340: post_publish_verification_failure_rate 36 of 492."
+   }
+  ],
+  "rationale": "Delivery 2321 is not a usable benchmark as it lacks verified outcomes and secondary metric data. Within the only eligible scope (scope_1340), ad_113 is the most efficient option with a cost per outcome of $4.26 and a verification failure rate of 7.32%, which is well within the 10% limit. I have allocated the full $145 budget to ad_113 in this scope. No other scopes are eligible for funding."
+ },
+ "seconds": 13.8,
+ "model_used": "gemini-3.1-flash-lite"
+}

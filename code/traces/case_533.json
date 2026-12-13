@@ -1,0 +1,289 @@
+{
+ "case_id": "case_533",
+ "request": {
+  "case_id": "case_533",
+  "campaign_id": "campaign_09",
+  "question": "How should we split $160 across the two approved markets for retained Fold8 switcher orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would showing the exact workflow earlier change qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-24",
+  "decision_deadline": "2026-03-27",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_1442\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_1442\"\n      },\n      \"note\": \"Best performing fundable cell; meets return rate limit (5.56% <= 10%) with lowest cost per outcome ($4.63) and takes full budget via ad limit $160.\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_1443\"\n      },\n      \"note\": \"Fundable cell but lower efficiency ($6.79 cost per outcome) and restricted by $90 ad limit; budget exhausted by ad_41.\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_45\",\n      \"scope\": {\n        \"scope_id\": \"scope_1442\"\n      },\n      \"note\": \"Not fundable due to failing secondary return rate limit (15.0% > 10%).\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Standard Workflow)\",\n        \"Variant (Workflow Shown Earlier)\"\n      ],\n      \"varied\": [\n        \"Timing of exact workflow demonstration in creative\"\n      ],\n      \"held_fixed\": [\n        \"Core offer, brand, audience, and placement\"\n      ],\n      \"decision_rule\": \"Switch if the variant accelerates conversion and the eligible return rate stays <= 10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_533\",\n      \"detail\": \"Request parameters including $160 budget and objective.\"\n    },\n    {\n      \"source_id\": \"scope_1442\",\n      \"detail\": \"Eligible scope for ad_41 with max spend limit of $160.\"\n    },\n    {\n      \"source_id\": \"scope_1443\",\n      \"detail\": \"Eligible scope for ad_42 with max spend limit of $90.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5138\",\n      \"detail\": \"Confirmed outcomes and performance for ad_41 in scope_1442.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2462\",\n      \"detail\": \"Confirmed secondary return rate (5.56%) for ad_41 meeting the <= 10% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full $160 budget to ad_41 in scope_1442 (California Instagram Stories) because it is fundable, has the lowest cost per outcome ($4.63), and satisfies the return rate threshold (5.56% <= 10%) while matching its $160 ad limit. Ad_42 in Texas is skipped as budget is exhausted and efficiency is lower ($6.79), whereas ad_45 is excluded due to failing the return rate limit (15%). The proposed creative comparison ('would showing the exact workflow earlier change qualified orders?') is awaiting approval and should not affect today's spend. There is $0 unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5814,
+   "output_tokens": 897,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_09",
+    "campaign_briefs/samsung.md"
+   ],
+   "result_chars": 850
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_607",
+    "ad-limit_608",
+    "ad_41",
+    "ad_42",
+    "scope_1442",
+    "scope_1443"
+   ],
+   "result_chars": 1274
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_607",
+    "ad-limit_608",
+    "ad_41",
+    "ad_42",
+    "ad_45",
+    "delivery_2451",
+    "delivery_2452",
+    "delivery_2453",
+    "outcome-report_5138",
+    "outcome-report_5140",
+    "outcome-report_5142",
+    "scope_1442",
+    "scope_1443",
+    "secondary-report_2462",
+    "secondary-report_2463",
+    "secondary-report_2464"
+   ],
+   "result_chars": 3951
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_41",
+    "scope_1442"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_607",
+  "ad-limit_608",
+  "ad_41",
+  "ad_42",
+  "ad_45",
+  "campaign_09",
+  "campaign_briefs/samsung.md",
+  "delivery_2451",
+  "delivery_2452",
+  "delivery_2453",
+  "outcome-report_5138",
+  "outcome-report_5140",
+  "outcome-report_5142",
+  "scope_1442",
+  "scope_1443",
+  "secondary-report_2462",
+  "secondary-report_2463",
+  "secondary-report_2464"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_533",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1442"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1442"
+    },
+    "spend_usd": 1121.01,
+    "qualifying_outcomes": 242,
+    "delivery_ids": [
+     "delivery_2451"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 360
+    },
+    "secondary_margin_pp": 4.44,
+    "extra": {
+     "note": "Best performing fundable cell; meets return rate limit (5.56% <= 10%) with lowest cost per outcome ($4.63) and takes full budget via ad limit $160."
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1443"
+    },
+    "spend_usd": 1121.01,
+    "qualifying_outcomes": 165,
+    "delivery_ids": [
+     "delivery_2452"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 585
+    },
+    "secondary_margin_pp": 3.33,
+    "extra": {
+     "note": "Fundable cell but lower efficiency ($6.79 cost per outcome) and restricted by $90 ad limit; budget exhausted by ad_41."
+    }
+   },
+   {
+    "ad_variant_id": "ad_45",
+    "scope": {
+     "scope_id": "scope_1442"
+    },
+    "spend_usd": 1121.01,
+    "qualifying_outcomes": 330,
+    "delivery_ids": [
+     "delivery_2453"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 15.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 105,
+     "denominator": 700
+    },
+    "secondary_margin_pp": -5.0,
+    "extra": {
+     "note": "Not fundable due to failing secondary return rate limit (15.0% > 10%)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control (Standard Workflow)",
+     "Variant (Workflow Shown Earlier)"
+    ],
+    "varied": [
+     "Timing of exact workflow demonstration in creative"
+    ],
+    "held_fixed": [
+     "Core offer, brand, audience, and placement"
+    ],
+    "decision_rule": "Switch if the variant accelerates conversion and the eligible return rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_533",
+    "detail": "Request parameters including $160 budget and objective."
+   },
+   {
+    "source_id": "scope_1442",
+    "detail": "Eligible scope for ad_41 with max spend limit of $160."
+   },
+   {
+    "source_id": "scope_1443",
+    "detail": "Eligible scope for ad_42 with max spend limit of $90."
+   },
+   {
+    "source_id": "outcome-report_5138",
+    "detail": "Confirmed outcomes and performance for ad_41 in scope_1442."
+   },
+   {
+    "source_id": "secondary-report_2462",
+    "detail": "Confirmed secondary return rate (5.56%) for ad_41 meeting the <= 10% limit."
+   },
+   {
+    "source_id": "ad-limit_608",
+    "detail": "ad_41 in scope_1442 capped at $160: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "We allocate the full $160 budget to ad_41 in scope_1442 (California Instagram Stories) because it is fundable, has the lowest cost per outcome ($4.63), and satisfies the return rate threshold (5.56% <= 10%) while matching its $160 ad limit. Ad_42 in Texas is skipped as budget is exhausted and efficiency is lower ($6.79), whereas ad_45 is excluded due to failing the return rate limit (15%). The proposed creative comparison ('would showing the exact workflow earlier change qualified orders?') is awaiting approval and should not affect today's spend. There is $0 unallocated."
+ },
+ "seconds": 13.6,
+ "model_used": "gemini-2.5-flash"
+}

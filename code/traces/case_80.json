@@ -1,0 +1,285 @@
+{
+ "case_id": "case_80",
+ "request": {
+  "case_id": "case_80",
+  "campaign_id": "campaign_23",
+  "question": "The account team credits a single creative edit for the improvement in first completed assigned test-mode checkouts. What can we claim and where could we repeat it? Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+  "as_of": "2026-10-24",
+  "decision_deadline": "2026-10-27",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 2
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_178\",\n      \"scope\": {\n        \"scope_id\": \"scope_221\"\n      },\n      \"allocation_usd\": 140\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_178\",\n      \"scope\": {\n        \"scope_id\": \"scope_221\"\n      },\n      \"note\": \"Most efficient fundable cell meeting secondary limit (CPO $4.40)\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_221\"\n      },\n      \"note\": \"Control variant, less efficient (CPO $8.81)\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_178\",\n      \"element\": \"Caption opening line and CTA button\",\n      \"proposed_change\": \"Use the opening line 'Open the assigned Payment Link in test mode before starting checkout.' and CTA 'Learn More'\",\n      \"reference\": null,\n      \"reason\": \"Effectively doubled outcomes (from 42 to 84) and halved cost per outcome (from $8.81 to $4.40) while maintaining a safe misrouting rate.\",\n      \"source_id\": \"ab-test_80\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_80\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Caption opening line\",\n        \"CTA button\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"Arm A (ad_107) spent $369.90 for 42 outcomes ($8.81 CPO, 0.99% secondary rate). Arm B (ad_178) spent $369.90 for 84 outcomes ($4.40 CPO, 0.95% secondary rate). Both met the limit, and Arm B successfully doubled efficiency.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"campaign_23\",\n      \"detail\": \"Campaign brief\"\n    },\n    {\n      \"source_id\": \"scope_221\",\n      \"detail\": \"Eligible scope with $140 budget cap\"\n    },\n    {\n      \"source_id\": \"ab-test_80\",\n      \"detail\": \"Completed A/B test isolating the creative edit\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full $140 budget to ad_178 in scope_221, which achieved an efficient cost per outcome of $4.40 and satisfied the secondary misrouting rate limit of 2%. The completed A/B test (ab-test_80) confirms that adding the opening line 'Open the assigned Payment Link in test mode before starting checkout.' and changing the CTA to 'Learn More' doubled completed test checkouts compared to the control. This specific creative edit can be claimed and repeated across eligible US Eastern placements. Zero budget remains unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6285,
+   "output_tokens": 869,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_23",
+    "campaign_briefs/stripe.md"
+   ],
+   "result_chars": 792
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_221",
+    "scope_222"
+   ],
+   "result_chars": 845
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_107",
+    "ad_108",
+    "ad_178",
+    "delivery_666",
+    "delivery_667",
+    "delivery_668",
+    "outcome-report_1388",
+    "outcome-report_1390",
+    "outcome-report_1392",
+    "scope_221",
+    "scope_222",
+    "secondary-report_761",
+    "secondary-report_762",
+    "secondary-report_763"
+   ],
+   "result_chars": 3646
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_178",
+    "scope_221"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_80",
+    "ad_107",
+    "ad_178",
+    "delivery_666",
+    "delivery_667",
+    "outcome-report_1388",
+    "outcome-report_1390",
+    "scope_221",
+    "secondary-report_761",
+    "secondary-report_762"
+   ],
+   "result_chars": 2687
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_80",
+  "ad_107",
+  "ad_108",
+  "ad_178",
+  "campaign_23",
+  "campaign_briefs/stripe.md",
+  "delivery_666",
+  "delivery_667",
+  "delivery_668",
+  "outcome-report_1388",
+  "outcome-report_1390",
+  "outcome-report_1392",
+  "scope_221",
+  "scope_222",
+  "secondary-report_761",
+  "secondary-report_762",
+  "secondary-report_763"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_80",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_178",
+    "scope": {
+     "scope_id": "scope_221"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_178",
+    "scope": {
+     "scope_id": "scope_221"
+    },
+    "spend_usd": 369.9,
+    "qualifying_outcomes": 84,
+    "delivery_ids": [
+     "delivery_667"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 315
+    },
+    "secondary_margin_pp": 1.05,
+    "extra": {
+     "note": "Most efficient fundable cell meeting secondary limit (CPO $4.40)"
+    }
+   },
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_221"
+    },
+    "spend_usd": 369.9,
+    "qualifying_outcomes": 42,
+    "delivery_ids": [
+     "delivery_666"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.99,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 303
+    },
+    "secondary_margin_pp": 1.01,
+    "extra": {
+     "note": "Control variant, less efficient (CPO $8.81)"
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_178",
+    "element": "Caption opening line and CTA button",
+    "proposed_change": "Use the opening line 'Open the assigned Payment Link in test mode before starting checkout.' and CTA 'Learn More'",
+    "reference": null,
+    "reason": "Effectively doubled outcomes (from 42 to 84) and halved cost per outcome (from $8.81 to $4.40) while maintaining a safe misrouting rate.",
+    "source_id": "ab-test_80"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_80",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening line",
+     "CTA button"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_107) spent $369.90 for 42 outcomes ($8.81 CPO, 0.99% secondary rate). Arm B (ad_178) spent $369.90 for 84 outcomes ($4.40 CPO, 0.95% secondary rate). Both met the limit, and Arm B successfully doubled efficiency."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_80",
+    "detail": "Request: $140 budget, objective cost_per_outcome, secondary live_mode_misrouting_rate <= 2%, cutoff 2026-10-24."
+   },
+   {
+    "source_id": "campaign_23",
+    "detail": "Campaign brief"
+   },
+   {
+    "source_id": "scope_221",
+    "detail": "Eligible scope with $140 budget cap"
+   },
+   {
+    "source_id": "ab-test_80",
+    "detail": "Completed A/B test isolating the creative edit"
+   },
+   {
+    "source_id": "outcome-report_1390",
+    "detail": "ad_178 in scope_221: 84 qualifying first_completed_assigned_test_mode_checkout on $369.9 spend."
+   },
+   {
+    "source_id": "secondary-report_762",
+    "detail": "ad_178 in scope_221: live_mode_misrouting_rate 3 of 315."
+   }
+  ],
+  "rationale": "We allocate the full $140 budget to ad_178 in scope_221, which achieved an efficient cost per outcome of $4.40 and satisfied the secondary misrouting rate limit of 2%. The completed A/B test (ab-test_80) confirms that adding the opening line 'Open the assigned Payment Link in test mode before starting checkout.' and changing the CTA to 'Learn More' doubled completed test checkouts compared to the control. This specific creative edit can be claimed and repeated across eligible US Eastern placements. Zero budget remains unallocated."
+ },
+ "seconds": 11.4,
+ "model_used": "gemini-2.5-flash"
+}

@@ -1,0 +1,233 @@
+{
+ "case_id": "case_576",
+ "request": {
+  "case_id": "case_576",
+  "campaign_id": "campaign_13",
+  "question": "Which additional spend can we actually use for first verified two-channel cross-posts before the next operating cutoff? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-08",
+  "decision_deadline": "2026-04-11",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1031\"\n      },\n      \"allocation_usd\": 135\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1031\"\n      },\n      \"note\": \"Most efficient ad (cost_per_outcome $4.90) with sufficient capacity.\",\n      \"extra\": {\n        \"cpo\": 4.9,\n        \"failure_rate\": 8.75\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_1032\"\n      },\n      \"note\": \"Rejected: less efficient (cost_per_outcome $7.17) and budget exhausted by ad_58.\",\n      \"extra\": {\n        \"cpo\": 7.17,\n        \"failure_rate\": 9.21\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_576\",\n      \"detail\": \"Budget of $135 allocated to the most efficient ad variant.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_58 in scope_1031 has a cost_per_outcome of $4.90, which is more efficient than ad_61 in scope_1032 ($7.17).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The entire $135 budget is allocated to ad_58 in scope_1031 because it is the most efficient performer with a cost_per_outcome of $4.90, well within the secondary failure rate limit of 12%. Ad_61 in scope_1032 is also eligible but less efficient at $7.17 per outcome, and there is no remaining budget to fund it after prioritizing the more efficient ad_58. No further spend can be utilized for this campaign before the next cutoff.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5253,
+   "output_tokens": 566,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_13",
+    "campaign_briefs/fanout.md"
+   ],
+   "result_chars": 803
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_454",
+    "ad-limit_455",
+    "ad_58",
+    "ad_61",
+    "scope_1031",
+    "scope_1032"
+   ],
+   "result_chars": 1304
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_454",
+    "ad-limit_455",
+    "ad_58",
+    "ad_61",
+    "delivery_1880",
+    "delivery_1881",
+    "outcome-report_3953",
+    "outcome-report_3955",
+    "scope_1031",
+    "scope_1032",
+    "secondary-report_1949",
+    "secondary-report_1950"
+   ],
+   "result_chars": 2776
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_58",
+    "scope_1031"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_454",
+  "ad-limit_455",
+  "ad_58",
+  "ad_61",
+  "campaign_13",
+  "campaign_briefs/fanout.md",
+  "delivery_1880",
+  "delivery_1881",
+  "outcome-report_3953",
+  "outcome-report_3955",
+  "scope_1031",
+  "scope_1032",
+  "secondary-report_1949",
+  "secondary-report_1950"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_576",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1031"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1031"
+    },
+    "spend_usd": 465.85,
+    "qualifying_outcomes": 95,
+    "delivery_ids": [
+     "delivery_1880"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 8.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 400
+    },
+    "secondary_margin_pp": 3.25,
+    "extra": {
+     "cpo": 4.9,
+     "failure_rate": 8.75,
+     "note": "Most efficient ad (cost_per_outcome $4.90) with sufficient capacity."
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1032"
+    },
+    "spend_usd": 465.85,
+    "qualifying_outcomes": 65,
+    "delivery_ids": [
+     "delivery_1881"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.21,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 380
+    },
+    "secondary_margin_pp": 2.79,
+    "extra": {
+     "cpo": 7.17,
+     "failure_rate": 9.21,
+     "note": "Rejected: less efficient (cost_per_outcome $7.17) and budget exhausted by ad_58."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_576",
+    "detail": "Budget of $135 allocated to the most efficient ad variant."
+   },
+   {
+    "source_id": "scope_1031",
+    "detail": "Eligible US Eastern placement for Workspace admins preparing to publish the same update in two channels; scope cap $135."
+   },
+   {
+    "source_id": "outcome-report_3953",
+    "detail": "ad_58 in scope_1031: 95 qualifying first_confirmed_two_channel_cross_post on $465.85 spend."
+   },
+   {
+    "source_id": "secondary-report_1949",
+    "detail": "ad_58 in scope_1031: two_channel_publication_failure_rate 35 of 400."
+   },
+   {
+    "source_id": "ad-limit_454",
+    "detail": "ad_58 in scope_1031 capped at $135: Next release for workspaces that can connect both assigned test channels."
+   }
+  ],
+  "rationale": "The entire $135 budget is allocated to ad_58 in scope_1031 because it is the most efficient performer with a cost_per_outcome of $4.90, well within the secondary failure rate limit of 12%. Ad_61 in scope_1032 is also eligible but less efficient at $7.17 per outcome, and there is no remaining budget to fund it after prioritizing the more efficient ad_58. No further spend can be utilized for this campaign before the next cutoff."
+ },
+ "seconds": 9.6,
+ "model_used": "gemini-3.1-flash-lite"
+}

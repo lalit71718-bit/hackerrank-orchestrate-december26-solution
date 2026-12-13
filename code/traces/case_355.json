@@ -1,0 +1,315 @@
+{
+ "case_id": "case_355",
+ "request": {
+  "case_id": "case_355",
+  "campaign_id": "campaign_30",
+  "question": "For the Northeast GitHub exercise, reconstruct the opening-line experiment before we assign the next spend. Does the new line improve verified completion for this cohort, and what part of the design would you change if the evidence is inconclusive? Credit a developer’s first verified result for the assigned workflow after installation.",
+  "as_of": "2026-11-14",
+  "decision_deadline": "2026-11-17",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"scope\": {\n        \"scope_id\": \"scope_248\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"scope\": {\n        \"scope_id\": \"scope_248\"\n      },\n      \"note\": \"Best performing fundable cell in Northeast US YouTube in-feed, cost per outcome $3.55 (pooled across delivery_708 and delivery_709), workflow verification failure rate 10.48% (meets <=12% limit).\",\n      \"extra\": {\n        \"spend_usd\": 425.85,\n        \"qualifying_outcomes\": 120,\n        \"cost_per_outcome\": 3.55,\n        \"workflow_verification_failure_rate_pct\": 10.48\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_248\"\n      },\n      \"note\": \"Control variant (incumbent opening line), cost per outcome $6.55, workflow verification failure rate 10.87%. Less efficient than ad_187.\",\n      \"extra\": {\n        \"spend_usd\": 425.85,\n        \"qualifying_outcomes\": 65,\n        \"cost_per_outcome\": 6.55,\n        \"workflow_verification_failure_rate_pct\": 10.87\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"element\": \"Opening line / caption\",\n      \"proposed_change\": \"If the initial delivery batch shows variance, split or refine the test design to ensure more stable early delivery before scaling treatment batches, or test placing the verification prompt at a different timestamp in the video.\",\n      \"reference\": null,\n      \"reason\": \"The initial delivery batch (delivery_708) underperformed with a cost per outcome of $8.52 before the second batch (delivery_709) achieved $1.89, indicating delivery variance across the test rollout.\",\n      \"source_id\": \"ab-test_355\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_355\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The caption adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Offer and CTA\",\n        \"Same media and original body copy\",\n        \"Same market, channel and delivery dates\",\n        \"Mutually exclusive assignment roster and matched audit window\"\n      ],\n      \"finding\": \"Control (ad_139 / arm_01) spent $425.85 for 65 outcomes at $6.55 per outcome with a 10.87% secondary failure rate (30/276). Treatment (ad_187 / arm_02) spent $425.85 for 120 outcomes at $3.55 per outcome with a 10.48% secondary failure rate (55/525). Both met the <=12% secondary limit. The new line successfully improves verified completion for this cohort, though delivery_708 experienced higher initial cost ($8.52) before delivery_709 improved ($1.89).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_355\",\n      \"detail\": \"Request parameters for Northeast GitHub exercise including budget and success event.\"\n    },\n    {\n      \"source_id\": \"campaign_briefs/github.md\",\n      \"detail\": \"Campaign goal to get developers in US Northeast and West Coast to complete first verified workflow.\"\n    },\n    {\n      \"source_id\": \"scope_248\",\n      \"detail\": \"Eligible scope for US Northeast YouTube in-feed mobile iOS with $130 max spend cap.\"\n    },\n    {\n      \"source_id\": \"ab-test_355\",\n      \"detail\": \"Completed A/B test comparing incumbent ad_139 (arm_01) and new treatment ad_187 (arm_02).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1470\",\n      \"detail\": \"Confirmed outcome report for ad_139.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1472\",\n      \"detail\": \"Confirmed outcome report for ad_187 delivery_708.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1474\",\n      \"detail\": \"Confirmed outcome report for ad_187 delivery_709.\"\n    },\n    {\n      \"source_id\": \"secondary-report_805\",\n      \"detail\": \"Confirmed secondary metric report for ad_139.\"\n    },\n    {\n      \"source_id\": \"secondary-report_806\",\n      \"detail\": \"Confirmed secondary metric report for ad_187 delivery_708.\"\n    },\n    {\n      \"source_id\": \"secondary-report_807\",\n      \"detail\": \"Confirmed secondary metric report for ad_187 delivery_709.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The opening-line experiment (ab-test_355) successfully demonstrates that adding the verification prompt to the caption (ad_187) improves performance, yielding 120 outcomes at $3.55 per outcome compared to the control's (ad_139) 65 outcomes at $6.55 per outcome, while keeping the workflow verification failure rate well within the <=12% limit (10.48%). We allocate the full $130 budget to ad_187 in scope_248, leaving $0 unallocated. If evidence of early delivery variance (such as delivery_708's higher $8.52 cost per outcome) persists in future tests, the delivery pacing and batch sizing should be adjusted.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6657,
+   "output_tokens": 1550,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_30",
+    "campaign_briefs/github.md"
+   ],
+   "result_chars": 852
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_248",
+    "scope_249"
+   ],
+   "result_chars": 831
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_139",
+    "ad_140",
+    "ad_187",
+    "delivery_707",
+    "delivery_708",
+    "delivery_709",
+    "delivery_710",
+    "outcome-report_1470",
+    "outcome-report_1472",
+    "outcome-report_1474",
+    "outcome-report_1476",
+    "scope_248",
+    "scope_249",
+    "secondary-report_805",
+    "secondary-report_806",
+    "secondary-report_807",
+    "secondary-report_808"
+   ],
+   "result_chars": 4138
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_187",
+    "scope_248"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_355",
+    "ad_139",
+    "ad_187",
+    "delivery_707",
+    "delivery_708",
+    "delivery_709",
+    "outcome-report_1470",
+    "outcome-report_1472",
+    "outcome-report_1474",
+    "scope_248",
+    "secondary-report_805",
+    "secondary-report_806",
+    "secondary-report_807"
+   ],
+   "result_chars": 3072
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_355",
+  "ad_139",
+  "ad_140",
+  "ad_187",
+  "campaign_30",
+  "campaign_briefs/github.md",
+  "delivery_707",
+  "delivery_708",
+  "delivery_709",
+  "delivery_710",
+  "outcome-report_1470",
+  "outcome-report_1472",
+  "outcome-report_1474",
+  "outcome-report_1476",
+  "scope_248",
+  "scope_249",
+  "secondary-report_805",
+  "secondary-report_806",
+  "secondary-report_807",
+  "secondary-report_808"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_355",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_187",
+    "scope": {
+     "scope_id": "scope_248"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_187",
+    "scope": {
+     "scope_id": "scope_248"
+    },
+    "spend_usd": 425.85,
+    "qualifying_outcomes": 120,
+    "delivery_ids": [
+     "delivery_708",
+     "delivery_709"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.48,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 55,
+     "denominator": 525
+    },
+    "secondary_margin_pp": 1.52,
+    "extra": {
+     "spend_usd": 425.85,
+     "qualifying_outcomes": 120,
+     "cost_per_outcome": 3.55,
+     "workflow_verification_failure_rate_pct": 10.48,
+     "note": "Best performing fundable cell in Northeast US YouTube in-feed, cost per outcome $3.55 (pooled across delivery_708 and delivery_709), workflow verification failure rate 10.48% (meets <=12% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_248"
+    },
+    "spend_usd": 425.85,
+    "qualifying_outcomes": 65,
+    "delivery_ids": [
+     "delivery_707"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.87,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 276
+    },
+    "secondary_margin_pp": 1.13,
+    "extra": {
+     "spend_usd": 425.85,
+     "qualifying_outcomes": 65,
+     "cost_per_outcome": 6.55,
+     "workflow_verification_failure_rate_pct": 10.87,
+     "note": "Control variant (incumbent opening line), cost per outcome $6.55, workflow verification failure rate 10.87%. Less efficient than ad_187."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_187",
+    "element": "Opening line / caption",
+    "proposed_change": "If the initial delivery batch shows variance, split or refine the test design to ensure more stable early delivery before scaling treatment batches, or test placing the verification prompt at a different timestamp in the video.",
+    "reference": null,
+    "reason": "The initial delivery batch (delivery_708) underperformed with a cost per outcome of $8.52 before the second batch (delivery_709) achieved $1.89, indicating delivery variance across the test rollout.",
+    "source_id": "ab-test_355"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_355",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The caption adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence."
+    ],
+    "held_fixed": [
+     "Offer and CTA",
+     "Same media and original body copy",
+     "Same market, channel and delivery dates",
+     "Mutually exclusive assignment roster and matched audit window"
+    ],
+    "finding": "Control (ad_139 / arm_01) spent $425.85 for 65 outcomes at $6.55 per outcome with a 10.87% secondary failure rate (30/276). Treatment (ad_187 / arm_02) spent $425.85 for 120 outcomes at $3.55 per outcome with a 10.48% secondary failure rate (55/525). Both met the <=12% secondary limit. The new line successfully improves verified completion for this cohort, though delivery_708 experienced higher initial cost ($8.52) before delivery_709 improved ($1.89)."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_355",
+    "detail": "Request parameters for Northeast GitHub exercise including budget and success event."
+   },
+   {
+    "source_id": "campaign_briefs/github.md",
+    "detail": "Campaign goal to get developers in US Northeast and West Coast to complete first verified workflow."
+   },
+   {
+    "source_id": "scope_248",
+    "detail": "Eligible scope for US Northeast YouTube in-feed mobile iOS with $130 max spend cap."
+   },
+   {
+    "source_id": "ab-test_355",
+    "detail": "Completed A/B test comparing incumbent ad_139 (arm_01) and new treatment ad_187 (arm_02)."
+   },
+   {
+    "source_id": "outcome-report_1470",
+    "detail": "Confirmed outcome report for ad_139."
+   },
+   {
+    "source_id": "outcome-report_1472",
+    "detail": "Confirmed outcome report for ad_187 delivery_708."
+   },
+   {
+    "source_id": "outcome-report_1474",
+    "detail": "Confirmed outcome report for ad_187 delivery_709."
+   },
+   {
+    "source_id": "secondary-report_805",
+    "detail": "Confirmed secondary metric report for ad_139."
+   },
+   {
+    "source_id": "secondary-report_806",
+    "detail": "Confirmed secondary metric report for ad_187 delivery_708."
+   },
+   {
+    "source_id": "secondary-report_807",
+    "detail": "Confirmed secondary metric report for ad_187 delivery_709."
+   }
+  ],
+  "rationale": "The opening-line experiment (ab-test_355) successfully demonstrates that adding the verification prompt to the caption (ad_187) improves performance, yielding 120 outcomes at $3.55 per outcome compared to the control's (ad_139) 65 outcomes at $6.55 per outcome, while keeping the workflow verification failure rate well within the <=12% limit (10.48%). We allocate the full $130 budget to ad_187 in scope_248, leaving $0 unallocated. If evidence of early delivery variance (such as delivery_708's higher $8.52 cost per outcome) persists in future tests, the delivery pacing and batch sizing should be adjusted."
+ },
+ "seconds": 14.8,
+ "model_used": "gemini-2.5-flash"
+}

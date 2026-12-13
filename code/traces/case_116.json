@@ -1,0 +1,230 @@
+{
+ "case_id": "case_116",
+ "request": {
+  "case_id": "case_116",
+  "campaign_id": "campaign_16",
+  "question": "Which creative earns the next $150 when the client is optimizing for receipt-verified eligible in-store purchases and caps the invalid campaign-code rate at 10%? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-23",
+  "decision_deadline": "2026-05-25",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_373\"\n      },\n      \"allocation_usd\": 150\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_373\"\n      },\n      \"note\": \"Most efficient fundable ad/scope combination based on cost_per_outcome ($6.52).\",\n      \"extra\": {\n        \"cost_per_outcome\": 6.52,\n        \"invalid_campaign_code_rate\": 10.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_374\"\n      },\n      \"note\": \"Rejected: higher cost_per_outcome ($9.78) than ad_72 in scope_373.\",\n      \"extra\": {\n        \"cost_per_outcome\": 9.78,\n        \"invalid_campaign_code_rate\": 8.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_116\",\n      \"detail\": \"The request asks to allocate $150 to the most efficient creative for verified in-store purchases.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_72 in scope_373 has a cost_per_outcome of $6.52, while ad_71 in scope_374 has $9.78.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the full $150 budget to ad_72 in scope_373 because it is the most efficient fundable option with a cost_per_outcome of $6.52, which is lower than the $9.78 cost_per_outcome for ad_71 in scope_374. Both options meet the secondary metric requirement of an invalid campaign code rate <= 10%. No budget remains for further allocation.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5547,
+   "output_tokens": 565,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_16",
+    "campaign_briefs/amul.md"
+   ],
+   "result_chars": 736
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_373",
+    "scope_374",
+    "scope_375"
+   ],
+   "result_chars": 1197
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_71",
+    "ad_72",
+    "delivery_882",
+    "delivery_883",
+    "delivery_884",
+    "outcome-report_1785",
+    "outcome-report_1787",
+    "outcome-report_1789",
+    "scope_373",
+    "scope_374",
+    "scope_375",
+    "secondary-report_951",
+    "secondary-report_952",
+    "secondary-report_953"
+   ],
+   "result_chars": 3610
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_72",
+    "scope_373"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_71",
+  "ad_72",
+  "campaign_16",
+  "campaign_briefs/amul.md",
+  "delivery_882",
+  "delivery_883",
+  "delivery_884",
+  "outcome-report_1785",
+  "outcome-report_1787",
+  "outcome-report_1789",
+  "scope_373",
+  "scope_374",
+  "scope_375",
+  "secondary-report_951",
+  "secondary-report_952",
+  "secondary-report_953"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_116",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_373"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_373"
+    },
+    "spend_usd": 586.98,
+    "qualifying_outcomes": 90,
+    "delivery_ids": [
+     "delivery_882"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 600
+    },
+    "secondary_margin_pp": 0.0,
+    "extra": {
+     "cost_per_outcome": 6.52,
+     "invalid_campaign_code_rate": 10.0,
+     "note": "Most efficient fundable ad/scope combination based on cost_per_outcome ($6.52)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_374"
+    },
+    "spend_usd": 586.98,
+    "qualifying_outcomes": 60,
+    "delivery_ids": [
+     "delivery_883"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 600
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 9.78,
+     "invalid_campaign_code_rate": 8.0,
+     "note": "Rejected: higher cost_per_outcome ($9.78) than ad_72 in scope_373."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_116",
+    "detail": "The request asks to allocate $150 to the most efficient creative for verified in-store purchases."
+   },
+   {
+    "source_id": "scope_373",
+    "detail": "Eligible Parbhani placement for People searching for directions to a participating parlour; scope cap $None."
+   },
+   {
+    "source_id": "outcome-report_1785",
+    "detail": "ad_72 in scope_373: 90 qualifying verified_eligible_in_store_purchase on $586.98 spend."
+   },
+   {
+    "source_id": "secondary-report_951",
+    "detail": "ad_72 in scope_373: invalid_campaign_code_rate 60 of 600."
+   }
+  ],
+  "rationale": "I allocated the full $150 budget to ad_72 in scope_373 because it is the most efficient fundable option with a cost_per_outcome of $6.52, which is lower than the $9.78 cost_per_outcome for ad_71 in scope_374. Both options meet the secondary metric requirement of an invalid campaign code rate <= 10%. No budget remains for further allocation."
+ },
+ "seconds": 12.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

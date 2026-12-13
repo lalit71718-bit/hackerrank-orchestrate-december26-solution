@@ -1,0 +1,283 @@
+{
+ "case_id": "case_561",
+ "request": {
+  "case_id": "case_561",
+  "campaign_id": "campaign_15",
+  "question": "Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight? Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_187\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_187\"\n      },\n      \"note\": \"Funded as the only eligible ad in Greater London with confirmed outcomes and a secondary metric meeting the limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 6.54,\n        \"stock_related_cancellation_rate_pct\": 7.29\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_166\",\n      \"scope\": {\n        \"scope_id\": \"scope_187\"\n      },\n      \"note\": \"Pending secondary metric prevents funding at this time.\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.98,\n        \"secondary_status\": \"pending\"\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_166\",\n      \"element\": \"Ad copy\",\n      \"proposed_change\": \"Use the copy from Arm B: 'Check participating retailers for the featured multipack before the holidays.'\",\n      \"reference\": null,\n      \"reason\": \"Arm B (ad_166) showed a significantly lower cost per outcome ($3.98 vs $6.54) compared to the control (ad_67).\",\n      \"source_id\": \"ab-test_561\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_561\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"opening line of ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\",\n        \"placement\",\n        \"media asset\",\n        \"offer\",\n        \"body copy\",\n        \"CTA\"\n      ],\n      \"finding\": \"Arm B (ad_166) achieved 161 outcomes at $3.98 CPO, while Arm A (ad_67) achieved 98 outcomes at $6.54 CPO. Arm B's secondary metric is pending, so Arm A remains the only fundable option today.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_561\",\n      \"detail\": \"Request to review A/B report and allocate budget.\"\n    },\n    {\n      \"source_id\": \"scope_187\",\n      \"detail\": \"Eligible scope in Greater London with $145 budget.\"\n    },\n    {\n      \"source_id\": \"secondary-report_706\",\n      \"detail\": \"Confirmed secondary metric for ad_67 (7.29% <= 8%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_707\",\n      \"detail\": \"Pending secondary metric for ad_166.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the full $145 budget to ad_67 in Greater London because it is the only ad in that scope with a confirmed secondary metric that meets the 8% limit. While ad_166 performed better in terms of cost per outcome, its secondary metric is pending until 2026-12-23, making it ineligible for funding today. The team can apply the creative edit from ad_166 once its secondary metric settles and confirms it meets the limit.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6235,
+   "output_tokens": 934,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_15",
+    "campaign_briefs/red-bull.md"
+   ],
+   "result_chars": 740
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_187",
+    "scope_188"
+   ],
+   "result_chars": 821
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_166",
+    "ad_67",
+    "ad_68",
+    "delivery_614",
+    "delivery_615",
+    "delivery_616",
+    "outcome-report_1284",
+    "outcome-report_1286",
+    "outcome-report_1288",
+    "scope_187",
+    "scope_188",
+    "secondary-report_706",
+    "secondary-report_707",
+    "secondary-report_709"
+   ],
+   "result_chars": 3609
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_67",
+    "scope_187"
+   ],
+   "result_chars": 441
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_561",
+    "ad_166",
+    "ad_67",
+    "delivery_614",
+    "delivery_615",
+    "outcome-report_1284",
+    "outcome-report_1286",
+    "scope_187",
+    "secondary-report_706",
+    "secondary-report_707"
+   ],
+   "result_chars": 2635
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_561",
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "campaign_15",
+  "campaign_briefs/red-bull.md",
+  "delivery_614",
+  "delivery_615",
+  "delivery_616",
+  "outcome-report_1284",
+  "outcome-report_1286",
+  "outcome-report_1288",
+  "scope_187",
+  "scope_188",
+  "secondary-report_706",
+  "secondary-report_707",
+  "secondary-report_709"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_561",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_187"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_187"
+    },
+    "spend_usd": 641.41,
+    "qualifying_outcomes": 98,
+    "delivery_ids": [
+     "delivery_614"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 7.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 49,
+     "denominator": 672
+    },
+    "secondary_margin_pp": 0.71,
+    "extra": {
+     "cost_per_outcome": 6.54,
+     "stock_related_cancellation_rate_pct": 7.29,
+     "note": "Funded as the only eligible ad in Greater London with confirmed outcomes and a secondary metric meeting the limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_166",
+    "scope": {
+     "scope_id": "scope_187"
+    },
+    "spend_usd": 641.41,
+    "qualifying_outcomes": 161,
+    "delivery_ids": [
+     "delivery_615"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": null,
+     "numerator": null,
+     "denominator": 636
+    },
+    "extra": {
+     "cost_per_outcome": 3.98,
+     "secondary_status": "pending",
+     "note": "Pending secondary metric prevents funding at this time."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_166",
+    "element": "Ad copy",
+    "proposed_change": "Use the copy from Arm B: 'Check participating retailers for the featured multipack before the holidays.'",
+    "reference": null,
+    "reason": "Arm B (ad_166) showed a significantly lower cost per outcome ($3.98 vs $6.54) compared to the control (ad_67).",
+    "source_id": "ab-test_561"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_561",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line of ad copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA"
+    ],
+    "finding": "Arm B (ad_166) achieved 161 outcomes at $3.98 CPO, while Arm A (ad_67) achieved 98 outcomes at $6.54 CPO. Arm B's secondary metric is pending, so Arm A remains the only fundable option today."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_561",
+    "detail": "Request to review A/B report and allocate budget."
+   },
+   {
+    "source_id": "scope_187",
+    "detail": "Eligible scope in Greater London with $145 budget."
+   },
+   {
+    "source_id": "secondary-report_706",
+    "detail": "Confirmed secondary metric for ad_67 (7.29% <= 8%)."
+   },
+   {
+    "source_id": "secondary-report_707",
+    "detail": "Pending secondary metric for ad_166."
+   },
+   {
+    "source_id": "outcome-report_1284",
+    "detail": "ad_67 in scope_187: 98 qualifying fulfilled_featured_multipack_order on $641.41 spend."
+   }
+  ],
+  "rationale": "I have allocated the full $145 budget to ad_67 in Greater London because it is the only ad in that scope with a confirmed secondary metric that meets the 8% limit. While ad_166 performed better in terms of cost per outcome, its secondary metric is pending until 2026-12-23, making it ineligible for funding today. The team can apply the creative edit from ad_166 once its secondary metric settles and confirms it meets the limit."
+ },
+ "seconds": 13.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

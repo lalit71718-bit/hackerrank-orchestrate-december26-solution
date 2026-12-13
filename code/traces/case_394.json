@@ -1,0 +1,398 @@
+{
+ "case_id": "case_394",
+ "request": {
+  "case_id": "case_394",
+  "campaign_id": "campaign_03",
+  "question": "Seattle is reopening its pickup placement. Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish? Check what played in the placement and the current creative handoff. Credit one first paid app order after an attributed new install, once a participating store fulfills it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-06-05",
+  "decision_deadline": "2026-06-07",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_193\",\n      \"scope\": {\n        \"scope_id\": \"scope_896\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_193\",\n      \"scope\": {\n        \"scope_id\": \"scope_896\"\n      },\n      \"note\": \"Selected for lower cost_per_outcome (15.62 vs 21.19) and higher volume of confirmed outcomes.\",\n      \"extra\": {\n        \"cost_per_outcome\": 15.62,\n        \"seven_day_uninstall_rate\": 6.54\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_192\",\n      \"scope\": {\n        \"scope_id\": \"scope_896\"\n      },\n      \"note\": \"Rejected due to higher cost_per_outcome.\",\n      \"extra\": {\n        \"cost_per_outcome\": 21.19,\n        \"seven_day_uninstall_rate\": 5.13\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_193\",\n      \"element\": \"Opening scene\",\n      \"proposed_change\": \"Test a new opening using the high-performing segment from 00:03-00:07 (espresso crema close-up) as the hook.\",\n      \"reference\": \"00:03-00:07\",\n      \"reason\": \"This segment showed the highest engagement (0.94 CTA clicks per 100 playbacks) in the pilot, suggesting it is a more effective hook than the current 00:00-00:03 opening.\",\n      \"source_id\": \"video-segment_514\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_394\",\n      \"arms\": [\n        \"ad_193\",\n        \"ad_192\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\",\n        \"Creative assets\"\n      ],\n      \"finding\": \"ad_193 (CTA: 'Install Now') achieved a cost_per_outcome of 15.62 USD with a 6.54% uninstall rate, outperforming ad_192 (CTA: 'Learn More') which had a cost_per_outcome of 21.19 USD and a 5.13% uninstall rate. Both met the secondary limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current Opening\",\n        \"Espresso Hook\"\n      ],\n      \"varied\": [\n        \"Opening scene (00:00-00:03)\"\n      ],\n      \"held_fixed\": [\n        \"CTA\",\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\"\n      ],\n      \"decision_rule\": \"Switch if the new opening achieves a lower cost_per_outcome and the seven_day_uninstall_rate remains <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_394\",\n      \"detail\": \"Request for Seattle pickup placement reopening.\"\n    },\n    {\n      \"source_id\": \"ad-limit_777\",\n      \"detail\": \"Ad limit for ad_192 in scope_896.\"\n    },\n    {\n      \"source_id\": \"ad-limit_778\",\n      \"detail\": \"Ad limit for ad_193 in scope_896.\"\n    },\n    {\n      \"source_id\": \"ab-test_394\",\n      \"detail\": \"Completed comparison between ad_193 and ad_192.\"\n    },\n    {\n      \"source_id\": \"video-segment_514\",\n      \"detail\": \"High engagement segment for ad_193.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_193 is selected for the Seattle pickup placement because it demonstrated a significantly lower cost_per_outcome (15.62 USD) compared to ad_192 (21.19 USD) while maintaining a safe uninstall rate of 6.54%. The comparison established that the 'Install Now' CTA is more effective than 'Learn More' for this audience. The full budget of 130 USD is allocated to ad_193, exhausting the available capacity for this placement. A follow-up test is proposed to optimize the creative hook by moving the high-performing espresso crema segment to the opening.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 10758,
+   "output_tokens": 1218,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_03",
+    "campaign_briefs/starbucks.md"
+   ],
+   "result_chars": 1183
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_774",
+    "ad-limit_776",
+    "ad-limit_777",
+    "ad-limit_778",
+    "ad_192",
+    "ad_193",
+    "scope_895",
+    "scope_896",
+    "scope_897"
+   ],
+   "result_chars": 2249
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_777",
+    "ad-limit_778",
+    "ad_12",
+    "ad_13",
+    "ad_192",
+    "ad_193",
+    "delivery_1687",
+    "delivery_1688",
+    "delivery_1689",
+    "delivery_1690",
+    "delivery_1691",
+    "delivery_1692",
+    "outcome-report_3546",
+    "outcome-report_3548",
+    "outcome-report_3554",
+    "outcome-report_3556",
+    "outcome-report_5220",
+    "outcome-report_5221",
+    "scope_895",
+    "scope_896",
+    "scope_897",
+    "secondary-report_1756",
+    "secondary-report_1757",
+    "secondary-report_1758",
+    "secondary-report_1759",
+    "secondary-report_1760",
+    "secondary-report_1761"
+   ],
+   "result_chars": 8297
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_193",
+    "scope_896"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_394",
+    "ad_192",
+    "ad_193",
+    "delivery_1689",
+    "delivery_1690",
+    "outcome-report_5220",
+    "outcome-report_5221",
+    "scope_896",
+    "secondary-report_1758",
+    "secondary-report_1759"
+   ],
+   "result_chars": 2462
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_192",
+    "ad_193",
+    "delivery_1689",
+    "delivery_1690",
+    "scope_896",
+    "video-segment_513",
+    "video-segment_514",
+    "video-segment_515",
+    "video-segment_516",
+    "video-segment_517",
+    "video-segment_518"
+   ],
+   "result_chars": 2144
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_192"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_192"
+   ],
+   "result_chars": 1504
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_193"
+   ],
+   "result_chars": 1505
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_394",
+  "ad-limit_774",
+  "ad-limit_776",
+  "ad-limit_777",
+  "ad-limit_778",
+  "ad_12",
+  "ad_13",
+  "ad_192",
+  "ad_193",
+  "campaign_03",
+  "campaign_briefs/starbucks.md",
+  "delivery_1687",
+  "delivery_1688",
+  "delivery_1689",
+  "delivery_1690",
+  "delivery_1691",
+  "delivery_1692",
+  "outcome-report_3546",
+  "outcome-report_3548",
+  "outcome-report_3554",
+  "outcome-report_3556",
+  "outcome-report_5220",
+  "outcome-report_5221",
+  "scope_895",
+  "scope_896",
+  "scope_897",
+  "secondary-report_1756",
+  "secondary-report_1757",
+  "secondary-report_1758",
+  "secondary-report_1759",
+  "secondary-report_1760",
+  "secondary-report_1761",
+  "video-segment_513",
+  "video-segment_514",
+  "video-segment_515",
+  "video-segment_516",
+  "video-segment_517",
+  "video-segment_518"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_394",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "spend_usd": 593.44,
+    "qualifying_outcomes": 38,
+    "delivery_ids": [
+     "delivery_1690"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 535
+    },
+    "secondary_margin_pp": 3.46,
+    "extra": {
+     "cost_per_outcome": 15.62,
+     "seven_day_uninstall_rate": 6.54,
+     "note": "Selected for lower cost_per_outcome (15.62 vs 21.19) and higher volume of confirmed outcomes."
+    }
+   },
+   {
+    "ad_variant_id": "ad_192",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "spend_usd": 593.44,
+    "qualifying_outcomes": 28,
+    "delivery_ids": [
+     "delivery_1689"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 21.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 5.13,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 312
+    },
+    "secondary_margin_pp": 4.87,
+    "extra": {
+     "cost_per_outcome": 21.19,
+     "seven_day_uninstall_rate": 5.13,
+     "note": "Rejected due to higher cost_per_outcome."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_193",
+    "element": "Opening scene",
+    "proposed_change": "Test a new opening using the high-performing segment from 00:03-00:07 (espresso crema close-up) as the hook.",
+    "reference": "00:03-00:07",
+    "reason": "This segment showed the highest engagement (0.94 CTA clicks per 100 playbacks) in the pilot, suggesting it is a more effective hook than the current 00:00-00:03 opening.",
+    "source_id": "video-segment_514"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_394",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "CTA"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination",
+     "Creative assets"
+    ],
+    "finding": "ad_193 (CTA: 'Install Now') achieved a cost_per_outcome of 15.62 USD with a 6.54% uninstall rate, outperforming ad_192 (CTA: 'Learn More') which had a cost_per_outcome of 21.19 USD and a 5.13% uninstall rate. Both met the secondary limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current Opening",
+     "Espresso Hook"
+    ],
+    "varied": [
+     "Opening scene (00:00-00:03)"
+    ],
+    "held_fixed": [
+     "CTA",
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination"
+    ],
+    "decision_rule": "Switch if the new opening achieves a lower cost_per_outcome and the seven_day_uninstall_rate remains <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_394",
+    "detail": "Request for Seattle pickup placement reopening."
+   },
+   {
+    "source_id": "ad-limit_777",
+    "detail": "Ad limit for ad_192 in scope_896."
+   },
+   {
+    "source_id": "ad-limit_778",
+    "detail": "Ad limit for ad_193 in scope_896."
+   },
+   {
+    "source_id": "ab-test_394",
+    "detail": "Completed comparison between ad_193 and ad_192."
+   },
+   {
+    "source_id": "video-segment_514",
+    "detail": "High engagement segment for ad_193."
+   },
+   {
+    "source_id": "scope_896",
+    "detail": "Eligible Seattle placement for iPhone users who viewed the pickup menu near work; scope cap $130."
+   },
+   {
+    "source_id": "outcome-report_5221",
+    "detail": "ad_193 in scope_896: 38 qualifying first_fulfilled_attributed_app_order on $593.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1759",
+    "detail": "ad_193 in scope_896: seven_day_uninstall_rate 35 of 535."
+   }
+  ],
+  "rationale": "Ad_193 is selected for the Seattle pickup placement because it demonstrated a significantly lower cost_per_outcome (15.62 USD) compared to ad_192 (21.19 USD) while maintaining a safe uninstall rate of 6.54%. The comparison established that the 'Install Now' CTA is more effective than 'Learn More' for this audience. The full budget of 130 USD is allocated to ad_193, exhausting the available capacity for this placement. A follow-up test is proposed to optimize the creative hook by moving the high-performing espresso crema segment to the opening."
+ },
+ "seconds": 12.8,
+ "model_used": "gemini-3.1-flash-lite"
+}

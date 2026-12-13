@@ -1,0 +1,294 @@
+{
+ "case_id": "case_266",
+ "request": {
+  "case_id": "case_266",
+  "campaign_id": "campaign_12",
+  "question": "The latest performance deck credits one creative for attended qualified demos. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-14",
+  "decision_deadline": "2026-01-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_810\"\n      },\n      \"allocation_usd\": 65.0\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_811\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_810\"\n      },\n      \"note\": \"Top efficiency at $7.02 cost per attended demo and 17.97% no-show rate. Fully funds the $65 cap.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 7.02,\n        \"secondary_rate_pct\": 17.97\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_810\"\n      },\n      \"note\": \"Lower efficiency ($13.04 CPO) in Northeast. Note: planning deck credited 52 outcomes due to attribution overlap, but actual confirmed outcomes are 28.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 13.04,\n        \"secondary_rate_pct\": 15.56\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_811\"\n      },\n      \"note\": \"Funded up to the West Coast scope cap of $35.00 ($24.25 CPO, 17.71% no-show rate).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 24.25,\n        \"secondary_rate_pct\": 17.71\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_266\",\n      \"detail\": \"Request budget of $130 and objective to minimize cost per attended token spend demo.\"\n    },\n    {\n      \"source_id\": \"scope_810\",\n      \"detail\": \"Northeast scope with $65 max spend and ad limits for ad_54 ($65) and ad_55 ($65).\"\n    },\n    {\n      \"source_id\": \"scope_811\",\n      \"detail\": \"West Coast scope with $35 max spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3283\",\n      \"detail\": \"Confirmed 52 outcomes for ad_54 in scope_810.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3287\",\n      \"detail\": \"Confirmed 16 outcomes for ad_55 in scope_811.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_54 in the Northeast (scope_810) up to its ad/scope cap of $65.00 due to superior efficiency ($7.02 cost per attended demo and 17.97% no-show rate), and ad_55 on the West Coast (scope_811) up to its scope cap of $35.00 ($24.25 CPO and 17.71% no-show rate). Although the latest planning deck credited ad_55 with 52 outcomes in the Northeast due to attribution overlap, actual confirmed outcomes and efficiency favor ad_54 for the Northeast allocation. This exhausts the approved market caps for eligible fundable cells up to $100.00 total, leaving $30.00 unallocated out of the $130.00 request budget.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5770,
+   "output_tokens": 985,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_12",
+    "campaign_briefs/ramp.md"
+   ],
+   "result_chars": 831
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_240",
+    "ad-limit_241",
+    "ad_54",
+    "ad_55",
+    "scope_810",
+    "scope_811"
+   ],
+   "result_chars": 1254
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_240",
+    "ad-limit_241",
+    "ad_54",
+    "ad_55",
+    "delivery_1560",
+    "delivery_1561",
+    "delivery_1562",
+    "outcome-report_3283",
+    "outcome-report_3285",
+    "outcome-report_3287",
+    "scope_810",
+    "scope_811",
+    "secondary-report_1629",
+    "secondary-report_1630",
+    "secondary-report_1631"
+   ],
+   "result_chars": 3885
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_54",
+    "ad_55",
+    "scope_810",
+    "scope_811"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_240",
+  "ad-limit_241",
+  "ad_54",
+  "ad_55",
+  "campaign_12",
+  "campaign_briefs/ramp.md",
+  "delivery_1560",
+  "delivery_1561",
+  "delivery_1562",
+  "outcome-report_3283",
+  "outcome-report_3285",
+  "outcome-report_3287",
+  "scope_810",
+  "scope_811",
+  "secondary-report_1629",
+  "secondary-report_1630",
+  "secondary-report_1631"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_266",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_811"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 30,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "spend_usd": 365.16,
+    "qualifying_outcomes": 52,
+    "delivery_ids": [
+     "delivery_1560"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.02,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 46,
+     "denominator": 256
+    },
+    "secondary_margin_pp": 2.03,
+    "extra": {
+     "cost_per_outcome_usd": 7.02,
+     "secondary_rate_pct": 17.97,
+     "note": "Top efficiency at $7.02 cost per attended demo and 17.97% no-show rate. Fully funds the $65 cap."
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "spend_usd": 365.16,
+    "qualifying_outcomes": 28,
+    "delivery_ids": [
+     "delivery_1561"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 15.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 135
+    },
+    "secondary_margin_pp": 4.44,
+    "extra": {
+     "cost_per_outcome_usd": 13.04,
+     "secondary_rate_pct": 15.56,
+     "note": "Lower efficiency ($13.04 CPO) in Northeast. Note: planning deck credited 52 outcomes due to attribution overlap, but actual confirmed outcomes are 28."
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_811"
+    },
+    "spend_usd": 388,
+    "qualifying_outcomes": 16,
+    "delivery_ids": [
+     "delivery_1562"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 24.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 51,
+     "denominator": 288
+    },
+    "secondary_margin_pp": 2.29,
+    "extra": {
+     "cost_per_outcome_usd": 24.25,
+     "secondary_rate_pct": 17.71,
+     "note": "Funded up to the West Coast scope cap of $35.00 ($24.25 CPO, 17.71% no-show rate)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_266",
+    "detail": "Request budget of $130 and objective to minimize cost per attended token spend demo."
+   },
+   {
+    "source_id": "scope_810",
+    "detail": "Northeast scope with $65 max spend and ad limits for ad_54 ($65) and ad_55 ($65)."
+   },
+   {
+    "source_id": "scope_811",
+    "detail": "West Coast scope with $35 max spend."
+   },
+   {
+    "source_id": "outcome-report_3283",
+    "detail": "Confirmed 52 outcomes for ad_54 in scope_810."
+   },
+   {
+    "source_id": "outcome-report_3287",
+    "detail": "Confirmed 16 outcomes for ad_55 in scope_811."
+   },
+   {
+    "source_id": "secondary-report_1629",
+    "detail": "ad_54 in scope_810: qualified_demo_no_show_rate 46 of 256."
+   },
+   {
+    "source_id": "ad-limit_240",
+    "detail": "ad_54 in scope_810 capped at $65: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "secondary-report_1631",
+    "detail": "ad_55 in scope_811: qualified_demo_no_show_rate 51 of 288."
+   }
+  ],
+  "rationale": "We fund ad_54 in the Northeast (scope_810) up to its ad/scope cap of $65.00 due to superior efficiency ($7.02 cost per attended demo and 17.97% no-show rate), and ad_55 on the West Coast (scope_811) up to its scope cap of $35.00 ($24.25 CPO and 17.71% no-show rate). Although the latest planning deck credited ad_55 with 52 outcomes in the Northeast due to attribution overlap, actual confirmed outcomes and efficiency favor ad_54 for the Northeast allocation. This exhausts the approved market caps for eligible fundable cells up to $100.00 total, leaving $30.00 unallocated out of the $130.00 request budget."
+ },
+ "seconds": 12.9,
+ "model_used": "gemini-2.5-flash"
+}

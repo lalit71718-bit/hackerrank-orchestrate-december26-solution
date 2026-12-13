@@ -1,0 +1,417 @@
+{
+ "case_id": "case_160",
+ "request": {
+  "case_id": "case_160",
+  "campaign_id": "campaign_04",
+  "question": "Can we use Lindt to set an engagement target for the next creative test? Which client spend still makes sense for confirmed free-gift claims? Use delivery_2050 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-13",
+  "decision_deadline": "2026-12-15",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_5165504884647839303",
+     "name": "get_peer_ads",
+     "args": {}
+    }
+   ],
+   "input_tokens": 5586,
+   "output_tokens": 12,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_10097555008705632380",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_21"
+     }
+    }
+   ],
+   "input_tokens": 6946,
+   "output_tokens": 21,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_18263901019645714680",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_20"
+     }
+    }
+   ],
+   "input_tokens": 7174,
+   "output_tokens": 21,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 3,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_11871834228087661017",
+     "name": "calculate",
+     "args": {
+      "expression": "735.84 / 1539"
+     }
+    }
+   ],
+   "input_tokens": 7533,
+   "output_tokens": 25,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 4,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_9944458778544271283",
+     "name": "calculate",
+     "args": {
+      "expression": "735.84 / 72"
+     }
+    }
+   ],
+   "input_tokens": 7597,
+   "output_tokens": 23,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 5,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_1144\"\n      },\n      \"allocation_usd\": 135\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_1144\"\n      },\n      \"note\": \"Selected for funding as the most efficient eligible ad variant under delivery_2050 reference extract.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 8.11,\n        \"rejected_eligible_area_claim_rate_pct\": 4.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_1144\"\n      },\n      \"note\": \"Alternative campaign ad with higher cost per outcome ($11.35).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 11.35,\n        \"rejected_eligible_area_claim_rate_pct\": 5.77\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Incorporate gifting reassurance and delivery speed cues inspired by Lindt's direct benefit messaging (\\\"Wrapped, ready and delivered straight to their door\\\").\",\n      \"reference\": \"🎁🍫 Find something they'll love this Christmas. Wrapped, ready and delivered straight to their door.\",\n      \"reason\": \"Peer creative ad_20 achieves strong engagement in Greater London (delivery_2050 spend $735.84 with 1,539 outbound clicks), demonstrating that clear direct-benefit messaging resonates with holiday shoppers.\",\n      \"source_id\": \"delivery_2050\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_160\",\n      \"detail\": \"Request parameters including budget, objective, and success event.\"\n    },\n    {\n      \"source_id\": \"campaign_04\",\n      \"detail\": \"Campaign brief defining the Secret Santa postal service goal and qualifying outcome.\"\n    },\n    {\n      \"source_id\": \"scope_1144\",\n      \"detail\": \"Eligible Greater London scope with $135 spend cap.\"\n    },\n    {\n      \"source_id\": \"delivery_2047\",\n      \"detail\": \"Performance metrics for ad_21 in scope_1144.\"\n    },\n    {\n      \"source_id\": \"delivery_2050\",\n      \"detail\": \"Reference extract for Lindt peer delivery under scope_1143.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full $135 budget to ad_21 in scope_1144 as it delivers the lowest cost per confirmed free-gift claim ($8.11) while safely meeting the secondary rejection rate limit (4.0% vs <= 8% limit). Lindt's delivery_2050 benchmark shows strong outbound click volume ($0.48 per outbound click across 1,539 clicks), providing an engagement reference that can inform future creative iterations. Zero budget remains unallocated, and ad_23 is excluded due to its higher cost per outcome.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7670,
+   "output_tokens": 853,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_04",
+    "campaign_briefs/cadbury.md"
+   ],
+   "result_chars": 1158
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1144",
+    "scope_1145"
+   ],
+   "result_chars": 819
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_21",
+    "ad_23",
+    "delivery_2047",
+    "delivery_2048",
+    "delivery_2049",
+    "outcome-report_4301",
+    "outcome-report_4303",
+    "outcome-report_4305",
+    "scope_1144",
+    "scope_1145",
+    "secondary-report_2104",
+    "secondary-report_2105",
+    "secondary-report_2106"
+   ],
+   "result_chars": 3673
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_21",
+    "scope_1144"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_peer_ads",
+   "args": {},
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_20",
+    "delivery_2050",
+    "delivery_2096",
+    "delivery_726",
+    "delivery_727",
+    "outcome-report_1053",
+    "outcome-report_1054",
+    "outcome-report_1055",
+    "outcome-report_1056",
+    "outcome-report_4307",
+    "outcome-report_4308",
+    "outcome-report_4403",
+    "outcome-report_4404",
+    "scope_1143",
+    "scope_1176",
+    "scope_263",
+    "scope_264",
+    "secondary-report_588",
+    "secondary-report_589"
+   ],
+   "result_chars": 3845
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_21"
+   ],
+   "result_chars": 533
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_20"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_20"
+   ],
+   "result_chars": 1224
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "735.84 / 1539"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 48
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "735.84 / 72"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 45
+  }
+ ],
+ "retrieved_ids": [
+  "ad_20",
+  "ad_21",
+  "ad_23",
+  "campaign_04",
+  "campaign_briefs/cadbury.md",
+  "delivery_2047",
+  "delivery_2048",
+  "delivery_2049",
+  "delivery_2050",
+  "delivery_2096",
+  "delivery_726",
+  "delivery_727",
+  "outcome-report_1053",
+  "outcome-report_1054",
+  "outcome-report_1055",
+  "outcome-report_1056",
+  "outcome-report_4301",
+  "outcome-report_4303",
+  "outcome-report_4305",
+  "outcome-report_4307",
+  "outcome-report_4308",
+  "outcome-report_4403",
+  "outcome-report_4404",
+  "scope_1143",
+  "scope_1144",
+  "scope_1145",
+  "scope_1176",
+  "scope_263",
+  "scope_264",
+  "secondary-report_2104",
+  "secondary-report_2105",
+  "secondary-report_2106",
+  "secondary-report_588",
+  "secondary-report_589"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_160",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1144"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1144"
+    },
+    "spend_usd": 1135.4,
+    "qualifying_outcomes": 140,
+    "delivery_ids": [
+     "delivery_2047"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 19,
+     "denominator": 475
+    },
+    "secondary_margin_pp": 4.0,
+    "extra": {
+     "cost_per_outcome_usd": 8.11,
+     "rejected_eligible_area_claim_rate_pct": 4.0,
+     "note": "Selected for funding as the most efficient eligible ad variant under delivery_2050 reference extract."
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1144"
+    },
+    "spend_usd": 1135.4,
+    "qualifying_outcomes": 100,
+    "delivery_ids": [
+     "delivery_2048"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 520
+    },
+    "secondary_margin_pp": 2.23,
+    "extra": {
+     "cost_per_outcome_usd": 11.35,
+     "rejected_eligible_area_claim_rate_pct": 5.77,
+     "note": "Alternative campaign ad with higher cost per outcome ($11.35)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "ad_copy",
+    "proposed_change": "Incorporate gifting reassurance and delivery speed cues inspired by Lindt's direct benefit messaging (\"Wrapped, ready and delivered straight to their door\").",
+    "reference": "🎁🍫 Find something they'll love this Christmas. Wrapped, ready and delivered straight to their door.",
+    "reason": "Peer creative ad_20 achieves strong engagement in Greater London (delivery_2050 spend $735.84 with 1,539 outbound clicks), demonstrating that clear direct-benefit messaging resonates with holiday shoppers.",
+    "source_id": "delivery_2050"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_160",
+    "detail": "Request parameters including budget, objective, and success event."
+   },
+   {
+    "source_id": "campaign_04",
+    "detail": "Campaign brief defining the Secret Santa postal service goal and qualifying outcome."
+   },
+   {
+    "source_id": "scope_1144",
+    "detail": "Eligible Greater London scope with $135 spend cap."
+   },
+   {
+    "source_id": "delivery_2047",
+    "detail": "Performance metrics for ad_21 in scope_1144."
+   },
+   {
+    "source_id": "delivery_2050",
+    "detail": "Reference extract for Lindt peer delivery under scope_1143."
+   },
+   {
+    "source_id": "outcome-report_4301",
+    "detail": "ad_21 in scope_1144: 140 qualifying confirmed_eligible_gift_claim on $1135.4 spend."
+   },
+   {
+    "source_id": "secondary-report_2104",
+    "detail": "ad_21 in scope_1144: rejected_eligible_area_claim_rate 19 of 475."
+   }
+  ],
+  "rationale": "We allocate the full $135 budget to ad_21 in scope_1144 as it delivers the lowest cost per confirmed free-gift claim ($8.11) while safely meeting the secondary rejection rate limit (4.0% vs <= 8% limit). Lindt's delivery_2050 benchmark shows strong outbound click volume ($0.48 per outbound click across 1,539 clicks), providing an engagement reference that can inform future creative iterations. Zero budget remains unallocated, and ad_23 is excluded due to its higher cost per outcome."
+ },
+ "seconds": 79.7,
+ "model_used": "gemini-2.5-flash"
+}

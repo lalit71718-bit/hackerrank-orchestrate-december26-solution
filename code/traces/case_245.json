@@ -1,0 +1,236 @@
+{
+ "case_id": "case_245",
+ "request": {
+  "case_id": "case_245",
+  "campaign_id": "campaign_07",
+  "question": "DailyObjects is using its Mumbai budget to improve contribution on kept Stack Leatherette orders. Use the signed contribution for each form of the ad and the request’s offer credit. Which full placement can pay for itself and contribute more? Count eligible Stack Leatherette orders paid, fulfilled, and kept after the return window. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-05-15",
+  "decision_deadline": "2026-05-17",
+  "budget_usd": 150,
+  "objective": "net_value",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": 0.75,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"single_full_budget_reservation\": true,\n    \"incentive_per_outcome_usd\": 0.75\n  },\n  \"allocations\": [],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_449\"\n      },\n      \"note\": \"Reservation for ad_33: Projected outcomes = floor(150 * (90/661.25)) = 20. Net value = 20 * (10.50 - 0.75) - 150 = 195 - 150 = 45.\",\n      \"extra\": {\n        \"projected_outcomes\": 20,\n        \"net_value_usd\": 45\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_449\"\n      },\n      \"note\": \"Reservation for ad_34: Projected outcomes = floor(150 * (110/661.25)) = 24. Net value = 24 * (7.40 - 0.75) - 150 = 159.60 - 150 = 9.60.\",\n      \"extra\": {\n        \"projected_outcomes\": 24,\n        \"net_value_usd\": 9.60\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_245\",\n      \"detail\": \"Request to evaluate full-budget reservations for ad_33 and ad_34 in Mumbai (scope_449) based on net value.\"\n    },\n    {\n      \"source_id\": \"ad-limit_743\",\n      \"detail\": \"Ad_33 contribution terms: $10.50 per qualifying order.\"\n    },\n    {\n      \"source_id\": \"ad-limit_745\",\n      \"detail\": \"Ad_34 contribution terms: $7.40 per qualifying order.\"\n    },\n    {\n      \"source_id\": \"delivery_997\",\n      \"detail\": \"Historical performance for ad_33: 90 outcomes per $661.25 spend.\"\n    },\n    {\n      \"source_id\": \"delivery_998\",\n      \"detail\": \"Historical performance for ad_34: 110 outcomes per $661.25 spend.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Both ad_33 and ad_34 are eligible and meet the secondary return rate limit. Calculating net value for the $150 reservations: ad_33 yields a net value of $45.00 (20 projected outcomes * $9.75 contribution - $150 cost), while ad_34 yields $9.60 (24 projected outcomes * $6.65 contribution - $150 cost). Since ad_33 provides the higher net value, it is the optimal choice for the reservation. The budget is fully allocated to ad_33 in scope_449.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6135,
+   "output_tokens": 799,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_07",
+    "campaign_briefs/dailyobjects.md"
+   ],
+   "result_chars": 787
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_743",
+    "ad-limit_744",
+    "ad-limit_745",
+    "ad_33",
+    "ad_34",
+    "scope_449",
+    "scope_450"
+   ],
+   "result_chars": 1594
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_743",
+    "ad-limit_745",
+    "ad_33",
+    "ad_34",
+    "delivery_997",
+    "delivery_998",
+    "delivery_999",
+    "outcome-report_2051",
+    "outcome-report_2052",
+    "outcome-report_2054",
+    "scope_449",
+    "scope_450",
+    "secondary-report_1066",
+    "secondary-report_1067",
+    "secondary-report_1068"
+   ],
+   "result_chars": 4569
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 358
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_743",
+  "ad-limit_744",
+  "ad-limit_745",
+  "ad_33",
+  "ad_34",
+  "campaign_07",
+  "campaign_briefs/dailyobjects.md",
+  "delivery_997",
+  "delivery_998",
+  "delivery_999",
+  "outcome-report_2051",
+  "outcome-report_2052",
+  "outcome-report_2054",
+  "scope_449",
+  "scope_450",
+  "secondary-report_1066",
+  "secondary-report_1067",
+  "secondary-report_1068"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "incentive_per_outcome_usd": 0.75,
+   "single_full_budget_reservation": true
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "incentive_per_outcome_usd": 0.75,
+  "single_full_budget_reservation": true
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_245",
+  "allocations_json": [],
+  "unallocated_budget_usd": 150,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "spend_usd": 661.25,
+    "qualifying_outcomes": 90,
+    "delivery_ids": [
+     "delivery_997"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": -1.1021,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": -728.75
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 472
+    },
+    "secondary_margin_pp": 2.37,
+    "extra": {
+     "projected_outcomes": 20,
+     "net_value_usd": 45,
+     "note": "Reservation for ad_33: Projected outcomes = floor(150 * (90/661.25)) = 20. Net value = 20 * (10.50 - 0.75) - 150 = 195 - 150 = 45."
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "spend_usd": 661.25,
+    "qualifying_outcomes": 110,
+    "delivery_ids": [
+     "delivery_998"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": -1.1248,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": -743.75
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 345
+    },
+    "secondary_margin_pp": 2.75,
+    "extra": {
+     "projected_outcomes": 24,
+     "net_value_usd": 9.6,
+     "note": "Reservation for ad_34: Projected outcomes = floor(150 * (110/661.25)) = 24. Net value = 24 * (7.40 - 0.75) - 150 = 159.60 - 150 = 9.60."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_245",
+    "detail": "Request to evaluate full-budget reservations for ad_33 and ad_34 in Mumbai (scope_449) based on net value."
+   },
+   {
+    "source_id": "ad-limit_743",
+    "detail": "Ad_33 contribution terms: $10.50 per qualifying order."
+   },
+   {
+    "source_id": "ad-limit_745",
+    "detail": "Ad_34 contribution terms: $7.40 per qualifying order."
+   },
+   {
+    "source_id": "delivery_997",
+    "detail": "Historical performance for ad_33: 90 outcomes per $661.25 spend."
+   },
+   {
+    "source_id": "delivery_998",
+    "detail": "Historical performance for ad_34: 110 outcomes per $661.25 spend."
+   }
+  ],
+  "rationale": "Both ad_33 and ad_34 are eligible and meet the secondary return rate limit. Calculating net value for the $150 reservations: ad_33 yields a net value of $45.00 (20 projected outcomes * $9.75 contribution - $150 cost), while ad_34 yields $9.60 (24 projected outcomes * $6.65 contribution - $150 cost). Since ad_33 provides the higher net value, it is the optimal choice for the reservation. The budget is fully allocated to ad_33 in scope_449."
+ },
+ "seconds": 13.7,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,258 @@
+{
+ "case_id": "case_148",
+ "request": {
+  "case_id": "case_148",
+  "campaign_id": "campaign_10",
+  "question": "Which additional spend can we actually use for unique confirmed AI factory guide downloads before the next operating cutoff? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-20",
+  "decision_deadline": "2026-08-23",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_721\"\n      },\n      \"allocation_usd\": 80\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_722\"\n      },\n      \"allocation_usd\": 40\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_721\"\n      },\n      \"note\": \"Most efficient ad (CPO $5.52); allocated full scope cap of $80.\",\n      \"extra\": {\n        \"cpo_usd\": 5.52,\n        \"failed_delivery_rate_pct\": 5.56\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_722\"\n      },\n      \"note\": \"Second most efficient ad (CPO $8.28); allocated remaining $40 of the $120 total budget.\",\n      \"extra\": {\n        \"cpo_usd\": 8.28,\n        \"failed_delivery_rate_pct\": 5.73\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_148\",\n      \"detail\": \"Request budget of $120.\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Scope caps: scope_721 ($80), scope_722 ($95).\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data confirms both ads meet the secondary metric limit (<8% failed delivery rate).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The budget of $120 is fully allocated based on cost-per-outcome efficiency. Ad 46 (scope 721) is the most efficient at $5.52 CPO and is funded to its full scope cap of $80. The remaining $40 is allocated to Ad 47 (scope 722), which has a CPO of $8.28 and meets the secondary metric requirement. No further budget is available for additional downloads.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5258,
+   "output_tokens": 645,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_10",
+    "campaign_briefs/nvidia.md"
+   ],
+   "result_chars": 788
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_182",
+    "ad-limit_183",
+    "ad_46",
+    "ad_47",
+    "scope_721",
+    "scope_722"
+   ],
+   "result_chars": 1265
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_182",
+    "ad-limit_183",
+    "ad_46",
+    "ad_47",
+    "delivery_1412",
+    "delivery_1413",
+    "outcome-report_2973",
+    "outcome-report_2975",
+    "scope_721",
+    "scope_722",
+    "secondary-report_1481",
+    "secondary-report_1482"
+   ],
+   "result_chars": 2732
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_46",
+    "ad_47",
+    "scope_721",
+    "scope_722"
+   ],
+   "result_chars": 526
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_182",
+  "ad-limit_183",
+  "ad_46",
+  "ad_47",
+  "campaign_10",
+  "campaign_briefs/nvidia.md",
+  "delivery_1412",
+  "delivery_1413",
+  "outcome-report_2973",
+  "outcome-report_2975",
+  "scope_721",
+  "scope_722",
+  "secondary-report_1481",
+  "secondary-report_1482"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_148",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_721"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_722"
+    },
+    "allocation_usd": 40
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_721"
+    },
+    "spend_usd": 496.85,
+    "qualifying_outcomes": 90,
+    "delivery_ids": [
+     "delivery_1412"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 324
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "cpo_usd": 5.52,
+     "failed_delivery_rate_pct": 5.56,
+     "note": "Most efficient ad (CPO $5.52); allocated full scope cap of $80."
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_722"
+    },
+    "spend_usd": 496.85,
+    "qualifying_outcomes": 60,
+    "delivery_ids": [
+     "delivery_1413"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 22,
+     "denominator": 384
+    },
+    "secondary_margin_pp": 2.27,
+    "extra": {
+     "cpo_usd": 8.28,
+     "failed_delivery_rate_pct": 5.73,
+     "note": "Second most efficient ad (CPO $8.28); allocated remaining $40 of the $120 total budget."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_148",
+    "detail": "Request budget of $120."
+   },
+   {
+    "source_id": "scope_721",
+    "detail": "Eligible Northeast placement for Data center planners comparing power and rack requirements; scope cap $80."
+   },
+   {
+    "source_id": "outcome-report_2973",
+    "detail": "ad_46 in scope_721: 90 qualifying unique_confirmed_ai_factory_guide_download on $496.85 spend."
+   },
+   {
+    "source_id": "secondary-report_1481",
+    "detail": "ad_46 in scope_721: failed_guide_delivery_rate 18 of 324."
+   },
+   {
+    "source_id": "ad-limit_182",
+    "detail": "ad_46 in scope_721 capped at $120: Next release for verified response capacity for the assigned guide."
+   },
+   {
+    "source_id": "scope_722",
+    "detail": "Eligible West Coast placement for Data center planners comparing power and rack requirements; scope cap $95."
+   },
+   {
+    "source_id": "outcome-report_2975",
+    "detail": "ad_47 in scope_722: 60 qualifying unique_confirmed_ai_factory_guide_download on $496.85 spend."
+   },
+   {
+    "source_id": "secondary-report_1482",
+    "detail": "ad_47 in scope_722: failed_guide_delivery_rate 22 of 384."
+   },
+   {
+    "source_id": "ad-limit_183",
+    "detail": "ad_47 in scope_722 capped at $60: Approved local backup capacity."
+   }
+  ],
+  "rationale": "The budget of $120 is fully allocated based on cost-per-outcome efficiency. Ad 46 (scope 721) is the most efficient at $5.52 CPO and is funded to its full scope cap of $80. The remaining $40 is allocated to Ad 47 (scope 722), which has a CPO of $8.28 and meets the secondary metric requirement. No further budget is available for additional downloads."
+ },
+ "seconds": 13.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

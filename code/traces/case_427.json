@@ -1,0 +1,321 @@
+{
+ "case_id": "case_427",
+ "request": {
+  "case_id": "case_427",
+  "campaign_id": "campaign_29",
+  "question": "The account team credits a single creative edit for the improvement in first submitted reviews of passing agent changes. What can we claim and where could we repeat it? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-09",
+  "decision_deadline": "2026-10-12",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_185\",\n      \"scope\": {\n        \"scope_id\": \"scope_244\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_185\",\n      \"scope\": {\n        \"scope_id\": \"scope_244\"\n      },\n      \"note\": \"Funded ad variant (treatment in A/B test ab-test_427) with lowest cost per outcome ($2.72) and confirmed secondary test failure rate (10.87%) meeting the limit.\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_244\"\n      },\n      \"note\": \"Control ad variant in A/B test ab-test_427 with higher cost per outcome ($5.90) and secondary test failure rate (10.68%).\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_245\"\n      },\n      \"note\": \"Rejected alternative due to scope eligibility (scope_245 eligible=0 for this request).\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_185\",\n      \"element\": \"Caption opening line\",\n      \"proposed_change\": \"Add the opening line \\\"Run the starter tests before submitting your first agent-change review.\\\" to ad copy.\",\n      \"reference\": \"A/B test ab-test_427 comparison between ad_135 and ad_185\",\n      \"reason\": \"Isolating the added opening line improved outcomes from 36 to 78 and lowered cost per outcome from $5.90 to $2.72 while maintaining the secondary failure rate below the 12% limit.\",\n      \"source_id\": \"ab-test_427\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_427\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added opening line to caption: \\\"Run the starter tests before submitting your first agent-change review.\\\"\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"CTA label\",\n        \"Total arm spend ($212.49 each)\"\n      ],\n      \"finding\": \"Arm A (ad_135) spent $212.49 for 36 outcomes at $5.90 per outcome, with a secondary test failure rate of 10.68% (33/309), meeting the limit. Arm B (ad_185) spent $212.49 for 78 outcomes at $2.72 per outcome, with a secondary test failure rate of 10.87% (30/276), meeting the limit. The isolated creative edit in Arm B successfully doubled qualifying outcomes and halved cost per outcome.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_427\",\n      \"detail\": \"Request parameters including budget, objective, success event, and secondary metric.\"\n    },\n    {\n      \"source_id\": \"campaign_29\",\n      \"detail\": \"Campaign brief defining goals, success criteria, and budget parameters.\"\n    },\n    {\n      \"source_id\": \"scope_244\",\n      \"detail\": \"Eligible scope with spend cap of $125.00.\"\n    },\n    {\n      \"source_id\": \"scope_245\",\n      \"detail\": \"Ineligible scope (eligible=0).\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance metrics for ad_135, ad_185, and ad_136.\"\n    },\n    {\n      \"source_id\": \"ab-test_427\",\n      \"detail\": \"Completed A/B test isolating the creative edit between ad_135 and ad_185.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full $125 budget to ad_185 in scope_244, as it achieved the lowest cost per outcome ($2.72) and confirmed a secondary test failure rate of 10.87%, well within the 12% limit. The account team can claim that adding the specific opening line (\\\"Run the starter tests before submitting your first agent-change review.\\\") successfully improved first submitted reviews, proven by the isolated A/B test (ab-test_427). This creative edit can be repeated in eligible scopes where audience parameters align. Scope_245 is excluded due to zero eligibility, leaving $0 unallocated outside scope_244.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6287,
+   "output_tokens": 1269,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_29",
+    "campaign_briefs/cursor.md"
+   ],
+   "result_chars": 799
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_244",
+    "scope_245"
+   ],
+   "result_chars": 817
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_135",
+    "ad_136",
+    "ad_185",
+    "delivery_701",
+    "delivery_702",
+    "delivery_703",
+    "outcome-report_1458",
+    "outcome-report_1460",
+    "outcome-report_1462",
+    "scope_244",
+    "scope_245",
+    "secondary-report_799",
+    "secondary-report_800",
+    "secondary-report_801"
+   ],
+   "result_chars": 3645
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_185",
+    "scope_244"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_427",
+    "ad_135",
+    "ad_185",
+    "delivery_701",
+    "delivery_702",
+    "outcome-report_1458",
+    "outcome-report_1460",
+    "scope_244",
+    "secondary-report_799",
+    "secondary-report_800"
+   ],
+   "result_chars": 2616
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_427",
+  "ad_135",
+  "ad_136",
+  "ad_185",
+  "campaign_29",
+  "campaign_briefs/cursor.md",
+  "delivery_701",
+  "delivery_702",
+  "delivery_703",
+  "outcome-report_1458",
+  "outcome-report_1460",
+  "outcome-report_1462",
+  "scope_244",
+  "scope_245",
+  "secondary-report_799",
+  "secondary-report_800",
+  "secondary-report_801"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_427",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_185",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_185",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "spend_usd": 212.49,
+    "qualifying_outcomes": 78,
+    "delivery_ids": [
+     "delivery_702"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.87,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 276
+    },
+    "secondary_margin_pp": 1.13,
+    "extra": {
+     "note": "Funded ad variant (treatment in A/B test ab-test_427) with lowest cost per outcome ($2.72) and confirmed secondary test failure rate (10.87%) meeting the limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "spend_usd": 212.49,
+    "qualifying_outcomes": 36,
+    "delivery_ids": [
+     "delivery_701"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 309
+    },
+    "secondary_margin_pp": 1.32,
+    "extra": {
+     "note": "Control ad variant in A/B test ab-test_427 with higher cost per outcome ($5.90) and secondary test failure rate (10.68%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_245"
+    },
+    "spend_usd": 180.63,
+    "qualifying_outcomes": 93,
+    "delivery_ids": [
+     "delivery_703"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 1.94,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 11.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 375
+    },
+    "secondary_margin_pp": 0.8,
+    "extra": {
+     "note": "Rejected alternative due to scope eligibility (scope_245 eligible=0 for this request)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_185",
+    "element": "Caption opening line",
+    "proposed_change": "Add the opening line \"Run the starter tests before submitting your first agent-change review.\" to ad copy.",
+    "reference": "A/B test ab-test_427 comparison between ad_135 and ad_185",
+    "reason": "Isolating the added opening line improved outcomes from 36 to 78 and lowered cost per outcome from $5.90 to $2.72 while maintaining the secondary failure rate below the 12% limit.",
+    "source_id": "ab-test_427"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_427",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to caption: \"Run the starter tests before submitting your first agent-change review.\""
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend ($212.49 each)"
+    ],
+    "finding": "Arm A (ad_135) spent $212.49 for 36 outcomes at $5.90 per outcome, with a secondary test failure rate of 10.68% (33/309), meeting the limit. Arm B (ad_185) spent $212.49 for 78 outcomes at $2.72 per outcome, with a secondary test failure rate of 10.87% (30/276), meeting the limit. The isolated creative edit in Arm B successfully doubled qualifying outcomes and halved cost per outcome."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_427",
+    "detail": "Request parameters including budget, objective, success event, and secondary metric."
+   },
+   {
+    "source_id": "campaign_29",
+    "detail": "Campaign brief defining goals, success criteria, and budget parameters."
+   },
+   {
+    "source_id": "scope_244",
+    "detail": "Eligible scope with spend cap of $125.00."
+   },
+   {
+    "source_id": "scope_245",
+    "detail": "Ineligible scope (eligible=0)."
+   },
+   {
+    "source_id": "ab-test_427",
+    "detail": "Completed A/B test isolating the creative edit between ad_135 and ad_185."
+   },
+   {
+    "source_id": "outcome-report_1460",
+    "detail": "ad_185 in scope_244: 78 qualifying first_submitted_review_of_passing_agent_change on $212.49 spend."
+   },
+   {
+    "source_id": "secondary-report_800",
+    "detail": "ad_185 in scope_244: first_exercise_test_failure_rate 30 of 276."
+   }
+  ],
+  "rationale": "We allocate the full $125 budget to ad_185 in scope_244, as it achieved the lowest cost per outcome ($2.72) and confirmed a secondary test failure rate of 10.87%, well within the 12% limit. The account team can claim that adding the specific opening line (\"Run the starter tests before submitting your first agent-change review.\") successfully improved first submitted reviews, proven by the isolated A/B test (ab-test_427). This creative edit can be repeated in eligible scopes where audience parameters align. Scope_245 is excluded due to zero eligibility, leaving $0 unallocated outside scope_244."
+ },
+ "seconds": 11.0,
+ "model_used": "gemini-2.5-flash"
+}

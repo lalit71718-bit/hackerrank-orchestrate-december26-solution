@@ -1,0 +1,302 @@
+{
+ "case_id": "case_614",
+ "request": {
+  "case_id": "case_614",
+  "campaign_id": "campaign_04",
+  "question": "A Secret Santa placement has opened in Greater London. Use the live production sign-off and the actual footage to decide which current cut can run. Explain what you would keep in a shorter version. Count only eligible gift claims confirmed for dispatch.",
+  "as_of": "2026-12-11",
+  "decision_deadline": "2026-12-13",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_1373\"\n      },\n      \"allocation_usd\": 116\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_1373\"\n      },\n      \"allocation_usd\": 19\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_1373\"\n      },\n      \"note\": \"Primary candidate due to ad limit constraint; meets secondary metric limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.35,\n        \"rejected_eligible_area_claim_rate\": 5.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_1373\"\n      },\n      \"note\": \"Secondary candidate to fill remaining budget; meets secondary metric limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.35,\n        \"rejected_eligible_area_claim_rate\": 4.55\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"Video duration\",\n      \"proposed_change\": \"Create a shorter cut focusing on the 00:04-00:10 segment.\",\n      \"reference\": \"00:04-00:10\",\n      \"reason\": \"This segment has the highest engagement (3.4 CTA clicks per 100 playbacks).\",\n      \"source_id\": \"video-segment_501\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_680\",\n      \"detail\": \"Ad limit of $116 for ad_21 in scope_1373.\"\n    },\n    {\n      \"source_id\": \"ad-limit_683\",\n      \"detail\": \"Ad limit of $135 for ad_23 in scope_1373.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2374\",\n      \"detail\": \"ad_21 secondary metric confirmed at 5.0%.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2375\",\n      \"detail\": \"ad_23 secondary metric confirmed at 4.55%.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Both ad_21 and ad_23 are eligible and meet the secondary metric limit of <= 8%. I have allocated the full $135 budget to scope_1373, prioritizing ad_21 up to its $116 limit, then using the remaining $19 for ad_23. For a shorter version of the creative, I recommend focusing on the 00:04-00:10 segment of ad_23, as it demonstrates the highest engagement with 3.4 CTA clicks per 100 playbacks.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7300,
+   "output_tokens": 838,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_04",
+    "campaign_briefs/cadbury.md"
+   ],
+   "result_chars": 1158
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_680",
+    "ad-limit_681",
+    "ad-limit_683",
+    "ad-limit_684",
+    "ad_21",
+    "ad_23",
+    "scope_1373",
+    "scope_1374"
+   ],
+   "result_chars": 1682
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_680",
+    "ad-limit_683",
+    "ad_18",
+    "ad_21",
+    "ad_23",
+    "delivery_2363",
+    "delivery_2364",
+    "delivery_2365",
+    "outcome-report_4962",
+    "outcome-report_4964",
+    "outcome-report_4966",
+    "scope_1373",
+    "scope_1374",
+    "secondary-report_2374",
+    "secondary-report_2375",
+    "secondary-report_2376"
+   ],
+   "result_chars": 4280
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_21",
+    "ad_23",
+    "scope_1373"
+   ],
+   "result_chars": 529
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_21",
+    "ad_23",
+    "delivery_2363",
+    "delivery_2364",
+    "scope_1373",
+    "video-segment_463",
+    "video-segment_464",
+    "video-segment_465",
+    "video-segment_466",
+    "video-segment_467",
+    "video-segment_500",
+    "video-segment_501"
+   ],
+   "result_chars": 2477
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_680",
+  "ad-limit_681",
+  "ad-limit_683",
+  "ad-limit_684",
+  "ad_18",
+  "ad_21",
+  "ad_23",
+  "campaign_04",
+  "campaign_briefs/cadbury.md",
+  "delivery_2363",
+  "delivery_2364",
+  "delivery_2365",
+  "outcome-report_4962",
+  "outcome-report_4964",
+  "outcome-report_4966",
+  "scope_1373",
+  "scope_1374",
+  "secondary-report_2374",
+  "secondary-report_2375",
+  "secondary-report_2376",
+  "video-segment_463",
+  "video-segment_464",
+  "video-segment_465",
+  "video-segment_466",
+  "video-segment_467",
+  "video-segment_500",
+  "video-segment_501"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_614",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "allocation_usd": 116
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "allocation_usd": 19
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "spend_usd": 770.24,
+    "qualifying_outcomes": 144,
+    "delivery_ids": [
+     "delivery_2363"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 480
+    },
+    "secondary_margin_pp": 3.0,
+    "extra": {
+     "cost_per_outcome": 5.35,
+     "rejected_eligible_area_claim_rate": 5.0,
+     "note": "Primary candidate due to ad limit constraint; meets secondary metric limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "spend_usd": 770.24,
+    "qualifying_outcomes": 144,
+    "delivery_ids": [
+     "delivery_2364"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 352
+    },
+    "secondary_margin_pp": 3.45,
+    "extra": {
+     "cost_per_outcome": 5.35,
+     "rejected_eligible_area_claim_rate": 4.55,
+     "note": "Secondary candidate to fill remaining budget; meets secondary metric limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_23",
+    "element": "Video duration",
+    "proposed_change": "Create a shorter cut focusing on the 00:04-00:10 segment.",
+    "reference": "00:04-00:10",
+    "reason": "This segment has the highest engagement (3.4 CTA clicks per 100 playbacks).",
+    "source_id": "video-segment_501"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_614",
+    "detail": "Request: $135 budget, objective cost_per_outcome, secondary rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-11."
+   },
+   {
+    "source_id": "ad-limit_680",
+    "detail": "Ad limit of $116 for ad_21 in scope_1373."
+   },
+   {
+    "source_id": "ad-limit_683",
+    "detail": "Ad limit of $135 for ad_23 in scope_1373."
+   },
+   {
+    "source_id": "secondary-report_2374",
+    "detail": "ad_21 secondary metric confirmed at 5.0%."
+   },
+   {
+    "source_id": "secondary-report_2375",
+    "detail": "ad_23 secondary metric confirmed at 4.55%."
+   },
+   {
+    "source_id": "scope_1373",
+    "detail": "Eligible Greater London placement for People looking for a participating Secret Santa poster; scope cap $135."
+   },
+   {
+    "source_id": "outcome-report_4962",
+    "detail": "ad_21 in scope_1373: 144 qualifying confirmed_eligible_gift_claim on $770.24 spend."
+   },
+   {
+    "source_id": "outcome-report_4964",
+    "detail": "ad_23 in scope_1373: 144 qualifying confirmed_eligible_gift_claim on $770.24 spend."
+   }
+  ],
+  "rationale": "Both ad_21 and ad_23 are eligible and meet the secondary metric limit of <= 8%. I have allocated the full $135 budget to scope_1373, prioritizing ad_21 up to its $116 limit, then using the remaining $19 for ad_23. For a shorter version of the creative, I recommend focusing on the 00:04-00:10 segment of ad_23, as it demonstrates the highest engagement with 3.4 CTA clicks per 100 playbacks."
+ },
+ "seconds": 12.7,
+ "model_used": "gemini-3.1-flash-lite"
+}

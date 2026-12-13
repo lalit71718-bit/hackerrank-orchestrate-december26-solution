@@ -1,0 +1,265 @@
+{
+ "case_id": "case_600",
+ "request": {
+  "case_id": "case_600",
+  "campaign_id": "campaign_14",
+  "question": "How should we split $140 across the two approved markets for eligible attributed first app opens? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would explaining the first session more plainly improve verified opens?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-15",
+  "decision_deadline": "2026-09-17",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 5
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_1445\"\n      },\n      \"allocation_usd\": 140\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_1445\"\n      },\n      \"note\": \"Most efficient fundable ad (CPO $3.03) with secondary metric 2.8% meeting the 5% limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.03\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_1446\"\n      },\n      \"note\": \"Fundable (CPO $4.20, secondary 2.65%), but less efficient than ad_63; excluded due to budget exhaustion.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.2\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Creative clarity\",\n      \"proposed_change\": \"Test a variant that explains the first session more plainly.\",\n      \"reference\": null,\n      \"reason\": \"The proposed test addresses the client's question about improving verified opens through clearer messaging.\",\n      \"source_id\": \"case_600\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control\",\n        \"Plain Explanation\"\n      ],\n      \"varied\": [\n        \"Creative copy\"\n      ],\n      \"held_fixed\": [\n        \"Targeting\",\n        \"Placement\"\n      ],\n      \"decision_rule\": \"Switch to the 'Plain Explanation' variant if it achieves a lower cost per eligible first app open while maintaining an install eligibility rejection rate <= 5%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_600\",\n      \"detail\": \"Budget of $140 and success event definition.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data for ad_63 (CPO $3.03, secondary 2.8%) and ad_64 (CPO $4.20, secondary 2.65%).\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Scope eligibility and ad limits.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the full $140 to ad_63 in scope_1445 because it is the most efficient fundable ad (CPO $3.03) and meets the secondary metric limit. Ad_64 in scope_1446 is also fundable but less efficient (CPO $4.20), so it receives no allocation. The proposed creative test should not affect today's spend as it is still awaiting approval and does not yet have performance data to justify a shift in allocation.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5754,
+   "output_tokens": 799,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_14",
+    "campaign_briefs/draftkings.md"
+   ],
+   "result_chars": 771
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_611",
+    "ad-limit_612",
+    "ad_63",
+    "ad_64",
+    "scope_1445",
+    "scope_1446"
+   ],
+   "result_chars": 1291
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_611",
+    "ad-limit_612",
+    "ad_164",
+    "ad_63",
+    "ad_64",
+    "delivery_2456",
+    "delivery_2457",
+    "delivery_2458",
+    "outcome-report_5148",
+    "outcome-report_5150",
+    "outcome-report_5152",
+    "scope_1445",
+    "scope_1446",
+    "secondary-report_2467",
+    "secondary-report_2468",
+    "secondary-report_2469"
+   ],
+   "result_chars": 3921
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_63",
+    "scope_1445"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_611",
+  "ad-limit_612",
+  "ad_164",
+  "ad_63",
+  "ad_64",
+  "campaign_14",
+  "campaign_briefs/draftkings.md",
+  "delivery_2456",
+  "delivery_2457",
+  "delivery_2458",
+  "outcome-report_5148",
+  "outcome-report_5150",
+  "outcome-report_5152",
+  "scope_1445",
+  "scope_1446",
+  "secondary-report_2467",
+  "secondary-report_2468",
+  "secondary-report_2469"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_600",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1445"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1445"
+    },
+    "spend_usd": 983.58,
+    "qualifying_outcomes": 325,
+    "delivery_ids": [
+     "delivery_2456"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 749
+    },
+    "secondary_margin_pp": 2.2,
+    "extra": {
+     "cost_per_outcome": 3.03,
+     "note": "Most efficient fundable ad (CPO $3.03) with secondary metric 2.8% meeting the 5% limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1446"
+    },
+    "spend_usd": 983.58,
+    "qualifying_outcomes": 234,
+    "delivery_ids": [
+     "delivery_2457"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 678
+    },
+    "secondary_margin_pp": 2.35,
+    "extra": {
+     "cost_per_outcome": 4.2,
+     "note": "Fundable (CPO $4.20, secondary 2.65%), but less efficient than ad_63; excluded due to budget exhaustion."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "Creative clarity",
+    "proposed_change": "Test a variant that explains the first session more plainly.",
+    "reference": null,
+    "reason": "The proposed test addresses the client's question about improving verified opens through clearer messaging.",
+    "source_id": "case_600"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control",
+     "Plain Explanation"
+    ],
+    "varied": [
+     "Creative copy"
+    ],
+    "held_fixed": [
+     "Targeting",
+     "Placement"
+    ],
+    "decision_rule": "Switch to the 'Plain Explanation' variant if it achieves a lower cost per eligible first app open while maintaining an install eligibility rejection rate <= 5%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_600",
+    "detail": "Budget of $140 and success event definition."
+   },
+   {
+    "source_id": "scope_1445",
+    "detail": "Eligible designated area A placement for Eligible adults viewing the lineup guide for a first contest; scope cap $140."
+   },
+   {
+    "source_id": "outcome-report_5148",
+    "detail": "ad_63 in scope_1445: 325 qualifying eligible_attributed_first_app_open on $983.58 spend."
+   },
+   {
+    "source_id": "secondary-report_2467",
+    "detail": "ad_63 in scope_1445: install_eligibility_rejection_rate 21 of 749."
+   },
+   {
+    "source_id": "ad-limit_612",
+    "detail": "ad_63 in scope_1445 capped at $140: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "I allocated the full $140 to ad_63 in scope_1445 because it is the most efficient fundable ad (CPO $3.03) and meets the secondary metric limit. Ad_64 in scope_1446 is also fundable but less efficient (CPO $4.20), so it receives no allocation. The proposed creative test should not affect today's spend as it is still awaiting approval and does not yet have performance data to justify a shift in allocation."
+ },
+ "seconds": 13.9,
+ "model_used": "gemini-3.1-flash-lite"
+}

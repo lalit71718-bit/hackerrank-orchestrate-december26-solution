@@ -1,0 +1,235 @@
+{
+ "case_id": "case_299",
+ "request": {
+  "case_id": "case_299",
+  "campaign_id": "campaign_29",
+  "question": "Which creative earns the next $125 when the client is optimizing for first submitted reviews of passing agent changes and caps the first exercise test failure rate at 12%? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-10",
+  "decision_deadline": "2026-10-13",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_478\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_478\"\n      },\n      \"note\": \"Lower cost per outcome ($4.47 vs $5.78 for ad_136) while meeting the secondary failure rate limit (12.0% <= 12%).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.47,\n        \"first_exercise_test_failure_rate_pct\": 12.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_478\"\n      },\n      \"note\": \"Higher cost per outcome ($5.78), therefore deprioritized for the next budget allocation.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.78,\n        \"first_exercise_test_failure_rate_pct\": 10.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_299\",\n      \"detail\": \"Request for the next $125 budget allocation maximizing outcomes under the cost_per_outcome objective and secondary limit.\"\n    },\n    {\n      \"source_id\": \"scope_478\",\n      \"detail\": \"Eligible scope in US Northeast with max spend cap of $125.\"\n    },\n    {\n      \"source_id\": \"delivery_1042\",\n      \"detail\": \"Performance delivery for ad_135 in scope_478 showing $4.47 cost per outcome and 12.0% test failure rate.\"\n    },\n    {\n      \"source_id\": \"delivery_1043\",\n      \"detail\": \"Performance delivery for ad_136 in scope_478 showing $5.78 cost per outcome and 10.0% test failure rate.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 135 earns the next $125 in scope 478 because it achieves a lower cost per qualifying outcome ($4.47) than ad 136 ($5.78) while satisfying the secondary test failure rate limit of 12%. All $125 is fully allocated to ad 135, leaving $0 unallocated. Ad 136 is deprioritized due to its higher cost per outcome.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5467,
+   "output_tokens": 696,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_29",
+    "campaign_briefs/cursor.md"
+   ],
+   "result_chars": 799
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_478",
+    "scope_479"
+   ],
+   "result_chars": 821
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_135",
+    "ad_136",
+    "delivery_1042",
+    "delivery_1043",
+    "delivery_1044",
+    "outcome-report_2155",
+    "outcome-report_2157",
+    "outcome-report_2159",
+    "scope_478",
+    "scope_479",
+    "secondary-report_1111",
+    "secondary-report_1112",
+    "secondary-report_1113"
+   ],
+   "result_chars": 3658
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_135",
+    "scope_478"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_135",
+  "ad_136",
+  "campaign_29",
+  "campaign_briefs/cursor.md",
+  "delivery_1042",
+  "delivery_1043",
+  "delivery_1044",
+  "outcome-report_2155",
+  "outcome-report_2157",
+  "outcome-report_2159",
+  "scope_478",
+  "scope_479",
+  "secondary-report_1111",
+  "secondary-report_1112",
+  "secondary-report_1113"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_299",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_478"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_478"
+    },
+    "spend_usd": 688.24,
+    "qualifying_outcomes": 154,
+    "delivery_ids": [
+     "delivery_1042"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 12.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 54,
+     "denominator": 450
+    },
+    "secondary_margin_pp": 0.0,
+    "extra": {
+     "cost_per_outcome_usd": 4.47,
+     "first_exercise_test_failure_rate_pct": 12.0,
+     "note": "Lower cost per outcome ($4.47 vs $5.78 for ad_136) while meeting the secondary failure rate limit (12.0% <= 12%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_478"
+    },
+    "spend_usd": 688.24,
+    "qualifying_outcomes": 119,
+    "delivery_ids": [
+     "delivery_1043"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 49,
+     "denominator": 490
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome_usd": 5.78,
+     "first_exercise_test_failure_rate_pct": 10.0,
+     "note": "Higher cost per outcome ($5.78), therefore deprioritized for the next budget allocation."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_299",
+    "detail": "Request for the next $125 budget allocation maximizing outcomes under the cost_per_outcome objective and secondary limit."
+   },
+   {
+    "source_id": "scope_478",
+    "detail": "Eligible scope in US Northeast with max spend cap of $125."
+   },
+   {
+    "source_id": "delivery_1042",
+    "detail": "Performance delivery for ad_135 in scope_478 showing $4.47 cost per outcome and 12.0% test failure rate."
+   },
+   {
+    "source_id": "delivery_1043",
+    "detail": "Performance delivery for ad_136 in scope_478 showing $5.78 cost per outcome and 10.0% test failure rate."
+   },
+   {
+    "source_id": "outcome-report_2155",
+    "detail": "ad_135 in scope_478: 154 qualifying first_submitted_review_of_passing_agent_change on $688.24 spend."
+   },
+   {
+    "source_id": "secondary-report_1111",
+    "detail": "ad_135 in scope_478: first_exercise_test_failure_rate 54 of 450."
+   }
+  ],
+  "rationale": "Ad 135 earns the next $125 in scope 478 because it achieves a lower cost per qualifying outcome ($4.47) than ad 136 ($5.78) while satisfying the secondary test failure rate limit of 12%. All $125 is fully allocated to ad 135, leaving $0 unallocated. Ad 136 is deprioritized due to its higher cost per outcome."
+ },
+ "seconds": 13.8,
+ "model_used": "gemini-2.5-flash"
+}

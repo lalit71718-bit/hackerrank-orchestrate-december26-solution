@@ -1,0 +1,248 @@
+{
+ "case_id": "case_447",
+ "request": {
+  "case_id": "case_447",
+  "campaign_id": "campaign_01",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for verified eligible kit requests? Explain which breakdown matters. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-30",
+  "decision_deadline": "2026-02-02",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_930\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_930\"\n      },\n      \"note\": \"Most efficient eligible cell (cost_per_outcome: $3.09) within the only eligible scope (scope_930).\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.09,\n        \"kit_eligibility_rejection_rate\": 10.47\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_930\"\n      },\n      \"note\": \"Less efficient eligible alternative (cost_per_outcome: $8.12).\",\n      \"extra\": {\n        \"cost_per_outcome\": 8.12,\n        \"kit_eligibility_rejection_rate\": 9.88\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Only scope_930 is eligible for funding.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_05 in scope_930 has a lower cost_per_outcome ($3.09) than ad_01 ($8.12) and meets the secondary metric limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The entire $120 budget is allocated to ad_05 in scope_930, which is the only eligible scope and provides the most efficient cost per confirmed eligible kit request ($3.09). Both eligible ads in this scope meet the secondary metric limit of <12% rejection rate. No other scopes are eligible for funding at this time.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6903,
+   "output_tokens": 538,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_01",
+    "campaign_briefs/ikea.md"
+   ],
+   "result_chars": 742
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_929",
+    "scope_930",
+    "scope_931"
+   ],
+   "result_chars": 1159
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_01",
+    "ad_05",
+    "delivery_1733",
+    "delivery_1734",
+    "delivery_1735",
+    "delivery_1736",
+    "delivery_1737",
+    "delivery_1738",
+    "outcome-report_3644",
+    "outcome-report_3646",
+    "outcome-report_3648",
+    "outcome-report_3650",
+    "outcome-report_3652",
+    "outcome-report_3654",
+    "scope_929",
+    "scope_930",
+    "scope_931",
+    "secondary-report_1802",
+    "secondary-report_1803",
+    "secondary-report_1804",
+    "secondary-report_1805",
+    "secondary-report_1806",
+    "secondary-report_1807"
+   ],
+   "result_chars": 7081
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_05",
+    "scope_930"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_01",
+  "ad_05",
+  "campaign_01",
+  "campaign_briefs/ikea.md",
+  "delivery_1733",
+  "delivery_1734",
+  "delivery_1735",
+  "delivery_1736",
+  "delivery_1737",
+  "delivery_1738",
+  "outcome-report_3644",
+  "outcome-report_3646",
+  "outcome-report_3648",
+  "outcome-report_3650",
+  "outcome-report_3652",
+  "outcome-report_3654",
+  "scope_929",
+  "scope_930",
+  "scope_931",
+  "secondary-report_1802",
+  "secondary-report_1803",
+  "secondary-report_1804",
+  "secondary-report_1805",
+  "secondary-report_1806",
+  "secondary-report_1807"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_447",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_930"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_930"
+    },
+    "spend_usd": 259.88,
+    "qualifying_outcomes": 84,
+    "delivery_ids": [
+     "delivery_1736"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 258
+    },
+    "secondary_margin_pp": 1.53,
+    "extra": {
+     "cost_per_outcome": 3.09,
+     "kit_eligibility_rejection_rate": 10.47,
+     "note": "Most efficient eligible cell (cost_per_outcome: $3.09) within the only eligible scope (scope_930)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_930"
+    },
+    "spend_usd": 259.88,
+    "qualifying_outcomes": 32,
+    "delivery_ids": [
+     "delivery_1735"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 51,
+     "denominator": 516
+    },
+    "secondary_margin_pp": 2.12,
+    "extra": {
+     "cost_per_outcome": 8.12,
+     "kit_eligibility_rejection_rate": 9.88,
+     "note": "Less efficient eligible alternative (cost_per_outcome: $8.12)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_447",
+    "detail": "Request: $120 budget, objective cost_per_outcome, secondary kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-30."
+   },
+   {
+    "source_id": "scope_930",
+    "detail": "Eligible New York City placement for Dresser owners who opened the model checker; scope cap $120."
+   },
+   {
+    "source_id": "outcome-report_3650",
+    "detail": "ad_05 in scope_930: 84 qualifying confirmed_eligible_kit_request on $259.88 spend."
+   },
+   {
+    "source_id": "secondary-report_1805",
+    "detail": "ad_05 in scope_930: kit_eligibility_rejection_rate 27 of 258."
+   }
+  ],
+  "rationale": "The entire $120 budget is allocated to ad_05 in scope_930, which is the only eligible scope and provides the most efficient cost per confirmed eligible kit request ($3.09). Both eligible ads in this scope meet the secondary metric limit of <12% rejection rate. No other scopes are eligible for funding at this time."
+ },
+ "seconds": 12.9,
+ "model_used": "gemini-3.1-flash-lite"
+}

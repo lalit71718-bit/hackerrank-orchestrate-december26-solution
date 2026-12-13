@@ -1,0 +1,237 @@
+{
+ "case_id": "case_434",
+ "request": {
+  "case_id": "case_434",
+  "campaign_id": "campaign_14",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for eligible attributed first app opens? Explain which breakdown matters. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-18",
+  "decision_deadline": "2026-09-20",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 5
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_918\"\n      },\n      \"allocation_usd\": 140\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_918\"\n      },\n      \"note\": \"Most efficient fundable cell (CPO $5.68) with secondary metric (2.63%) well within the 5% limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.68\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_916\"\n      },\n      \"note\": \"Less efficient fundable alternative (CPO $9.47).\",\n      \"extra\": {\n        \"cost_per_outcome\": 9.47\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_434\",\n      \"detail\": \"Budget of $140 and success event 'eligible_attributed_first_app_open'.\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Eligible scopes are scope_916 and scope_918, both with $140 caps.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data for ad_63/scope_916 (CPO $9.47) and ad_64/scope_918 (CPO $5.68).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the full $140 budget to ad_64 in scope_918 because it is the most efficient fundable cell with a cost per eligible first app open of $5.68, compared to $9.47 for ad_63 in scope_916. Both cells meet the secondary metric requirement of an install eligibility rejection rate <= 5%. The breakdown by scope and ad is the primary driver of efficiency here, as ad_64 performs significantly better in scope_918 than ad_63 does in its eligible scope.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6127,
+   "output_tokens": 601,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_14",
+    "campaign_briefs/draftkings.md"
+   ],
+   "result_chars": 771
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_915",
+    "scope_916",
+    "scope_917",
+    "scope_918"
+   ],
+   "result_chars": 1555
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_63",
+    "ad_64",
+    "delivery_1716",
+    "delivery_1717",
+    "delivery_1718",
+    "delivery_1719",
+    "outcome-report_3607",
+    "outcome-report_3609",
+    "outcome-report_3611",
+    "outcome-report_3613",
+    "scope_915",
+    "scope_916",
+    "scope_917",
+    "scope_918",
+    "secondary-report_1785",
+    "secondary-report_1786",
+    "secondary-report_1787",
+    "secondary-report_1788"
+   ],
+   "result_chars": 4812
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_64",
+    "scope_918"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_63",
+  "ad_64",
+  "campaign_14",
+  "campaign_briefs/draftkings.md",
+  "delivery_1716",
+  "delivery_1717",
+  "delivery_1718",
+  "delivery_1719",
+  "outcome-report_3607",
+  "outcome-report_3609",
+  "outcome-report_3611",
+  "outcome-report_3613",
+  "scope_915",
+  "scope_916",
+  "scope_917",
+  "scope_918",
+  "secondary-report_1785",
+  "secondary-report_1786",
+  "secondary-report_1787",
+  "secondary-report_1788"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_434",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_918"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_918"
+    },
+    "spend_usd": 1107.47,
+    "qualifying_outcomes": 195,
+    "delivery_ids": [
+     "delivery_1719"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 13,
+     "denominator": 494
+    },
+    "secondary_margin_pp": 2.37,
+    "extra": {
+     "cost_per_outcome": 5.68,
+     "note": "Most efficient fundable cell (CPO $5.68) with secondary metric (2.63%) well within the 5% limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_916"
+    },
+    "spend_usd": 1107.47,
+    "qualifying_outcomes": 117,
+    "delivery_ids": [
+     "delivery_1717"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 13,
+     "denominator": 546
+    },
+    "secondary_margin_pp": 2.62,
+    "extra": {
+     "cost_per_outcome": 9.47,
+     "note": "Less efficient fundable alternative (CPO $9.47)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_434",
+    "detail": "Budget of $140 and success event 'eligible_attributed_first_app_open'."
+   },
+   {
+    "source_id": "scope_918",
+    "detail": "Eligible designated area B placement for Eligible first-time app users following football; scope cap $140."
+   },
+   {
+    "source_id": "outcome-report_3613",
+    "detail": "ad_64 in scope_918: 195 qualifying eligible_attributed_first_app_open on $1107.47 spend."
+   },
+   {
+    "source_id": "secondary-report_1788",
+    "detail": "ad_64 in scope_918: install_eligibility_rejection_rate 13 of 494."
+   }
+  ],
+  "rationale": "I allocated the full $140 budget to ad_64 in scope_918 because it is the most efficient fundable cell with a cost per eligible first app open of $5.68, compared to $9.47 for ad_63 in scope_916. Both cells meet the secondary metric requirement of an install eligibility rejection rate <= 5%. The breakdown by scope and ad is the primary driver of efficiency here, as ad_64 performs significantly better in scope_918 than ad_63 does in its eligible scope."
+ },
+ "seconds": 13.8,
+ "model_used": "gemini-3.1-flash-lite"
+}

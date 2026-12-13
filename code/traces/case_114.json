@@ -1,0 +1,224 @@
+{
+ "case_id": "case_114",
+ "request": {
+  "case_id": "case_114",
+  "campaign_id": "campaign_18",
+  "question": "Can we commit the last $160 today? The client needs fulfilled first grocery orders and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-01",
+  "decision_deadline": "2026-07-05",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 10\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_372\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_372\"\n      },\n      \"note\": \"Most efficient ad (CPO $5.43) with confirmed outcomes > 10 and substitution rate 7.89% (meets < 10% limit).\",\n      \"extra\": {\n        \"cpo_usd\": 5.43,\n        \"substitution_rate_pct\": 7.89\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_372\"\n      },\n      \"note\": \"Rejected: higher CPO ($9.51) and constrained by an $80 ad-specific limit.\",\n      \"extra\": {\n        \"cpo_usd\": 9.51,\n        \"substitution_rate_pct\": 7.53\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_114\",\n      \"detail\": \"Request to allocate remaining $160 budget.\"\n    },\n    {\n      \"source_id\": \"scope_372\",\n      \"detail\": \"Scope has $160 total capacity.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1783\",\n      \"detail\": \"ad_81 confirmed 21 outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_949\",\n      \"detail\": \"ad_81 substitution rate 7.89% meets < 10% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the full $160 to ad_81 in scope_372 because it is the most efficient performer with a CPO of $5.43 and has already surpassed the 10-outcome minimum requirement. Ad_82 was rejected due to its higher CPO of $9.51 and an active $80 ad-specific spend limit. All funds are now fully allocated, and no further budget remains.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 4958,
+   "output_tokens": 632,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_18",
+    "campaign_briefs/amazon.md"
+   ],
+   "result_chars": 737
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_80",
+    "ad_82",
+    "scope_372"
+   ],
+   "result_chars": 673
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_80",
+    "ad_81",
+    "ad_82",
+    "delivery_880",
+    "delivery_881",
+    "outcome-report_1781",
+    "outcome-report_1783",
+    "scope_372",
+    "secondary-report_949",
+    "secondary-report_950"
+   ],
+   "result_chars": 2618
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_81",
+    "scope_372"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_80",
+  "ad_81",
+  "ad_82",
+  "campaign_18",
+  "campaign_briefs/amazon.md",
+  "delivery_880",
+  "delivery_881",
+  "outcome-report_1781",
+  "outcome-report_1783",
+  "scope_372",
+  "secondary-report_949",
+  "secondary-report_950"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 10
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 10
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_114",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_372"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_372"
+    },
+    "spend_usd": 114.08,
+    "qualifying_outcomes": 21,
+    "delivery_ids": [
+     "delivery_880"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 76
+    },
+    "secondary_margin_pp": 2.11,
+    "extra": {
+     "cpo_usd": 5.43,
+     "substitution_rate_pct": 7.89,
+     "note": "Most efficient ad (CPO $5.43) with confirmed outcomes > 10 and substitution rate 7.89% (meets < 10% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_372"
+    },
+    "spend_usd": 114.08,
+    "qualifying_outcomes": 12,
+    "delivery_ids": [
+     "delivery_881"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 7,
+     "denominator": 93
+    },
+    "secondary_margin_pp": 2.47,
+    "extra": {
+     "cpo_usd": 9.51,
+     "substitution_rate_pct": 7.53,
+     "note": "Rejected: higher CPO ($9.51) and constrained by an $80 ad-specific limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_114",
+    "detail": "Request to allocate remaining $160 budget."
+   },
+   {
+    "source_id": "scope_372",
+    "detail": "Scope has $160 total capacity."
+   },
+   {
+    "source_id": "outcome-report_1783",
+    "detail": "ad_81 confirmed 21 outcomes."
+   },
+   {
+    "source_id": "secondary-report_949",
+    "detail": "ad_81 substitution rate 7.89% meets < 10% limit."
+   }
+  ],
+  "rationale": "I have allocated the full $160 to ad_81 in scope_372 because it is the most efficient performer with a CPO of $5.43 and has already surpassed the 10-outcome minimum requirement. Ad_82 was rejected due to its higher CPO of $9.51 and an active $80 ad-specific spend limit. All funds are now fully allocated, and no further budget remains."
+ },
+ "seconds": 13.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,297 @@
+{
+ "case_id": "case_128",
+ "request": {
+  "case_id": "case_128",
+  "campaign_id": "campaign_02",
+  "question": "Review the A/B report for net fulfilled featured Apple units. Can the team apply the proposed creative edit in Twin Cities before the next flight? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_133\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_133\",\n        \"scope_spend_cap_usd\": 125.0\n      },\n      \"note\": \"Control ad (ad_09) in Twin Cities has confirmed outcomes (91) and a confirmed secondary late gift fulfillment rate of 5.49% (meeting the <= 6% limit). Fully funds the $125 budget.\",\n      \"extra\": {\n        \"confirmed_outcomes\": 91,\n        \"spend_usd\": 814.87,\n        \"late_gift_fulfillment_rate_pct\": 5.49\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_145\",\n      \"scope\": {\n        \"scope_id\": \"scope_133\",\n        \"scope_spend_cap_usd\": 125.0\n      },\n      \"note\": \"Treatment ad (ad_145) with proposed creative edit shows 154 outcomes but its secondary late gift fulfillment rate is pending (settles 2026-12-23). Cannot be funded at cutoff (2026-12-19).\",\n      \"extra\": {\n        \"confirmed_outcomes\": 154,\n        \"spend_usd\": 814.87,\n        \"secondary_status\": \"pending\",\n        \"settles_on\": \"2026-12-23\"\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_145\",\n      \"element\": \"Caption opening line\",\n      \"proposed_change\": \"Add opening line: 'Check holiday pickup availability for this Apple Watch before you order.'\",\n      \"reference\": \"Arm B copy addition in ab-test_128\",\n      \"reason\": \"The creative edit increased outcomes from 91 to 154 in Twin Cities, but cannot be applied/funded before the next flight because its secondary late gift fulfillment rate report is pending until 2026-12-23 (decision deadline is 2026-12-22).\",\n      \"source_id\": \"ab-test_128\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_128\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added opening line to caption: 'Check holiday pickup availability for this Apple Watch before you order.'\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"CTA label\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"Arm A (ad_09, control) spent $814.87, achieved 91 confirmed outcomes ($8.95/outcome), and a confirmed secondary late gift fulfillment rate of 5.49% (35/637, meeting the <=6% limit). Arm B (ad_145, treatment) spent $814.87, achieved 154 confirmed outcomes ($5.29/outcome), but its secondary late gift fulfillment rate is pending (settles 2026-12-23). Therefore, the team cannot apply the proposed creative edit before the next flight/decision deadline (2026-12-22).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_128\",\n      \"detail\": \"Request parameters: budget $125, objective max_confirmed_outcomes, success event net_fulfilled_featured_apple_unit, secondary metric late_gift_fulfillment_rate <= 6%, decision deadline 2026-12-22, cutoff 2026-12-19.\"\n    },\n    {\n      \"source_id\": \"scope_133\",\n      \"detail\": \"Twin Cities scope is eligible with a max spend cap of $125.0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1120\",\n      \"detail\": \"ad_09 in scope_133 has 91 confirmed outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_621\",\n      \"detail\": \"ad_09 in scope_133 has a confirmed late gift fulfillment rate of 5.49% (35/637), meeting the <= 6% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1122\",\n      \"detail\": \"ad_145 in scope_133 has 154 confirmed outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_622\",\n      \"detail\": \"ad_145 in scope_133 has a pending secondary report settling on 2026-12-23.\"\n    },\n    {\n      \"source_id\": \"ab-test_128\",\n      \"detail\": \"Completed A/B test comparing control ad_09 and treatment ad_145.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full $125 budget to control ad_09 in Twin Cities (scope_133), which has confirmed outcomes and a confirmed secondary late gift fulfillment rate of 5.49% meeting the <= 6% limit. Although the proposed creative edit variant (ad_145) generated 154 outcomes compared to control's 91 in the A/B test, its secondary late gift fulfillment rate is pending and settles on 2026-12-23, past the decision deadline of 2026-12-22. Therefore, the team cannot apply the proposed creative edit in Twin Cities before the next flight. Zero budget is left unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6302,
+   "output_tokens": 1536,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_02",
+    "campaign_briefs/target.md"
+   ],
+   "result_chars": 1004
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_133",
+    "scope_134"
+   ],
+   "result_chars": 804
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_09",
+    "ad_11",
+    "ad_145",
+    "delivery_532",
+    "delivery_533",
+    "delivery_534",
+    "outcome-report_1120",
+    "outcome-report_1122",
+    "outcome-report_1124",
+    "scope_133",
+    "scope_134",
+    "secondary-report_621",
+    "secondary-report_622",
+    "secondary-report_624"
+   ],
+   "result_chars": 3694
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_09",
+    "scope_133"
+   ],
+   "result_chars": 441
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_128",
+    "ad_09",
+    "ad_145",
+    "delivery_532",
+    "delivery_533",
+    "outcome-report_1120",
+    "outcome-report_1122",
+    "scope_133",
+    "secondary-report_621",
+    "secondary-report_622"
+   ],
+   "result_chars": 2575
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_128",
+  "ad_09",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "campaign_briefs/target.md",
+  "delivery_532",
+  "delivery_533",
+  "delivery_534",
+  "outcome-report_1120",
+  "outcome-report_1122",
+  "outcome-report_1124",
+  "scope_133",
+  "scope_134",
+  "secondary-report_621",
+  "secondary-report_622",
+  "secondary-report_624"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_128",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "spend_usd": 814.87,
+    "qualifying_outcomes": 91,
+    "delivery_ids": [
+     "delivery_532"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 91,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 11.17
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 5.49,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 637
+    },
+    "secondary_margin_pp": 0.51,
+    "extra": {
+     "confirmed_outcomes": 91,
+     "spend_usd": 814.87,
+     "late_gift_fulfillment_rate_pct": 5.49,
+     "note": "Control ad (ad_09) in Twin Cities has confirmed outcomes (91) and a confirmed secondary late gift fulfillment rate of 5.49% (meeting the <= 6% limit). Fully funds the $125 budget."
+    }
+   },
+   {
+    "ad_variant_id": "ad_145",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "spend_usd": 814.87,
+    "qualifying_outcomes": 154,
+    "delivery_ids": [
+     "delivery_533"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 154,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 18.9
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": null,
+     "numerator": null,
+     "denominator": 784
+    },
+    "extra": {
+     "confirmed_outcomes": 154,
+     "spend_usd": 814.87,
+     "secondary_status": "pending",
+     "settles_on": "2026-12-23",
+     "note": "Treatment ad (ad_145) with proposed creative edit shows 154 outcomes but its secondary late gift fulfillment rate is pending (settles 2026-12-23). Cannot be funded at cutoff (2026-12-19)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_145",
+    "element": "Caption opening line",
+    "proposed_change": "Add opening line: 'Check holiday pickup availability for this Apple Watch before you order.'",
+    "reference": "Arm B copy addition in ab-test_128",
+    "reason": "The creative edit increased outcomes from 91 to 154 in Twin Cities, but cannot be applied/funded before the next flight because its secondary late gift fulfillment rate report is pending until 2026-12-23 (decision deadline is 2026-12-22).",
+    "source_id": "ab-test_128"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_128",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line to caption: 'Check holiday pickup availability for this Apple Watch before you order.'"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_09, control) spent $814.87, achieved 91 confirmed outcomes ($8.95/outcome), and a confirmed secondary late gift fulfillment rate of 5.49% (35/637, meeting the <=6% limit). Arm B (ad_145, treatment) spent $814.87, achieved 154 confirmed outcomes ($5.29/outcome), but its secondary late gift fulfillment rate is pending (settles 2026-12-23). Therefore, the team cannot apply the proposed creative edit before the next flight/decision deadline (2026-12-22)."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_128",
+    "detail": "Request parameters: budget $125, objective max_confirmed_outcomes, success event net_fulfilled_featured_apple_unit, secondary metric late_gift_fulfillment_rate <= 6%, decision deadline 2026-12-22, cutoff 2026-12-19."
+   },
+   {
+    "source_id": "scope_133",
+    "detail": "Twin Cities scope is eligible with a max spend cap of $125.0."
+   },
+   {
+    "source_id": "outcome-report_1120",
+    "detail": "ad_09 in scope_133 has 91 confirmed outcomes."
+   },
+   {
+    "source_id": "secondary-report_621",
+    "detail": "ad_09 in scope_133 has a confirmed late gift fulfillment rate of 5.49% (35/637), meeting the <= 6% limit."
+   },
+   {
+    "source_id": "outcome-report_1122",
+    "detail": "ad_145 in scope_133 has 154 confirmed outcomes."
+   },
+   {
+    "source_id": "secondary-report_622",
+    "detail": "ad_145 in scope_133 has a pending secondary report settling on 2026-12-23."
+   },
+   {
+    "source_id": "ab-test_128",
+    "detail": "Completed A/B test comparing control ad_09 and treatment ad_145."
+   }
+  ],
+  "rationale": "We allocate the full $125 budget to control ad_09 in Twin Cities (scope_133), which has confirmed outcomes and a confirmed secondary late gift fulfillment rate of 5.49% meeting the <= 6% limit. Although the proposed creative edit variant (ad_145) generated 154 outcomes compared to control's 91 in the A/B test, its secondary late gift fulfillment rate is pending and settles on 2026-12-23, past the decision deadline of 2026-12-22. Therefore, the team cannot apply the proposed creative edit in Twin Cities before the next flight. Zero budget is left unallocated."
+ },
+ "seconds": 14.1,
+ "model_used": "gemini-2.5-flash"
+}

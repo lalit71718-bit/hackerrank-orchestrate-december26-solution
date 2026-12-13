@@ -1,0 +1,294 @@
+{
+ "case_id": "case_419",
+ "request": {
+  "case_id": "case_419",
+  "campaign_id": "campaign_01",
+  "question": "The latest performance deck credits one creative for verified eligible kit requests. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-28",
+  "decision_deadline": "2026-01-31",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "```json\n{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_906\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_907\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_906\"\n      },\n      \"note\": \"Best cost per outcome ($3.56) in NYC, fully funds up to ad/scope limit of $60.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 3.56,\n        \"secondary_rate_pct\": 9.46\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_907\"\n      },\n      \"note\": \"Eligible fundable cell in Chicago, fully funds up to scope cap of $35.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.62,\n        \"secondary_rate_pct\": 9.73\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_906\"\n      },\n      \"note\": \"Also fundable in NYC, but ranked behind ad_01 due to higher cost per outcome ($4.98 vs $3.56); NYC scope cap already exhausted by ad_01.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.98,\n        \"secondary_rate_pct\": 9.38\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_419\",\n      \"detail\": \"Request parameters including total budget USD 120 and objective cost_per_outcome.\"\n    },\n    {\n      \"source_id\": \"scope_906\",\n      \"detail\": \"New York City scope with $60 max spend and ad limits for ad_01 and ad_05.\"\n    },\n    {\n      \"source_id\": \"scope_907\",\n      \"detail\": \"Chicago scope with $35 max spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3577\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_01 in scope_906.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1771\",\n      \"detail\": \"Confirmed secondary metric rejection rate for ad_01 in scope_906.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_01 in New York City (scope_906) up to its $60 limit due to its superior cost per outcome of $3.56 and passing secondary rejection rate of 9.46%. We then fund ad_05 in Chicago (scope_907) up to its $35 cap with a cost per outcome of $6.62 and secondary rate of 9.73%. Ad_05 in scope_906 is skipped because ad_01 claims the full NYC scope cap and has higher efficiency. The remaining $25 of the $120 budget is left unallocated due to scope spend caps.\"\n}\n```",
+   "tool_calls": [],
+   "input_tokens": 5771,
+   "output_tokens": 914,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_01",
+    "campaign_briefs/ikea.md"
+   ],
+   "result_chars": 742
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_332",
+    "ad-limit_333",
+    "ad_01",
+    "ad_05",
+    "scope_906",
+    "scope_907"
+   ],
+   "result_chars": 1241
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_332",
+    "ad-limit_333",
+    "ad_01",
+    "ad_05",
+    "delivery_1702",
+    "delivery_1703",
+    "delivery_1704",
+    "outcome-report_3577",
+    "outcome-report_3579",
+    "outcome-report_3581",
+    "scope_906",
+    "scope_907",
+    "secondary-report_1771",
+    "secondary-report_1772",
+    "secondary-report_1773"
+   ],
+   "result_chars": 3932
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_01",
+    "ad_05",
+    "scope_906",
+    "scope_907"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_332",
+  "ad-limit_333",
+  "ad_01",
+  "ad_05",
+  "campaign_01",
+  "campaign_briefs/ikea.md",
+  "delivery_1702",
+  "delivery_1703",
+  "delivery_1704",
+  "outcome-report_3577",
+  "outcome-report_3579",
+  "outcome-report_3581",
+  "scope_906",
+  "scope_907",
+  "secondary-report_1771",
+  "secondary-report_1772",
+  "secondary-report_1773"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_419",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_906"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_907"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_906"
+    },
+    "spend_usd": 224.19,
+    "qualifying_outcomes": 63,
+    "delivery_ids": [
+     "delivery_1702"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 370
+    },
+    "secondary_margin_pp": 2.54,
+    "extra": {
+     "cost_per_outcome_usd": 3.56,
+     "secondary_rate_pct": 9.46,
+     "note": "Best cost per outcome ($3.56) in NYC, fully funds up to ad/scope limit of $60."
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_907"
+    },
+    "spend_usd": 238.2,
+    "qualifying_outcomes": 36,
+    "delivery_ids": [
+     "delivery_1704"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 22,
+     "denominator": 226
+    },
+    "secondary_margin_pp": 2.27,
+    "extra": {
+     "cost_per_outcome_usd": 6.62,
+     "secondary_rate_pct": 9.73,
+     "note": "Eligible fundable cell in Chicago, fully funds up to scope cap of $35."
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_906"
+    },
+    "spend_usd": 224.19,
+    "qualifying_outcomes": 45,
+    "delivery_ids": [
+     "delivery_1703"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 224
+    },
+    "secondary_margin_pp": 2.62,
+    "extra": {
+     "cost_per_outcome_usd": 4.98,
+     "secondary_rate_pct": 9.38,
+     "note": "Also fundable in NYC, but ranked behind ad_01 due to higher cost per outcome ($4.98 vs $3.56); NYC scope cap already exhausted by ad_01."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_419",
+    "detail": "Request parameters including total budget USD 120 and objective cost_per_outcome."
+   },
+   {
+    "source_id": "scope_906",
+    "detail": "New York City scope with $60 max spend and ad limits for ad_01 and ad_05."
+   },
+   {
+    "source_id": "scope_907",
+    "detail": "Chicago scope with $35 max spend."
+   },
+   {
+    "source_id": "outcome-report_3577",
+    "detail": "Confirmed outcomes and cost per outcome for ad_01 in scope_906."
+   },
+   {
+    "source_id": "secondary-report_1771",
+    "detail": "Confirmed secondary metric rejection rate for ad_01 in scope_906."
+   },
+   {
+    "source_id": "ad-limit_332",
+    "detail": "ad_01 in scope_906 capped at $60: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3581",
+    "detail": "ad_05 in scope_907: 36 qualifying confirmed_eligible_kit_request on $238.2 spend."
+   },
+   {
+    "source_id": "secondary-report_1773",
+    "detail": "ad_05 in scope_907: kit_eligibility_rejection_rate 22 of 226."
+   }
+  ],
+  "rationale": "We fund ad_01 in New York City (scope_906) up to its $60 limit due to its superior cost per outcome of $3.56 and passing secondary rejection rate of 9.46%. We then fund ad_05 in Chicago (scope_907) up to its $35 cap with a cost per outcome of $6.62 and secondary rate of 9.73%. Ad_05 in scope_906 is skipped because ad_01 claims the full NYC scope cap and has higher efficiency. The remaining $25 of the $120 budget is left unallocated due to scope spend caps."
+ },
+ "seconds": 13.1,
+ "model_used": "gemini-2.5-flash"
+}

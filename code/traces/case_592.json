@@ -1,0 +1,347 @@
+{
+ "case_id": "case_592",
+ "request": {
+  "case_id": "case_592",
+  "campaign_id": "campaign_17",
+  "question": "Renault wants small-fleet buyers to arrive for the right electric van at a participating dealer. Recommend an A/B test of a clearer booking cue. Use the mature evidence to fund the approved rollout placements in Greater London and West Midlands up to their applicable caps. Assess a separate test slot in Greater London using the balance after those rollout allocations. A useful comparison requires at least $28 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-22",
+  "decision_deadline": "2026-04-26",
+  "budget_usd": 204,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_315\"\n      },\n      \"allocation_usd\": 69\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_316\"\n      },\n      \"allocation_usd\": 78\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_315\"\n      },\n      \"note\": \"Funded up to ad-limit_52 cap.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.52,\n        \"dealer_no_show_rate\": 16.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_316\"\n      },\n      \"note\": \"Funded up to scope_316 cap.\",\n      \"extra\": {\n        \"cost_per_outcome\": 6.5,\n        \"dealer_no_show_rate\": 15.22\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_315\"\n      },\n      \"note\": \"Rejected: secondary metric 20.69% exceeds 18% limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.47,\n        \"dealer_no_show_rate\": 20.69\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Booking CTA\",\n      \"proposed_change\": \"Test a more explicit 'Book your test drive' button versus the current generic CTA.\",\n      \"reference\": null,\n      \"reason\": \"To improve conversion clarity and reduce the no-show rate for small-fleet buyers.\",\n      \"source_id\": \"case_592\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current CTA\",\n        \"Explicit Booking CTA\"\n      ],\n      \"varied\": [\n        \"CTA label\"\n      ],\n      \"held_fixed\": [\n        \"Creative imagery\",\n        \"Copy\",\n        \"Targeting\"\n      ],\n      \"decision_rule\": \"Switch if the explicit CTA achieves a lower cost per attended test drive and the dealer no-show rate remains <= 18%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_592\",\n      \"detail\": \"Campaign goal and success event definition.\"\n    },\n    {\n      \"source_id\": \"ad-limit_52\",\n      \"detail\": \"Ad-specific spend limit for ad_75 in scope_315.\"\n    },\n    {\n      \"source_id\": \"secondary-report_861\",\n      \"detail\": \"Confirmed dealer no-show rate for ad_75 in scope_315.\"\n    },\n    {\n      \"source_id\": \"secondary-report_863\",\n      \"detail\": \"Confirmed dealer no-show rate for ad_76 in scope_315 (failed).\"\n    },\n    {\n      \"source_id\": \"secondary-report_862\",\n      \"detail\": \"Confirmed dealer no-show rate for ad_76 in scope_316.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the remaining budget to the highest-performing eligible cells: ad_75 in Greater London (up to its $69 limit) and ad_76 in West Midlands (up to its $78 scope cap). Ad_76 in Greater London was excluded due to its 20.69% no-show rate, which exceeds the 18% limit. The remaining $57 is available for the proposed A/B test in Greater London, which meets the $28-per-arm minimum requirement and is well within the $420 testing allowance.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5745,
+   "output_tokens": 1059,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": "repair",
+   "text": "{\n  \"request_rules\": {\n    \"test_cost_per_arm_usd\": 28,\n    \"test_arms\": 2,\n    \"test_fees_usd\": 0,\n    \"test_delivery_days\": 4,\n    \"test_reporting_days\": 0,\n    \"test_result_needed_by\": \"2026-04-26\"\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_315\"\n      },\n      \"allocation_usd\": 69\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_316\"\n      },\n      \"allocation_usd\": 78\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_315\"\n      },\n      \"note\": \"Funded up to ad-limit_52 cap.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.52,\n        \"dealer_no_show_rate\": 16.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_316\"\n      },\n      \"note\": \"Funded up to scope_316 cap.\",\n      \"extra\": {\n        \"cost_per_outcome\": 6.5,\n        \"dealer_no_show_rate\": 15.22\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_315\"\n      },\n      \"note\": \"Rejected: secondary metric 20.69% exceeds 18% limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.47,\n        \"dealer_no_show_rate\": 20.69\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Booking CTA\",\n      \"proposed_change\": \"Test a more explicit 'Book your test drive' button versus the current generic CTA.\",\n      \"reference\": null,\n      \"reason\": \"To improve conversion clarity and reduce the no-show rate for small-fleet buyers.\",\n      \"source_id\": \"case_592\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current CTA\",\n        \"Explicit Booking CTA\"\n      ],\n      \"varied\": [\n        \"CTA label\"\n      ],\n      \"held_fixed\": [\n        \"Creative imagery\",\n        \"Copy\",\n        \"Targeting\"\n      ],\n      \"decision_rule\": \"Switch if the explicit CTA achieves a lower cost per attended test drive and the dealer no-show rate remains <= 18%.\",\n      \"estimated_cost_usd\": 56,\n      \"available_for_test_usd\": 57,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_592\",\n      \"detail\": \"Campaign goal, success event, and test pricing requirements.\"\n    },\n    {\n      \"source_id\": \"ad-limit_52\",\n      \"detail\": \"Ad-specific spend limit for ad_75 in scope_315.\"\n    },\n    {\n      \"source_id\": \"secondary-report_861\",\n      \"detail\": \"Confirmed dealer no-show rate for ad_75 in scope_315.\"\n    },\n    {\n      \"source_id\": \"secondary-report_863\",\n      \"detail\": \"Confirmed dealer no-show rate for ad_76 in scope_315 (failed).\"\n    },\n    {\n      \"source_id\": \"secondary-report_862\",\n      \"detail\": \"Confirmed dealer no-show rate for ad_76 in scope_316.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the rollout budget to the highest-performing eligible cells: ad_75 in Greater London (up to its $69 limit) and ad_76 in West Midlands (up to its $78 scope cap). Ad_76 in Greater London was excluded due to its 20.69% no-show rate, which exceeds the 18% limit. The remaining $57 is sufficient to fund the proposed A/B test in Greater London, which costs $56 (2 arms at $28 each) and fits within the budget and the April 26th deadline.\"\n}",
+   "input_tokens": 7069,
+   "output_tokens": 1202
+  }
+ ],
+ "repair": null,
+ "test_terms_repair": true,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_17",
+    "campaign_briefs/renault.md"
+   ],
+   "result_chars": 762
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_52",
+    "ad-limit_53",
+    "ad_75",
+    "scope_315",
+    "scope_316"
+   ],
+   "result_chars": 1030
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_52",
+    "ad_75",
+    "ad_76",
+    "delivery_792",
+    "delivery_793",
+    "delivery_794",
+    "outcome-report_1583",
+    "outcome-report_1585",
+    "outcome-report_1587",
+    "scope_315",
+    "scope_316",
+    "secondary-report_861",
+    "secondary-report_862",
+    "secondary-report_863"
+   ],
+   "result_chars": 3668
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_75",
+    "ad_76",
+    "scope_315",
+    "scope_316"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_52",
+  "ad-limit_53",
+  "ad_75",
+  "ad_76",
+  "campaign_17",
+  "campaign_briefs/renault.md",
+  "delivery_792",
+  "delivery_793",
+  "delivery_794",
+  "outcome-report_1583",
+  "outcome-report_1585",
+  "outcome-report_1587",
+  "scope_315",
+  "scope_316",
+  "secondary-report_861",
+  "secondary-report_862",
+  "secondary-report_863"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "test_cost_per_arm_usd": 28.0,
+   "test_fees_usd": 0.0,
+   "test_delivery_days": 4.0,
+   "test_reporting_days": 0.0,
+   "test_arms": 2,
+   "test_result_needed_by": "2026-04-26"
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "test_cost_per_arm_usd": 28.0,
+  "test_fees_usd": 0.0,
+  "test_delivery_days": 4.0,
+  "test_reporting_days": 0.0,
+  "test_arms": 2,
+  "test_result_needed_by": "2026-04-26"
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_592",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_316"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_budget_usd": 57,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "spend_usd": 104,
+    "qualifying_outcomes": 23,
+    "delivery_ids": [
+     "delivery_792"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 16.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 50
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 4.52,
+     "dealer_no_show_rate": 16.0,
+     "note": "Funded up to ad-limit_52 cap."
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_316"
+    },
+    "spend_usd": 104,
+    "qualifying_outcomes": 16,
+    "delivery_ids": [
+     "delivery_793"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.22,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 7,
+     "denominator": 46
+    },
+    "secondary_margin_pp": 2.78,
+    "extra": {
+     "cost_per_outcome": 6.5,
+     "dealer_no_show_rate": 15.22,
+     "note": "Funded up to scope_316 cap."
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "spend_usd": 104,
+    "qualifying_outcomes": 30,
+    "delivery_ids": [
+     "delivery_794"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 20.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": false,
+     "numerator": 12,
+     "denominator": 58
+    },
+    "secondary_margin_pp": -2.69,
+    "extra": {
+     "cost_per_outcome": 3.47,
+     "dealer_no_show_rate": 20.69,
+     "note": "Rejected: secondary metric 20.69% exceeds 18% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "Booking CTA",
+    "proposed_change": "Test a more explicit 'Book your test drive' button versus the current generic CTA.",
+    "reference": null,
+    "reason": "To improve conversion clarity and reduce the no-show rate for small-fleet buyers.",
+    "source_id": "case_592"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current CTA",
+     "Explicit Booking CTA"
+    ],
+    "varied": [
+     "CTA label"
+    ],
+    "held_fixed": [
+     "Creative imagery",
+     "Copy",
+     "Targeting"
+    ],
+    "decision_rule": "Switch if the explicit CTA achieves a lower cost per attended test drive and the dealer no-show rate remains <= 18%.",
+    "estimated_cost_usd": 56,
+    "available_for_test_usd": 57,
+    "fits_budget": true,
+    "fits_deadline": true,
+    "result_ready_on": "2026-04-26"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_592",
+    "detail": "Campaign goal, success event, and test pricing requirements."
+   },
+   {
+    "source_id": "ad-limit_52",
+    "detail": "Ad-specific spend limit for ad_75 in scope_315."
+   },
+   {
+    "source_id": "secondary-report_861",
+    "detail": "Confirmed dealer no-show rate for ad_75 in scope_315."
+   },
+   {
+    "source_id": "secondary-report_863",
+    "detail": "Confirmed dealer no-show rate for ad_76 in scope_315 (failed)."
+   },
+   {
+    "source_id": "secondary-report_862",
+    "detail": "Confirmed dealer no-show rate for ad_76 in scope_316."
+   },
+   {
+    "source_id": "scope_315",
+    "detail": "Eligible Greater London placement for eligible owner-operators and small fleets; scope cap $103."
+   },
+   {
+    "source_id": "outcome-report_1583",
+    "detail": "ad_75 in scope_315: 23 qualifying attended_eligible_kangoo_e_tech_test_drive on $104 spend."
+   },
+   {
+    "source_id": "scope_316",
+    "detail": "Eligible West Midlands placement for eligible owner-operators and small fleets; scope cap $78."
+   },
+   {
+    "source_id": "outcome-report_1585",
+    "detail": "ad_76 in scope_316: 16 qualifying attended_eligible_kangoo_e_tech_test_drive on $104 spend."
+   }
+  ],
+  "rationale": "I allocated the rollout budget to the highest-performing eligible cells: ad_75 in Greater London (up to its $69 limit) and ad_76 in West Midlands (up to its $78 scope cap). Ad_76 in Greater London was excluded due to its 20.69% no-show rate, which exceeds the 18% limit. The remaining $57 is sufficient to fund the proposed A/B test in Greater London, which costs $56 (2 arms at $28 each) and fits within the budget and the April 26th deadline."
+ },
+ "seconds": 27.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,371 @@
+{
+ "case_id": "case_536",
+ "request": {
+  "case_id": "case_536",
+  "campaign_id": "campaign_23",
+  "question": "Stripe needs one US Eastern Payment Link placement. Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element. Give a controlled follow-up for the approved version. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-10-23",
+  "decision_deadline": "2026-10-26",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 2
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 1\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_205\",\n      \"scope\": {\n        \"scope_id\": \"scope_1333\"\n      },\n      \"allocation_usd\": 140\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_205\",\n      \"scope\": {\n        \"scope_id\": \"scope_1333\"\n      },\n      \"note\": \"Winner of A/B test (ab-test_536) with lower cost per outcome ($7.87 vs $10.65).\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.87,\n        \"secondary_metric_rate\": 0.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_204\",\n      \"scope\": {\n        \"scope_id\": \"scope_1333\"\n      },\n      \"note\": \"Rejected due to higher cost per outcome ($10.65).\",\n      \"extra\": {\n        \"cost_per_outcome\": 10.65,\n        \"secondary_metric_rate\": 0.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_205\",\n      \"element\": \"CTA\",\n      \"proposed_change\": \"Test 'Learn More' vs current 'Sign Up'\",\n      \"reference\": \"00:00-00:46\",\n      \"reason\": \"The current 'Sign Up' CTA is fixed; testing a lower-friction 'Learn More' CTA may improve conversion rates given the high engagement in the final segment.\",\n      \"source_id\": \"video-segment_590\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_536\",\n      \"arms\": [\n        \"ad_204\",\n        \"ad_205\"\n      ],\n      \"varied\": [\n        \"CTA\",\n        \"Video Content\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\"\n      ],\n      \"finding\": \"ad_205 (Sign Up) achieved a $7.87 cost per outcome compared to ad_204 (Learn More) at $10.65. Both met the secondary misrouting limit of 0%.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current Sign Up\",\n        \"Proposed Learn More\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"Video content\",\n        \"Audience\",\n        \"Placement\"\n      ],\n      \"decision_rule\": \"Switch to 'Learn More' if cost per outcome decreases and secondary misrouting rate remains <= 2%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_536\",\n      \"detail\": \"Request for US Eastern Payment Link placement.\"\n    },\n    {\n      \"source_id\": \"ab-test_536\",\n      \"detail\": \"Comparison of ad_204 and ad_205 performance.\"\n    },\n    {\n      \"source_id\": \"video-segment_590\",\n      \"detail\": \"High engagement (0.52 clicks/100 playbacks) in the final segment of ad_205.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_205 is the clear winner based on the analyzed A/B test, delivering outcomes at $7.87 versus $10.65 for ad_204. Both ads met the secondary misrouting limit. I have allocated the full $140 budget to ad_205 in the US Eastern scope. A follow-up test is proposed to isolate the CTA's impact on performance, as the current test varied both video content and CTA.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 9118,
+   "output_tokens": 1019,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_23",
+    "campaign_briefs/stripe.md"
+   ],
+   "result_chars": 792
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_846",
+    "ad-limit_848",
+    "ad-limit_849",
+    "ad-limit_850",
+    "ad_204",
+    "ad_205",
+    "scope_1333",
+    "scope_1334"
+   ],
+   "result_chars": 2018
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_849",
+    "ad-limit_850",
+    "ad_178",
+    "ad_204",
+    "ad_205",
+    "delivery_2309",
+    "delivery_2310",
+    "delivery_2311",
+    "outcome-report_4855",
+    "outcome-report_5244",
+    "outcome-report_5245",
+    "scope_1333",
+    "scope_1334",
+    "secondary-report_2326",
+    "secondary-report_2327",
+    "secondary-report_2328"
+   ],
+   "result_chars": 4975
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_205",
+    "scope_1333"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_536",
+    "ad_204",
+    "ad_205",
+    "delivery_2309",
+    "delivery_2310",
+    "outcome-report_5244",
+    "outcome-report_5245",
+    "scope_1333",
+    "secondary-report_2326",
+    "secondary-report_2327"
+   ],
+   "result_chars": 2455
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_204",
+    "ad_205",
+    "delivery_2309",
+    "delivery_2310",
+    "scope_1333",
+    "video-segment_585",
+    "video-segment_586",
+    "video-segment_587",
+    "video-segment_588",
+    "video-segment_589",
+    "video-segment_590"
+   ],
+   "result_chars": 2165
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_204"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_204"
+   ],
+   "result_chars": 1267
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_205"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_205"
+   ],
+   "result_chars": 1339
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_536",
+  "ad-limit_846",
+  "ad-limit_848",
+  "ad-limit_849",
+  "ad-limit_850",
+  "ad_178",
+  "ad_204",
+  "ad_205",
+  "campaign_23",
+  "campaign_briefs/stripe.md",
+  "delivery_2309",
+  "delivery_2310",
+  "delivery_2311",
+  "outcome-report_4855",
+  "outcome-report_5244",
+  "outcome-report_5245",
+  "scope_1333",
+  "scope_1334",
+  "secondary-report_2326",
+  "secondary-report_2327",
+  "secondary-report_2328",
+  "video-segment_585",
+  "video-segment_586",
+  "video-segment_587",
+  "video-segment_588",
+  "video-segment_589",
+  "video-segment_590"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 1
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 1
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_536",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1333"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1333"
+    },
+    "spend_usd": 362.2,
+    "qualifying_outcomes": 46,
+    "delivery_ids": [
+     "delivery_2309"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.87,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 0,
+     "denominator": 220
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 7.87,
+     "secondary_metric_rate": 0.0,
+     "note": "Winner of A/B test (ab-test_536) with lower cost per outcome ($7.87 vs $10.65)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_204",
+    "scope": {
+     "scope_id": "scope_1333"
+    },
+    "spend_usd": 362.2,
+    "qualifying_outcomes": 34,
+    "delivery_ids": [
+     "delivery_2310"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.65,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 0,
+     "denominator": 275
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 10.65,
+     "secondary_metric_rate": 0.0,
+     "note": "Rejected due to higher cost per outcome ($10.65)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_205",
+    "element": "CTA",
+    "proposed_change": "Test 'Learn More' vs current 'Sign Up'",
+    "reference": "00:00-00:46",
+    "reason": "The current 'Sign Up' CTA is fixed; testing a lower-friction 'Learn More' CTA may improve conversion rates given the high engagement in the final segment.",
+    "source_id": "video-segment_590"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_536",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "CTA",
+     "Video Content"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "ad_205 (Sign Up) achieved a $7.87 cost per outcome compared to ad_204 (Learn More) at $10.65. Both met the secondary misrouting limit of 0%."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current Sign Up",
+     "Proposed Learn More"
+    ],
+    "varied": [
+     "CTA"
+    ],
+    "held_fixed": [
+     "Video content",
+     "Audience",
+     "Placement"
+    ],
+    "decision_rule": "Switch to 'Learn More' if cost per outcome decreases and secondary misrouting rate remains <= 2%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_536",
+    "detail": "Request for US Eastern Payment Link placement."
+   },
+   {
+    "source_id": "ab-test_536",
+    "detail": "Comparison of ad_204 and ad_205 performance."
+   },
+   {
+    "source_id": "video-segment_590",
+    "detail": "High engagement (0.52 clicks/100 playbacks) in the final segment of ad_205."
+   },
+   {
+    "source_id": "scope_1333",
+    "detail": "Eligible US Eastern placement for Small merchants trying Payment Links with a test customer; scope cap $140."
+   },
+   {
+    "source_id": "outcome-report_5244",
+    "detail": "ad_205 in scope_1333: 46 qualifying first_completed_assigned_test_mode_checkout on $362.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2326",
+    "detail": "ad_205 in scope_1333: live_mode_misrouting_rate 0 of 220."
+   },
+   {
+    "source_id": "ad-limit_849",
+    "detail": "ad_205 in scope_1333 capped at $140: Signed trafficking handoff for both trial variants in this placement. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   }
+  ],
+  "rationale": "Ad_205 is the clear winner based on the analyzed A/B test, delivering outcomes at $7.87 versus $10.65 for ad_204. Both ads met the secondary misrouting limit. I have allocated the full $140 budget to ad_205 in the US Eastern scope. A follow-up test is proposed to isolate the CTA's impact on performance, as the current test varied both video content and CTA."
+ },
+ "seconds": 13.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

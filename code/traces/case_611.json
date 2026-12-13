@@ -1,0 +1,247 @@
+{
+ "case_id": "case_611",
+ "request": {
+  "case_id": "case_611",
+  "campaign_id": "campaign_29",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for first submitted reviews of passing agent changes? Explain which breakdown matters. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-09",
+  "decision_deadline": "2026-10-12",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1058\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1058\"\n      },\n      \"note\": \"Most efficient eligible cell: $3.71 cost_per_outcome, 10.34% failure rate (meets <12% limit).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 3.71,\n        \"first_exercise_test_failure_rate_pct\": 10.34\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_1058\"\n      },\n      \"note\": \"Eligible but less efficient: $6.19 cost_per_outcome.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.19\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_611\",\n      \"detail\": \"Campaign goal is to get developers to review their first Cursor agent change.\"\n    },\n    {\n      \"source_id\": \"scope_1058\",\n      \"detail\": \"Only eligible scope with available spend cap ($125).\"\n    },\n    {\n      \"source_id\": \"outcome-report_4049\",\n      \"detail\": \"Confirmed performance for ad_135 in scope_1058.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 135 in scope 1058 is the most efficient eligible option with a cost per outcome of $3.71 and a failure rate of 10.34%, which is well within the 12% limit. Ad 136 in the same scope is also eligible but significantly less efficient at $6.19 per outcome. All other scopes are either ineligible or have a $0 spend cap. The entire $125 budget is allocated to ad 135 in scope 1058.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6981,
+   "output_tokens": 597,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_29",
+    "campaign_briefs/cursor.md"
+   ],
+   "result_chars": 799
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1058",
+    "scope_1059",
+    "scope_1060"
+   ],
+   "result_chars": 1189
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_135",
+    "ad_136",
+    "delivery_1926",
+    "delivery_1927",
+    "delivery_1928",
+    "delivery_1929",
+    "delivery_1930",
+    "delivery_1931",
+    "outcome-report_4049",
+    "outcome-report_4051",
+    "outcome-report_4053",
+    "outcome-report_4055",
+    "outcome-report_4057",
+    "outcome-report_4059",
+    "scope_1058",
+    "scope_1059",
+    "scope_1060",
+    "secondary-report_1995",
+    "secondary-report_1996",
+    "secondary-report_1997",
+    "secondary-report_1998",
+    "secondary-report_1999",
+    "secondary-report_2000"
+   ],
+   "result_chars": 7137
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_135",
+    "scope_1058"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad_135",
+  "ad_136",
+  "campaign_29",
+  "campaign_briefs/cursor.md",
+  "delivery_1926",
+  "delivery_1927",
+  "delivery_1928",
+  "delivery_1929",
+  "delivery_1930",
+  "delivery_1931",
+  "outcome-report_4049",
+  "outcome-report_4051",
+  "outcome-report_4053",
+  "outcome-report_4055",
+  "outcome-report_4057",
+  "outcome-report_4059",
+  "scope_1058",
+  "scope_1059",
+  "scope_1060",
+  "secondary-report_1995",
+  "secondary-report_1996",
+  "secondary-report_1997",
+  "secondary-report_1998",
+  "secondary-report_1999",
+  "secondary-report_2000"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_611",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1058"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1058"
+    },
+    "spend_usd": 297.16,
+    "qualifying_outcomes": 80,
+    "delivery_ids": [
+     "delivery_1926"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.34,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 116
+    },
+    "secondary_margin_pp": 1.66,
+    "extra": {
+     "cost_per_outcome_usd": 3.71,
+     "first_exercise_test_failure_rate_pct": 10.34,
+     "note": "Most efficient eligible cell: $3.71 cost_per_outcome, 10.34% failure rate (meets <12% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1058"
+    },
+    "spend_usd": 297.16,
+    "qualifying_outcomes": 48,
+    "delivery_ids": [
+     "delivery_1927"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 336
+    },
+    "secondary_margin_pp": 2.48,
+    "extra": {
+     "cost_per_outcome_usd": 6.19,
+     "note": "Eligible but less efficient: $6.19 cost_per_outcome."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_611",
+    "detail": "Campaign goal is to get developers to review their first Cursor agent change."
+   },
+   {
+    "source_id": "scope_1058",
+    "detail": "Only eligible scope with available spend cap ($125)."
+   },
+   {
+    "source_id": "outcome-report_4049",
+    "detail": "Confirmed performance for ad_135 in scope_1058."
+   },
+   {
+    "source_id": "secondary-report_1995",
+    "detail": "ad_135 in scope_1058: first_exercise_test_failure_rate 12 of 116."
+   }
+  ],
+  "rationale": "Ad 135 in scope 1058 is the most efficient eligible option with a cost per outcome of $3.71 and a failure rate of 10.34%, which is well within the 12% limit. Ad 136 in the same scope is also eligible but significantly less efficient at $6.19 per outcome. All other scopes are either ineligible or have a $0 spend cap. The entire $125 budget is allocated to ad 135 in scope 1058."
+ },
+ "seconds": 13.2,
+ "model_used": "gemini-3.1-flash-lite"
+}

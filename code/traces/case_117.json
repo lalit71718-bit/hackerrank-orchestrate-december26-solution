@@ -1,0 +1,248 @@
+{
+ "case_id": "case_117",
+ "request": {
+  "case_id": "case_117",
+  "campaign_id": "campaign_04",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for confirmed free-gift claims? Explain which breakdown matters. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-12",
+  "decision_deadline": "2026-12-14",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_706\"\n      },\n      \"allocation_usd\": 135\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_706\"\n      },\n      \"note\": \"Most efficient fundable ad in the only eligible scope with available spend capacity.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.1,\n        \"rejected_eligible_area_claim_rate\": 4.92\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_706\"\n      },\n      \"note\": \"Alternative in the same scope; less efficient (higher cost per outcome).\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.75,\n        \"rejected_eligible_area_claim_rate\": 3.45\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_117\",\n      \"detail\": \"Budget of $135 and success event 'confirmed_eligible_gift_claim'.\"\n    },\n    {\n      \"source_id\": \"scope_706\",\n      \"detail\": \"Only eligible scope with remaining spend capacity ($135).\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_21 in scope_706 has a cost_per_outcome of $4.10, which is more efficient than ad_23 ($7.75).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The entire $135 budget is allocated to ad_21 in scope_706 because it is the most efficient fundable option (cost per outcome of $4.10 vs $7.75 for ad_23). Scope_706 is the only eligible scope with remaining spend capacity, as scope_707 has a $0 cap and scope_708 is ineligible. Both ads in scope_706 meet the secondary metric limit of <8% rejected eligible area claims.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7020,
+   "output_tokens": 596,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_04",
+    "campaign_briefs/cadbury.md"
+   ],
+   "result_chars": 1158
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_706",
+    "scope_707",
+    "scope_708"
+   ],
+   "result_chars": 1187
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_21",
+    "ad_23",
+    "delivery_1393",
+    "delivery_1394",
+    "delivery_1395",
+    "delivery_1396",
+    "delivery_1397",
+    "delivery_1398",
+    "outcome-report_2934",
+    "outcome-report_2936",
+    "outcome-report_2938",
+    "outcome-report_2940",
+    "outcome-report_2942",
+    "outcome-report_2944",
+    "scope_706",
+    "scope_707",
+    "scope_708",
+    "secondary-report_1462",
+    "secondary-report_1463",
+    "secondary-report_1464",
+    "secondary-report_1465",
+    "secondary-report_1466",
+    "secondary-report_1467"
+   ],
+   "result_chars": 7068
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_21",
+    "scope_706"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_21",
+  "ad_23",
+  "campaign_04",
+  "campaign_briefs/cadbury.md",
+  "delivery_1393",
+  "delivery_1394",
+  "delivery_1395",
+  "delivery_1396",
+  "delivery_1397",
+  "delivery_1398",
+  "outcome-report_2934",
+  "outcome-report_2936",
+  "outcome-report_2938",
+  "outcome-report_2940",
+  "outcome-report_2942",
+  "outcome-report_2944",
+  "scope_706",
+  "scope_707",
+  "scope_708",
+  "secondary-report_1462",
+  "secondary-report_1463",
+  "secondary-report_1464",
+  "secondary-report_1465",
+  "secondary-report_1466",
+  "secondary-report_1467"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_117",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 153,
+    "delivery_ids": [
+     "delivery_1393"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 488
+    },
+    "secondary_margin_pp": 3.08,
+    "extra": {
+     "cost_per_outcome": 4.1,
+     "rejected_eligible_area_claim_rate": 4.92,
+     "note": "Most efficient fundable ad in the only eligible scope with available spend capacity."
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 81,
+    "delivery_ids": [
+     "delivery_1394"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 3.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 261
+    },
+    "secondary_margin_pp": 4.55,
+    "extra": {
+     "cost_per_outcome": 7.75,
+     "rejected_eligible_area_claim_rate": 3.45,
+     "note": "Alternative in the same scope; less efficient (higher cost per outcome)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_117",
+    "detail": "Budget of $135 and success event 'confirmed_eligible_gift_claim'."
+   },
+   {
+    "source_id": "scope_706",
+    "detail": "Only eligible scope with remaining spend capacity ($135)."
+   },
+   {
+    "source_id": "outcome-report_2934",
+    "detail": "ad_21 in scope_706: 153 qualifying confirmed_eligible_gift_claim on $627.75 spend."
+   },
+   {
+    "source_id": "secondary-report_1462",
+    "detail": "ad_21 in scope_706: rejected_eligible_area_claim_rate 24 of 488."
+   }
+  ],
+  "rationale": "The entire $135 budget is allocated to ad_21 in scope_706 because it is the most efficient fundable option (cost per outcome of $4.10 vs $7.75 for ad_23). Scope_706 is the only eligible scope with remaining spend capacity, as scope_707 has a $0 cap and scope_708 is ineligible. Both ads in scope_706 meet the secondary metric limit of <8% rejected eligible area claims."
+ },
+ "seconds": 12.9,
+ "model_used": "gemini-3.1-flash-lite"
+}

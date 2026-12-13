@@ -1,0 +1,339 @@
+{
+ "case_id": "case_409",
+ "request": {
+  "case_id": "case_409",
+  "campaign_id": "campaign_01",
+  "question": "IKEA has a single New York wall-anchoring placement under review. Inspect the delivered safety artwork and apply the current trafficking note. State what the existing comparison supports and a next edit that can be tested inside the clearance. Count each eligible wall-anchoring kit request once after fulfillment confirms it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-01-29",
+  "decision_deadline": "2026-02-01",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"excluded_ad_ids\": [\n      \"ad_213\"\n    ]\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_212\",\n      \"scope\": {\n        \"scope_id\": \"scope_1281\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_212\",\n      \"scope\": {\n        \"scope_id\": \"scope_1281\"\n      },\n      \"note\": \"Selected for rollout as it meets the visual requirement (tilted dresser with open drawers) specified in the trafficking handoff, whereas ad_213 does not.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 19.15,\n        \"rejection_rate_pct\": 9.8\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_213\",\n      \"scope\": {\n        \"scope_id\": \"scope_1281\"\n      },\n      \"note\": \"Rejected despite lower cost per outcome (14.07) because it fails the visual requirement (does not show the tilted dresser with open drawers).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 14.07,\n        \"rejection_rate_pct\": 8.82\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_212\",\n      \"element\": \"Visual\",\n      \"proposed_change\": \"Add on-screen text highlighting the 'Free' offer to align with the copy.\",\n      \"reference\": \"Static image of woman with tipping dresser\",\n      \"reason\": \"The current creative relies solely on copy for the offer; adding text to the visual may improve conversion while maintaining the required demonstration imagery.\",\n      \"source_id\": \"inspect_creative(ad_212)\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_409\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Visual presentation\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Dates\",\n        \"Offer\",\n        \"Destination\"\n      ],\n      \"finding\": \"Arm 01 (ad_213) achieved a lower cost per outcome ($14.07 vs $19.15) and lower rejection rate (8.82% vs 9.8%). However, ad_213 does not meet the trafficking requirement to show a tilted dresser with open drawers.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current Visual\",\n        \"Visual with 'Free Kit' Text\"\n      ],\n      \"varied\": [\n        \"On-screen text\"\n      ],\n      \"held_fixed\": [\n        \"Tilted dresser imagery\",\n        \"Copy\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch to the new visual if the cost per outcome decreases and the rejection rate remains <= 12%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Scope 1281 is the only eligible placement for New York.\"\n    },\n    {\n      \"source_id\": \"ad-limit_898\",\n      \"detail\": \"Requires demonstration inventory showing the tilted dresser and open drawers.\"\n    },\n    {\n      \"source_id\": \"inspect_creative(ad_212)\",\n      \"detail\": \"Ad 212 shows the required tilted dresser and open drawers.\"\n    },\n    {\n      \"source_id\": \"inspect_creative(ad_213)\",\n      \"detail\": \"Ad 213 does not show the required tilted dresser and open drawers.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 212 is the only variant that meets the mandatory visual requirement (tilted dresser with open drawers) defined in the trafficking handoff for scope 1281. Although ad 213 performed better on cost per outcome, it is excluded because it does not feature the required demonstration imagery. The full budget of $120 is allocated to ad 212. A follow-up test is proposed to optimize the visual of the approved ad 212 by adding 'Free Kit' text.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7863,
+   "output_tokens": 1118,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_01",
+    "campaign_briefs/ikea.md"
+   ],
+   "result_chars": 742
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_894",
+    "ad-limit_896",
+    "ad-limit_897",
+    "ad-limit_898",
+    "ad_212",
+    "ad_213",
+    "scope_1281",
+    "scope_1282"
+   ],
+   "result_chars": 1994
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_897",
+    "ad-limit_898",
+    "ad_02",
+    "ad_212",
+    "ad_213",
+    "delivery_2238",
+    "delivery_2239",
+    "delivery_2240",
+    "outcome-report_4707",
+    "outcome-report_5260",
+    "outcome-report_5261",
+    "scope_1281",
+    "scope_1282",
+    "secondary-report_2266",
+    "secondary-report_2267",
+    "secondary-report_2268"
+   ],
+   "result_chars": 4980
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_213",
+    "scope_1281"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_409",
+    "ad_212",
+    "ad_213",
+    "delivery_2238",
+    "delivery_2239",
+    "outcome-report_5260",
+    "outcome-report_5261",
+    "scope_1281",
+    "secondary-report_2266",
+    "secondary-report_2267"
+   ],
+   "result_chars": 2331
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_212"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_212"
+   ],
+   "result_chars": 1290
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_213"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_213"
+   ],
+   "result_chars": 1151
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_409",
+  "ad-limit_894",
+  "ad-limit_896",
+  "ad-limit_897",
+  "ad-limit_898",
+  "ad_02",
+  "ad_212",
+  "ad_213",
+  "campaign_01",
+  "campaign_briefs/ikea.md",
+  "delivery_2238",
+  "delivery_2239",
+  "delivery_2240",
+  "outcome-report_4707",
+  "outcome-report_5260",
+  "outcome-report_5261",
+  "scope_1281",
+  "scope_1282",
+  "secondary-report_2266",
+  "secondary-report_2267",
+  "secondary-report_2268"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [
+    "ad_213"
+   ]
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [
+   "ad_213"
+  ]
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_409",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_212",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_212",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "spend_usd": 689.43,
+    "qualifying_outcomes": 36,
+    "delivery_ids": [
+     "delivery_2239"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 19.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 357
+    },
+    "secondary_margin_pp": 2.2,
+    "extra": {
+     "cost_per_outcome_usd": 19.15,
+     "rejection_rate_pct": 9.8,
+     "note": "Selected for rollout as it meets the visual requirement (tilted dresser with open drawers) specified in the trafficking handoff, whereas ad_213 does not."
+    }
+   },
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "spend_usd": 689.43,
+    "qualifying_outcomes": 49,
+    "delivery_ids": [
+     "delivery_2238"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 14.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 8.82,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 476
+    },
+    "secondary_margin_pp": 3.18,
+    "extra": {
+     "cost_per_outcome_usd": 14.07,
+     "rejection_rate_pct": 8.82,
+     "note": "Rejected despite lower cost per outcome (14.07) because it fails the visual requirement (does not show the tilted dresser with open drawers)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_212",
+    "element": "Visual",
+    "proposed_change": "Add on-screen text highlighting the 'Free' offer to align with the copy.",
+    "reference": "Static image of woman with tipping dresser",
+    "reason": "The current creative relies solely on copy for the offer; adding text to the visual may improve conversion while maintaining the required demonstration imagery.",
+    "source_id": "inspect_creative(ad_212)"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_409",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Visual presentation"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Dates",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "Arm 01 (ad_213) achieved a lower cost per outcome ($14.07 vs $19.15) and lower rejection rate (8.82% vs 9.8%). However, ad_213 does not meet the trafficking requirement to show a tilted dresser with open drawers."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current Visual",
+     "Visual with 'Free Kit' Text"
+    ],
+    "varied": [
+     "On-screen text"
+    ],
+    "held_fixed": [
+     "Tilted dresser imagery",
+     "Copy",
+     "CTA"
+    ],
+    "decision_rule": "Switch to the new visual if the cost per outcome decreases and the rejection rate remains <= 12%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_409",
+    "detail": "Request: $120 budget, objective cost_per_outcome, secondary kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-29."
+   },
+   {
+    "source_id": "ad-limit_898",
+    "detail": "Requires demonstration inventory showing the tilted dresser and open drawers."
+   },
+   {
+    "source_id": "scope_1281",
+    "detail": "Eligible New York City placement for Dresser owners checking whether their model qualifies; scope cap $120."
+   },
+   {
+    "source_id": "outcome-report_5261",
+    "detail": "ad_212 in scope_1281: 36 qualifying confirmed_eligible_kit_request on $689.43 spend."
+   },
+   {
+    "source_id": "secondary-report_2267",
+    "detail": "ad_212 in scope_1281: kit_eligibility_rejection_rate 35 of 357."
+   }
+  ],
+  "rationale": "Ad 212 is the only variant that meets the mandatory visual requirement (tilted dresser with open drawers) defined in the trafficking handoff for scope 1281. Although ad 213 performed better on cost per outcome, it is excluded because it does not feature the required demonstration imagery. The full budget of $120 is allocated to ad 212. A follow-up test is proposed to optimize the visual of the approved ad 212 by adding 'Free Kit' text."
+ },
+ "seconds": 5.7,
+ "model_used": "gemini-3.1-flash-lite"
+}

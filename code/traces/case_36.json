@@ -1,0 +1,319 @@
+{
+ "case_id": "case_36",
+ "request": {
+  "case_id": "case_36",
+  "campaign_id": "campaign_02",
+  "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_8776769529084437922",
+     "name": "calculate",
+     "args": {
+      "expression": "280*22 - 1340.64"
+     }
+    },
+    {
+     "id": "call_8776769529084437177",
+     "name": "calculate",
+     "args": {
+      "expression": "224*25 - 1340.64"
+     }
+    }
+   ],
+   "input_tokens": 4984,
+   "output_tokens": 56,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_5849027252134175798",
+     "name": "calculate",
+     "args": {
+      "expression": "4819.36 / 1340.64"
+     }
+    },
+    {
+     "id": "call_5849027252134176125",
+     "name": "calculate",
+     "args": {
+      "expression": "4259.36 / 1340.64"
+     }
+    }
+   ],
+   "input_tokens": 5124,
+   "output_tokens": 58,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "{\n  \"request_rules\": {\n    \"unit_value_usd_by_ad\": {\n      \"ad_09\": 22,\n      \"ad_11\": 25\n    }\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"note\": \"Highest net value per USD ($3.59 net value per $1 spent, with gross contribution of $4,819.36 on $1,340.64 spend). Meets secondary late gift fulfillment rate of 3.61% (<= 6%).\",\n      \"extra\": {\n        \"net_contribution_usd\": 4819.36,\n        \"net_value_per_usd\": 3.5948\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"note\": \"Net value per USD is $3.18 ($4,259.36 net contribution on $1,340.64 spend), which ranks below ad_09.\",\n      \"extra\": {\n        \"net_contribution_usd\": 4259.36,\n        \"net_value_per_usd\": 3.1771\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_36\",\n      \"detail\": \"Request for $125 block, objective net_value, success event net_fulfilled_featured_apple_unit, secondary limit late_gift_fulfillment_rate <= 6%, unit values $22 for ad_09 and $25 for ad_11.\"\n    },\n    {\n      \"source_id\": \"scope_1379\",\n      \"detail\": \"Eligible scope in Twin Cities with max spend cap USD 125.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4980\",\n      \"detail\": \"ad_09 achieved 280 confirmed qualifying outcomes with $1,340.64 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4982\",\n      \"detail\": \"ad_11 achieved 224 confirmed qualifying outcomes with $1,340.64 spend.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2383\",\n      \"detail\": \"ad_09 late gift fulfillment rate of 3.61%, meeting the <= 6% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2384\",\n      \"detail\": \"ad_11 late gift fulfillment rate of 3.85%, meeting the <= 6% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full $125 block to ad_09 in scope_1379 because it delivers the highest net value per dollar spent. At $22 per qualifying unit, ad_09 generates $4,819.36 in net contribution on $1,340.64 historical spend ($3.59 net value per USD), outranking ad_11's $3.18 per USD ($25 per unit, $4,259.36 net contribution). Both ads comfortably satisfy the secondary late gift fulfillment rate limit of 6% (ad_09 at 3.61% and ad_11 at 3.85%). Zero budget is left unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5266,
+   "output_tokens": 962,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_02",
+    "campaign_briefs/target.md"
+   ],
+   "result_chars": 1004
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1379"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_09",
+    "ad_11",
+    "delivery_2372",
+    "delivery_2373",
+    "outcome-report_4980",
+    "outcome-report_4982",
+    "scope_1379",
+    "secondary-report_2383",
+    "secondary-report_2384"
+   ],
+   "result_chars": 2637
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 358
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "280*22 - 1340.64"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 52
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "224*25 - 1340.64"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 52
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "4819.36 / 1340.64"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 52
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "4259.36 / 1340.64"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 52
+  }
+ ],
+ "retrieved_ids": [
+  "ad_09",
+  "ad_11",
+  "campaign_02",
+  "campaign_briefs/target.md",
+  "delivery_2372",
+  "delivery_2373",
+  "outcome-report_4980",
+  "outcome-report_4982",
+  "scope_1379",
+  "secondary-report_2383",
+  "secondary-report_2384"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "unit_value_usd_by_ad": {
+    "ad_09": 22.0,
+    "ad_11": 25.0
+   }
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "unit_value_usd_by_ad": {
+   "ad_09": 22.0,
+   "ad_11": 25.0
+  }
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_36",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1379"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1379"
+    },
+    "spend_usd": 1340.64,
+    "qualifying_outcomes": 280,
+    "delivery_ids": [
+     "delivery_2372"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 3.5948,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 4819.36
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 1162
+    },
+    "secondary_margin_pp": 2.39,
+    "extra": {
+     "net_contribution_usd": 4819.36,
+     "net_value_per_usd": 3.5948,
+     "note": "Highest net value per USD ($3.59 net value per $1 spent, with gross contribution of $4,819.36 on $1,340.64 spend). Meets secondary late gift fulfillment rate of 3.61% (<= 6%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1379"
+    },
+    "spend_usd": 1340.64,
+    "qualifying_outcomes": 224,
+    "delivery_ids": [
+     "delivery_2373"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 3.1771,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 4259.36
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 728
+    },
+    "secondary_margin_pp": 2.15,
+    "extra": {
+     "net_contribution_usd": 4259.36,
+     "net_value_per_usd": 3.1771,
+     "note": "Net value per USD is $3.18 ($4,259.36 net contribution on $1,340.64 spend), which ranks below ad_09."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_36",
+    "detail": "Request for $125 block, objective net_value, success event net_fulfilled_featured_apple_unit, secondary limit late_gift_fulfillment_rate <= 6%, unit values $22 for ad_09 and $25 for ad_11."
+   },
+   {
+    "source_id": "scope_1379",
+    "detail": "Eligible scope in Twin Cities with max spend cap USD 125."
+   },
+   {
+    "source_id": "outcome-report_4980",
+    "detail": "ad_09 achieved 280 confirmed qualifying outcomes with $1,340.64 spend."
+   },
+   {
+    "source_id": "outcome-report_4982",
+    "detail": "ad_11 achieved 224 confirmed qualifying outcomes with $1,340.64 spend."
+   },
+   {
+    "source_id": "secondary-report_2383",
+    "detail": "ad_09 late gift fulfillment rate of 3.61%, meeting the <= 6% limit."
+   },
+   {
+    "source_id": "secondary-report_2384",
+    "detail": "ad_11 late gift fulfillment rate of 3.85%, meeting the <= 6% limit."
+   }
+  ],
+  "rationale": "We allocate the full $125 block to ad_09 in scope_1379 because it delivers the highest net value per dollar spent. At $22 per qualifying unit, ad_09 generates $4,819.36 in net contribution on $1,340.64 historical spend ($3.59 net value per USD), outranking ad_11's $3.18 per USD ($25 per unit, $4,259.36 net contribution). Both ads comfortably satisfy the secondary late gift fulfillment rate limit of 6% (ad_09 at 3.61% and ad_11 at 3.85%). Zero budget is left unallocated."
+ },
+ "seconds": 37.4,
+ "model_used": "gemini-2.5-flash"
+}

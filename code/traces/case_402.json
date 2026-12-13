@@ -1,0 +1,285 @@
+{
+ "case_id": "case_402",
+ "request": {
+  "case_id": "case_402",
+  "campaign_id": "campaign_15",
+  "question": "How should we split $145 across the two approved markets for fulfilled featured multipack orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘should retailer availability appear before the festive montage?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1425\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1425\"\n      },\n      \"note\": \"Funded up to the $145 budget limit in Greater London (scope_1425). Meets secondary limit (5.33% <= 8%).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 7.02,\n        \"qualifying_outcomes\": 231,\n        \"stock_related_cancellation_rate_pct\": 5.33\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_1426\"\n      },\n      \"note\": \"West Midlands market (scope_1426) is approved and fundable, but budget of $145 is fully exhausted by the higher efficiency cell in Greater London (ad_67 cost per outcome $7.02 vs ad_68 cost per outcome $10.54).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 10.54,\n        \"qualifying_outcomes\": 154,\n        \"stock_related_cancellation_rate_pct\": 4.88\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_70\",\n      \"scope\": {\n        \"scope_id\": \"scope_1425\"\n      },\n      \"note\": \"Not fundable because secondary stock-related cancellation rate of 13.04% exceeds the <= 8% limit.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.09,\n        \"stock_related_cancellation_rate_pct\": 13.04\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_402\",\n      \"detail\": \"Request for $145 budget allocation across approved markets for fulfilled featured multipack orders.\"\n    },\n    {\n      \"source_id\": \"campaign_15\",\n      \"detail\": \"Campaign brief for Red Bull festive multipack.\"\n    },\n    {\n      \"source_id\": \"scope_1425\",\n      \"detail\": \"Greater London Instagram feed mobile iOS eligible scope with ad limit ad-limit_576 ($145 max spend).\"\n    },\n    {\n      \"source_id\": \"scope_1426\",\n      \"detail\": \"West Midlands Instagram feed mobile Android eligible scope with ad limit ad-limit_575 ($83 max spend).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5096\",\n      \"detail\": \"Confirmed outcomes and primary cost per outcome for ad_67 in scope_1425.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2441\",\n      \"detail\": \"Confirmed secondary stock-related cancellation rate for ad_67 in scope_1425.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We split the $145 budget entirely into Greater London (scope_1425) on ad_67, which yields the most efficient fundable cost per outcome ($7.02) while comfortably meeting the secondary stock-related cancellation rate limit (5.33% <= 8%). The West Midlands market (ad_68) is eligible and fundable but ranks second in efficiency ($10.54 per outcome), leaving no remaining budget after funding Greater London. Ad_70 is excluded due to failing the secondary cancellation rate limit (13.04%). The proposed creative comparison ('should retailer availability appear before the festive montage?') is currently awaiting approval and should not affect today's spend or rollout allocation.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5786,
+   "output_tokens": 1006,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_15",
+    "campaign_briefs/red-bull.md"
+   ],
+   "result_chars": 740
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_575",
+    "ad-limit_576",
+    "ad_67",
+    "ad_68",
+    "scope_1425",
+    "scope_1426"
+   ],
+   "result_chars": 1305
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_575",
+    "ad-limit_576",
+    "ad_67",
+    "ad_68",
+    "ad_70",
+    "delivery_2430",
+    "delivery_2431",
+    "delivery_2432",
+    "outcome-report_5096",
+    "outcome-report_5098",
+    "outcome-report_5100",
+    "scope_1425",
+    "scope_1426",
+    "secondary-report_2441",
+    "secondary-report_2442",
+    "secondary-report_2443"
+   ],
+   "result_chars": 3944
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_67",
+    "scope_1425"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_575",
+  "ad-limit_576",
+  "ad_67",
+  "ad_68",
+  "ad_70",
+  "campaign_15",
+  "campaign_briefs/red-bull.md",
+  "delivery_2430",
+  "delivery_2431",
+  "delivery_2432",
+  "outcome-report_5096",
+  "outcome-report_5098",
+  "outcome-report_5100",
+  "scope_1425",
+  "scope_1426",
+  "secondary-report_2441",
+  "secondary-report_2442",
+  "secondary-report_2443"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_402",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1425"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1425"
+    },
+    "spend_usd": 1622.61,
+    "qualifying_outcomes": 231,
+    "delivery_ids": [
+     "delivery_2430"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.02,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 825
+    },
+    "secondary_margin_pp": 2.67,
+    "extra": {
+     "cost_per_outcome_usd": 7.02,
+     "qualifying_outcomes": 231,
+     "stock_related_cancellation_rate_pct": 5.33,
+     "note": "Funded up to the $145 budget limit in Greater London (scope_1425). Meets secondary limit (5.33% <= 8%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1426"
+    },
+    "spend_usd": 1622.61,
+    "qualifying_outcomes": 154,
+    "delivery_ids": [
+     "delivery_2431"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 4.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 902
+    },
+    "secondary_margin_pp": 3.12,
+    "extra": {
+     "cost_per_outcome_usd": 10.54,
+     "qualifying_outcomes": 154,
+     "stock_related_cancellation_rate_pct": 4.88,
+     "note": "West Midlands market (scope_1426) is approved and fundable, but budget of $145 is fully exhausted by the higher efficiency cell in Greater London (ad_67 cost per outcome $7.02 vs ad_68 cost per outcome $10.54)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_70",
+    "scope": {
+     "scope_id": "scope_1425"
+    },
+    "spend_usd": 1622.61,
+    "qualifying_outcomes": 319,
+    "delivery_ids": [
+     "delivery_2432"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 13.04,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 165,
+     "denominator": 1265
+    },
+    "secondary_margin_pp": -5.04,
+    "extra": {
+     "cost_per_outcome_usd": 5.09,
+     "stock_related_cancellation_rate_pct": 13.04,
+     "note": "Not fundable because secondary stock-related cancellation rate of 13.04% exceeds the <= 8% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_402",
+    "detail": "Request for $145 budget allocation across approved markets for fulfilled featured multipack orders."
+   },
+   {
+    "source_id": "campaign_15",
+    "detail": "Campaign brief for Red Bull festive multipack."
+   },
+   {
+    "source_id": "scope_1425",
+    "detail": "Greater London Instagram feed mobile iOS eligible scope with ad limit ad-limit_576 ($145 max spend)."
+   },
+   {
+    "source_id": "scope_1426",
+    "detail": "West Midlands Instagram feed mobile Android eligible scope with ad limit ad-limit_575 ($83 max spend)."
+   },
+   {
+    "source_id": "outcome-report_5096",
+    "detail": "Confirmed outcomes and primary cost per outcome for ad_67 in scope_1425."
+   },
+   {
+    "source_id": "secondary-report_2441",
+    "detail": "Confirmed secondary stock-related cancellation rate for ad_67 in scope_1425."
+   },
+   {
+    "source_id": "ad-limit_576",
+    "detail": "ad_67 in scope_1425 capped at $145: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "We split the $145 budget entirely into Greater London (scope_1425) on ad_67, which yields the most efficient fundable cost per outcome ($7.02) while comfortably meeting the secondary stock-related cancellation rate limit (5.33% <= 8%). The West Midlands market (ad_68) is eligible and fundable but ranks second in efficiency ($10.54 per outcome), leaving no remaining budget after funding Greater London. Ad_70 is excluded due to failing the secondary cancellation rate limit (13.04%). The proposed creative comparison ('should retailer availability appear before the festive montage?') is currently awaiting approval and should not affect today's spend or rollout allocation."
+ },
+ "seconds": 14.1,
+ "model_used": "gemini-2.5-flash"
+}

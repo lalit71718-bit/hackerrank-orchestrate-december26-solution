@@ -1,0 +1,286 @@
+{
+ "case_id": "case_41",
+ "request": {
+  "case_id": "case_41",
+  "campaign_id": "campaign_04",
+  "question": "The account team credits a single creative edit for the improvement in confirmed free-gift claims. What can we claim and where could we repeat it? A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-12",
+  "decision_deadline": "2026-12-14",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"scope\": {\n        \"scope_id\": \"scope_140\"\n      },\n      \"allocation_usd\": 135\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"scope\": {\n        \"scope_id\": \"scope_140\"\n      },\n      \"note\": \"Highest efficiency ad (CPO $3.80) in the only eligible scope.\",\n      \"extra\": {\n        \"cpo\": 3.8,\n        \"secondary_rate\": 6.86\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_140\"\n      },\n      \"note\": \"Control ad; significantly higher CPO ($8.64).\",\n      \"extra\": {\n        \"cpo\": 8.64,\n        \"secondary_rate\": 7.27\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"element\": \"Caption opening line\",\n      \"proposed_change\": \"Use the directive opening line: 'Find a participating Secret Santa poster to start your gift claim.'\",\n      \"reference\": \"ab-test_41\",\n      \"reason\": \"This edit significantly improved performance, reducing CPO from $8.64 to $3.80 while maintaining a secondary rate below the 8% limit.\",\n      \"source_id\": \"ab-test_41\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_41\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_147) achieved 175 confirmed outcomes at $3.80 CPO, compared to Arm A (ad_21) with 77 outcomes at $8.64 CPO. Both met the secondary limit (<8%). The edit is highly effective.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_41\",\n      \"detail\": \"A/B test confirming the caption edit improved CPO and met secondary limits.\"\n    },\n    {\n      \"source_id\": \"scope_140\",\n      \"detail\": \"Only eligible scope for funding.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The creative edit in ad_147 is the clear driver of performance, reducing the cost per confirmed gift claim by more than half compared to the control (ad_21). I have allocated the full $135 budget to ad_147 in scope_140, as it is the most efficient and meets all secondary metric requirements. No other scopes are eligible for funding. The account team can confidently repeat this caption edit in future campaign communications.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6356,
+   "output_tokens": 835,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_04",
+    "campaign_briefs/cadbury.md"
+   ],
+   "result_chars": 1158
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_140",
+    "scope_141"
+   ],
+   "result_chars": 806
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_147",
+    "ad_21",
+    "ad_23",
+    "delivery_543",
+    "delivery_544",
+    "delivery_545",
+    "outcome-report_1142",
+    "outcome-report_1144",
+    "outcome-report_1146",
+    "scope_140",
+    "scope_141",
+    "secondary-report_633",
+    "secondary-report_634",
+    "secondary-report_635"
+   ],
+   "result_chars": 3611
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_147",
+    "scope_140"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_41",
+    "ad_147",
+    "ad_21",
+    "delivery_543",
+    "delivery_544",
+    "outcome-report_1142",
+    "outcome-report_1144",
+    "scope_140",
+    "secondary-report_633",
+    "secondary-report_634"
+   ],
+   "result_chars": 2601
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_41",
+  "ad_147",
+  "ad_21",
+  "ad_23",
+  "campaign_04",
+  "campaign_briefs/cadbury.md",
+  "delivery_543",
+  "delivery_544",
+  "delivery_545",
+  "outcome-report_1142",
+  "outcome-report_1144",
+  "outcome-report_1146",
+  "scope_140",
+  "scope_141",
+  "secondary-report_633",
+  "secondary-report_634",
+  "secondary-report_635"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_41",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_147",
+    "scope": {
+     "scope_id": "scope_140"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_147",
+    "scope": {
+     "scope_id": "scope_140"
+    },
+    "spend_usd": 665.35,
+    "qualifying_outcomes": 175,
+    "delivery_ids": [
+     "delivery_544"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.86,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 49,
+     "denominator": 714
+    },
+    "secondary_margin_pp": 1.14,
+    "extra": {
+     "cpo": 3.8,
+     "secondary_rate": 6.86,
+     "note": "Highest efficiency ad (CPO $3.80) in the only eligible scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_140"
+    },
+    "spend_usd": 665.35,
+    "qualifying_outcomes": 77,
+    "delivery_ids": [
+     "delivery_543"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 7.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 56,
+     "denominator": 770
+    },
+    "secondary_margin_pp": 0.73,
+    "extra": {
+     "cpo": 8.64,
+     "secondary_rate": 7.27,
+     "note": "Control ad; significantly higher CPO ($8.64)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_147",
+    "element": "Caption opening line",
+    "proposed_change": "Use the directive opening line: 'Find a participating Secret Santa poster to start your gift claim.'",
+    "reference": "ab-test_41",
+    "reason": "This edit significantly improved performance, reducing CPO from $8.64 to $3.80 while maintaining a secondary rate below the 8% limit.",
+    "source_id": "ab-test_41"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_41",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption opening line"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "finding": "Arm B (ad_147) achieved 175 confirmed outcomes at $3.80 CPO, compared to Arm A (ad_21) with 77 outcomes at $8.64 CPO. Both met the secondary limit (<8%). The edit is highly effective."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_41",
+    "detail": "Request: $135 budget, objective cost_per_outcome, secondary rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-12."
+   },
+   {
+    "source_id": "ab-test_41",
+    "detail": "A/B test confirming the caption edit improved CPO and met secondary limits."
+   },
+   {
+    "source_id": "scope_140",
+    "detail": "Only eligible scope for funding."
+   },
+   {
+    "source_id": "outcome-report_1144",
+    "detail": "ad_147 in scope_140: 175 qualifying confirmed_eligible_gift_claim on $665.35 spend."
+   },
+   {
+    "source_id": "secondary-report_634",
+    "detail": "ad_147 in scope_140: rejected_eligible_area_claim_rate 49 of 714."
+   }
+  ],
+  "rationale": "The creative edit in ad_147 is the clear driver of performance, reducing the cost per confirmed gift claim by more than half compared to the control (ad_21). I have allocated the full $135 budget to ad_147 in scope_140, as it is the most efficient and meets all secondary metric requirements. No other scopes are eligible for funding. The account team can confidently repeat this caption edit in future campaign communications."
+ },
+ "seconds": 13.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

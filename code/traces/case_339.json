@@ -1,0 +1,229 @@
+{
+ "case_id": "case_339",
+ "request": {
+  "case_id": "case_339",
+  "campaign_id": "campaign_11",
+  "question": "The client asks why playset carts and orders placed and the final result disagree. Where should the next $125 go? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_498\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_498\"\n      },\n      \"note\": \"Highest net_value_per_usd (6.41) among eligible, fundable ads in scope_498.\",\n      \"extra\": {\n        \"net_value_per_usd\": 6.4115,\n        \"late_gift_delivery_rate\": 5.34\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_498\"\n      },\n      \"note\": \"Lower net_value_per_usd (4.70) than ad_50; not selected for funding.\",\n      \"extra\": {\n        \"net_value_per_usd\": 4.7011,\n        \"late_gift_delivery_rate\": 5.33\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_339\",\n      \"detail\": \"Client request for $125 allocation and explanation of order/outcome discrepancy.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data confirming ad_50 has a higher net_value_per_usd (6.41) than ad_51 (4.70) in scope_498.\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"scope_498 is the only eligible scope for this campaign.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The discrepancy between 'playset orders placed' and 'retained eligible playset orders' occurs because the latter only counts orders that are paid, fulfilled, and kept by the customer through the return window, whereas the former includes all initial checkouts. I have allocated the full $125 to ad_50 in scope_498 because it demonstrates a superior net_value_per_usd (6.41) compared to ad_51 (4.70), while both ads remain well within the 8% late gift delivery limit. No budget remains for further allocation.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5593,
+   "output_tokens": 652,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_11",
+    "campaign_briefs/barnes-and-noble.md"
+   ],
+   "result_chars": 920
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_498",
+    "scope_499"
+   ],
+   "result_chars": 828
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_50",
+    "ad_51",
+    "delivery_1072",
+    "delivery_1073",
+    "delivery_1074",
+    "outcome-report_2223",
+    "outcome-report_2225",
+    "outcome-report_2228",
+    "scope_498",
+    "scope_499",
+    "secondary-report_1141",
+    "secondary-report_1142",
+    "secondary-report_1143"
+   ],
+   "result_chars": 3820
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_50",
+    "scope_498"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_50",
+  "ad_51",
+  "campaign_11",
+  "campaign_briefs/barnes-and-noble.md",
+  "delivery_1072",
+  "delivery_1073",
+  "delivery_1074",
+  "outcome-report_2223",
+  "outcome-report_2225",
+  "outcome-report_2228",
+  "scope_498",
+  "scope_499",
+  "secondary-report_1141",
+  "secondary-report_1142",
+  "secondary-report_1143"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_339",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_498"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_498"
+    },
+    "spend_usd": 1368.15,
+    "qualifying_outcomes": 390,
+    "delivery_ids": [
+     "delivery_1072"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 6.4115,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 8771.85
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.34,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 91,
+     "denominator": 1703
+    },
+    "secondary_margin_pp": 2.66,
+    "extra": {
+     "net_value_per_usd": 6.4115,
+     "late_gift_delivery_rate": 5.34,
+     "note": "Highest net_value_per_usd (6.41) among eligible, fundable ads in scope_498."
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_498"
+    },
+    "spend_usd": 1368.15,
+    "qualifying_outcomes": 300,
+    "delivery_ids": [
+     "delivery_1073"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 4.7011,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 6431.85
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 1125
+    },
+    "secondary_margin_pp": 2.67,
+    "extra": {
+     "net_value_per_usd": 4.7011,
+     "late_gift_delivery_rate": 5.33,
+     "note": "Lower net_value_per_usd (4.70) than ad_50; not selected for funding."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_339",
+    "detail": "Client request for $125 allocation and explanation of order/outcome discrepancy."
+   },
+   {
+    "source_id": "scope_498",
+    "detail": "Eligible Northeast placement for Parents and relatives checking store stock for the holiday; scope cap $125."
+   },
+   {
+    "source_id": "outcome-report_2223",
+    "detail": "ad_50 in scope_498: 390 qualifying retained_eligible_playset_order on $1368.15 spend."
+   },
+   {
+    "source_id": "secondary-report_1141",
+    "detail": "ad_50 in scope_498: late_gift_delivery_rate 91 of 1703."
+   }
+  ],
+  "rationale": "The discrepancy between 'playset orders placed' and 'retained eligible playset orders' occurs because the latter only counts orders that are paid, fulfilled, and kept by the customer through the return window, whereas the former includes all initial checkouts. I have allocated the full $125 to ad_50 in scope_498 because it demonstrates a superior net_value_per_usd (6.41) compared to ad_51 (4.70), while both ads remain well within the 8% late gift delivery limit. No budget remains for further allocation."
+ },
+ "seconds": 13.2,
+ "model_used": "gemini-3.1-flash-lite"
+}

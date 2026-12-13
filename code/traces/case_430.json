@@ -1,0 +1,296 @@
+{
+ "case_id": "case_430",
+ "request": {
+  "case_id": "case_430",
+  "campaign_id": "campaign_15",
+  "question": "The latest performance deck credits one creative for fulfilled featured multipack orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_913\"\n      },\n      \"allocation_usd\": 72.0\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_914\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_913\"\n      },\n      \"note\": \"Most efficient fundable cell with cost per outcome of $4.80 and stock-related cancellation rate of 4.65% (<= 8%). Funded up to the ad/scope spend cap of $72.00.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.8,\n        \"stock_related_cancellation_rate_pct\": 4.65,\n        \"spend_cap_usd\": 72.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_913\"\n      },\n      \"note\": \"Less efficient in scope_913 (cost per outcome $7.69) compared to ad_67 ($4.80), and scope_913 budget is fully exhausted by ad_67.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 7.69,\n        \"stock_related_cancellation_rate_pct\": 5.45\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_914\"\n      },\n      \"note\": \"Funded in scope_914 up to the available scope spend cap of $35.00, achieving cost per outcome of $11.67 and cancellation rate of 5.88% (<= 8%).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 11.67,\n        \"stock_related_cancellation_rate_pct\": 5.88,\n        \"spend_cap_usd\": 35.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_430\",\n      \"detail\": \"Request parameters including budget of $145.00, success event fulfilled_featured_multipack_order, and secondary metric stock_related_cancellation_rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_913\",\n      \"detail\": \"Greater London scope eligible with max spend $72.00 and ad limit ad-limit_338 for ad_67.\"\n    },\n    {\n      \"source_id\": \"scope_914\",\n      \"detail\": \"West Midlands scope eligible with max spend $35.00.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3600\",\n      \"detail\": \"Confirmed 224 qualifying outcomes for ad_67 in scope_913.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1782\",\n      \"detail\": \"Confirmed stock-related cancellation rate of 4.65% for ad_67 in scope_913.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3604\",\n      \"detail\": \"Confirmed 98 qualifying outcomes for ad_68 in scope_914.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1784\",\n      \"detail\": \"Confirmed stock-related cancellation rate of 5.88% for ad_68 in scope_914.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The latest performance deck correctly credits creative variant ad_67 for the highest volume of fulfilled multipack orders at the lowest cost per outcome ($4.80) in Greater London (scope_913). We fund ad_67 up to its $72.00 cap in scope_913, and fund ad_68 in West Midlands (scope_914) up to its available $35.00 cap where it is fundable with a cost per outcome of $11.67 and a cancellation rate of 5.88% (meeting the <= 8% limit). This allocates a total of $107.00 across the approved markets, leaving $38.00 unallocated due to strict scope spend caps.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5789,
+   "output_tokens": 1175,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_15",
+    "campaign_briefs/red-bull.md"
+   ],
+   "result_chars": 740
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_338",
+    "ad-limit_339",
+    "ad_67",
+    "ad_68",
+    "scope_913",
+    "scope_914"
+   ],
+   "result_chars": 1270
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_338",
+    "ad-limit_339",
+    "ad_67",
+    "ad_68",
+    "delivery_1713",
+    "delivery_1714",
+    "delivery_1715",
+    "outcome-report_3600",
+    "outcome-report_3602",
+    "outcome-report_3604",
+    "scope_913",
+    "scope_914",
+    "secondary-report_1782",
+    "secondary-report_1783",
+    "secondary-report_1784"
+   ],
+   "result_chars": 3975
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_67",
+    "ad_68",
+    "scope_913",
+    "scope_914"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_338",
+  "ad-limit_339",
+  "ad_67",
+  "ad_68",
+  "campaign_15",
+  "campaign_briefs/red-bull.md",
+  "delivery_1713",
+  "delivery_1714",
+  "delivery_1715",
+  "outcome-report_3600",
+  "outcome-report_3602",
+  "outcome-report_3604",
+  "scope_913",
+  "scope_914",
+  "secondary-report_1782",
+  "secondary-report_1783",
+  "secondary-report_1784"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_430",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_913"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_914"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 38,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_913"
+    },
+    "spend_usd": 1076.18,
+    "qualifying_outcomes": 224,
+    "delivery_ids": [
+     "delivery_1713"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 4.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 602
+    },
+    "secondary_margin_pp": 3.35,
+    "extra": {
+     "cost_per_outcome_usd": 4.8,
+     "stock_related_cancellation_rate_pct": 4.65,
+     "spend_cap_usd": 72.0,
+     "note": "Most efficient fundable cell with cost per outcome of $4.80 and stock-related cancellation rate of 4.65% (<= 8%). Funded up to the ad/scope spend cap of $72.00."
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_913"
+    },
+    "spend_usd": 1076.18,
+    "qualifying_outcomes": 140,
+    "delivery_ids": [
+     "delivery_1714"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 550
+    },
+    "secondary_margin_pp": 2.55,
+    "extra": {
+     "cost_per_outcome_usd": 7.69,
+     "stock_related_cancellation_rate_pct": 5.45,
+     "note": "Less efficient in scope_913 (cost per outcome $7.69) compared to ad_67 ($4.80), and scope_913 budget is fully exhausted by ad_67."
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_914"
+    },
+    "spend_usd": 1143.38,
+    "qualifying_outcomes": 98,
+    "delivery_ids": [
+     "delivery_1715"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 663
+    },
+    "secondary_margin_pp": 2.12,
+    "extra": {
+     "cost_per_outcome_usd": 11.67,
+     "stock_related_cancellation_rate_pct": 5.88,
+     "spend_cap_usd": 35.0,
+     "note": "Funded in scope_914 up to the available scope spend cap of $35.00, achieving cost per outcome of $11.67 and cancellation rate of 5.88% (<= 8%)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_430",
+    "detail": "Request parameters including budget of $145.00, success event fulfilled_featured_multipack_order, and secondary metric stock_related_cancellation_rate <= 8%."
+   },
+   {
+    "source_id": "scope_913",
+    "detail": "Greater London scope eligible with max spend $72.00 and ad limit ad-limit_338 for ad_67."
+   },
+   {
+    "source_id": "scope_914",
+    "detail": "West Midlands scope eligible with max spend $35.00."
+   },
+   {
+    "source_id": "outcome-report_3600",
+    "detail": "Confirmed 224 qualifying outcomes for ad_67 in scope_913."
+   },
+   {
+    "source_id": "secondary-report_1782",
+    "detail": "Confirmed stock-related cancellation rate of 4.65% for ad_67 in scope_913."
+   },
+   {
+    "source_id": "outcome-report_3604",
+    "detail": "Confirmed 98 qualifying outcomes for ad_68 in scope_914."
+   },
+   {
+    "source_id": "secondary-report_1784",
+    "detail": "Confirmed stock-related cancellation rate of 5.88% for ad_68 in scope_914."
+   },
+   {
+    "source_id": "ad-limit_338",
+    "detail": "ad_67 in scope_913 capped at $72: Placement approval for this variant and segment."
+   }
+  ],
+  "rationale": "The latest performance deck correctly credits creative variant ad_67 for the highest volume of fulfilled multipack orders at the lowest cost per outcome ($4.80) in Greater London (scope_913). We fund ad_67 up to its $72.00 cap in scope_913, and fund ad_68 in West Midlands (scope_914) up to its available $35.00 cap where it is fundable with a cost per outcome of $11.67 and a cancellation rate of 5.88% (meeting the <= 8% limit). This allocates a total of $107.00 across the approved markets, leaving $38.00 unallocated due to strict scope spend caps."
+ },
+ "seconds": 13.5,
+ "model_used": "gemini-2.5-flash"
+}

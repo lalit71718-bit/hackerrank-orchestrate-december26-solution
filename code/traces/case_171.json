@@ -1,0 +1,302 @@
+{
+ "case_id": "case_171",
+ "request": {
+  "case_id": "case_171",
+  "campaign_id": "campaign_15",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should retailer availability appear before the festive montage? Placement approval requires the shipped creative to use weekend retailer availability multipack video. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_2575969758806736059",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_67"
+     }
+    }
+   ],
+   "input_tokens": 5444,
+   "output_tokens": 21,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_459398820076824743",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_68"
+     }
+    }
+   ],
+   "input_tokens": 5825,
+   "output_tokens": 21,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1151\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1151\",\n        \"scope_name\": \"Greater London (Facebook, mobile, iOS, en-GB, 18-24)\"\n      },\n      \"note\": \"Most efficient eligible fundable ad in scope_1151 ($4.60 cost per confirmed outcome, 5.0% stock-related cancellation rate meeting the <=8% limit).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.6,\n        \"spend_usd\": 546.98,\n        \"qualifying_outcomes\": 119,\n        \"stock_related_cancellation_rate_pct\": 5.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_1151\",\n        \"scope_name\": \"Greater London (Facebook, mobile, iOS, en-GB, 18-24)\"\n      },\n      \"note\": \"Also fundable in scope_1151 ($4.60 CPO, 6.0% cancellation rate), but ad_67 is ranked higher by cost_per_outcome efficiency and secondary margin.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.6,\n        \"spend_uid\": 546.98,\n        \"qualifying_outcomes\": 119,\n        \"stock_related_cancellation_rate_pct\": 6.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"Retailer availability and narrative structure\",\n      \"proposed_change\": \"Incorporate weekend retailer availability and lead with retail/stock status before the festive montage.\",\n      \"reference\": \"00:00-00:02\",\n      \"reason\": \"Placement approval requires the shipped creative to use weekend retailer availability multipack video and display availability before the festive montage.\",\n      \"source_id\": \"case_171\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_171\",\n      \"detail\": \"Request parameters: budget USD 145, objective cost_per_outcome, success_event fulfilled_featured_multipack_order, secondary metric stock_related_cancellation_rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_1151\",\n      \"detail\": \"Eligible scope in Greater London with max_spend_usd 145.0.\"\n    },\n    {\n      \"source_id\": \"scope_1152\",\n      \"detail\": \"Ineligible scope in West Midlands (eligible=0).\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance records for ad_67 ($4.60 CPO, 5.0% cancellation rate, fundable: true) and ad_68 ($4.60 CPO, 6.0% cancellation rate, fundable: true).\"\n    },\n    {\n      \"source_id\": \"inspect_creative\",\n      \"detail\": \"Visual description of ad_67 and ad_68 showing character festive animation and lack of explicit weekend retailer availability at the opening.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_67 in scope_1151 (Greater London) for the full USD 145 budget, achieving a cost per confirmed outcome of $4.60 while maintaining a stock-related cancellation rate of 5.0% (well below the 8% ceiling). Scope_1152 in the West Midlands is excluded because its eligibility is set to 0. To satisfy placement approval requirements, the creative must be updated to feature weekend retailer availability and display retailer stock status before the festive character montage.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6216,
+   "output_tokens": 1034,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_15",
+    "campaign_briefs/red-bull.md"
+   ],
+   "result_chars": 740
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1151",
+    "scope_1152"
+   ],
+   "result_chars": 813
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_67",
+    "ad_68",
+    "ad_70",
+    "delivery_2058",
+    "delivery_2059",
+    "delivery_2060",
+    "outcome-report_4325",
+    "outcome-report_4327",
+    "outcome-report_4329",
+    "scope_1151",
+    "scope_1152",
+    "secondary-report_2113",
+    "secondary-report_2114",
+    "secondary-report_2115"
+   ],
+   "result_chars": 3639
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_67",
+    "scope_1151"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_67"
+   ],
+   "result_chars": 1111
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_68"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_68"
+   ],
+   "result_chars": 1133
+  }
+ ],
+ "retrieved_ids": [
+  "ad_67",
+  "ad_68",
+  "ad_70",
+  "campaign_15",
+  "campaign_briefs/red-bull.md",
+  "delivery_2058",
+  "delivery_2059",
+  "delivery_2060",
+  "outcome-report_4325",
+  "outcome-report_4327",
+  "outcome-report_4329",
+  "scope_1151",
+  "scope_1152",
+  "secondary-report_2113",
+  "secondary-report_2114",
+  "secondary-report_2115"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_171",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1151"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1151"
+    },
+    "spend_usd": 546.98,
+    "qualifying_outcomes": 119,
+    "delivery_ids": [
+     "delivery_2058"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 420
+    },
+    "secondary_margin_pp": 3.0,
+    "extra": {
+     "cost_per_outcome_usd": 4.6,
+     "spend_usd": 546.98,
+     "qualifying_outcomes": 119,
+     "stock_related_cancellation_rate_pct": 5.0,
+     "note": "Most efficient eligible fundable ad in scope_1151 ($4.60 cost per confirmed outcome, 5.0% stock-related cancellation rate meeting the <=8% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1151"
+    },
+    "spend_usd": 546.98,
+    "qualifying_outcomes": 119,
+    "delivery_ids": [
+     "delivery_2059"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 350
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome_usd": 4.6,
+     "spend_uid": 546.98,
+     "qualifying_outcomes": 119,
+     "stock_related_cancellation_rate_pct": 6.0,
+     "note": "Also fundable in scope_1151 ($4.60 CPO, 6.0% cancellation rate), but ad_67 is ranked higher by cost_per_outcome efficiency and secondary margin."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "Retailer availability and narrative structure",
+    "proposed_change": "Incorporate weekend retailer availability and lead with retail/stock status before the festive montage.",
+    "reference": "00:00-00:02",
+    "reason": "Placement approval requires the shipped creative to use weekend retailer availability multipack video and display availability before the festive montage.",
+    "source_id": "case_171"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_171",
+    "detail": "Request parameters: budget USD 145, objective cost_per_outcome, success_event fulfilled_featured_multipack_order, secondary metric stock_related_cancellation_rate <= 8%."
+   },
+   {
+    "source_id": "scope_1151",
+    "detail": "Eligible scope in Greater London with max_spend_usd 145.0."
+   },
+   {
+    "source_id": "scope_1152",
+    "detail": "Ineligible scope in West Midlands (eligible=0)."
+   },
+   {
+    "source_id": "outcome-report_4325",
+    "detail": "ad_67 in scope_1151: 119 qualifying fulfilled_featured_multipack_order on $546.98 spend."
+   },
+   {
+    "source_id": "secondary-report_2113",
+    "detail": "ad_67 in scope_1151: stock_related_cancellation_rate 21 of 420."
+   }
+  ],
+  "rationale": "We fund ad_67 in scope_1151 (Greater London) for the full USD 145 budget, achieving a cost per confirmed outcome of $4.60 while maintaining a stock-related cancellation rate of 5.0% (well below the 8% ceiling). Scope_1152 in the West Midlands is excluded because its eligibility is set to 0. To satisfy placement approval requirements, the creative must be updated to feature weekend retailer availability and display retailer stock status before the festive character montage."
+ },
+ "seconds": 40.6,
+ "model_used": "gemini-2.5-flash"
+}

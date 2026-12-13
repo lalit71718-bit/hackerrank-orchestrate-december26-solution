@@ -1,0 +1,297 @@
+{
+ "case_id": "case_212",
+ "request": {
+  "case_id": "case_212",
+  "campaign_id": "campaign_26",
+  "question": "The latest performance deck credits one creative for net contribution from retained Coastal Collection orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-18",
+  "decision_deadline": "2026-06-21",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_772\"\n      },\n      \"allocation_usd\": 77\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_773\"\n      },\n      \"allocation_usd\": 35\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_772\"\n      },\n      \"note\": \"Top-performing eligible cell with net value of $4.99 per $1.00 spent, meeting the return rate limit (6.25% <= 8%). Reaches the ad-limit cap of $77.00.\",\n      \"extra\": {\n        \"net_value_per_usd\": 4.9914,\n        \"coastal_collection_return_rate_pct\": 6.25\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_773\"\n      },\n      \"note\": \"Eligible cell in Massachusetts with net value of $1.47 per $1.00 spent and a return rate of 4.55%. Funded up to the scope max spend cap of $35.00.\",\n      \"extra\": {\n        \"net_value_per_usd\": 1.4671,\n        \"coastal_collection_return_rate_pct\": 4.55\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_772\"\n      },\n      \"note\": \"Alternative in scope_772 with net value of $2.74 per $1.00 spent. Lower efficiency than ad_123; scope cap already fully allocated to ad_123.\",\n      \"extra\": {\n        \"net_value_per_usd\": 2.7447,\n        \"coastal_collection_return_rate_pct\": 5.56\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_212\",\n      \"detail\": \"Request parameters including budget $155, objective net_value, success event retained_eligible_coastal_collection_order, and return rate limit <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_772\",\n      \"detail\": \"New York Facebook feed scope with max spend cap $77.00 and ad limit ad-limit_217 for ad_123.\"\n    },\n    {\n      \"source_id\": \"scope_773\",\n      \"detail\": \"Massachusetts Facebook feed scope with max spend cap $35.00.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3149\",\n      \"detail\": \"Confirmed outcomes and net value performance for ad_123 in scope_772.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1566\",\n      \"detail\": \"Confirmed return rate of 6.25% for ad_123 in scope_772.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3151\",\n      \"detail\": \"Confirmed outcomes and net value performance for ad_124 in scope_773.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1567\",\n      \"detail\": \"Confirmed return rate of 4.55% for ad_124 in scope_773.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_123 in New York (scope_772) up to its ad limit of $77.00, which yields the highest net value efficiency ($4.99 per $1.00 spent) while satisfying the 8% return rate limit (6.25%). We then fund ad_124 in Massachusetts (scope_773) up to the scope max spend cap of $35.00, yielding $1.47 per $1.00 spent with a 4.55% return rate. A total of $112.00 is allocated across these two eligible cells, leaving $43.00 unallocated due to scope spend caps and ad limits. The plan perfectly matches the campaign goal and secondary requirements.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5919,
+   "output_tokens": 1153,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_26",
+    "campaign_briefs/bose.md"
+   ],
+   "result_chars": 805
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_216",
+    "ad-limit_217",
+    "ad_123",
+    "ad_124",
+    "scope_772",
+    "scope_773"
+   ],
+   "result_chars": 1248
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_216",
+    "ad-limit_217",
+    "ad_123",
+    "ad_124",
+    "delivery_1496",
+    "delivery_1497",
+    "delivery_1498",
+    "outcome-report_3147",
+    "outcome-report_3149",
+    "outcome-report_3151",
+    "scope_772",
+    "scope_773",
+    "secondary-report_1565",
+    "secondary-report_1566",
+    "secondary-report_1567"
+   ],
+   "result_chars": 4180
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "ad_124",
+    "scope_772",
+    "scope_773"
+   ],
+   "result_chars": 529
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_216",
+  "ad-limit_217",
+  "ad_123",
+  "ad_124",
+  "campaign_26",
+  "campaign_briefs/bose.md",
+  "delivery_1496",
+  "delivery_1497",
+  "delivery_1498",
+  "outcome-report_3147",
+  "outcome-report_3149",
+  "outcome-report_3151",
+  "scope_772",
+  "scope_773",
+  "secondary-report_1565",
+  "secondary-report_1566",
+  "secondary-report_1567"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_212",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "allocation_usd": 77
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_773"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 43,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "spend_usd": 1233.76,
+    "qualifying_outcomes": 176,
+    "delivery_ids": [
+     "delivery_1497"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 4.9914,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 6158.24
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 66,
+     "denominator": 1056
+    },
+    "secondary_margin_pp": 1.75,
+    "extra": {
+     "net_value_per_usd": 4.9914,
+     "coastal_collection_return_rate_pct": 6.25,
+     "note": "Top-performing eligible cell with net value of $4.99 per $1.00 spent, meeting the return rate limit (6.25% <= 8%). Reaches the ad-limit cap of $77.00."
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_773"
+    },
+    "spend_usd": 1310.87,
+    "qualifying_outcomes": 77,
+    "delivery_ids": [
+     "delivery_1498"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 1.4671,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 1923.13
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 726
+    },
+    "secondary_margin_pp": 3.45,
+    "extra": {
+     "net_value_per_usd": 1.4671,
+     "coastal_collection_return_rate_pct": 4.55,
+     "note": "Eligible cell in Massachusetts with net value of $1.47 per $1.00 spent and a return rate of 4.55%. Funded up to the scope max spend cap of $35.00."
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "spend_usd": 1233.76,
+    "qualifying_outcomes": 110,
+    "delivery_ids": [
+     "delivery_1496"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 2.7447,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 3386.24
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 756
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "net_value_per_usd": 2.7447,
+     "coastal_collection_return_rate_pct": 5.56,
+     "note": "Alternative in scope_772 with net value of $2.74 per $1.00 spent. Lower efficiency than ad_123; scope cap already fully allocated to ad_123."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_212",
+    "detail": "Request parameters including budget $155, objective net_value, success event retained_eligible_coastal_collection_order, and return rate limit <= 8%."
+   },
+   {
+    "source_id": "scope_772",
+    "detail": "New York Facebook feed scope with max spend cap $77.00 and ad limit ad-limit_217 for ad_123."
+   },
+   {
+    "source_id": "scope_773",
+    "detail": "Massachusetts Facebook feed scope with max spend cap $35.00."
+   },
+   {
+    "source_id": "outcome-report_3149",
+    "detail": "Confirmed outcomes and net value performance for ad_123 in scope_772."
+   },
+   {
+    "source_id": "secondary-report_1566",
+    "detail": "Confirmed return rate of 6.25% for ad_123 in scope_772."
+   },
+   {
+    "source_id": "outcome-report_3151",
+    "detail": "Confirmed outcomes and net value performance for ad_124 in scope_773."
+   },
+   {
+    "source_id": "secondary-report_1567",
+    "detail": "Confirmed return rate of 4.55% for ad_124 in scope_773."
+   },
+   {
+    "source_id": "ad-limit_217",
+    "detail": "ad_123 in scope_772 capped at $77: Placement approval for this variant and segment."
+   }
+  ],
+  "rationale": "We fund ad_123 in New York (scope_772) up to its ad limit of $77.00, which yields the highest net value efficiency ($4.99 per $1.00 spent) while satisfying the 8% return rate limit (6.25%). We then fund ad_124 in Massachusetts (scope_773) up to the scope max spend cap of $35.00, yielding $1.47 per $1.00 spent with a 4.55% return rate. A total of $112.00 is allocated across these two eligible cells, leaving $43.00 unallocated due to scope spend caps and ad limits. The plan perfectly matches the campaign goal and secondary requirements."
+ },
+ "seconds": 13.2,
+ "model_used": "gemini-2.5-flash"
+}

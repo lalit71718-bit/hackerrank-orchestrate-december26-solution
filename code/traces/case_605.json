@@ -1,0 +1,290 @@
+{
+ "case_id": "case_605",
+ "request": {
+  "case_id": "case_605",
+  "campaign_id": "campaign_15",
+  "question": "The latest performance deck credits one creative for fulfilled featured multipack orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_1053\"\n      },\n      \"allocation_usd\": 72\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_1054\"\n      },\n      \"allocation_usd\": 35\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_1053\"\n      },\n      \"note\": \"Most efficient variant (CPO $4.73) in Greater London; fully funded to ad limit.\",\n      \"extra\": {\n        \"cpo_usd\": 4.73\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_1054\"\n      },\n      \"note\": \"Only variant with confirmed outcomes in West Midlands; fully funded to scope cap.\",\n      \"extra\": {\n        \"cpo_usd\": 11.5\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1053\"\n      },\n      \"note\": \"Rejected; higher CPO ($7.57) than ad_68 in the same scope.\",\n      \"extra\": {\n        \"cpo_usd\": 7.57\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_605\",\n      \"detail\": \"Performance deck credits ad_68 for fulfilled orders; confirmed by query_performance.\"\n    },\n    {\n      \"source_id\": \"scope_1053\",\n      \"detail\": \"Ad limit ad-limit_467 restricts ad_68 to $72 in Greater London.\"\n    },\n    {\n      \"source_id\": \"scope_1054\",\n      \"detail\": \"Scope cap restricts total spend to $35 in West Midlands.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_68 is the most efficient creative, delivering a CPO of $4.73 in Greater London compared to $7.57 for ad_67. In West Midlands, ad_68 is the only variant with confirmed outcomes. I have allocated the full $72 ad limit for ad_68 in scope_1053 and the full $35 scope cap for ad_68 in scope_1054, totaling $107. The remaining $38 of the $145 budget is unallocated as no other fundable cells remain.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5798,
+   "output_tokens": 718,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_15",
+    "campaign_briefs/red-bull.md"
+   ],
+   "result_chars": 740
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_466",
+    "ad-limit_467",
+    "ad_67",
+    "ad_68",
+    "scope_1053",
+    "scope_1054"
+   ],
+   "result_chars": 1272
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_466",
+    "ad-limit_467",
+    "ad_67",
+    "ad_68",
+    "delivery_1917",
+    "delivery_1918",
+    "delivery_1919",
+    "outcome-report_4030",
+    "outcome-report_4032",
+    "outcome-report_4034",
+    "scope_1053",
+    "scope_1054",
+    "secondary-report_1986",
+    "secondary-report_1987",
+    "secondary-report_1988"
+   ],
+   "result_chars": 3980
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_68",
+    "scope_1053",
+    "scope_1054"
+   ],
+   "result_chars": 529
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_466",
+  "ad-limit_467",
+  "ad_67",
+  "ad_68",
+  "campaign_15",
+  "campaign_briefs/red-bull.md",
+  "delivery_1917",
+  "delivery_1918",
+  "delivery_1919",
+  "outcome-report_4030",
+  "outcome-report_4032",
+  "outcome-report_4034",
+  "scope_1053",
+  "scope_1054",
+  "secondary-report_1986",
+  "secondary-report_1987",
+  "secondary-report_1988"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_605",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1053"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1054"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 38,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1053"
+    },
+    "spend_usd": 1060.36,
+    "qualifying_outcomes": 224,
+    "delivery_ids": [
+     "delivery_1918"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 770
+    },
+    "secondary_margin_pp": 2.55,
+    "extra": {
+     "cpo_usd": 4.73,
+     "note": "Most efficient variant (CPO $4.73) in Greater London; fully funded to ad limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1054"
+    },
+    "spend_usd": 1126.58,
+    "qualifying_outcomes": 98,
+    "delivery_ids": [
+     "delivery_1919"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 56,
+     "denominator": 952
+    },
+    "secondary_margin_pp": 2.12,
+    "extra": {
+     "cpo_usd": 11.5,
+     "note": "Only variant with confirmed outcomes in West Midlands; fully funded to scope cap."
+    }
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1053"
+    },
+    "spend_usd": 1060.36,
+    "qualifying_outcomes": 140,
+    "delivery_ids": [
+     "delivery_1917"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 4.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 602
+    },
+    "secondary_margin_pp": 3.35,
+    "extra": {
+     "cpo_usd": 7.57,
+     "note": "Rejected; higher CPO ($7.57) than ad_68 in the same scope."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_605",
+    "detail": "Performance deck credits ad_68 for fulfilled orders; confirmed by query_performance."
+   },
+   {
+    "source_id": "scope_1053",
+    "detail": "Ad limit ad-limit_467 restricts ad_68 to $72 in Greater London."
+   },
+   {
+    "source_id": "scope_1054",
+    "detail": "Scope cap restricts total spend to $35 in West Midlands."
+   },
+   {
+    "source_id": "outcome-report_4032",
+    "detail": "ad_68 in scope_1053: 224 qualifying fulfilled_featured_multipack_order on $1060.36 spend."
+   },
+   {
+    "source_id": "secondary-report_1987",
+    "detail": "ad_68 in scope_1053: stock_related_cancellation_rate 42 of 770."
+   },
+   {
+    "source_id": "ad-limit_467",
+    "detail": "ad_68 in scope_1053 capped at $72: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_4034",
+    "detail": "ad_68 in scope_1054: 98 qualifying fulfilled_featured_multipack_order on $1126.58 spend."
+   },
+   {
+    "source_id": "secondary-report_1988",
+    "detail": "ad_68 in scope_1054: stock_related_cancellation_rate 56 of 952."
+   }
+  ],
+  "rationale": "Ad_68 is the most efficient creative, delivering a CPO of $4.73 in Greater London compared to $7.57 for ad_67. In West Midlands, ad_68 is the only variant with confirmed outcomes. I have allocated the full $72 ad limit for ad_68 in scope_1053 and the full $35 scope cap for ad_68 in scope_1054, totaling $107. The remaining $38 of the $145 budget is unallocated as no other fundable cells remain."
+ },
+ "seconds": 13.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

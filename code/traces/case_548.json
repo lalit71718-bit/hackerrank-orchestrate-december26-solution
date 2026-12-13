@@ -1,0 +1,227 @@
+{
+ "case_id": "case_548",
+ "request": {
+  "case_id": "case_548",
+  "campaign_id": "campaign_24",
+  "question": "The client asks why starter projects created and the final result disagree. Where should the next $145 go? Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-06",
+  "decision_deadline": "2026-02-09",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_609\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_609\"\n      },\n      \"note\": \"Most efficient eligible ad (CPO $3.55) in the only eligible scope (scope_609).\",\n      \"extra\": {\n        \"cpo_usd\": 3.55,\n        \"verification_failure_rate_pct\": 7.29\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_609\"\n      },\n      \"note\": \"Less efficient (CPO $5.32) than ad_113.\",\n      \"extra\": {\n        \"cpo_usd\": 5.32,\n        \"verification_failure_rate_pct\": 7.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data for ad_113 and ad_114 in scope_609.\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Scope_609 is the only eligible scope for this campaign.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The discrepancy between starter projects created and final verified projects is due to the post-publish verification process, which currently filters out a portion of projects (e.g., 7.29% failure rate for ad_113). I am allocating the full $145 to ad_113 in scope_609 because it is the most efficient performer with a confirmed CPO of $3.55 and a verification failure rate of 7.29%, well within the 10% limit. Ad_114 is less efficient at $5.32 CPO and is therefore not prioritized.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5442,
+   "output_tokens": 567,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_24",
+    "campaign_briefs/lovable.md"
+   ],
+   "result_chars": 761
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_609",
+    "scope_610"
+   ],
+   "result_chars": 823
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_113",
+    "ad_114",
+    "delivery_1242",
+    "delivery_1243",
+    "delivery_1244",
+    "outcome-report_2604",
+    "outcome-report_2606",
+    "outcome-report_2609",
+    "scope_609",
+    "scope_610",
+    "secondary-report_1311",
+    "secondary-report_1312",
+    "secondary-report_1313"
+   ],
+   "result_chars": 3689
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_113",
+    "scope_609"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_113",
+  "ad_114",
+  "campaign_24",
+  "campaign_briefs/lovable.md",
+  "delivery_1242",
+  "delivery_1243",
+  "delivery_1244",
+  "outcome-report_2604",
+  "outcome-report_2606",
+  "outcome-report_2609",
+  "scope_609",
+  "scope_610",
+  "secondary-report_1311",
+  "secondary-report_1312",
+  "secondary-report_1313"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_548",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "spend_usd": 638.8,
+    "qualifying_outcomes": 180,
+    "delivery_ids": [
+     "delivery_1242"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 480
+    },
+    "secondary_margin_pp": 2.71,
+    "extra": {
+     "cpo_usd": 3.55,
+     "verification_failure_rate_pct": 7.29,
+     "note": "Most efficient eligible ad (CPO $3.55) in the only eligible scope (scope_609)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "spend_usd": 638.8,
+    "qualifying_outcomes": 120,
+    "delivery_ids": [
+     "delivery_1243"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 70,
+     "denominator": 1000
+    },
+    "secondary_margin_pp": 3.0,
+    "extra": {
+     "cpo_usd": 5.32,
+     "verification_failure_rate_pct": 7.0,
+     "note": "Less efficient (CPO $5.32) than ad_113."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_548",
+    "detail": "Request: $145 budget, objective cost_per_outcome, secondary post_publish_verification_failure_rate <= 10%, cutoff 2026-02-06."
+   },
+   {
+    "source_id": "scope_609",
+    "detail": "Eligible Northeast placement for New Lovable users with a draft they have yet to publish; scope cap $None."
+   },
+   {
+    "source_id": "outcome-report_2604",
+    "detail": "ad_113 in scope_609: 180 qualifying verified_first_published_working_project on $638.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1311",
+    "detail": "ad_113 in scope_609: post_publish_verification_failure_rate 35 of 480."
+   }
+  ],
+  "rationale": "The discrepancy between starter projects created and final verified projects is due to the post-publish verification process, which currently filters out a portion of projects (e.g., 7.29% failure rate for ad_113). I am allocating the full $145 to ad_113 in scope_609 because it is the most efficient performer with a confirmed CPO of $3.55 and a verification failure rate of 7.29%, well within the 10% limit. Ad_114 is less efficient at $5.32 CPO and is therefore not prioritized."
+ },
+ "seconds": 13.2,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,241 @@
+{
+ "case_id": "case_166",
+ "request": {
+  "case_id": "case_166",
+  "campaign_id": "campaign_24",
+  "question": "The account team credits a single creative edit for the improvement in verified first published working projects. What can we claim and where could we repeat it? Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-07",
+  "decision_deadline": "2026-02-10",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_179\",\n      \"scope\": {\n        \"scope_id\": \"scope_223\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_179\",\n      \"scope\": {\n        \"scope_id\": \"scope_223\"\n      },\n      \"note\": \"Highest performing ad variant in the only eligible scope.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.67,\n        \"post_publish_verification_failure_rate\": 8.54\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_166\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"opening line of caption\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\",\n        \"placement\",\n        \"media asset\",\n        \"offer\",\n        \"body copy\",\n        \"CTA label\"\n      ],\n      \"finding\": \"Arm B (ad_179) improved cost per outcome from $10.61 to $4.67 while maintaining a secondary failure rate of 8.54% (vs 8.8% for Arm A), both well within the 10% limit. The edit, changing the opening line to 'Run the required workflow before publishing your first project.', is credited for this performance gain.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_166\",\n      \"detail\": \"A/B test confirming the creative edit's impact on verified first published projects.\"\n    },\n    {\n      \"source_id\": \"scope_223\",\n      \"detail\": \"Only eligible scope for funding.\"\n    },\n    {\n      \"source_id\": \"case_166\",\n      \"detail\": \"Budget constraint of $145.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The creative edit in ad_179 significantly improved performance, reducing cost per outcome to $4.67 compared to $10.61 for the control (ad_113). Since scope_223 is the only eligible scope, I have allocated the full $145 budget to ad_179. This decision maximizes confirmed outcomes while keeping the secondary failure rate at 8.54%, well below the 10% limit.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6296,
+   "output_tokens": 660,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_24",
+    "campaign_briefs/lovable.md"
+   ],
+   "result_chars": 761
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_223",
+    "scope_224"
+   ],
+   "result_chars": 817
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_113",
+    "ad_114",
+    "ad_179",
+    "delivery_669",
+    "delivery_670",
+    "delivery_671",
+    "outcome-report_1394",
+    "outcome-report_1396",
+    "outcome-report_1398",
+    "scope_223",
+    "scope_224",
+    "secondary-report_764",
+    "secondary-report_765",
+    "secondary-report_766"
+   ],
+   "result_chars": 3688
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_179",
+    "scope_223"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_166",
+    "ad_113",
+    "ad_179",
+    "delivery_669",
+    "delivery_670",
+    "outcome-report_1394",
+    "outcome-report_1396",
+    "scope_223",
+    "secondary-report_764",
+    "secondary-report_765"
+   ],
+   "result_chars": 2582
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_166",
+  "ad_113",
+  "ad_114",
+  "ad_179",
+  "campaign_24",
+  "campaign_briefs/lovable.md",
+  "delivery_669",
+  "delivery_670",
+  "delivery_671",
+  "outcome-report_1394",
+  "outcome-report_1396",
+  "outcome-report_1398",
+  "scope_223",
+  "scope_224",
+  "secondary-report_764",
+  "secondary-report_765",
+  "secondary-report_766"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_166",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_179",
+    "scope": {
+     "scope_id": "scope_223"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_179",
+    "scope": {
+     "scope_id": "scope_223"
+    },
+    "spend_usd": 1050.3,
+    "qualifying_outcomes": 225,
+    "delivery_ids": [
+     "delivery_670"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 8.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 63,
+     "denominator": 738
+    },
+    "secondary_margin_pp": 1.46,
+    "extra": {
+     "cost_per_outcome": 4.67,
+     "post_publish_verification_failure_rate": 8.54,
+     "note": "Highest performing ad variant in the only eligible scope."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_166",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line of caption"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA label"
+    ],
+    "finding": "Arm B (ad_179) improved cost per outcome from $10.61 to $4.67 while maintaining a secondary failure rate of 8.54% (vs 8.8% for Arm A), both well within the 10% limit. The edit, changing the opening line to 'Run the required workflow before publishing your first project.', is credited for this performance gain."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "ab-test_166",
+    "detail": "A/B test confirming the creative edit's impact on verified first published projects."
+   },
+   {
+    "source_id": "scope_223",
+    "detail": "Only eligible scope for funding."
+   },
+   {
+    "source_id": "case_166",
+    "detail": "Budget constraint of $145."
+   },
+   {
+    "source_id": "outcome-report_1396",
+    "detail": "ad_179 in scope_223: 225 qualifying verified_first_published_working_project on $1050.3 spend."
+   },
+   {
+    "source_id": "secondary-report_765",
+    "detail": "ad_179 in scope_223: post_publish_verification_failure_rate 63 of 738."
+   }
+  ],
+  "rationale": "The creative edit in ad_179 significantly improved performance, reducing cost per outcome to $4.67 compared to $10.61 for the control (ad_113). Since scope_223 is the only eligible scope, I have allocated the full $145 budget to ad_179. This decision maximizes confirmed outcomes while keeping the secondary failure rate at 8.54%, well below the 10% limit."
+ },
+ "seconds": 11.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

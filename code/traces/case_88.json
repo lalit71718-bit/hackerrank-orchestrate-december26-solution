@@ -1,0 +1,368 @@
+{
+ "case_id": "case_88",
+ "request": {
+  "case_id": "case_88",
+  "campaign_id": "campaign_01",
+  "question": "Approve the next IKEA bookings in New York City and Chicago, then tell us whether the balance can buy the model-check opening test in New York City. Use the current signed quote, with the setup and settlement included, and give the decision if the January 31 result deadline cannot be met. Only confirmed fulfilled requests for eligible dresser models count.",
+  "as_of": "2026-01-27",
+  "decision_deadline": "2026-01-30",
+  "budget_usd": 166,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_178600719410563826",
+     "name": "calculate",
+     "args": {
+      "expression": "166 - 81 - 68"
+     }
+    }
+   ],
+   "input_tokens": 5778,
+   "output_tokens": 24,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_14423361717495639258",
+     "name": "calculate",
+     "args": {
+      "expression": "22 * 2 + 6"
+     }
+    }
+   ],
+   "input_tokens": 5838,
+   "output_tokens": 21,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_289\"\n      },\n      \"allocation_usd\": 81\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_290\"\n      },\n      \"allocation_usd\": 68\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_289\"\n      },\n      \"note\": \"Funded up to ad limit of $81 (scope cap is $99)\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_290\"\n      },\n      \"note\": \"Funded up to scope cap of $68\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_289\"\n      },\n      \"note\": \"Rejected because secondary kit eligibility rejection rate of 14.29% fails the <= 12% limit\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"model-check opening\"\n      ],\n      \"held_fixed\": [\n        \"placement\",\n        \"audience\",\n        \"budget\"\n      ],\n      \"decision_rule\": \"Switch if test cost is fully covered and secondary kit_eligibility_rejection_rate stays <= 12% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_88\",\n      \"detail\": \"Request parameters including budget $166 and decision deadline\"\n    },\n    {\n      \"source_id\": \"scope_289\",\n      \"detail\": \"New York City scope with max spend $99 and ad limit $81 for ad_01\"\n    },\n    {\n      \"source_id\": \"scope_290\",\n      \"detail\": \"Chicago scope with max spend $68\"\n    },\n    {\n      \"source_id\": \"delivery_753\",\n      \"detail\": \"Ad 01 performance in NYC\"\n    },\n    {\n      \"source_id\": \"delivery_754\",\n      \"detail\": \"Ad 05 performance in Chicago\"\n    },\n    {\n      \"source_id\": \"delivery_755\",\n      \"detail\": \"Ad 05 performance in NYC failing secondary limit\"\n    },\n    {\n      \"source_id\": \"ad-limit_13\",\n      \"detail\": \"Details of the New York test slot starting January 28, media floor $22/arm, $6 setup fee, total test cost $50\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We approved IKEA bookings for ad_01 in New York City (scope_289) up to its ad limit of $81 and ad_05 in Chicago (scope_290) up to its scope cap of $68, leaving a balance of $17. Total allocations equal $149 out of the $166 budget. The remaining $17 balance cannot buy the model-check opening test in New York City because the current signed quote requires $50 ($22 media floor for each of the two arms plus a $6 setup fee), which exceeds the $17 unallocated balance. If the January 31 result deadline cannot be met or funds are insufficient, the test cannot proceed under the current signed quote.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5892,
+   "output_tokens": 979,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_01",
+    "campaign_briefs/ikea.md"
+   ],
+   "result_chars": 742
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_13",
+    "ad-limit_14",
+    "ad_01",
+    "scope_289",
+    "scope_290"
+   ],
+   "result_chars": 1437
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_13",
+    "ad_01",
+    "ad_05",
+    "delivery_753",
+    "delivery_754",
+    "delivery_755",
+    "outcome-report_1505",
+    "outcome-report_1507",
+    "outcome-report_1509",
+    "scope_289",
+    "scope_290",
+    "secondary-report_822",
+    "secondary-report_823",
+    "secondary-report_824"
+   ],
+   "result_chars": 4159
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_01",
+    "ad_05",
+    "scope_289",
+    "scope_290"
+   ],
+   "result_chars": 527
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "166 - 81 - 68"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 46
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "22 * 2 + 6"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 43
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_13",
+  "ad-limit_14",
+  "ad_01",
+  "ad_05",
+  "campaign_01",
+  "campaign_briefs/ikea.md",
+  "delivery_753",
+  "delivery_754",
+  "delivery_755",
+  "outcome-report_1505",
+  "outcome-report_1507",
+  "outcome-report_1509",
+  "scope_289",
+  "scope_290",
+  "secondary-report_822",
+  "secondary-report_823",
+  "secondary-report_824"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_88",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "allocation_usd": 81
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_290"
+    },
+    "allocation_usd": 68
+   }
+  ],
+  "unallocated_budget_usd": 17,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "spend_usd": 91,
+    "qualifying_outcomes": 21,
+    "delivery_ids": [
+     "delivery_753"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 48
+    },
+    "secondary_margin_pp": 3.67,
+    "extra": {
+     "note": "Funded up to ad limit of $81 (scope cap is $99)"
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_290"
+    },
+    "spend_usd": 91,
+    "qualifying_outcomes": 15,
+    "delivery_ids": [
+     "delivery_754"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 8.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 45
+    },
+    "secondary_margin_pp": 3.11,
+    "extra": {
+     "note": "Funded up to scope cap of $68"
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "spend_usd": 91,
+    "qualifying_outcomes": 28,
+    "delivery_ids": [
+     "delivery_755"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": false,
+     "numerator": 8,
+     "denominator": 56
+    },
+    "secondary_margin_pp": -2.29,
+    "extra": {
+     "note": "Rejected because secondary kit eligibility rejection rate of 14.29% fails the <= 12% limit"
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "model-check opening"
+    ],
+    "held_fixed": [
+     "placement",
+     "audience",
+     "budget"
+    ],
+    "decision_rule": "Switch if test cost is fully covered and secondary kit_eligibility_rejection_rate stays <= 12% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_88",
+    "detail": "Request parameters including budget $166 and decision deadline"
+   },
+   {
+    "source_id": "scope_289",
+    "detail": "New York City scope with max spend $99 and ad limit $81 for ad_01"
+   },
+   {
+    "source_id": "scope_290",
+    "detail": "Chicago scope with max spend $68"
+   },
+   {
+    "source_id": "delivery_753",
+    "detail": "Ad 01 performance in NYC"
+   },
+   {
+    "source_id": "delivery_754",
+    "detail": "Ad 05 performance in Chicago"
+   },
+   {
+    "source_id": "delivery_755",
+    "detail": "Ad 05 performance in NYC failing secondary limit"
+   },
+   {
+    "source_id": "ad-limit_13",
+    "detail": "Details of the New York test slot starting January 28, media floor $22/arm, $6 setup fee, total test cost $50"
+   },
+   {
+    "source_id": "outcome-report_1505",
+    "detail": "ad_01 in scope_289: 21 qualifying confirmed_eligible_kit_request on $91 spend."
+   },
+   {
+    "source_id": "secondary-report_822",
+    "detail": "ad_01 in scope_289: kit_eligibility_rejection_rate 4 of 48."
+   },
+   {
+    "source_id": "outcome-report_1507",
+    "detail": "ad_05 in scope_290: 15 qualifying confirmed_eligible_kit_request on $91 spend."
+   },
+   {
+    "source_id": "secondary-report_823",
+    "detail": "ad_05 in scope_290: kit_eligibility_rejection_rate 4 of 45."
+   }
+  ],
+  "rationale": "We approved IKEA bookings for ad_01 in New York City (scope_289) up to its ad limit of $81 and ad_05 in Chicago (scope_290) up to its scope cap of $68, leaving a balance of $17. Total allocations equal $149 out of the $166 budget. The remaining $17 balance cannot buy the model-check opening test in New York City because the current signed quote requires $50 ($22 media floor for each of the two arms plus a $6 setup fee), which exceeds the $17 unallocated balance. If the January 31 result deadline cannot be met or funds are insufficient, the test cannot proceed under the current signed quote."
+ },
+ "seconds": 39.7,
+ "model_used": "gemini-2.5-flash"
+}

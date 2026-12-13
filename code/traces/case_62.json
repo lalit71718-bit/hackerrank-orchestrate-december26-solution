@@ -1,0 +1,258 @@
+{
+ "case_id": "case_62",
+ "request": {
+  "case_id": "case_62",
+  "campaign_id": "campaign_29",
+  "question": "Which additional spend can we actually use for first submitted reviews of passing agent changes before the next operating cutoff? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-07",
+  "decision_deadline": "2026-10-10",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_674\"\n      },\n      \"allocation_usd\": 20\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_675\"\n      },\n      \"allocation_usd\": 62\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_674\"\n      },\n      \"note\": \"Most efficient ad (CPO $4.07); limited by scope cap of $20.\",\n      \"extra\": {\n        \"cpo_usd\": 4.07,\n        \"secondary_rate_pct\": 9.72\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_675\"\n      },\n      \"note\": \"Second most efficient ad (CPO $5.59); limited by ad-specific cap of $62.\",\n      \"extra\": {\n        \"cpo_usd\": 5.59,\n        \"secondary_rate_pct\": 10.34\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_62\",\n      \"detail\": \"Request for additional spend allocation for first submitted reviews.\"\n    },\n    {\n      \"source_id\": \"scope_674\",\n      \"detail\": \"Scope cap of $20 limits allocation for ad_135.\"\n    },\n    {\n      \"source_id\": \"ad-limit_140\",\n      \"detail\": \"Ad-specific limit of $62 restricts allocation for ad_136.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2833\",\n      \"detail\": \"Confirmed outcomes and secondary metrics for ad_135.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2835\",\n      \"detail\": \"Confirmed outcomes and secondary metrics for ad_136.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the full available capacity for both eligible ads based on their cost-per-outcome efficiency. Ad_135 (Northeast) is the most efficient at $4.07 CPO but is constrained by the $20 scope cap. Ad_136 (West Coast) is the next most efficient at $5.59 CPO and is constrained by its $62 ad-specific limit. This results in a total allocation of $82, leaving $43 of the $125 budget unallocated due to these binding constraints.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5304,
+   "output_tokens": 728,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_29",
+    "campaign_briefs/cursor.md"
+   ],
+   "result_chars": 799
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_139",
+    "ad-limit_140",
+    "ad_135",
+    "ad_136",
+    "scope_674",
+    "scope_675"
+   ],
+   "result_chars": 1258
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_139",
+    "ad-limit_140",
+    "ad_135",
+    "ad_136",
+    "delivery_1345",
+    "delivery_1346",
+    "outcome-report_2833",
+    "outcome-report_2835",
+    "scope_674",
+    "scope_675",
+    "secondary-report_1414",
+    "secondary-report_1415"
+   ],
+   "result_chars": 2776
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_135",
+    "ad_136",
+    "scope_674",
+    "scope_675"
+   ],
+   "result_chars": 529
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_139",
+  "ad-limit_140",
+  "ad_135",
+  "ad_136",
+  "campaign_29",
+  "campaign_briefs/cursor.md",
+  "delivery_1345",
+  "delivery_1346",
+  "outcome-report_2833",
+  "outcome-report_2835",
+  "scope_674",
+  "scope_675",
+  "secondary-report_1414",
+  "secondary-report_1415"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_62",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_674"
+    },
+    "allocation_usd": 20
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_675"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 43,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_674"
+    },
+    "spend_usd": 447.55,
+    "qualifying_outcomes": 110,
+    "delivery_ids": [
+     "delivery_1345"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.72,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 70,
+     "denominator": 720
+    },
+    "secondary_margin_pp": 2.28,
+    "extra": {
+     "cpo_usd": 4.07,
+     "secondary_rate_pct": 9.72,
+     "note": "Most efficient ad (CPO $4.07); limited by scope cap of $20."
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_675"
+    },
+    "spend_usd": 447.55,
+    "qualifying_outcomes": 80,
+    "delivery_ids": [
+     "delivery_1346"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.34,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 580
+    },
+    "secondary_margin_pp": 1.66,
+    "extra": {
+     "cpo_usd": 5.59,
+     "secondary_rate_pct": 10.34,
+     "note": "Second most efficient ad (CPO $5.59); limited by ad-specific cap of $62."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_62",
+    "detail": "Request for additional spend allocation for first submitted reviews."
+   },
+   {
+    "source_id": "scope_674",
+    "detail": "Scope cap of $20 limits allocation for ad_135."
+   },
+   {
+    "source_id": "ad-limit_140",
+    "detail": "Ad-specific limit of $62 restricts allocation for ad_136."
+   },
+   {
+    "source_id": "outcome-report_2833",
+    "detail": "Confirmed outcomes and secondary metrics for ad_135."
+   },
+   {
+    "source_id": "outcome-report_2835",
+    "detail": "Confirmed outcomes and secondary metrics for ad_136."
+   },
+   {
+    "source_id": "secondary-report_1414",
+    "detail": "ad_135 in scope_674: first_exercise_test_failure_rate 70 of 720."
+   },
+   {
+    "source_id": "ad-limit_139",
+    "detail": "ad_135 in scope_674 capped at $125: Next release for worker slots for the assigned tests and review exercise."
+   },
+   {
+    "source_id": "scope_675",
+    "detail": "Eligible West Coast placement for Developers preparing their first tested agent change; scope cap $75."
+   },
+   {
+    "source_id": "secondary-report_1415",
+    "detail": "ad_136 in scope_675: first_exercise_test_failure_rate 60 of 580."
+   }
+  ],
+  "rationale": "I have allocated the full available capacity for both eligible ads based on their cost-per-outcome efficiency. Ad_135 (Northeast) is the most efficient at $4.07 CPO but is constrained by the $20 scope cap. Ad_136 (West Coast) is the next most efficient at $5.59 CPO and is constrained by its $62 ad-specific limit. This results in a total allocation of $82, leaving $43 of the $125 budget unallocated due to these binding constraints."
+ },
+ "seconds": 13.7,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,308 @@
+{
+ "case_id": "case_328",
+ "request": {
+  "case_id": "case_328",
+  "campaign_id": "campaign_25",
+  "question": "How should we split $150 across the two approved markets for retained Soundgear Clips orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘can the first shot show the ear fit while holding the use case fixed?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-14",
+  "decision_deadline": "2026-07-17",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_1409\"\n      },\n      \"allocation_usd\": 150\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_1409\"\n      },\n      \"note\": \"Funded up to the ad limit of $150 in scope_1409 (California). It achieved $3.80 cost per outcome and a 6.45% return rate, meeting the <= 10% limit.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 3.8,\n        \"return_rate_pct\": 6.45\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_1410\"\n      },\n      \"note\": \"Eligible cell in scope_1410 (Florida) with a $85 ad limit and valid metrics (cost per outcome $5.57, return rate 6.67%), but budget was fully exhausted by the more efficient ad_117 in scope_1409.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.57,\n        \"return_rate_pct\": 6.67\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_121\",\n      \"scope\": {\n        \"scope_id\": \"scope_1409\"\n      },\n      \"note\": \"Rejected because its secondary return rate of 14.94% fails the <= 10% limit.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 2.78,\n        \"return_rate_pct\": 14.94\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"A\",\n        \"B\"\n      ],\n      \"varied\": [\n        \"First shot shows ear fit\"\n      ],\n      \"held_fixed\": [\n        \"Use case (work calls)\",\n        \"Overall messaging and CTA\"\n      ],\n      \"decision_rule\": \"Switch if creative variant B demonstrates an improved or comparable cost per outcome while keeping the return rate <= 10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_328\",\n      \"detail\": \"Request parameters including $150 budget, objective, and secondary limit.\"\n    },\n    {\n      \"source_id\": \"scope_1409\",\n      \"detail\": \"Eligible scope in California with ad_117 limit of $150.\"\n    },\n    {\n      \"source_id\": \"scope_1410\",\n      \"detail\": \"Eligible scope in Florida with ad_118 limit of $85.\"\n    },\n    {\n      \"source_id\": \"delivery_2413\",\n      \"detail\": \"Performance for ad_117 in scope_1409.\"\n    },\n    {\n      \"source_id\": \"delivery_2414\",\n      \"detail\": \"Performance for ad_118 in scope_1410.\"\n    },\n    {\n      \"source_id\": \"delivery_2415\",\n      \"detail\": \"Performance for ad_121 in scope_1409 showing failing return rate.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We split the $150 budget entirely into ad_117 within scope_1409 (California) because it offers the best cost per outcome ($3.80) among fundable cells and satisfies the secondary return rate limit of 6.45% <= 10%. Ad_121 is disqualified due to a 14.94% return rate failing the <= 10% threshold, while ad_118 in scope_1410 is left unfunded as the $150 budget is completely absorbed by ad_117. The proposed creative comparison regarding the ear fit in the first shot is currently awaiting approval and should not affect today's spend.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5796,
+   "output_tokens": 1084,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_25",
+    "campaign_briefs/jbl.md"
+   ],
+   "result_chars": 719
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_543",
+    "ad-limit_544",
+    "ad_117",
+    "ad_118",
+    "scope_1409",
+    "scope_1410"
+   ],
+   "result_chars": 1264
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_543",
+    "ad-limit_544",
+    "ad_117",
+    "ad_118",
+    "ad_121",
+    "delivery_2413",
+    "delivery_2414",
+    "delivery_2415",
+    "outcome-report_5062",
+    "outcome-report_5064",
+    "outcome-report_5066",
+    "scope_1409",
+    "scope_1410",
+    "secondary-report_2424",
+    "secondary-report_2425",
+    "secondary-report_2426"
+   ],
+   "result_chars": 3964
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_117",
+    "scope_1409"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_543",
+  "ad-limit_544",
+  "ad_117",
+  "ad_118",
+  "ad_121",
+  "campaign_25",
+  "campaign_briefs/jbl.md",
+  "delivery_2413",
+  "delivery_2414",
+  "delivery_2415",
+  "outcome-report_5062",
+  "outcome-report_5064",
+  "outcome-report_5066",
+  "scope_1409",
+  "scope_1410",
+  "secondary-report_2424",
+  "secondary-report_2425",
+  "secondary-report_2426"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_328",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "spend_usd": 751.77,
+    "qualifying_outcomes": 198,
+    "delivery_ids": [
+     "delivery_2413"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 279
+    },
+    "secondary_margin_pp": 3.55,
+    "extra": {
+     "cost_per_outcome_usd": 3.8,
+     "return_rate_pct": 6.45,
+     "note": "Funded up to the ad limit of $150 in scope_1409 (California). It achieved $3.80 cost per outcome and a 6.45% return rate, meeting the <= 10% limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1410"
+    },
+    "spend_usd": 751.77,
+    "qualifying_outcomes": 135,
+    "delivery_ids": [
+     "delivery_2414"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 405
+    },
+    "secondary_margin_pp": 3.33,
+    "extra": {
+     "cost_per_outcome_usd": 5.57,
+     "return_rate_pct": 6.67,
+     "note": "Eligible cell in scope_1410 (Florida) with a $85 ad limit and valid metrics (cost per outcome $5.57, return rate 6.67%), but budget was fully exhausted by the more efficient ad_117 in scope_1409."
+    }
+   },
+   {
+    "ad_variant_id": "ad_121",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "spend_usd": 751.77,
+    "qualifying_outcomes": 270,
+    "delivery_ids": [
+     "delivery_2415"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 14.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 91,
+     "denominator": 609
+    },
+    "secondary_margin_pp": -4.94,
+    "extra": {
+     "cost_per_outcome_usd": 2.78,
+     "return_rate_pct": 14.94,
+     "note": "Rejected because its secondary return rate of 14.94% fails the <= 10% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A",
+     "B"
+    ],
+    "varied": [
+     "First shot shows ear fit"
+    ],
+    "held_fixed": [
+     "Use case (work calls)",
+     "Overall messaging and CTA"
+    ],
+    "decision_rule": "Switch if creative variant B demonstrates an improved or comparable cost per outcome while keeping the return rate <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_328",
+    "detail": "Request parameters including $150 budget, objective, and secondary limit."
+   },
+   {
+    "source_id": "scope_1409",
+    "detail": "Eligible scope in California with ad_117 limit of $150."
+   },
+   {
+    "source_id": "scope_1410",
+    "detail": "Eligible scope in Florida with ad_118 limit of $85."
+   },
+   {
+    "source_id": "delivery_2413",
+    "detail": "Performance for ad_117 in scope_1409."
+   },
+   {
+    "source_id": "delivery_2414",
+    "detail": "Performance for ad_118 in scope_1410."
+   },
+   {
+    "source_id": "delivery_2415",
+    "detail": "Performance for ad_121 in scope_1409 showing failing return rate."
+   },
+   {
+    "source_id": "outcome-report_5062",
+    "detail": "ad_117 in scope_1409: 198 qualifying retained_eligible_soundgear_clips_order on $751.77 spend."
+   },
+   {
+    "source_id": "secondary-report_2424",
+    "detail": "ad_117 in scope_1409: eligible_soundgear_clips_return_rate 18 of 279."
+   },
+   {
+    "source_id": "ad-limit_544",
+    "detail": "ad_117 in scope_1409 capped at $150: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "We split the $150 budget entirely into ad_117 within scope_1409 (California) because it offers the best cost per outcome ($3.80) among fundable cells and satisfies the secondary return rate limit of 6.45% <= 10%. Ad_121 is disqualified due to a 14.94% return rate failing the <= 10% threshold, while ad_118 in scope_1410 is left unfunded as the $150 budget is completely absorbed by ad_117. The proposed creative comparison regarding the ear fit in the first shot is currently awaiting approval and should not affect today's spend."
+ },
+ "seconds": 12.9,
+ "model_used": "gemini-2.5-flash"
+}

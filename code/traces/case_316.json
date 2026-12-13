@@ -1,0 +1,243 @@
+{
+ "case_id": "case_316",
+ "request": {
+  "case_id": "case_316",
+  "campaign_id": "campaign_05",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for unique intended PDF downloads? Explain which breakdown matters. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-21",
+  "decision_deadline": "2026-02-24",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_843\"\n      },\n      \"allocation_usd\": 140\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_843\"\n      },\n      \"note\": \"Most efficient fundable cell (cost_per_outcome: 2.57 USD).\",\n      \"extra\": {\n        \"cost_per_outcome\": 2.57,\n        \"failed_guide_delivery_rate\": 5.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_841\"\n      },\n      \"note\": \"Less efficient fundable alternative (cost_per_outcome: 3.59 USD).\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.59,\n        \"failed_guide_delivery_rate\": 5.56\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"campaign_05\",\n      \"detail\": \"Campaign goal is to get platform engineers to download the guide.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data for ad_25 in scope_843 shows the lowest cost_per_outcome among fundable cells.\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Scope_843 (Canada desktop) is eligible and has a 140 USD spend cap.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The next spend is allocated to ad_25 in scope_843 because it is the most efficient fundable cell with a cost per outcome of 2.57 USD, which is lower than the 3.59 USD cost per outcome for the only other fundable cell, ad_24 in scope_841. Both cells meet the secondary metric requirement of a failed guide delivery rate <= 8%. The entire 140 USD budget is allocated to this most efficient option, leaving no remaining budget.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6157,
+   "output_tokens": 606,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_05",
+    "campaign_briefs/postman.md"
+   ],
+   "result_chars": 1106
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_840",
+    "scope_841",
+    "scope_842",
+    "scope_843"
+   ],
+   "result_chars": 1560
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_24",
+    "ad_25",
+    "delivery_1604",
+    "delivery_1605",
+    "delivery_1606",
+    "delivery_1607",
+    "outcome-report_3373",
+    "outcome-report_3375",
+    "outcome-report_3377",
+    "outcome-report_3379",
+    "scope_840",
+    "scope_841",
+    "scope_842",
+    "scope_843",
+    "secondary-report_1673",
+    "secondary-report_1674",
+    "secondary-report_1675",
+    "secondary-report_1676"
+   ],
+   "result_chars": 4747
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_25",
+    "scope_843"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_24",
+  "ad_25",
+  "campaign_05",
+  "campaign_briefs/postman.md",
+  "delivery_1604",
+  "delivery_1605",
+  "delivery_1606",
+  "delivery_1607",
+  "outcome-report_3373",
+  "outcome-report_3375",
+  "outcome-report_3377",
+  "outcome-report_3379",
+  "scope_840",
+  "scope_841",
+  "scope_842",
+  "scope_843",
+  "secondary-report_1673",
+  "secondary-report_1674",
+  "secondary-report_1675",
+  "secondary-report_1676"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_316",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_843"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_843"
+    },
+    "spend_usd": 269.55,
+    "qualifying_outcomes": 105,
+    "delivery_ids": [
+     "delivery_1607"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 500
+    },
+    "secondary_margin_pp": 3.0,
+    "extra": {
+     "cost_per_outcome": 2.57,
+     "failed_guide_delivery_rate": 5.0,
+     "note": "Most efficient fundable cell (cost_per_outcome: 2.57 USD)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_841"
+    },
+    "spend_usd": 269.55,
+    "qualifying_outcomes": 75,
+    "delivery_ids": [
+     "delivery_1605"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 450
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "cost_per_outcome": 3.59,
+     "failed_guide_delivery_rate": 5.56,
+     "note": "Less efficient fundable alternative (cost_per_outcome: 3.59 USD)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_316",
+    "detail": "Request: $140 budget, objective cost_per_outcome, secondary failed_guide_delivery_rate <= 8%, cutoff 2026-02-21."
+   },
+   {
+    "source_id": "campaign_05",
+    "detail": "Campaign goal is to get platform engineers to download the guide."
+   },
+   {
+    "source_id": "scope_843",
+    "detail": "Eligible Canada placement for Platform leads building a shortlist for their API catalog; scope cap $140."
+   },
+   {
+    "source_id": "outcome-report_3379",
+    "detail": "ad_25 in scope_843: 105 qualifying unique_confirmed_intended_guide_download on $269.55 spend."
+   },
+   {
+    "source_id": "secondary-report_1676",
+    "detail": "ad_25 in scope_843: failed_guide_delivery_rate 25 of 500."
+   }
+  ],
+  "rationale": "The next spend is allocated to ad_25 in scope_843 because it is the most efficient fundable cell with a cost per outcome of 2.57 USD, which is lower than the 3.59 USD cost per outcome for the only other fundable cell, ad_24 in scope_841. Both cells meet the secondary metric requirement of a failed guide delivery rate <= 8%. The entire 140 USD budget is allocated to this most efficient option, leaving no remaining budget."
+ },
+ "seconds": 13.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

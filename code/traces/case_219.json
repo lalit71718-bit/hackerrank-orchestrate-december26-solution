@@ -1,0 +1,299 @@
+{
+ "case_id": "case_219",
+ "request": {
+  "case_id": "case_219",
+  "campaign_id": "campaign_03",
+  "question": "Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment? Count the first paid app order from an attributed new install only when a participating store fulfills it.",
+  "as_of": "2026-06-05",
+  "decision_deadline": "2026-06-07",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_137\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_137\"\n      },\n      \"note\": \"Incumbent ad_13 in Seattle scope_137 has a lower cost per outcome ($8.46 vs $11.00) and meets the secondary limit (8.73% <= 10%), making it the most efficient fundable choice for the $130 budget.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 8.46,\n        \"spend_usd\": 880.16,\n        \"qualifying_outcomes\": 104,\n        \"seven_day_uninstall_rate_pct\": 8.73\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_146\",\n      \"scope\": {\n        \"scope_id\": \"scope_137\"\n      },\n      \"note\": \"Treatment variant ad_146 in Seattle scope_137 has a higher cost per outcome ($11.00) and was confounded by automatic audience expansion into unassigned general install pools in its broader delivery blocks, preventing clean attribution of the caption lift.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 11.00,\n        \"spend_usd\": 528.08,\n        \"qualifying_outcomes\": 48,\n        \"seven_day_uninstall_rate_pct\": 8.00\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_146\",\n      \"element\": \"Caption opening\",\n      \"proposed_change\": \"Isolate assignment strictly to the target first-install pickup audience without automatic replenishment from general install pools before testing further.\",\n      \"reference\": \"ab-test_219 assignment notes\",\n      \"reason\": \"Automatic audience expansion tainted the delivery blocks by drawing from the general Seattle install roster rather than maintaining clean assignment separation.\",\n      \"source_id\": \"ab-test_219\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_219\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The caption adds 'Choose a pickup time in the Starbucks app before you leave.' before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"\n      ],\n      \"finding\": \"Arm 01 (ad_13 in scope_137) spent $880.16 for 104 outcomes at $8.46 per outcome with an 8.73% uninstall rate. Arm 02 (ad_146) pooled across scopes spent $880.16 for 192 outcomes at $4.58 per outcome (or $11.00 per outcome specifically in scope_137 with 48 outcomes on $528.08 spend and an 8.0% uninstall rate). We cannot cleanly credit the caption lift because automatic audience expansion replenished the treatment delivery from the general install pool, violating clean assignment.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_219\",\n      \"detail\": \"Request parameters for Seattle booking under campaign_03 with USD 130 budget.\"\n    },\n    {\n      \"source_id\": \"campaign_03\",\n      \"detail\": \"Campaign brief defining primary and secondary success criteria and attribution windows.\"\n    },\n    {\n      \"source_id\": \"scope_137\",\n      \"detail\": \"Eligible Seattle scope with USD 130 spend cap.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance metrics for ad_13 and ad_146 in scope_137.\"\n    },\n    {\n      \"source_id\": \"ab-test_219\",\n      \"detail\": \"Completed A/B comparison details showing delivery assignment contamination.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full USD 130 budget to incumbent ad_13 in Seattle scope_137 because it delivers a lower cost per outcome ($8.46) than the treatment ad_146 ($11.00) while safely meeting the 10% secondary uninstall rate limit at 8.73%. We cannot credit the new opening and promote ad_146 because automatic audience expansion replenished deliveries from the general install pool rather than preserving the first-install assignment roster. Consequently, the next test needs a stricter assignment design before any promotional shift is made. Zero budget remains unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7090,
+   "output_tokens": 1241,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_03",
+    "campaign_briefs/starbucks.md"
+   ],
+   "result_chars": 1183
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_137",
+    "scope_138",
+    "scope_139"
+   ],
+   "result_chars": 1178
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_12",
+    "ad_13",
+    "ad_146",
+    "delivery_539",
+    "delivery_540",
+    "delivery_541",
+    "delivery_542",
+    "outcome-report_1134",
+    "outcome-report_1136",
+    "outcome-report_1138",
+    "outcome-report_1140",
+    "scope_137",
+    "scope_138",
+    "scope_139",
+    "secondary-report_629",
+    "secondary-report_630",
+    "secondary-report_631",
+    "secondary-report_632"
+   ],
+   "result_chars": 4765
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_13",
+    "scope_137"
+   ],
+   "result_chars": 441
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_219",
+    "ad_13",
+    "ad_146",
+    "delivery_539",
+    "delivery_540",
+    "delivery_541",
+    "outcome-report_1134",
+    "outcome-report_1136",
+    "outcome-report_1138",
+    "scope_137",
+    "scope_139",
+    "secondary-report_629",
+    "secondary-report_630",
+    "secondary-report_631"
+   ],
+   "result_chars": 2990
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_219",
+  "ad_12",
+  "ad_13",
+  "ad_146",
+  "campaign_03",
+  "campaign_briefs/starbucks.md",
+  "delivery_539",
+  "delivery_540",
+  "delivery_541",
+  "delivery_542",
+  "outcome-report_1134",
+  "outcome-report_1136",
+  "outcome-report_1138",
+  "outcome-report_1140",
+  "scope_137",
+  "scope_138",
+  "scope_139",
+  "secondary-report_629",
+  "secondary-report_630",
+  "secondary-report_631",
+  "secondary-report_632"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_219",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_137"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_137"
+    },
+    "spend_usd": 880.16,
+    "qualifying_outcomes": 104,
+    "delivery_ids": [
+     "delivery_539"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 88,
+     "denominator": 1008
+    },
+    "secondary_margin_pp": 1.27,
+    "extra": {
+     "cost_per_outcome_usd": 8.46,
+     "spend_usd": 880.16,
+     "qualifying_outcomes": 104,
+     "seven_day_uninstall_rate_pct": 8.73,
+     "note": "Incumbent ad_13 in Seattle scope_137 has a lower cost per outcome ($8.46 vs $11.00) and meets the secondary limit (8.73% <= 10%), making it the most efficient fundable choice for the $130 budget."
+    }
+   },
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_137"
+    },
+    "spend_usd": 528.08,
+    "qualifying_outcomes": 48,
+    "delivery_ids": [
+     "delivery_540"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 400
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome_usd": 11.0,
+     "spend_usd": 528.08,
+     "qualifying_outcomes": 48,
+     "seven_day_uninstall_rate_pct": 8.0,
+     "note": "Treatment variant ad_146 in Seattle scope_137 has a higher cost per outcome ($11.00) and was confounded by automatic audience expansion into unassigned general install pools in its broader delivery blocks, preventing clean attribution of the caption lift."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_146",
+    "element": "Caption opening",
+    "proposed_change": "Isolate assignment strictly to the target first-install pickup audience without automatic replenishment from general install pools before testing further.",
+    "reference": "ab-test_219 assignment notes",
+    "reason": "Automatic audience expansion tainted the delivery blocks by drawing from the general Seattle install roster rather than maintaining clean assignment separation.",
+    "source_id": "ab-test_219"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_219",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The caption adds 'Choose a pickup time in the Starbucks app before you leave.' before the original first sentence."
+    ],
+    "held_fixed": [
+     "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+    ],
+    "finding": "Arm 01 (ad_13 in scope_137) spent $880.16 for 104 outcomes at $8.46 per outcome with an 8.73% uninstall rate. Arm 02 (ad_146) pooled across scopes spent $880.16 for 192 outcomes at $4.58 per outcome (or $11.00 per outcome specifically in scope_137 with 48 outcomes on $528.08 spend and an 8.0% uninstall rate). We cannot cleanly credit the caption lift because automatic audience expansion replenished the treatment delivery from the general install pool, violating clean assignment."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_219",
+    "detail": "Request parameters for Seattle booking under campaign_03 with USD 130 budget."
+   },
+   {
+    "source_id": "campaign_03",
+    "detail": "Campaign brief defining primary and secondary success criteria and attribution windows."
+   },
+   {
+    "source_id": "scope_137",
+    "detail": "Eligible Seattle scope with USD 130 spend cap."
+   },
+   {
+    "source_id": "ab-test_219",
+    "detail": "Completed A/B comparison details showing delivery assignment contamination."
+   },
+   {
+    "source_id": "outcome-report_1134",
+    "detail": "ad_13 in scope_137: 104 qualifying first_fulfilled_attributed_app_order on $880.16 spend."
+   },
+   {
+    "source_id": "secondary-report_629",
+    "detail": "ad_13 in scope_137: seven_day_uninstall_rate 88 of 1008."
+   }
+  ],
+  "rationale": "We allocate the full USD 130 budget to incumbent ad_13 in Seattle scope_137 because it delivers a lower cost per outcome ($8.46) than the treatment ad_146 ($11.00) while safely meeting the 10% secondary uninstall rate limit at 8.73%. We cannot credit the new opening and promote ad_146 because automatic audience expansion replenished deliveries from the general install pool rather than preserving the first-install assignment roster. Consequently, the next test needs a stricter assignment design before any promotional shift is made. Zero budget remains unallocated."
+ },
+ "seconds": 16.9,
+ "model_used": "gemini-2.5-flash"
+}

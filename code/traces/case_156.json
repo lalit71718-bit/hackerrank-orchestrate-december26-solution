@@ -1,0 +1,309 @@
+{
+ "case_id": "case_156",
+ "request": {
+  "case_id": "case_156",
+  "campaign_id": "campaign_02",
+  "question": "The latest performance deck credits one creative for net fulfilled featured Apple units. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_725\"\n      },\n      \"allocation_usd\": 62\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_726\"\n      },\n      \"allocation_usd\": 35\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_725\"\n      },\n      \"note\": \"Ad 09 in Twin Cities (scope_725) has higher efficiency (17.15 outcomes/$100) and meets the secondary limit (2.41% <= 6%). Ad-limit_186 caps spend at $62.\",\n      \"extra\": {\n        \"outcomes_per_100_usd\": 17.15,\n        \"late_gift_fulfillment_rate_pct\": 2.41\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_725\"\n      },\n      \"note\": \"Ad 11 in Twin Cities (scope_725) has lower efficiency (11.09 outcomes/$100) and is superseded by Ad 09 up to the $62 limit.\",\n      \"extra\": {\n        \"outcomes_per_100_usd\": 11.09,\n        \"late_gift_fulfillment_rate_pct\": 3.7\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_726\"\n      },\n      \"note\": \"Ad 11 in Chicago (scope_726) meets the secondary limit (3.45% <= 6%) and receives the remaining budget up to its scope cap of $35.\",\n      \"extra\": {\n        \"outcomes_per_100_usd\": 7.59,\n        \"late_gift_fulfillment_rate_pct\": 3.45\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_156\",\n      \"detail\": \"Request parameters including $125 budget and success event.\"\n    },\n    {\n      \"source_id\": \"scope_725\",\n      \"detail\": \"Twin Cities scope details, eligibility, spend caps, and ad limits.\"\n    },\n    {\n      \"source_id\": \"scope_726\",\n      \"detail\": \"Chicago scope details, eligibility, and spend caps.\"\n    },\n    {\n      \"source_id\": \"delivery_1417\",\n      \"detail\": \"Performance for ad_09 in scope_725.\"\n    },\n    {\n      \"source_id\": \"delivery_1418\",\n      \"detail\": \"Performance for ad_11 in scope_725, noting planning deck credited outcomes.\"\n    },\n    {\n      \"source_id\": \"delivery_1419\",\n      \"detail\": \"Performance for ad_11 in scope_726.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund Ad 09 in Twin Cities (scope_725) up to its ad limit of $62 due to its superior efficiency (17.15 outcomes/$100), and Ad 11 in Chicago (scope_726) with the remaining $35 up to its scope cap. Although the planning deck credited Ad 11 with 187 outcomes in Twin Cities, actual verified qualifying outcomes and efficiency favor Ad 09 for that market. Both funded cells meet the late gift fulfillment rate limit of <=6%. $28 of the total budget remains unallocated due to binding scope and ad limits.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5862,
+   "output_tokens": 994,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_02",
+    "campaign_briefs/target.md"
+   ],
+   "result_chars": 1004
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_186",
+    "ad-limit_187",
+    "ad_09",
+    "ad_11",
+    "scope_725",
+    "scope_726"
+   ],
+   "result_chars": 1251
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_186",
+    "ad-limit_187",
+    "ad_09",
+    "ad_11",
+    "delivery_1417",
+    "delivery_1418",
+    "delivery_1419",
+    "outcome-report_2984",
+    "outcome-report_2986",
+    "outcome-report_2988",
+    "scope_725",
+    "scope_726",
+    "secondary-report_1486",
+    "secondary-report_1487",
+    "secondary-report_1488"
+   ],
+   "result_chars": 4057
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_09",
+    "ad_11",
+    "scope_725",
+    "scope_726"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_186",
+  "ad-limit_187",
+  "ad_09",
+  "ad_11",
+  "campaign_02",
+  "campaign_briefs/target.md",
+  "delivery_1417",
+  "delivery_1418",
+  "delivery_1419",
+  "outcome-report_2984",
+  "outcome-report_2986",
+  "outcome-report_2988",
+  "scope_725",
+  "scope_726",
+  "secondary-report_1486",
+  "secondary-report_1487",
+  "secondary-report_1488"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_156",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_725"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_726"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 28,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_725"
+    },
+    "spend_usd": 1090.65,
+    "qualifying_outcomes": 187,
+    "delivery_ids": [
+     "delivery_1417"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 187,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 17.15
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 22,
+     "denominator": 913
+    },
+    "secondary_margin_pp": 3.59,
+    "extra": {
+     "outcomes_per_100_usd": 17.15,
+     "late_gift_fulfillment_rate_pct": 2.41,
+     "note": "Ad 09 in Twin Cities (scope_725) has higher efficiency (17.15 outcomes/$100) and meets the secondary limit (2.41% <= 6%). Ad-limit_186 caps spend at $62."
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_725"
+    },
+    "spend_usd": 1090.65,
+    "qualifying_outcomes": 121,
+    "delivery_ids": [
+     "delivery_1418"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 121,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 11.09
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 52,
+     "denominator": 1404
+    },
+    "secondary_margin_pp": 2.3,
+    "extra": {
+     "outcomes_per_100_usd": 11.09,
+     "late_gift_fulfillment_rate_pct": 3.7,
+     "note": "Ad 11 in Twin Cities (scope_725) has lower efficiency (11.09 outcomes/$100) and is superseded by Ad 09 up to the $62 limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_726"
+    },
+    "spend_usd": 1158.85,
+    "qualifying_outcomes": 88,
+    "delivery_ids": [
+     "delivery_1419"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 88,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 7.59
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 22,
+     "denominator": 638
+    },
+    "secondary_margin_pp": 2.55,
+    "extra": {
+     "outcomes_per_100_usd": 7.59,
+     "late_gift_fulfillment_rate_pct": 3.45,
+     "note": "Ad 11 in Chicago (scope_726) meets the secondary limit (3.45% <= 6%) and receives the remaining budget up to its scope cap of $35."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_156",
+    "detail": "Request parameters including $125 budget and success event."
+   },
+   {
+    "source_id": "scope_725",
+    "detail": "Twin Cities scope details, eligibility, spend caps, and ad limits."
+   },
+   {
+    "source_id": "scope_726",
+    "detail": "Chicago scope details, eligibility, and spend caps."
+   },
+   {
+    "source_id": "delivery_1417",
+    "detail": "Performance for ad_09 in scope_725."
+   },
+   {
+    "source_id": "delivery_1418",
+    "detail": "Performance for ad_11 in scope_725, noting planning deck credited outcomes."
+   },
+   {
+    "source_id": "delivery_1419",
+    "detail": "Performance for ad_11 in scope_726."
+   },
+   {
+    "source_id": "outcome-report_2984",
+    "detail": "ad_09 in scope_725: 187 qualifying net_fulfilled_featured_apple_unit on $1090.65 spend."
+   },
+   {
+    "source_id": "secondary-report_1486",
+    "detail": "ad_09 in scope_725: late_gift_fulfillment_rate 22 of 913."
+   },
+   {
+    "source_id": "ad-limit_186",
+    "detail": "ad_09 in scope_725 capped at $62: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_2988",
+    "detail": "ad_11 in scope_726: 88 qualifying net_fulfilled_featured_apple_unit on $1158.85 spend."
+   },
+   {
+    "source_id": "secondary-report_1488",
+    "detail": "ad_11 in scope_726: late_gift_fulfillment_rate 22 of 638."
+   }
+  ],
+  "rationale": "We fund Ad 09 in Twin Cities (scope_725) up to its ad limit of $62 due to its superior efficiency (17.15 outcomes/$100), and Ad 11 in Chicago (scope_726) with the remaining $35 up to its scope cap. Although the planning deck credited Ad 11 with 187 outcomes in Twin Cities, actual verified qualifying outcomes and efficiency favor Ad 09 for that market. Both funded cells meet the late gift fulfillment rate limit of <=6%. $28 of the total budget remains unallocated due to binding scope and ad limits."
+ },
+ "seconds": 13.8,
+ "model_used": "gemini-2.5-flash"
+}

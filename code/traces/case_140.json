@@ -1,0 +1,236 @@
+{
+ "case_id": "case_140",
+ "request": {
+  "case_id": "case_140",
+  "campaign_id": "campaign_24",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first published working projects? Use delivery_2035 as the reference extract for this review. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-08",
+  "decision_deadline": "2026-02-11",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_1133\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_1133\"\n      },\n      \"note\": \"Selected as the most efficient fundable option in the eligible scope (scope_1133).\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.52,\n        \"post_publish_verification_failure_rate\": 7.32\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_1133\"\n      },\n      \"note\": \"Rejected; higher cost per outcome ($5.91) compared to ad_113 ($4.52).\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.91,\n        \"post_publish_verification_failure_rate\": 6.38\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2035\",\n      \"detail\": \"Reference delivery for past campaign performance; shows no verified outcomes, making it an unusable benchmark for this specific success event.\"\n    },\n    {\n      \"source_id\": \"scope_1133\",\n      \"detail\": \"Only eligible scope with a spend cap ($145) and confirmed performance data.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4270\",\n      \"detail\": \"Confirmed 102 outcomes for ad_113 in scope_1133.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Delivery_2035 is not a usable benchmark because it lacks verified outcomes for the success event. Within the only eligible scope (scope_1133), ad_113 is the most efficient option with a cost per outcome of $4.52, compared to $5.91 for ad_114. Both ads meet the secondary failure rate limit of <= 10%. The entire $145 budget is allocated to ad_113 in scope_1133.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6054,
+   "output_tokens": 617,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_24",
+    "campaign_briefs/lovable.md"
+   ],
+   "result_chars": 761
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1132",
+    "scope_1133",
+    "scope_1134"
+   ],
+   "result_chars": 1183
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_113",
+    "ad_114",
+    "delivery_2032",
+    "delivery_2033",
+    "delivery_2034",
+    "delivery_2035",
+    "outcome-report_4270",
+    "outcome-report_4272",
+    "outcome-report_4274",
+    "scope_1132",
+    "scope_1133",
+    "scope_1134",
+    "secondary-report_2092",
+    "secondary-report_2093",
+    "secondary-report_2094"
+   ],
+   "result_chars": 4994
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_113",
+    "scope_1133"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad_113",
+  "ad_114",
+  "campaign_24",
+  "campaign_briefs/lovable.md",
+  "delivery_2032",
+  "delivery_2033",
+  "delivery_2034",
+  "delivery_2035",
+  "outcome-report_4270",
+  "outcome-report_4272",
+  "outcome-report_4274",
+  "scope_1132",
+  "scope_1133",
+  "scope_1134",
+  "secondary-report_2092",
+  "secondary-report_2093",
+  "secondary-report_2094"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_140",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1133"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1133"
+    },
+    "spend_usd": 460.86,
+    "qualifying_outcomes": 102,
+    "delivery_ids": [
+     "delivery_2032"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 246
+    },
+    "secondary_margin_pp": 2.68,
+    "extra": {
+     "cost_per_outcome": 4.52,
+     "post_publish_verification_failure_rate": 7.32,
+     "note": "Selected as the most efficient fundable option in the eligible scope (scope_1133)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1133"
+    },
+    "spend_usd": 460.86,
+    "qualifying_outcomes": 78,
+    "delivery_ids": [
+     "delivery_2033"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 282
+    },
+    "secondary_margin_pp": 3.62,
+    "extra": {
+     "cost_per_outcome": 5.91,
+     "post_publish_verification_failure_rate": 6.38,
+     "note": "Rejected; higher cost per outcome ($5.91) compared to ad_113 ($4.52)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_140",
+    "detail": "Request: $145 budget, objective cost_per_outcome, secondary post_publish_verification_failure_rate <= 10%, cutoff 2026-02-08."
+   },
+   {
+    "source_id": "delivery_2035",
+    "detail": "Reference delivery for past campaign performance; shows no verified outcomes, making it an unusable benchmark for this specific success event."
+   },
+   {
+    "source_id": "scope_1133",
+    "detail": "Only eligible scope with a spend cap ($145) and confirmed performance data."
+   },
+   {
+    "source_id": "outcome-report_4270",
+    "detail": "Confirmed 102 outcomes for ad_113 in scope_1133."
+   },
+   {
+    "source_id": "secondary-report_2092",
+    "detail": "ad_113 in scope_1133: post_publish_verification_failure_rate 18 of 246."
+   }
+  ],
+  "rationale": "Delivery_2035 is not a usable benchmark because it lacks verified outcomes for the success event. Within the only eligible scope (scope_1133), ad_113 is the most efficient option with a cost per outcome of $4.52, compared to $5.91 for ad_114. Both ads meet the secondary failure rate limit of <= 10%. The entire $145 budget is allocated to ad_113 in scope_1133."
+ },
+ "seconds": 13.5,
+ "model_used": "gemini-3.1-flash-lite"
+}

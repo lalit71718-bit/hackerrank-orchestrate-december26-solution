@@ -1,0 +1,229 @@
+{
+ "case_id": "case_453",
+ "request": {
+  "case_id": "case_453",
+  "campaign_id": "campaign_21",
+  "question": "Which creative earns the next $130 when the client is optimizing for fulfilled first app orders and caps the seven-day uninstall rate at 10%? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-18",
+  "decision_deadline": "2026-10-22",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_558\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_558\"\n      },\n      \"note\": \"Only fundable ad in an eligible scope that meets the 10% uninstall rate limit.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.1\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_558\"\n      },\n      \"note\": \"Rejected: uninstall rate of 11.0% exceeds the 10% limit.\",\n      \"extra\": {\n        \"uninstall_rate_pct\": 11.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_453\",\n      \"detail\": \"Request for $130 allocation for fulfilled first app orders with a 10% uninstall rate cap.\"\n    },\n    {\n      \"source_id\": \"scope_558\",\n      \"detail\": \"Eligible scope for Colorado mobile shoppers.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1233\",\n      \"detail\": \"ad_98 meets the 10% uninstall rate limit (8.0%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1232\",\n      \"detail\": \"ad_97 fails the 10% uninstall rate limit (11.0%).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 98 is the only fundable creative in the eligible scope (scope_558) that meets the secondary metric requirement of a seven-day uninstall rate <= 10%. Ad 97 was rejected because its uninstall rate of 11.0% exceeds the limit. The full $130 budget is allocated to ad 98 to maximize fulfilled first app orders within the established constraints.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5449,
+   "output_tokens": 579,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_21",
+    "campaign_briefs/puma.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_558",
+    "scope_559"
+   ],
+   "result_chars": 816
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_97",
+    "ad_98",
+    "delivery_1163",
+    "delivery_1164",
+    "delivery_1165",
+    "outcome-report_2431",
+    "outcome-report_2433",
+    "outcome-report_2435",
+    "scope_558",
+    "scope_559",
+    "secondary-report_1232",
+    "secondary-report_1233",
+    "secondary-report_1234"
+   ],
+   "result_chars": 3657
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_98",
+    "scope_558"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_97",
+  "ad_98",
+  "campaign_21",
+  "campaign_briefs/puma.md",
+  "delivery_1163",
+  "delivery_1164",
+  "delivery_1165",
+  "outcome-report_2431",
+  "outcome-report_2433",
+  "outcome-report_2435",
+  "scope_558",
+  "scope_559",
+  "secondary-report_1232",
+  "secondary-report_1233",
+  "secondary-report_1234"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_453",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_558"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_558"
+    },
+    "spend_usd": 652.8,
+    "qualifying_outcomes": 128,
+    "delivery_ids": [
+     "delivery_1164"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 46,
+     "denominator": 575
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome_usd": 5.1,
+     "note": "Only fundable ad in an eligible scope that meets the 10% uninstall rate limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_558"
+    },
+    "spend_usd": 652.8,
+    "qualifying_outcomes": 168,
+    "delivery_ids": [
+     "delivery_1163"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.89,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 11.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 66,
+     "denominator": 600
+    },
+    "secondary_margin_pp": -1.0,
+    "extra": {
+     "uninstall_rate_pct": 11.0,
+     "note": "Rejected: uninstall rate of 11.0% exceeds the 10% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_453",
+    "detail": "Request for $130 allocation for fulfilled first app orders with a 10% uninstall rate cap."
+   },
+   {
+    "source_id": "scope_558",
+    "detail": "Eligible scope for Colorado mobile shoppers."
+   },
+   {
+    "source_id": "secondary-report_1233",
+    "detail": "ad_98 meets the 10% uninstall rate limit (8.0%)."
+   },
+   {
+    "source_id": "secondary-report_1232",
+    "detail": "ad_97 fails the 10% uninstall rate limit (11.0%)."
+   },
+   {
+    "source_id": "outcome-report_2433",
+    "detail": "ad_98 in scope_558: 128 qualifying fulfilled_first_app_order_from_new_install on $652.8 spend."
+   }
+  ],
+  "rationale": "Ad 98 is the only fundable creative in the eligible scope (scope_558) that meets the secondary metric requirement of a seven-day uninstall rate <= 10%. Ad 97 was rejected because its uninstall rate of 11.0% exceeds the limit. The full $130 budget is allocated to ad 98 to maximize fulfilled first app orders within the established constraints."
+ },
+ "seconds": 11.8,
+ "model_used": "gemini-3.1-flash-lite"
+}

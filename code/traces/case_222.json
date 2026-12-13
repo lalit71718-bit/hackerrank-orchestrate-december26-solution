@@ -1,0 +1,296 @@
+{
+ "case_id": "case_222",
+ "request": {
+  "case_id": "case_222",
+  "campaign_id": "campaign_11",
+  "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_171\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_171\",\n        \"scope_name\": \"Northeast\"\n      },\n      \"note\": \"Funded control variant ad_50 because its secondary metric (late gift delivery rate) is confirmed at 7.14% (meeting the <= 8% limit).\",\n      \"extra\": {\n        \"net_value_per_usd\": 1.9409,\n        \"net_contribution_usd\": 1441.38,\n        \"qualifying_outcomes\": 84,\n        \"spend_usd\": 742.62,\n        \"late_gift_delivery_rate_pct\": 7.14\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"scope\": {\n        \"scope_id\": \"scope_171\",\n        \"scope_name\": \"Northeast\"\n      },\n      \"note\": \"Treatment variant ad_159 cannot be applied/funded yet because its secondary metric (late gift delivery rate) status is pending and settles on 2026-12-23.\",\n      \"extra\": {\n        \"net_value_per_usd\": 3.8315,\n        \"net_contribution_usd\": 2845.38,\n        \"qualifying_outcomes\": 138,\n        \"spend_usd\": 742.62,\n        \"late_gift_delivery_rate_status\": \"pending\"\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"element\": \"Opening caption line\",\n      \"proposed_change\": \"Use the proposed creative edit opening with \\u201cCheck when the Cozy Cottage playset can arrive before ordering.\\u201d\",\n      \"reference\": \"Arm B caption\",\n      \"reason\": \"Yielded higher outcomes (138 vs 84) and better net value per USD (3.83 vs 1.94), but cannot be rolled out before the next flight until its secondary metric settles on 2026-12-23.\",\n      \"source_id\": \"ab-test_222\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_222\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added an opening line to existing ad copy (\\\"Check when the Cozy Cottage playset can arrive before ordering.\\\")\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"CTA label\",\n        \"Total arm spend ($742.62)\"\n      ],\n      \"finding\": \"Arm A (ad_50) spent $742.62, achieved 84 confirmed outcomes at $8.84 cost per outcome, and a confirmed late gift delivery rate of 7.14% (meeting the <=8% limit). Arm B (ad_159) spent $742.62, achieved 138 confirmed outcomes at $5.38 cost per outcome, but its secondary metric status is pending (settling 2026-12-23). Therefore, the team cannot apply the creative edit in Northeast before the next flight as of the 2026-12-19 cutoff.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_222\",\n      \"detail\": \"Request parameters including campaign_id, budget ($125), objective (net_value), success_event (retained_eligible_playset_order), and secondary metric (late_gift_delivery_rate <= 8%).\"\n    },\n    {\n      \"source_id\": \"scope_171\",\n      \"detail\": \"Northeast scope eligible with $125 max spend.\"\n    },\n    {\n      \"source_id\": \"scope_172\",\n      \"detail\": \"Midwest scope ineligible (eligible=0).\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance metrics for ad_50 and ad_159 in scope_171, showing ad_50 is fundable and ad_159 has a pending secondary metric.\"\n    },\n    {\n      \"source_id\": \"ab-test_222\",\n      \"detail\": \"A/B test comparison between control (ad_50) and treatment (ad_159).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The team cannot apply the proposed creative edit (ad_159) in Northeast before the next flight because its secondary metric (late gift delivery rate) is pending and does not settle until 2026-12-23, past the cutoff and decision deadline. Consequently, the $125 budget is allocated entirely to the control variant ad_50 in scope_171, which has a confirmed secondary rate of 7.14% satisfying the <=8% limit. No budget remains unallocated within the active scope, and future rollout of the creative edit must wait until the secondary review is completed.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6386,
+   "output_tokens": 1382,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_11",
+    "campaign_briefs/barnes-and-noble.md"
+   ],
+   "result_chars": 920
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_171",
+    "scope_172"
+   ],
+   "result_chars": 814
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_159",
+    "ad_50",
+    "ad_51",
+    "delivery_590",
+    "delivery_591",
+    "delivery_592",
+    "outcome-report_1236",
+    "outcome-report_1238",
+    "outcome-report_1240",
+    "scope_171",
+    "scope_172",
+    "secondary-report_681",
+    "secondary-report_682",
+    "secondary-report_684"
+   ],
+   "result_chars": 3766
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_50",
+    "scope_171"
+   ],
+   "result_chars": 441
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_222",
+    "ad_159",
+    "ad_50",
+    "delivery_590",
+    "delivery_591",
+    "outcome-report_1236",
+    "outcome-report_1238",
+    "scope_171",
+    "secondary-report_681",
+    "secondary-report_682"
+   ],
+   "result_chars": 2624
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_222",
+  "ad_159",
+  "ad_50",
+  "ad_51",
+  "campaign_11",
+  "campaign_briefs/barnes-and-noble.md",
+  "delivery_590",
+  "delivery_591",
+  "delivery_592",
+  "outcome-report_1236",
+  "outcome-report_1238",
+  "outcome-report_1240",
+  "scope_171",
+  "scope_172",
+  "secondary-report_681",
+  "secondary-report_682",
+  "secondary-report_684"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_222",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_171"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_171"
+    },
+    "spend_usd": 742.62,
+    "qualifying_outcomes": 84,
+    "delivery_ids": [
+     "delivery_590"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 1.9409,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 1441.38
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 252
+    },
+    "secondary_margin_pp": 0.86,
+    "extra": {
+     "net_value_per_usd": 1.9409,
+     "net_contribution_usd": 1441.38,
+     "qualifying_outcomes": 84,
+     "spend_usd": 742.62,
+     "late_gift_delivery_rate_pct": 7.14,
+     "note": "Funded control variant ad_50 because its secondary metric (late gift delivery rate) is confirmed at 7.14% (meeting the <= 8% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_159",
+    "scope": {
+     "scope_id": "scope_171"
+    },
+    "spend_usd": 742.62,
+    "qualifying_outcomes": 138,
+    "delivery_ids": [
+     "delivery_591"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 3.8315,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 2845.38
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": null,
+     "numerator": null,
+     "denominator": 226
+    },
+    "extra": {
+     "net_value_per_usd": 3.8315,
+     "net_contribution_usd": 2845.38,
+     "qualifying_outcomes": 138,
+     "spend_usd": 742.62,
+     "late_gift_delivery_rate_status": "pending",
+     "note": "Treatment variant ad_159 cannot be applied/funded yet because its secondary metric (late gift delivery rate) status is pending and settles on 2026-12-23."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_159",
+    "element": "Opening caption line",
+    "proposed_change": "Use the proposed creative edit opening with “Check when the Cozy Cottage playset can arrive before ordering.”",
+    "reference": "Arm B caption",
+    "reason": "Yielded higher outcomes (138 vs 84) and better net value per USD (3.83 vs 1.94), but cannot be rolled out before the next flight until its secondary metric settles on 2026-12-23.",
+    "source_id": "ab-test_222"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_222",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to existing ad copy (\"Check when the Cozy Cottage playset can arrive before ordering.\")"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend ($742.62)"
+    ],
+    "finding": "Arm A (ad_50) spent $742.62, achieved 84 confirmed outcomes at $8.84 cost per outcome, and a confirmed late gift delivery rate of 7.14% (meeting the <=8% limit). Arm B (ad_159) spent $742.62, achieved 138 confirmed outcomes at $5.38 cost per outcome, but its secondary metric status is pending (settling 2026-12-23). Therefore, the team cannot apply the creative edit in Northeast before the next flight as of the 2026-12-19 cutoff."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_222",
+    "detail": "Request parameters including campaign_id, budget ($125), objective (net_value), success_event (retained_eligible_playset_order), and secondary metric (late_gift_delivery_rate <= 8%)."
+   },
+   {
+    "source_id": "scope_171",
+    "detail": "Northeast scope eligible with $125 max spend."
+   },
+   {
+    "source_id": "scope_172",
+    "detail": "Midwest scope ineligible (eligible=0)."
+   },
+   {
+    "source_id": "ab-test_222",
+    "detail": "A/B test comparison between control (ad_50) and treatment (ad_159)."
+   },
+   {
+    "source_id": "outcome-report_1236",
+    "detail": "ad_50 in scope_171: 84 qualifying retained_eligible_playset_order on $742.62 spend."
+   },
+   {
+    "source_id": "secondary-report_681",
+    "detail": "ad_50 in scope_171: late_gift_delivery_rate 18 of 252."
+   }
+  ],
+  "rationale": "The team cannot apply the proposed creative edit (ad_159) in Northeast before the next flight because its secondary metric (late gift delivery rate) is pending and does not settle until 2026-12-23, past the cutoff and decision deadline. Consequently, the $125 budget is allocated entirely to the control variant ad_50 in scope_171, which has a confirmed secondary rate of 7.14% satisfying the <=8% limit. No budget remains unallocated within the active scope, and future rollout of the creative edit must wait until the secondary review is completed."
+ },
+ "seconds": 14.5,
+ "model_used": "gemini-2.5-flash"
+}

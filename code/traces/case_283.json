@@ -1,0 +1,380 @@
+{
+ "case_id": "case_283",
+ "request": {
+  "case_id": "case_283",
+  "campaign_id": "campaign_09",
+  "question": "Can we use Google Pixel to set an engagement target for the next creative test? Which client spend still makes sense for retained Fold8 switcher orders? Use delivery_2143 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-28",
+  "decision_deadline": "2026-03-31",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_10042357874163301643",
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_2141"
+     }
+    },
+    {
+     "id": "call_10042357874163301616",
+     "name": "get_peer_ads",
+     "args": {}
+    },
+    {
+     "id": "call_10042357874163301589",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_42"
+     }
+    }
+   ],
+   "input_tokens": 5535,
+   "output_tokens": 58,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_17450297880385601205",
+     "name": "calculate",
+     "args": {
+      "expression": "1080.0 / 4140"
+     }
+    },
+    {
+     "id": "call_17450297880385600356",
+     "name": "calculate",
+     "args": {
+      "expression": "4140 / 101050 * 100"
+     }
+    }
+   ],
+   "input_tokens": 7351,
+   "output_tokens": 55,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_1210\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_1210\",\n        \"scope_id_alt\": null\n      },\n      \"note\": \"Selected under cost_per_outcome objective with confirmed outcomes ($6.92 per outcome) and 7.69% return rate meeting the <= 10% limit.\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_1210\"\n      },\n      \"note\": \"Higher cost per outcome ($9.44) than ad_41 ($6.92); budget of $160 is fully exhausted by ad_41.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"element\": \"Messaging hook and CTA\",\n      \"proposed_change\": \"Introduce a direct feature-demo engagement target inspired by Google Pixel's messaging feature demo approach (delivery_2143 reference extract) to capture high-intent outbound clicks.\",\n      \"reference\": \"Google Pixel ad_44 / delivery_2143 (California audience, 4,140 outbound clicks with $0.26 cost per outbound click and 4.10% CTR).\",\n      \"reason\": \"Peer ad delivery_2143 demonstrates that focusing on an interactive messaging feature demo generates strong user engagement (4,140 outbound clicks on $1,080 spend) which can be set as an engagement target for future creative tests.\",\n      \"source_id\": \"delivery_2143\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_283\",\n      \"detail\": \"Request parameters for budget ($160), objective (cost_per_outcome), success event (retained_eligible_fold8_switcher_order), secondary metric (eligible_fold8_return_rate <= 10%), and reference extract (delivery_2143).\"\n    },\n    {\n      \"source_id\": \"campaign_09\",\n      \"detail\": \"Campaign brief defining the Galaxy Z Fold8 switch campaign goals in California and Texas.\"\n    },\n    {\n      \"source_id\": \"scope_1210\",\n      \"detail\": \"Eligible scope for California Facebook feed with max spend cap of $160.00.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance records for ad_41 and ad_42 showing spend, qualifying outcomes, and return rates.\"\n    },\n    {\n      \"source_id\": \"delivery_2143\",\n      \"detail\": \"Google Pixel peer delivery extract showing 4,140 outbound clicks on $1,080 spend.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full $160 budget to ad_41 in scope_1210 as it delivers the lowest cost per retained Fold8 switcher order ($6.92) while successfully meeting the secondary return rate limit of 7.69% against the <= 10% ceiling. Ad_42 is bypassed as its cost per outcome is higher ($9.44) and the budget is fully exhausted. Based on delivery_2143 reference extract (Google Pixel peer ad), the client can set an engagement target using outbound click efficiency (4,140 clicks at $0.26 per click with a 4.10% CTR) for future creative tests. Retained Fold8 switcher orders remain fundable at efficient spend levels where return rates stay below 10%.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7486,
+   "output_tokens": 968,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_09",
+    "campaign_briefs/samsung.md"
+   ],
+   "result_chars": 850
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1210",
+    "scope_1211"
+   ],
+   "result_chars": 809
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_41",
+    "ad_42",
+    "delivery_2140",
+    "delivery_2141",
+    "delivery_2142",
+    "outcome-report_4494",
+    "outcome-report_4496",
+    "outcome-report_4498",
+    "scope_1210",
+    "scope_1211",
+    "secondary-report_2185",
+    "secondary-report_2186",
+    "secondary-report_2187"
+   ],
+   "result_chars": 3715
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_41",
+    "scope_1210"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2141"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 14
+  },
+  {
+   "tool": "get_peer_ads",
+   "args": {},
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_44",
+    "delivery_2064",
+    "delivery_2143",
+    "delivery_728",
+    "delivery_729",
+    "outcome-report_1057",
+    "outcome-report_1058",
+    "outcome-report_1059",
+    "outcome-report_1060",
+    "outcome-report_4337",
+    "outcome-report_4338",
+    "outcome-report_4500",
+    "outcome-report_4501",
+    "scope_1153",
+    "scope_1209",
+    "scope_265",
+    "scope_266",
+    "secondary-report_590",
+    "secondary-report_591"
+   ],
+   "result_chars": 3730
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_42"
+   ],
+   "result_chars": 1308
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "1080.0 / 4140"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 48
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "4140 / 101050 * 100"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 53
+  }
+ ],
+ "retrieved_ids": [
+  "ad_41",
+  "ad_42",
+  "ad_44",
+  "campaign_09",
+  "campaign_briefs/samsung.md",
+  "delivery_2064",
+  "delivery_2140",
+  "delivery_2141",
+  "delivery_2142",
+  "delivery_2143",
+  "delivery_728",
+  "delivery_729",
+  "outcome-report_1057",
+  "outcome-report_1058",
+  "outcome-report_1059",
+  "outcome-report_1060",
+  "outcome-report_4337",
+  "outcome-report_4338",
+  "outcome-report_4494",
+  "outcome-report_4496",
+  "outcome-report_4498",
+  "outcome-report_4500",
+  "outcome-report_4501",
+  "scope_1153",
+  "scope_1209",
+  "scope_1210",
+  "scope_1211",
+  "scope_265",
+  "scope_266",
+  "secondary-report_2185",
+  "secondary-report_2186",
+  "secondary-report_2187",
+  "secondary-report_590",
+  "secondary-report_591"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_283",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1210"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1210"
+    },
+    "spend_usd": 1349.4,
+    "qualifying_outcomes": 195,
+    "delivery_ids": [
+     "delivery_2140"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 507
+    },
+    "secondary_margin_pp": 2.31,
+    "extra": {
+     "note": "Selected under cost_per_outcome objective with confirmed outcomes ($6.92 per outcome) and 7.69% return rate meeting the <= 10% limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1210"
+    },
+    "spend_usd": 1349.4,
+    "qualifying_outcomes": 143,
+    "delivery_ids": [
+     "delivery_2141"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 567
+    },
+    "secondary_margin_pp": 2.06,
+    "extra": {
+     "note": "Higher cost per outcome ($9.44) than ad_41 ($6.92); budget of $160 is fully exhausted by ad_41."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_42",
+    "element": "Messaging hook and CTA",
+    "proposed_change": "Introduce a direct feature-demo engagement target inspired by Google Pixel's messaging feature demo approach (delivery_2143 reference extract) to capture high-intent outbound clicks.",
+    "reference": "Google Pixel ad_44 / delivery_2143 (California audience, 4,140 outbound clicks with $0.26 cost per outbound click and 4.10% CTR).",
+    "reason": "Peer ad delivery_2143 demonstrates that focusing on an interactive messaging feature demo generates strong user engagement (4,140 outbound clicks on $1,080 spend) which can be set as an engagement target for future creative tests.",
+    "source_id": "delivery_2143"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_283",
+    "detail": "Request parameters for budget ($160), objective (cost_per_outcome), success event (retained_eligible_fold8_switcher_order), secondary metric (eligible_fold8_return_rate <= 10%), and reference extract (delivery_2143)."
+   },
+   {
+    "source_id": "campaign_09",
+    "detail": "Campaign brief defining the Galaxy Z Fold8 switch campaign goals in California and Texas."
+   },
+   {
+    "source_id": "scope_1210",
+    "detail": "Eligible scope for California Facebook feed with max spend cap of $160.00."
+   },
+   {
+    "source_id": "delivery_2143",
+    "detail": "Google Pixel peer delivery extract showing 4,140 outbound clicks on $1,080 spend."
+   },
+   {
+    "source_id": "outcome-report_4494",
+    "detail": "ad_41 in scope_1210: 195 qualifying retained_eligible_fold8_switcher_order on $1349.4 spend."
+   },
+   {
+    "source_id": "secondary-report_2185",
+    "detail": "ad_41 in scope_1210: eligible_fold8_return_rate 39 of 507."
+   }
+  ],
+  "rationale": "We allocate the full $160 budget to ad_41 in scope_1210 as it delivers the lowest cost per retained Fold8 switcher order ($6.92) while successfully meeting the secondary return rate limit of 7.69% against the <= 10% ceiling. Ad_42 is bypassed as its cost per outcome is higher ($9.44) and the budget is fully exhausted. Based on delivery_2143 reference extract (Google Pixel peer ad), the client can set an engagement target using outbound click efficiency (4,140 clicks at $0.26 per click with a 4.10% CTR) for future creative tests. Retained Fold8 switcher orders remain fundable at efficient spend levels where return rates stay below 10%."
+ },
+ "seconds": 40.9,
+ "model_used": "gemini-2.5-flash"
+}

@@ -1,0 +1,324 @@
+{
+ "case_id": "case_113",
+ "request": {
+  "case_id": "case_113",
+  "campaign_id": "campaign_13",
+  "question": "Fanout wants first-time workspaces to publish to both channels. Recommend a text-only A/B test for the workspace prompt. Use the mature evidence to fund the approved rollout placements in US Eastern and US Pacific up to their applicable caps. Assess a separate test slot in US Eastern using the balance after those rollout allocations. A useful comparison requires at least $24 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-07",
+  "decision_deadline": "2026-04-10",
+  "budget_usd": 174,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_311\"\n      },\n      \"allocation_usd\": 45\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_312\"\n      },\n      \"allocation_usd\": 64\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_311\"\n      },\n      \"note\": \"Funded rollout placement; meets secondary limit (9.43% <= 12%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.19\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_312\"\n      },\n      \"note\": \"Funded rollout placement; meets secondary limit (10.0% <= 12%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.45\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_311\"\n      },\n      \"note\": \"Rejected; fails secondary limit (14.75% > 12%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.3\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Workspace Prompt\",\n      \"proposed_change\": \"Test a prompt emphasizing 'Publish to both channels' vs 'Publish your announcement'.\",\n      \"reference\": null,\n      \"reason\": \"Current prompts are not driving consistent two-channel publication; testing explicit channel-count messaging may improve the success rate.\",\n      \"source_id\": \"campaign_13\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control Prompt\",\n        \"Dual-Channel Prompt\"\n      ],\n      \"varied\": [\n        \"Prompt copy\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Channel\"\n      ],\n      \"decision_rule\": \"Switch to Dual-Channel Prompt if cost_per_outcome is lower and two_channel_publication_failure_rate remains <= 12% after both arms reach $24 spend.\",\n      \"estimated_cost_usd\": 48,\n      \"available_for_test_usd\": 65,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_113\",\n      \"detail\": \"Campaign goal and constraints.\"\n    },\n    {\n      \"source_id\": \"scope_311\",\n      \"detail\": \"US Eastern rollout scope and ad-limit_46.\"\n    },\n    {\n      \"source_id\": \"scope_312\",\n      \"detail\": \"US Pacific rollout scope.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1571\",\n      \"detail\": \"ad_58 performance in US Eastern.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1573\",\n      \"detail\": \"ad_61 performance in US Pacific.\"\n    },\n    {\n      \"source_id\": \"secondary-report_857\",\n      \"detail\": \"ad_61 failure rate in US Eastern.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the remaining rollout budget to ad_58 in US Eastern ($45) and ad_61 in US Pacific ($64) as they are the only fundable options meeting the secondary failure rate limit. Ad_61 in US Eastern was rejected due to a 14.75% failure rate. The remaining $65 is sufficient to fund the proposed $48 A/B test in US Eastern, which will compare the current prompt against a new dual-channel focused prompt to improve publication rates.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5735,
+   "output_tokens": 1083,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_13",
+    "campaign_briefs/fanout.md"
+   ],
+   "result_chars": 803
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_46",
+    "ad-limit_47",
+    "ad_58",
+    "scope_311",
+    "scope_312"
+   ],
+   "result_chars": 1011
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_46",
+    "ad_58",
+    "ad_61",
+    "delivery_786",
+    "delivery_787",
+    "delivery_788",
+    "outcome-report_1571",
+    "outcome-report_1573",
+    "outcome-report_1575",
+    "scope_311",
+    "scope_312",
+    "secondary-report_855",
+    "secondary-report_856",
+    "secondary-report_857"
+   ],
+   "result_chars": 3760
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_58",
+    "ad_61",
+    "scope_311",
+    "scope_312"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_46",
+  "ad-limit_47",
+  "ad_58",
+  "ad_61",
+  "campaign_13",
+  "campaign_briefs/fanout.md",
+  "delivery_786",
+  "delivery_787",
+  "delivery_788",
+  "outcome-report_1571",
+  "outcome-report_1573",
+  "outcome-report_1575",
+  "scope_311",
+  "scope_312",
+  "secondary-report_855",
+  "secondary-report_856",
+  "secondary-report_857"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_113",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_311"
+    },
+    "allocation_usd": 45
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_312"
+    },
+    "allocation_usd": 64
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_311"
+    },
+    "spend_usd": 109,
+    "qualifying_outcomes": 26,
+    "delivery_ids": [
+     "delivery_786"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.43,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 5,
+     "denominator": 53
+    },
+    "secondary_margin_pp": 2.57,
+    "extra": {
+     "cost_per_outcome": 4.19,
+     "note": "Funded rollout placement; meets secondary limit (9.43% <= 12%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_312"
+    },
+    "spend_usd": 109,
+    "qualifying_outcomes": 20,
+    "delivery_ids": [
+     "delivery_787"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 5,
+     "denominator": 50
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 5.45,
+     "note": "Funded rollout placement; meets secondary limit (10.0% <= 12%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_311"
+    },
+    "spend_usd": 109,
+    "qualifying_outcomes": 33,
+    "delivery_ids": [
+     "delivery_788"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 14.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": false,
+     "numerator": 9,
+     "denominator": 61
+    },
+    "secondary_margin_pp": -2.75,
+    "extra": {
+     "cost_per_outcome": 3.3,
+     "note": "Rejected; fails secondary limit (14.75% > 12%)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "Workspace Prompt",
+    "proposed_change": "Test a prompt emphasizing 'Publish to both channels' vs 'Publish your announcement'.",
+    "reference": null,
+    "reason": "Current prompts are not driving consistent two-channel publication; testing explicit channel-count messaging may improve the success rate.",
+    "source_id": "campaign_13"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control Prompt",
+     "Dual-Channel Prompt"
+    ],
+    "varied": [
+     "Prompt copy"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Channel"
+    ],
+    "decision_rule": "Switch to Dual-Channel Prompt if cost_per_outcome is lower and two_channel_publication_failure_rate remains <= 12% after both arms reach $24 spend.",
+    "estimated_cost_usd": 48,
+    "available_for_test_usd": 65,
+    "fits_budget": true,
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_113",
+    "detail": "Campaign goal and constraints."
+   },
+   {
+    "source_id": "scope_311",
+    "detail": "US Eastern rollout scope and ad-limit_46."
+   },
+   {
+    "source_id": "scope_312",
+    "detail": "US Pacific rollout scope."
+   },
+   {
+    "source_id": "outcome-report_1571",
+    "detail": "ad_58 performance in US Eastern."
+   },
+   {
+    "source_id": "outcome-report_1573",
+    "detail": "ad_61 performance in US Pacific."
+   },
+   {
+    "source_id": "secondary-report_857",
+    "detail": "ad_61 failure rate in US Eastern."
+   },
+   {
+    "source_id": "secondary-report_855",
+    "detail": "ad_58 in scope_311: two_channel_publication_failure_rate 5 of 53."
+   },
+   {
+    "source_id": "ad-limit_46",
+    "detail": "ad_58 in scope_311 capped at $45: Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "secondary-report_856",
+    "detail": "ad_61 in scope_312: two_channel_publication_failure_rate 5 of 50."
+   }
+  ],
+  "rationale": "I allocated the remaining rollout budget to ad_58 in US Eastern ($45) and ad_61 in US Pacific ($64) as they are the only fundable options meeting the secondary failure rate limit. Ad_61 in US Eastern was rejected due to a 14.75% failure rate. The remaining $65 is sufficient to fund the proposed $48 A/B test in US Eastern, which will compare the current prompt against a new dual-channel focused prompt to improve publication rates."
+ },
+ "seconds": 14.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

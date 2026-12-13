@@ -1,0 +1,264 @@
+{
+ "case_id": "case_82",
+ "request": {
+  "case_id": "case_82",
+  "campaign_id": "campaign_29",
+  "question": "The client has $125 left. How many dollars can go into next week’s budget to support first submitted reviews of passing agent changes, and how would you test the second variant later? The shared cap covers ad_135 and ad_136 together. The shared cap published and effective on 2026-09-29 was $133. The shared cap published and effective on 2026-10-05 is $110. The draft creative question is ‘should the ad show a passing test result before the demo preview?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-06",
+  "decision_deadline": "2026-10-09",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1381\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1381\"\n      },\n      \"note\": \"Most efficient fundable cell (cost per outcome $5.09; secondary failure rate 9.09% <= 12%); absorbs the full $125 client budget under its $125 ad limit.\",\n      \"extra\": {\n        \"cushion_pp\": 2.91,\n        \"if_one_more_event_pct\": 9.24,\n        \"max_events_within_limit\": 79\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_1382\"\n      },\n      \"note\": \"Fundable cell (cost per outcome $8.15; secondary failure rate 10.47% <= 12%) but lower efficiency and bound by $53.00 signed spend clearance.\",\n      \"extra\": {\n        \"cushion_pp\": 1.53,\n        \"if_one_more_event_pct\": 10.76,\n        \"max_events_within_limit\": 41\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_135 (Standard Preview)\",\n        \"ad_136 (Passing Test Result Preview)\"\n      ],\n      \"varied\": [\n        \"Whether the ad shows a passing test result before the demo preview\"\n      ],\n      \"held_fixed\": [\n        \"Target audience and platform placement\",\n        \"Starter repository setup\"\n      ],\n      \"decision_rule\": \"Switch budget to the second variant if its cost per qualifying outcome improves and its first exercise test failure rate stays <= 12% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_82\",\n      \"detail\": \"Client has $125 budget to allocate for next week's support of first submitted reviews of passing agent changes.\"\n    },\n    {\n      \"source_id\": \"scope_1381\",\n      \"detail\": \"Scope 1381 (US Northeast LinkedIn desktop macOS) has max spend USD 125.0 and ad_135 has ad limit ad-limit_492 of USD 125.0 effective on 2026-10-10.\"\n    },\n    {\n      \"source_id\": \"scope_1382\",\n      \"detail\": \"Scope 1382 (US West Coast LinkedIn desktop macOS) has max spend USD 125.0 and ad_136 has ad limit ad-limit_491 of USD 53.0.\"\n    },\n    {\n      \"source_id\": \"delivery_2376\",\n      \"detail\": \"ad_135 in scope_1381 achieved 80 qualifying outcomes at $5.09 cost per outcome and a 9.09% test failure rate.\"\n    },\n    {\n      \"source_id\": \"delivery_2377\",\n      \"detail\": \"ad_136 in scope_1382 achieved 50 qualifying outcomes at $8.15 cost per outcome and a 10.47% test failure rate.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The full $125 client budget is allocated to ad_135 in scope_1381 because it achieves the lowest cost per qualifying outcome ($5.09) with a confirmed secondary test failure rate of 9.09% (safely below the 12% limit). Ad_136 in scope_1382 is less efficient ($8.15 per outcome) and restricted by a $53.00 signed spend clearance, leaving $0 unallocated. To test the second variant regarding showing a passing test result before the demo preview, we recommend a head-to-head comparison between ad_135 and ad_136, switching allocation if the second variant outperforms on cost per outcome while maintaining a failure rate <= 12%.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5392,
+   "output_tokens": 1106,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_29",
+    "campaign_briefs/cursor.md"
+   ],
+   "result_chars": 799
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_491",
+    "ad-limit_492",
+    "ad_135",
+    "ad_136",
+    "scope_1381",
+    "scope_1382"
+   ],
+   "result_chars": 1268
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_491",
+    "ad-limit_492",
+    "ad_135",
+    "ad_136",
+    "delivery_2376",
+    "delivery_2377",
+    "outcome-report_4988",
+    "outcome-report_4990",
+    "scope_1381",
+    "scope_1382",
+    "secondary-report_2387",
+    "secondary-report_2388"
+   ],
+   "result_chars": 2779
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_135",
+    "scope_1381"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_491",
+  "ad-limit_492",
+  "ad_135",
+  "ad_136",
+  "campaign_29",
+  "campaign_briefs/cursor.md",
+  "delivery_2376",
+  "delivery_2377",
+  "outcome-report_4988",
+  "outcome-report_4990",
+  "scope_1381",
+  "scope_1382",
+  "secondary-report_2387",
+  "secondary-report_2388"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_82",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1381"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1381"
+    },
+    "spend_usd": 407.45,
+    "qualifying_outcomes": 80,
+    "delivery_ids": [
+     "delivery_2376"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 660
+    },
+    "secondary_margin_pp": 2.91,
+    "extra": {
+     "cushion_pp": 2.91,
+     "if_one_more_event_pct": 9.24,
+     "max_events_within_limit": 79,
+     "note": "Most efficient fundable cell (cost per outcome $5.09; secondary failure rate 9.09% <= 12%); absorbs the full $125 client budget under its $125 ad limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1382"
+    },
+    "spend_usd": 407.45,
+    "qualifying_outcomes": 50,
+    "delivery_ids": [
+     "delivery_2377"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 344
+    },
+    "secondary_margin_pp": 1.53,
+    "extra": {
+     "cushion_pp": 1.53,
+     "if_one_more_event_pct": 10.76,
+     "max_events_within_limit": 41,
+     "note": "Fundable cell (cost per outcome $8.15; secondary failure rate 10.47% <= 12%) but lower efficiency and bound by $53.00 signed spend clearance."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_135 (Standard Preview)",
+     "ad_136 (Passing Test Result Preview)"
+    ],
+    "varied": [
+     "Whether the ad shows a passing test result before the demo preview"
+    ],
+    "held_fixed": [
+     "Target audience and platform placement",
+     "Starter repository setup"
+    ],
+    "decision_rule": "Switch budget to the second variant if its cost per qualifying outcome improves and its first exercise test failure rate stays <= 12% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_82",
+    "detail": "Client has $125 budget to allocate for next week's support of first submitted reviews of passing agent changes."
+   },
+   {
+    "source_id": "scope_1381",
+    "detail": "Scope 1381 (US Northeast LinkedIn desktop macOS) has max spend USD 125.0 and ad_135 has ad limit ad-limit_492 of USD 125.0 effective on 2026-10-10."
+   },
+   {
+    "source_id": "scope_1382",
+    "detail": "Scope 1382 (US West Coast LinkedIn desktop macOS) has max spend USD 125.0 and ad_136 has ad limit ad-limit_491 of USD 53.0."
+   },
+   {
+    "source_id": "delivery_2376",
+    "detail": "ad_135 in scope_1381 achieved 80 qualifying outcomes at $5.09 cost per outcome and a 9.09% test failure rate."
+   },
+   {
+    "source_id": "delivery_2377",
+    "detail": "ad_136 in scope_1382 achieved 50 qualifying outcomes at $8.15 cost per outcome and a 10.47% test failure rate."
+   },
+   {
+    "source_id": "outcome-report_4988",
+    "detail": "ad_135 in scope_1381: 80 qualifying first_submitted_review_of_passing_agent_change on $407.45 spend."
+   },
+   {
+    "source_id": "secondary-report_2387",
+    "detail": "ad_135 in scope_1381: first_exercise_test_failure_rate 60 of 660."
+   },
+   {
+    "source_id": "ad-limit_492",
+    "detail": "ad_135 in scope_1381 capped at $125: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "The full $125 client budget is allocated to ad_135 in scope_1381 because it achieves the lowest cost per qualifying outcome ($5.09) with a confirmed secondary test failure rate of 9.09% (safely below the 12% limit). Ad_136 in scope_1382 is less efficient ($8.15 per outcome) and restricted by a $53.00 signed spend clearance, leaving $0 unallocated. To test the second variant regarding showing a passing test result before the demo preview, we recommend a head-to-head comparison between ad_135 and ad_136, switching allocation if the second variant outperforms on cost per outcome while maintaining a failure rate <= 12%."
+ },
+ "seconds": 13.8,
+ "model_used": "gemini-2.5-flash"
+}

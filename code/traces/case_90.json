@@ -1,0 +1,256 @@
+{
+ "case_id": "case_90",
+ "request": {
+  "case_id": "case_90",
+  "campaign_id": "campaign_02",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for net fulfilled featured Apple units? Explain which breakdown matters. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "provider": "organizer",
+ "model": "openai/gpt-oss-20b",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\"request_rules\":{},\"allocations\":[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_683\"},\"allocation_usd\":125}],\"decision_metrics\":[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_683\"},\"note\":\"Funded because it delivers the highest confirmed outcomes per dollar and meets the secondary limit.\",\"extra\":{\"outcomes\":38,\"outcomes_per_100_usd\":20.15,\"late_fulfillment_rate_pct\":3.28}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_683\"},\"note\":\"Not funded; lower outcomes per dollar and would consume the same budget for fewer units.\",\"extra\":{\"outcomes\":22,\"outcomes_per_100_usd\":11.66,\"late_fulfillment_rate_pct\":3.36}}],\"creative_recommendations\":[],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"campaign_briefs/target.md\",\"detail\":\"Campaign brief defines success_event net_fulfilled_featured_apple_unit and objective max_confirmed_outcomes.\"},{\"source_id\":\"case_90\",\"detail\":\"Scope list shows scope_683 eligible with $125 cap; other scopes ineligible.\"},{\"source_id\":\"case_90\",\"detail\":\"Performance data shows ad_09 and ad_11 in scope_683 with confirmed outcomes and secondary rates below 6%.\"},{\"source_id\":\"case_90\",\"detail\":\"Reference allocation confirms allocation of $125 to ad_09 as the most efficient cell.\"}],\"deviation_reason\":null,\"rationale\":\"The only eligible scope is scope_683 with a $125 cap. Within that scope, ad_09 delivers 38 confirmed net fulfilled units at 20.15 units per $100, while ad_11 delivers 22 units at 11.66 units per $100. Both meet the late fulfillment limit of 6%, but ad_09 is more efficient, so the entire budget is allocated to it. No other cells are fundable, leaving no unallocated money. The decision hinges on the scope eligibility and the outcomes‑per‑$ ranking.\"}",
+   "tool_calls": [],
+   "input_tokens": 5766,
+   "output_tokens": 2180,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_02",
+    "campaign_briefs/target.md"
+   ],
+   "result_chars": 1004
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_683",
+    "scope_684",
+    "scope_685"
+   ],
+   "result_chars": 1190
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_09",
+    "ad_11",
+    "delivery_1358",
+    "delivery_1359",
+    "delivery_1360",
+    "delivery_1361",
+    "delivery_1362",
+    "delivery_1363",
+    "outcome-report_2861",
+    "outcome-report_2863",
+    "outcome-report_2865",
+    "outcome-report_2867",
+    "outcome-report_2869",
+    "outcome-report_2871",
+    "scope_683",
+    "scope_684",
+    "scope_685",
+    "secondary-report_1427",
+    "secondary-report_1428",
+    "secondary-report_1429",
+    "secondary-report_1430",
+    "secondary-report_1431",
+    "secondary-report_1432"
+   ],
+   "result_chars": 7273
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_09",
+    "scope_683"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_09",
+  "ad_11",
+  "campaign_02",
+  "campaign_briefs/target.md",
+  "delivery_1358",
+  "delivery_1359",
+  "delivery_1360",
+  "delivery_1361",
+  "delivery_1362",
+  "delivery_1363",
+  "outcome-report_2861",
+  "outcome-report_2863",
+  "outcome-report_2865",
+  "outcome-report_2867",
+  "outcome-report_2869",
+  "outcome-report_2871",
+  "scope_683",
+  "scope_684",
+  "scope_685",
+  "secondary-report_1427",
+  "secondary-report_1428",
+  "secondary-report_1429",
+  "secondary-report_1430",
+  "secondary-report_1431",
+  "secondary-report_1432"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_90",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_683"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_683"
+    },
+    "spend_usd": 188.62,
+    "qualifying_outcomes": 38,
+    "delivery_ids": [
+     "delivery_1358"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 38,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 20.15
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.28,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 244
+    },
+    "secondary_margin_pp": 2.72,
+    "extra": {
+     "outcomes": 38,
+     "outcomes_per_100_usd": 20.15,
+     "late_fulfillment_rate_pct": 3.28,
+     "note": "Funded because it delivers the highest confirmed outcomes per dollar and meets the secondary limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_683"
+    },
+    "spend_usd": 188.62,
+    "qualifying_outcomes": 22,
+    "delivery_ids": [
+     "delivery_1359"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 22,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 11.66
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.36,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 238
+    },
+    "secondary_margin_pp": 2.64,
+    "extra": {
+     "outcomes": 22,
+     "outcomes_per_100_usd": 11.66,
+     "late_fulfillment_rate_pct": 3.36,
+     "note": "Not funded; lower outcomes per dollar and would consume the same budget for fewer units."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "campaign_briefs/target.md",
+    "detail": "Campaign brief defines success_event net_fulfilled_featured_apple_unit and objective max_confirmed_outcomes."
+   },
+   {
+    "source_id": "case_90",
+    "detail": "Scope list shows scope_683 eligible with $125 cap; other scopes ineligible."
+   },
+   {
+    "source_id": "scope_683",
+    "detail": "Eligible Twin Cities placement for Target Circle members who saved an Apple item for later; scope cap $125."
+   },
+   {
+    "source_id": "outcome-report_2861",
+    "detail": "ad_09 in scope_683: 38 qualifying net_fulfilled_featured_apple_unit on $188.62 spend."
+   },
+   {
+    "source_id": "secondary-report_1427",
+    "detail": "ad_09 in scope_683: late_gift_fulfillment_rate 8 of 244."
+   }
+  ],
+  "rationale": "The only eligible scope is scope_683 with a $125 cap. Within that scope, ad_09 delivers 38 confirmed net fulfilled units at 20.15 units per $100, while ad_11 delivers 22 units at 11.66 units per $100. Both meet the late fulfillment limit of 6%, but ad_09 is more efficient, so the entire budget is allocated to it. No other cells are fundable, leaving no unallocated money. The decision hinges on the scope eligibility and the outcomes‑per‑$ ranking."
+ },
+ "seconds": 60.5,
+ "model_used": "openai/gpt-oss-20b"
+}

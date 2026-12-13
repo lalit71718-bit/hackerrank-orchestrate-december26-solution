@@ -1,0 +1,236 @@
+{
+ "case_id": "case_542",
+ "request": {
+  "case_id": "case_542",
+  "campaign_id": "campaign_23",
+  "question": "Which creative earns the next $140 when the client is optimizing for first completed assigned test-mode checkouts and caps the live-mode misrouting rate at 2%? Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+  "as_of": "2026-10-25",
+  "decision_deadline": "2026-10-28",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 2
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_108\",\n      \"scope\": {\n        \"scope_id\": \"scope_606\"\n      },\n      \"allocation_usd\": 140\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_108\",\n      \"scope\": {\n        \"scope_id\": \"scope_606\"\n      },\n      \"note\": \"Funded ad in eligible scope_606 with confirmed outcomes and secondary live_mode_misrouting_rate of 0.0% satisfying the <= 2% limit.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.15,\n        \"qualifying_outcomes\": 84,\n        \"live_mode_misrouting_rate_pct\": 0.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_606\"\n      },\n      \"note\": \"Rejected because its secondary live_mode_misrouting_rate of 3.0% fails the <= 2% limit.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 3.79,\n        \"live_mode_misrouting_rate_pct\": 3.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_542\",\n      \"detail\": \"Request parameters including $140 budget, objective cost_per_outcome, success_event first_completed_assigned_test_mode_checkout, and secondary limit live_mode_misrouting_rate <= 2%.\"\n    },\n    {\n      \"source_id\": \"scope_606\",\n      \"detail\": \"Eligible scope in US Eastern with spend capacity.\"\n    },\n    {\n      \"source_id\": \"ad_108\",\n      \"detail\": \"Ad variant meeting secondary limit with 0.0% live-mode misrouting rate and confirmed qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"ad_107\",\n      \"detail\": \"Ad variant failing secondary limit with 3.0% live-mode misrouting rate in scope_606.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 108 earns the next $140 because it is the only fundable creative in the eligible scope (scope_606) that satisfies the strict live-mode misrouting rate limit of <= 2% (achieving 0.0%). Ad 107 is excluded because its 3.0% misrouting rate violates the secondary limit. All $140 of the budget is fully allocated to ad_108 in scope_606, leaving no unallocated funds.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5453,
+   "output_tokens": 711,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_23",
+    "campaign_briefs/stripe.md"
+   ],
+   "result_chars": 792
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_606",
+    "scope_607"
+   ],
+   "result_chars": 827
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_107",
+    "ad_108",
+    "delivery_1237",
+    "delivery_1238",
+    "delivery_1239",
+    "outcome-report_2593",
+    "outcome-report_2595",
+    "outcome-report_2597",
+    "scope_606",
+    "scope_607",
+    "secondary-report_1306",
+    "secondary-report_1307",
+    "secondary-report_1308"
+   ],
+   "result_chars": 3681
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_108",
+    "scope_606"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_107",
+  "ad_108",
+  "campaign_23",
+  "campaign_briefs/stripe.md",
+  "delivery_1237",
+  "delivery_1238",
+  "delivery_1239",
+  "outcome-report_2593",
+  "outcome-report_2595",
+  "outcome-report_2597",
+  "scope_606",
+  "scope_607",
+  "secondary-report_1306",
+  "secondary-report_1307",
+  "secondary-report_1308"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_542",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_606"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_606"
+    },
+    "spend_usd": 432.54,
+    "qualifying_outcomes": 84,
+    "delivery_ids": [
+     "delivery_1238"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 0,
+     "denominator": 405
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome_usd": 5.15,
+     "qualifying_outcomes": 84,
+     "live_mode_misrouting_rate_pct": 0.0,
+     "note": "Funded ad in eligible scope_606 with confirmed outcomes and secondary live_mode_misrouting_rate of 0.0% satisfying the <= 2% limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_606"
+    },
+    "spend_usd": 432.54,
+    "qualifying_outcomes": 114,
+    "delivery_ids": [
+     "delivery_1237"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 3.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": false,
+     "numerator": 9,
+     "denominator": 300
+    },
+    "secondary_margin_pp": -1.0,
+    "extra": {
+     "cost_per_outcome_usd": 3.79,
+     "live_mode_misrouting_rate_pct": 3.0,
+     "note": "Rejected because its secondary live_mode_misrouting_rate of 3.0% fails the <= 2% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_542",
+    "detail": "Request parameters including $140 budget, objective cost_per_outcome, success_event first_completed_assigned_test_mode_checkout, and secondary limit live_mode_misrouting_rate <= 2%."
+   },
+   {
+    "source_id": "scope_606",
+    "detail": "Eligible scope in US Eastern with spend capacity."
+   },
+   {
+    "source_id": "ad_108",
+    "detail": "Ad variant meeting secondary limit with 0.0% live-mode misrouting rate and confirmed qualifying outcomes."
+   },
+   {
+    "source_id": "ad_107",
+    "detail": "Ad variant failing secondary limit with 3.0% live-mode misrouting rate in scope_606."
+   },
+   {
+    "source_id": "outcome-report_2595",
+    "detail": "ad_108 in scope_606: 84 qualifying first_completed_assigned_test_mode_checkout on $432.54 spend."
+   },
+   {
+    "source_id": "secondary-report_1307",
+    "detail": "ad_108 in scope_606: live_mode_misrouting_rate 0 of 405."
+   }
+  ],
+  "rationale": "Ad 108 earns the next $140 because it is the only fundable creative in the eligible scope (scope_606) that satisfies the strict live-mode misrouting rate limit of <= 2% (achieving 0.0%). Ad 107 is excluded because its 3.0% misrouting rate violates the secondary limit. All $140 of the budget is fully allocated to ad_108 in scope_606, leaving no unallocated funds."
+ },
+ "seconds": 12.1,
+ "model_used": "gemini-2.5-flash"
+}

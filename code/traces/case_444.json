@@ -1,0 +1,294 @@
+{
+ "case_id": "case_444",
+ "request": {
+  "case_id": "case_444",
+  "campaign_id": "campaign_19",
+  "question": "The latest performance deck credits one creative for first paid delivered eligible app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-18",
+  "decision_deadline": "2026-11-21",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_925\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_926\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_925\"\n      },\n      \"note\": \"Best efficiency in Hyderabad with $3.83 cost per outcome; funded up to ad limit of $60.00.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 3.83,\n        \"secondary_rate_pct\": 7.65\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_925\"\n      },\n      \"note\": \"Higher cost per outcome ($5.36) in Hyderabad; outranked by ad_85 and limited by $60 ad cap.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.36,\n        \"secondary_rate_pct\": 7.14\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_926\"\n      },\n      \"note\": \"Only fundable ad in Pune (scope_926); funded up to scope cap of $35.00.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 7.12,\n        \"secondary_rate_pct\": 7.41\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_444\",\n      \"detail\": \"Request for case_444 with total budget USD 120 and objective cost_per_outcome.\"\n    },\n    {\n      \"source_id\": \"scope_925\",\n      \"detail\": \"Eligible scope in Hyderabad with max spend cap $60.00.\"\n    },\n    {\n      \"source_id\": \"scope_926\",\n      \"detail\": \"Eligible scope in Pune with max spend cap $35.00.\"\n    },\n    {\n      \"source_id\": \"ad-limit_351\",\n      \"detail\": \"Ad limit of $60.00 for ad_85 in scope_925.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3632\",\n      \"detail\": \"Confirmed outcomes and primary cost per outcome of $3.83 for ad_85 in scope_925.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3634\",\n      \"detail\": \"Confirmed outcomes and primary cost per outcome of $7.12 for ad_86 in scope_926.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_85 in Hyderabad (scope_925) up to its ad limit of $60.00, achieving the best cost per outcome of $3.83 with a 7.65% delivery failure rate. We then fund ad_86 in Pune (scope_926) up to its scope cap of $35.00, achieving a cost per outcome of $7.12 with a 7.41% failure rate. Both variants meet the secondary limit of <= 10%. The remaining $25.00 of the total $120.00 budget is left unallocated due to binding scope and ad spend caps.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5807,
+   "output_tokens": 976,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_19",
+    "campaign_briefs/flipkart.md"
+   ],
+   "result_chars": 755
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_350",
+    "ad-limit_351",
+    "ad_85",
+    "ad_86",
+    "scope_925",
+    "scope_926"
+   ],
+   "result_chars": 1250
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_350",
+    "ad-limit_351",
+    "ad_85",
+    "ad_86",
+    "delivery_1727",
+    "delivery_1728",
+    "delivery_1729",
+    "outcome-report_3630",
+    "outcome-report_3632",
+    "outcome-report_3634",
+    "scope_925",
+    "scope_926",
+    "secondary-report_1796",
+    "secondary-report_1797",
+    "secondary-report_1798"
+   ],
+   "result_chars": 3993
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_85",
+    "ad_86",
+    "scope_925",
+    "scope_926"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_350",
+  "ad-limit_351",
+  "ad_85",
+  "ad_86",
+  "campaign_19",
+  "campaign_briefs/flipkart.md",
+  "delivery_1727",
+  "delivery_1728",
+  "delivery_1729",
+  "outcome-report_3630",
+  "outcome-report_3632",
+  "outcome-report_3634",
+  "scope_925",
+  "scope_926",
+  "secondary-report_1796",
+  "secondary-report_1797",
+  "secondary-report_1798"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_444",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_925"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_926"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_925"
+    },
+    "spend_usd": 562.73,
+    "qualifying_outcomes": 147,
+    "delivery_ids": [
+     "delivery_1728"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 91,
+     "denominator": 1190
+    },
+    "secondary_margin_pp": 2.35,
+    "extra": {
+     "cost_per_outcome_usd": 3.83,
+     "secondary_rate_pct": 7.65,
+     "note": "Best efficiency in Hyderabad with $3.83 cost per outcome; funded up to ad limit of $60.00."
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_925"
+    },
+    "spend_usd": 562.73,
+    "qualifying_outcomes": 105,
+    "delivery_ids": [
+     "delivery_1727"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 54,
+     "denominator": 756
+    },
+    "secondary_margin_pp": 2.86,
+    "extra": {
+     "cost_per_outcome_usd": 5.36,
+     "secondary_rate_pct": 7.14,
+     "note": "Higher cost per outcome ($5.36) in Hyderabad; outranked by ad_85 and limited by $60 ad cap."
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_926"
+    },
+    "spend_usd": 597.94,
+    "qualifying_outcomes": 84,
+    "delivery_ids": [
+     "delivery_1729"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 567
+    },
+    "secondary_margin_pp": 2.59,
+    "extra": {
+     "cost_per_outcome_usd": 7.12,
+     "secondary_rate_pct": 7.41,
+     "note": "Only fundable ad in Pune (scope_926); funded up to scope cap of $35.00."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_444",
+    "detail": "Request for case_444 with total budget USD 120 and objective cost_per_outcome."
+   },
+   {
+    "source_id": "scope_925",
+    "detail": "Eligible scope in Hyderabad with max spend cap $60.00."
+   },
+   {
+    "source_id": "scope_926",
+    "detail": "Eligible scope in Pune with max spend cap $35.00."
+   },
+   {
+    "source_id": "ad-limit_351",
+    "detail": "Ad limit of $60.00 for ad_85 in scope_925."
+   },
+   {
+    "source_id": "outcome-report_3632",
+    "detail": "Confirmed outcomes and primary cost per outcome of $3.83 for ad_85 in scope_925."
+   },
+   {
+    "source_id": "outcome-report_3634",
+    "detail": "Confirmed outcomes and primary cost per outcome of $7.12 for ad_86 in scope_926."
+   },
+   {
+    "source_id": "secondary-report_1797",
+    "detail": "ad_85 in scope_925: first_order_delivery_failure_rate 91 of 1190."
+   },
+   {
+    "source_id": "secondary-report_1798",
+    "detail": "ad_86 in scope_926: first_order_delivery_failure_rate 42 of 567."
+   }
+  ],
+  "rationale": "We fund ad_85 in Hyderabad (scope_925) up to its ad limit of $60.00, achieving the best cost per outcome of $3.83 with a 7.65% delivery failure rate. We then fund ad_86 in Pune (scope_926) up to its scope cap of $35.00, achieving a cost per outcome of $7.12 with a 7.41% failure rate. Both variants meet the secondary limit of <= 10%. The remaining $25.00 of the total $120.00 budget is left unallocated due to binding scope and ad spend caps."
+ },
+ "seconds": 12.9,
+ "model_used": "gemini-2.5-flash"
+}

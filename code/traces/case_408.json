@@ -1,0 +1,229 @@
+{
+ "case_id": "case_408",
+ "request": {
+  "case_id": "case_408",
+  "campaign_id": "campaign_24",
+  "question": "Which creative earns the next $145 when the client is optimizing for verified first published working projects and caps the post-publish verification failure rate at 10%? Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-08",
+  "decision_deadline": "2026-02-11",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_536\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_536\"\n      },\n      \"note\": \"Only fundable ad in an eligible scope that meets the secondary metric limit (8.0% <= 10%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 6.17\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_536\"\n      },\n      \"note\": \"Rejected: secondary metric (11.0%) exceeds the 10% limit.\",\n      \"extra\": {\n        \"post_publish_verification_failure_rate\": 11.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_408\",\n      \"detail\": \"Budget of $145 and secondary metric limit of 10%.\"\n    },\n    {\n      \"source_id\": \"scope_536\",\n      \"detail\": \"Only eligible scope for this request.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2358\",\n      \"detail\": \"ad_114 confirmed performance in scope_536.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1199\",\n      \"detail\": \"ad_113 failed secondary metric limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 114 is the only fundable option in the eligible scope (scope_536) that satisfies the post-publish verification failure rate limit of 10%. Ad 113 was rejected because its failure rate of 11.0% exceeds the client's constraint. The entire $145 budget is allocated to ad 114 to maximize outcomes within the defined quality parameters.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5452,
+   "output_tokens": 569,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_24",
+    "campaign_briefs/lovable.md"
+   ],
+   "result_chars": 761
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_536",
+    "scope_537"
+   ],
+   "result_chars": 820
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_113",
+    "ad_114",
+    "delivery_1130",
+    "delivery_1131",
+    "delivery_1132",
+    "outcome-report_2356",
+    "outcome-report_2358",
+    "outcome-report_2360",
+    "scope_536",
+    "scope_537",
+    "secondary-report_1199",
+    "secondary-report_1200",
+    "secondary-report_1201"
+   ],
+   "result_chars": 3698
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_114",
+    "scope_536"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_113",
+  "ad_114",
+  "campaign_24",
+  "campaign_briefs/lovable.md",
+  "delivery_1130",
+  "delivery_1131",
+  "delivery_1132",
+  "outcome-report_2356",
+  "outcome-report_2358",
+  "outcome-report_2360",
+  "scope_536",
+  "scope_537",
+  "secondary-report_1199",
+  "secondary-report_1200",
+  "secondary-report_1201"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_408",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_536"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_536"
+    },
+    "spend_usd": 518.4,
+    "qualifying_outcomes": 84,
+    "delivery_ids": [
+     "delivery_1131"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 500
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 6.17,
+     "note": "Only fundable ad in an eligible scope that meets the secondary metric limit (8.0% <= 10%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_536"
+    },
+    "spend_usd": 518.4,
+    "qualifying_outcomes": 114,
+    "delivery_ids": [
+     "delivery_1130"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 11.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 66,
+     "denominator": 600
+    },
+    "secondary_margin_pp": -1.0,
+    "extra": {
+     "post_publish_verification_failure_rate": 11.0,
+     "note": "Rejected: secondary metric (11.0%) exceeds the 10% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_408",
+    "detail": "Budget of $145 and secondary metric limit of 10%."
+   },
+   {
+    "source_id": "scope_536",
+    "detail": "Only eligible scope for this request."
+   },
+   {
+    "source_id": "outcome-report_2358",
+    "detail": "ad_114 confirmed performance in scope_536."
+   },
+   {
+    "source_id": "secondary-report_1199",
+    "detail": "ad_113 failed secondary metric limit."
+   },
+   {
+    "source_id": "secondary-report_1200",
+    "detail": "ad_114 in scope_536: post_publish_verification_failure_rate 40 of 500."
+   }
+  ],
+  "rationale": "Ad 114 is the only fundable option in the eligible scope (scope_536) that satisfies the post-publish verification failure rate limit of 10%. Ad 113 was rejected because its failure rate of 11.0% exceeds the client's constraint. The entire $145 budget is allocated to ad 114 to maximize outcomes within the defined quality parameters."
+ },
+ "seconds": 13.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

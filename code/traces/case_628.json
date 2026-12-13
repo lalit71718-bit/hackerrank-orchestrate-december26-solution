@@ -1,0 +1,270 @@
+{
+ "case_id": "case_628",
+ "request": {
+  "case_id": "case_628",
+  "campaign_id": "campaign_18",
+  "question": "How should we split $160 across the two approved markets for fulfilled first grocery orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘should the ZIP availability check appear before the basket example?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-01",
+  "decision_deadline": "2026-07-05",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1449\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1449\"\n      },\n      \"note\": \"Most efficient fundable ad (CPO $3.91) within the Atlanta scope, which has sufficient capacity.\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_1450\"\n      },\n      \"note\": \"Fundable but less efficient (CPO $5.62) than ad_81; excluded due to budget exhaustion.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"ZIP availability check and basket example\",\n      \"proposed_change\": \"A/B test the order of the ZIP availability check and the basket example.\",\n      \"reference\": null,\n      \"reason\": \"The proposed test addresses the user's question about creative flow; it should not affect today's spend as it is awaiting approval.\",\n      \"source_id\": \"case_628\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ZIP check first\",\n        \"Basket example first\"\n      ],\n      \"varied\": [\n        \"order of ZIP availability check and basket example\"\n      ],\n      \"held_fixed\": [\n        \"all other creative elements\"\n      ],\n      \"decision_rule\": \"Switch if the new creative flow improves the cost per fulfilled first grocery order while maintaining a substitution rate <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_628\",\n      \"detail\": \"Budget of $160 for fulfilled first grocery orders.\"\n    },\n    {\n      \"source_id\": \"scope_1449\",\n      \"detail\": \"Eligible scope with $160 max spend.\"\n    },\n    {\n      \"source_id\": \"scope_1450\",\n      \"detail\": \"Eligible scope with $90 ad limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5160\",\n      \"detail\": \"ad_81 performance: $3.91 CPO, 6.67% substitution rate (meets limit).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5162\",\n      \"detail\": \"ad_82 performance: $5.62 CPO, 7.89% substitution rate (meets limit).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the full $160 to ad_81 in scope_1449 because it is the most efficient fundable option with a cost per outcome of $3.91, well within the substitution rate limit of 10%. Ad_82 in scope_1450 is also fundable but less efficient at $5.62 per outcome, so it receives no allocation given the $160 budget. The proposed creative test regarding the ZIP check and basket example should not affect today's spend as it is still awaiting approval.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5742,
+   "output_tokens": 869,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_18",
+    "campaign_briefs/amazon.md"
+   ],
+   "result_chars": 737
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_619",
+    "ad-limit_620",
+    "ad_81",
+    "ad_82",
+    "scope_1449",
+    "scope_1450"
+   ],
+   "result_chars": 1270
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_619",
+    "ad-limit_620",
+    "ad_81",
+    "ad_82",
+    "ad_84",
+    "delivery_2462",
+    "delivery_2463",
+    "delivery_2464",
+    "outcome-report_5160",
+    "outcome-report_5162",
+    "outcome-report_5164",
+    "scope_1449",
+    "scope_1450",
+    "secondary-report_2473",
+    "secondary-report_2474",
+    "secondary-report_2475"
+   ],
+   "result_chars": 3899
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_81",
+    "scope_1449"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_619",
+  "ad-limit_620",
+  "ad_81",
+  "ad_82",
+  "ad_84",
+  "campaign_18",
+  "campaign_briefs/amazon.md",
+  "delivery_2462",
+  "delivery_2463",
+  "delivery_2464",
+  "outcome-report_5160",
+  "outcome-report_5162",
+  "outcome-report_5164",
+  "scope_1449",
+  "scope_1450",
+  "secondary-report_2473",
+  "secondary-report_2474",
+  "secondary-report_2475"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_628",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1449"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1449"
+    },
+    "spend_usd": 898.9,
+    "qualifying_outcomes": 230,
+    "delivery_ids": [
+     "delivery_2462"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 525
+    },
+    "secondary_margin_pp": 3.33,
+    "extra": {
+     "note": "Most efficient fundable ad (CPO $3.91) within the Atlanta scope, which has sufficient capacity."
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1450"
+    },
+    "spend_usd": 898.9,
+    "qualifying_outcomes": 160,
+    "delivery_ids": [
+     "delivery_2463"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 608
+    },
+    "secondary_margin_pp": 2.11,
+    "extra": {
+     "note": "Fundable but less efficient (CPO $5.62) than ad_81; excluded due to budget exhaustion."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "ZIP availability check and basket example",
+    "proposed_change": "A/B test the order of the ZIP availability check and the basket example.",
+    "reference": null,
+    "reason": "The proposed test addresses the user's question about creative flow; it should not affect today's spend as it is awaiting approval.",
+    "source_id": "case_628"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ZIP check first",
+     "Basket example first"
+    ],
+    "varied": [
+     "order of ZIP availability check and basket example"
+    ],
+    "held_fixed": [
+     "all other creative elements"
+    ],
+    "decision_rule": "Switch if the new creative flow improves the cost per fulfilled first grocery order while maintaining a substitution rate <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_628",
+    "detail": "Budget of $160 for fulfilled first grocery orders."
+   },
+   {
+    "source_id": "scope_1449",
+    "detail": "Eligible scope with $160 max spend."
+   },
+   {
+    "source_id": "scope_1450",
+    "detail": "Eligible scope with $90 ad limit."
+   },
+   {
+    "source_id": "outcome-report_5160",
+    "detail": "ad_81 performance: $3.91 CPO, 6.67% substitution rate (meets limit)."
+   },
+   {
+    "source_id": "outcome-report_5162",
+    "detail": "ad_82 performance: $5.62 CPO, 7.89% substitution rate (meets limit)."
+   },
+   {
+    "source_id": "secondary-report_2473",
+    "detail": "ad_81 in scope_1449: substitution_rate 35 of 525."
+   },
+   {
+    "source_id": "ad-limit_620",
+    "detail": "ad_81 in scope_1449 capped at $160: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "I allocated the full $160 to ad_81 in scope_1449 because it is the most efficient fundable option with a cost per outcome of $3.91, well within the substitution rate limit of 10%. Ad_82 in scope_1450 is also fundable but less efficient at $5.62 per outcome, so it receives no allocation given the $160 budget. The proposed creative test regarding the ZIP check and basket example should not affect today's spend as it is still awaiting approval."
+ },
+ "seconds": 14.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

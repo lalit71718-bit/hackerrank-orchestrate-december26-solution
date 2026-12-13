@@ -1,0 +1,279 @@
+{
+ "case_id": "case_276",
+ "request": {
+  "case_id": "case_276",
+  "campaign_id": "campaign_10",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the sizing guide show its audience more explicitly? Placement approval requires the shipped creative to use AI factory build and infrastructure guide message. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-21",
+  "decision_deadline": "2026-08-24",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1204\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1204\"\n      },\n      \"note\": \"Most efficient fundable ad variant in eligible scope scope_1204 (cost per outcome $4.45, failed guide delivery rate 5.0% vs 8% limit).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.45,\n        \"failed_guide_delivery_rate_pct\": 5.0,\n        \"margin_pp\": 3.0,\n        \"max_events_within_limit\": 28,\n        \"if_one_more_event_pct\": 5.28\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_1204\"\n      },\n      \"note\": \"Less efficient fundable alternative in scope_1204 (cost per outcome $4.45, failed guide delivery rate 6.12%).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.45,\n        \"failed_guide_delivery_rate_pct\": 6.12,\n        \"margin_pp\": 1.88\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_49\",\n      \"scope\": {\n        \"scope_id\": \"scope_1205\"\n      },\n      \"note\": \"Excluded from funding due to scope eligibility (scope_1205 eligible=0).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 3.60,\n        \"failed_guide_delivery_rate_pct\": 5.88\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_276\",\n      \"detail\": \"Request parameters including budget USD 120, success event unique_confirmed_ai_factory_guide_download, and secondary metric failed_guide_delivery_rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_1204\",\n      \"detail\": \"Eligible scope with max spend cap USD 120.\"\n    },\n    {\n      \"source_id\": \"scope_1205\",\n      \"detail\": \"Ineligible scope (eligible=0).\"\n    },\n    {\n      \"source_id\": \"delivery_2133\",\n      \"detail\": \"Ad_46 delivery performance in scope_1204.\"\n    },\n    {\n      \"source_id\": \"delivery_2134\",\n      \"detail\": \"Ad_47 delivery performance in scope_1204.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4480\",\n      \"detail\": \"Confirmed outcomes for ad_46.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2179\",\n      \"detail\": \"Confirmed secondary metric performance for ad_46.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_46 in eligible scope scope_1204 for the full USD 120 budget because it is fully fundable with confirmed outcomes and a failed guide delivery rate of 5.0% (satisfying the <= 8% limit). Ad_47 is less efficient in secondary performance (6.12%), and ad_49 is in an ineligible scope (scope_1205). The entire USD 120 budget is allocated with zero unallocated funds remaining. No further tools or changes are needed.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5424,
+   "output_tokens": 979,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_10",
+    "campaign_briefs/nvidia.md"
+   ],
+   "result_chars": 788
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1204",
+    "scope_1205"
+   ],
+   "result_chars": 825
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_46",
+    "ad_47",
+    "ad_49",
+    "delivery_2133",
+    "delivery_2134",
+    "delivery_2135",
+    "outcome-report_4480",
+    "outcome-report_4482",
+    "outcome-report_4484",
+    "scope_1204",
+    "scope_1205",
+    "secondary-report_2179",
+    "secondary-report_2180",
+    "secondary-report_2181"
+   ],
+   "result_chars": 3610
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_46",
+    "scope_1204"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_46",
+  "ad_47",
+  "ad_49",
+  "campaign_10",
+  "campaign_briefs/nvidia.md",
+  "delivery_2133",
+  "delivery_2134",
+  "delivery_2135",
+  "outcome-report_4480",
+  "outcome-report_4482",
+  "outcome-report_4484",
+  "scope_1204",
+  "scope_1205",
+  "secondary-report_2179",
+  "secondary-report_2180",
+  "secondary-report_2181"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_276",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "spend_usd": 400.56,
+    "qualifying_outcomes": 90,
+    "delivery_ids": [
+     "delivery_2133"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 360
+    },
+    "secondary_margin_pp": 3.0,
+    "extra": {
+     "cost_per_outcome_usd": 4.45,
+     "failed_guide_delivery_rate_pct": 5.0,
+     "margin_pp": 3.0,
+     "max_events_within_limit": 28,
+     "if_one_more_event_pct": 5.28,
+     "note": "Most efficient fundable ad variant in eligible scope scope_1204 (cost per outcome $4.45, failed guide delivery rate 5.0% vs 8% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "spend_usd": 400.56,
+    "qualifying_outcomes": 90,
+    "delivery_ids": [
+     "delivery_2134"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 294
+    },
+    "secondary_margin_pp": 1.88,
+    "extra": {
+     "cost_per_outcome_usd": 4.45,
+     "failed_guide_delivery_rate_pct": 6.12,
+     "margin_pp": 1.88,
+     "note": "Less efficient fundable alternative in scope_1204 (cost per outcome $4.45, failed guide delivery rate 6.12%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_49",
+    "scope": {
+     "scope_id": "scope_1205"
+    },
+    "spend_usd": 453,
+    "qualifying_outcomes": 126,
+    "delivery_ids": [
+     "delivery_2135"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 816
+    },
+    "secondary_margin_pp": 2.12,
+    "extra": {
+     "cost_per_outcome_usd": 3.6,
+     "failed_guide_delivery_rate_pct": 5.88,
+     "note": "Excluded from funding due to scope eligibility (scope_1205 eligible=0)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_276",
+    "detail": "Request parameters including budget USD 120, success event unique_confirmed_ai_factory_guide_download, and secondary metric failed_guide_delivery_rate <= 8%."
+   },
+   {
+    "source_id": "scope_1204",
+    "detail": "Eligible scope with max spend cap USD 120."
+   },
+   {
+    "source_id": "scope_1205",
+    "detail": "Ineligible scope (eligible=0)."
+   },
+   {
+    "source_id": "delivery_2133",
+    "detail": "Ad_46 delivery performance in scope_1204."
+   },
+   {
+    "source_id": "delivery_2134",
+    "detail": "Ad_47 delivery performance in scope_1204."
+   },
+   {
+    "source_id": "outcome-report_4480",
+    "detail": "Confirmed outcomes for ad_46."
+   },
+   {
+    "source_id": "secondary-report_2179",
+    "detail": "Confirmed secondary metric performance for ad_46."
+   }
+  ],
+  "rationale": "We fund ad_46 in eligible scope scope_1204 for the full USD 120 budget because it is fully fundable with confirmed outcomes and a failed guide delivery rate of 5.0% (satisfying the <= 8% limit). Ad_47 is less efficient in secondary performance (6.12%), and ad_49 is in an ineligible scope (scope_1205). The entire USD 120 budget is allocated with zero unallocated funds remaining. No further tools or changes are needed."
+ },
+ "seconds": 12.3,
+ "model_used": "gemini-2.5-flash"
+}

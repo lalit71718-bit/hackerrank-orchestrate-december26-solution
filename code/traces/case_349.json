@@ -1,0 +1,229 @@
+{
+ "case_id": "case_349",
+ "request": {
+  "case_id": "case_349",
+  "campaign_id": "campaign_05",
+  "question": "Postman’s acquisition lead needs to justify the next US guide buy. Minimize cost per confirmed intended-guide download among ads whose delivered guides pass the audience audit. Credit the first confirmed delivery of the version advertised to that person. The audited rate must be at least 80%. Divide audited successful PDF deliveries to people whose role fits the advertised guide by all audited successful PDF deliveries. The audit combines role verification with the guide’s audience list. It excludes failed deliveries from the denominator.",
+  "as_of": "2026-02-20",
+  "decision_deadline": "2026-02-23",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "intended_audience_share_of_delivered_guides",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": 80
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_507\"\n      },\n      \"allocation_usd\": 140\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_507\"\n      },\n      \"note\": \"Only fundable ad in the eligible US scope; meets the >= 80% audience audit requirement.\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.01,\n        \"intended_audience_share_of_delivered_guides\": 80.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_507\"\n      },\n      \"note\": \"Rejected; failed the audience audit (77.5% < 80%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.01,\n        \"intended_audience_share_of_delivered_guides\": 77.5\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_349\",\n      \"detail\": \"Request objective to minimize cost per confirmed intended-guide download with an 80% audience audit floor.\"\n    },\n    {\n      \"source_id\": \"scope_507\",\n      \"detail\": \"Only eligible scope for the US guide buy.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2501\",\n      \"detail\": \"ad_24 failed the audience audit (77.5%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2502\",\n      \"detail\": \"ad_25 passed the audience audit (80.0%).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the full $140 budget to ad_25 in scope_507. This is the only ad that meets the mandatory 80% audience audit requirement (ad_24 failed at 77.5%). No other eligible scopes are available for the US guide buy. The budget is fully utilized, and no further funds are available for allocation.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5496,
+   "output_tokens": 605,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_05",
+    "campaign_briefs/postman.md"
+   ],
+   "result_chars": 1106
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_507",
+    "scope_508"
+   ],
+   "result_chars": 827
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_24",
+    "ad_25",
+    "delivery_1086",
+    "delivery_1087",
+    "delivery_1088",
+    "outcome-report_2256",
+    "outcome-report_2258",
+    "outcome-report_2261",
+    "scope_507",
+    "scope_508",
+    "secondary-report_2501",
+    "secondary-report_2502"
+   ],
+   "result_chars": 3620
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_25",
+    "scope_507"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_24",
+  "ad_25",
+  "campaign_05",
+  "campaign_briefs/postman.md",
+  "delivery_1086",
+  "delivery_1087",
+  "delivery_1088",
+  "outcome-report_2256",
+  "outcome-report_2258",
+  "outcome-report_2261",
+  "scope_507",
+  "scope_508",
+  "secondary-report_2501",
+  "secondary-report_2502"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_349",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_507"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_507"
+    },
+    "spend_usd": 631.08,
+    "qualifying_outcomes": 90,
+    "delivery_ids": [
+     "delivery_1087"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "value": 80.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80,
+     "meets_limit": true,
+     "numerator": 104,
+     "denominator": 130
+    },
+    "secondary_margin_pp": 0.0,
+    "extra": {
+     "cost_per_outcome": 7.01,
+     "intended_audience_share_of_delivered_guides": 80.0,
+     "note": "Only fundable ad in the eligible US scope; meets the >= 80% audience audit requirement."
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_507"
+    },
+    "spend_usd": 631.08,
+    "qualifying_outcomes": 126,
+    "delivery_ids": [
+     "delivery_1086"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "value": 77.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 80,
+     "meets_limit": false,
+     "numerator": 93,
+     "denominator": 120
+    },
+    "secondary_margin_pp": -2.5,
+    "extra": {
+     "cost_per_outcome": 5.01,
+     "intended_audience_share_of_delivered_guides": 77.5,
+     "note": "Rejected; failed the audience audit (77.5% < 80%)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_349",
+    "detail": "Request objective to minimize cost per confirmed intended-guide download with an 80% audience audit floor."
+   },
+   {
+    "source_id": "scope_507",
+    "detail": "Only eligible scope for the US guide buy."
+   },
+   {
+    "source_id": "secondary-report_2501",
+    "detail": "ad_24 failed the audience audit (77.5%)."
+   },
+   {
+    "source_id": "secondary-report_2502",
+    "detail": "ad_25 passed the audience audit (80.0%)."
+   },
+   {
+    "source_id": "outcome-report_2258",
+    "detail": "ad_25 in scope_507: 90 qualifying unique_confirmed_intended_guide_download on $631.08 spend."
+   }
+  ],
+  "rationale": "I have allocated the full $140 budget to ad_25 in scope_507. This is the only ad that meets the mandatory 80% audience audit requirement (ad_24 failed at 77.5%). No other eligible scopes are available for the US guide buy. The budget is fully utilized, and no further funds are available for allocation."
+ },
+ "seconds": 13.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

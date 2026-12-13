@@ -1,0 +1,376 @@
+{
+ "case_id": "case_241",
+ "request": {
+  "case_id": "case_241",
+  "campaign_id": "campaign_05",
+  "question": "Postman needs one guide placement for its US engineering audience. The two thumbnails look almost the same at a glance. Inspect their covers and the active handoff, explain the completed comparison, and propose a clean audience-message test. Credit the first successful delivery of the exact guide advertised to each eligible person. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-02-20",
+  "decision_deadline": "2026-02-23",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_1889564846176911888",
+     "name": "calculate",
+     "args": {
+      "expression": "140/6.07"
+     }
+    }
+   ],
+   "input_tokens": 7768,
+   "output_tokens": 21,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "{\n  \"request_rules\": {\n    \"excluded_ad_ids\": [\n      \"ad_210\"\n    ]\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_211\",\n      \"scope\": {\n        \"scope_id\": \"scope_1186\"\n      },\n      \"allocation_usd\": 140\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_210\",\n      \"scope\": {\n        \"scope_id\": \"scope_1186\"\n      },\n      \"note\": \"Rejected: Creative violates the trafficking handoff requirement to use the general engineering edition; it displays the financial services edition.\",\n      \"extra\": {\n        \"cost_per_outcome\": 6.07\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_211\",\n      \"scope\": {\n        \"scope_id\": \"scope_1186\"\n      },\n      \"note\": \"Funded: Complies with the general engineering edition requirement; meets secondary metric limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 8.21,\n        \"projected_outcomes\": 17.05\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_211\",\n      \"element\": \"Headline\",\n      \"proposed_change\": \"Test a benefit-focused headline vs. the current problem-focused headline.\",\n      \"reference\": \"Headline: \\\"A faster way to tame API sprawl.\\\"\",\n      \"reason\": \"The current headline is generic; testing a benefit-driven approach may improve conversion rates for the engineering audience.\",\n      \"source_id\": \"ad_211\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_241\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"PDF edition\",\n        \"Destination\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Dates\"\n      ],\n      \"finding\": \"Arm 02 (ad_210) achieved a lower cost per outcome ($6.07) than Arm 01 (ad_211, $8.21). Both met the secondary metric limit (<8%). However, ad_210 is excluded from future funding due to non-compliance with the general engineering edition requirement.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control\",\n        \"Benefit-Headline\"\n      ],\n      \"varied\": [\n        \"Headline\"\n      ],\n      \"held_fixed\": [\n        \"Creative visual\",\n        \"CTA\",\n        \"Audience\",\n        \"Placement\"\n      ],\n      \"decision_rule\": \"Switch to Benefit-Headline if the cost per outcome is lower and the failed_guide_delivery_rate remains <= 8%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_880\",\n      \"detail\": \"Requires general engineering PDF; excludes financial services edition.\"\n    },\n    {\n      \"source_id\": \"ad_210\",\n      \"detail\": \"Visual inspection confirms it promotes 'Financial Services' edition, violating the handoff.\"\n    },\n    {\n      \"source_id\": \"ab-test_241\",\n      \"detail\": \"Completed comparison of ad_210 and ad_211.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_210 is excluded because its creative promotes the 'Financial Services' edition, which violates the trafficking handoff requirement to use the general engineering edition. Ad_211 is the only compliant variant and is funded for the full $140 budget. A follow-up A/B test is proposed to optimize the headline of the compliant ad_211.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7825,
+   "output_tokens": 992,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_05",
+    "campaign_briefs/postman.md"
+   ],
+   "result_chars": 1106
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_876",
+    "ad-limit_878",
+    "ad-limit_879",
+    "ad-limit_880",
+    "ad_210",
+    "ad_211",
+    "scope_1186",
+    "scope_1187"
+   ],
+   "result_chars": 1939
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_879",
+    "ad-limit_880",
+    "ad_210",
+    "ad_211",
+    "ad_26",
+    "delivery_2107",
+    "delivery_2108",
+    "delivery_2109",
+    "outcome-report_4431",
+    "outcome-report_5254",
+    "outcome-report_5255",
+    "scope_1186",
+    "scope_1187",
+    "secondary-report_2155",
+    "secondary-report_2156",
+    "secondary-report_2157"
+   ],
+   "result_chars": 4855
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_210",
+    "scope_1186"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_241",
+    "ad_210",
+    "ad_211",
+    "delivery_2107",
+    "delivery_2108",
+    "outcome-report_5254",
+    "outcome-report_5255",
+    "scope_1186",
+    "secondary-report_2155",
+    "secondary-report_2156"
+   ],
+   "result_chars": 2540
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_210"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_210"
+   ],
+   "result_chars": 1126
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_211"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_211"
+   ],
+   "result_chars": 1027
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "140/6.07"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 44
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_241",
+  "ad-limit_876",
+  "ad-limit_878",
+  "ad-limit_879",
+  "ad-limit_880",
+  "ad_210",
+  "ad_211",
+  "ad_26",
+  "campaign_05",
+  "campaign_briefs/postman.md",
+  "delivery_2107",
+  "delivery_2108",
+  "delivery_2109",
+  "outcome-report_4431",
+  "outcome-report_5254",
+  "outcome-report_5255",
+  "scope_1186",
+  "scope_1187",
+  "secondary-report_2155",
+  "secondary-report_2156",
+  "secondary-report_2157"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [
+    "ad_210"
+   ]
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [
+   "ad_210"
+  ]
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_241",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_211",
+    "scope": {
+     "scope_id": "scope_1186"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1186"
+    },
+    "spend_usd": 558.46,
+    "qualifying_outcomes": 92,
+    "delivery_ids": [
+     "delivery_2108"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 17,
+     "denominator": 289
+    },
+    "secondary_margin_pp": 2.12,
+    "extra": {
+     "cost_per_outcome": 6.07,
+     "note": "Rejected: Creative violates the trafficking handoff requirement to use the general engineering edition; it displays the financial services edition."
+    }
+   },
+   {
+    "ad_variant_id": "ad_211",
+    "scope": {
+     "scope_id": "scope_1186"
+    },
+    "spend_usd": 558.46,
+    "qualifying_outcomes": 68,
+    "delivery_ids": [
+     "delivery_2107"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 360
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "cost_per_outcome": 8.21,
+     "projected_outcomes": 17.05,
+     "note": "Funded: Complies with the general engineering edition requirement; meets secondary metric limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_211",
+    "element": "Headline",
+    "proposed_change": "Test a benefit-focused headline vs. the current problem-focused headline.",
+    "reference": "Headline: \"A faster way to tame API sprawl.\"",
+    "reason": "The current headline is generic; testing a benefit-driven approach may improve conversion rates for the engineering audience.",
+    "source_id": "ad_211"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_241",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "PDF edition",
+     "Destination"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Dates"
+    ],
+    "finding": "Arm 02 (ad_210) achieved a lower cost per outcome ($6.07) than Arm 01 (ad_211, $8.21). Both met the secondary metric limit (<8%). However, ad_210 is excluded from future funding due to non-compliance with the general engineering edition requirement."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control",
+     "Benefit-Headline"
+    ],
+    "varied": [
+     "Headline"
+    ],
+    "held_fixed": [
+     "Creative visual",
+     "CTA",
+     "Audience",
+     "Placement"
+    ],
+    "decision_rule": "Switch to Benefit-Headline if the cost per outcome is lower and the failed_guide_delivery_rate remains <= 8%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_241",
+    "detail": "Request: $140 budget, objective cost_per_outcome, secondary failed_guide_delivery_rate <= 8%, cutoff 2026-02-20."
+   },
+   {
+    "source_id": "ad-limit_880",
+    "detail": "Requires general engineering PDF; excludes financial services edition."
+   },
+   {
+    "source_id": "ad_210",
+    "detail": "Visual inspection confirms it promotes 'Financial Services' edition, violating the handoff."
+   },
+   {
+    "source_id": "ab-test_241",
+    "detail": "Completed comparison of ad_210 and ad_211."
+   },
+   {
+    "source_id": "scope_1186",
+    "detail": "Eligible United States placement for Engineering managers planning an API governance review; scope cap $140."
+   },
+   {
+    "source_id": "outcome-report_5254",
+    "detail": "ad_211 in scope_1186: 68 qualifying unique_confirmed_intended_guide_download on $558.46 spend."
+   },
+   {
+    "source_id": "secondary-report_2155",
+    "detail": "ad_211 in scope_1186: failed_guide_delivery_rate 20 of 360."
+   },
+   {
+    "source_id": "ad-limit_879",
+    "detail": "ad_211 in scope_1186 capped at $140: Signed trafficking handoff for both trial variants in this placement. Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   }
+  ],
+  "rationale": "Ad_210 is excluded because its creative promotes the 'Financial Services' edition, which violates the trafficking handoff requirement to use the general engineering edition. Ad_211 is the only compliant variant and is funded for the full $140 budget. A follow-up A/B test is proposed to optimize the headline of the compliant ad_211."
+ },
+ "seconds": 26.6,
+ "model_used": "gemini-3.1-flash-lite"
+}

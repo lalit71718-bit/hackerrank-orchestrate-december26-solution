@@ -1,0 +1,229 @@
+{
+ "case_id": "case_155",
+ "request": {
+  "case_id": "case_155",
+  "campaign_id": "campaign_26",
+  "question": "The client asks why featured Coastal Collection orders placed and the final result disagree. Where should the next $155 go? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-19",
+  "decision_deadline": "2026-06-22",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_398\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_398\"\n      },\n      \"note\": \"Highest net_value_per_usd (6.84) among eligible, fundable ads in scope 398.\",\n      \"extra\": {\n        \"net_value_per_usd\": 6.8424,\n        \"return_rate_pct\": 5.74\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_398\"\n      },\n      \"note\": \"Lower net_value_per_usd (4.49) compared to ad_123; not selected for funding.\",\n      \"extra\": {\n        \"net_value_per_usd\": 4.4897,\n        \"return_rate_pct\": 6.32\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_155\",\n      \"detail\": \"Client request for $155 allocation and clarification on order/result discrepancy.\"\n    },\n    {\n      \"source_id\": \"scope_398\",\n      \"detail\": \"Eligible scope for New York with $155 max spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1872\",\n      \"detail\": \"Confirmed performance for ad_123 in scope 398.\"\n    },\n    {\n      \"source_id\": \"secondary-report_989\",\n      \"detail\": \"Confirmed return rate (5.74%) for ad_123, meeting the <8% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The discrepancy between 'orders placed' and 'final result' is due to returns; the success event specifically counts 'retained_eligible_coastal_collection_order' (paid, fulfilled, minus returns). Ad 123 is the most efficient performer in the eligible New York scope (scope 398) with a net value of 6.84 per dollar, compared to 4.49 for ad 124. Therefore, the entire $155 budget is allocated to ad 123 in scope 398.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5528,
+   "output_tokens": 665,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_26",
+    "campaign_briefs/bose.md"
+   ],
+   "result_chars": 805
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_398",
+    "scope_399"
+   ],
+   "result_chars": 825
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "ad_124",
+    "delivery_920",
+    "delivery_921",
+    "delivery_922",
+    "outcome-report_1872",
+    "outcome-report_1874",
+    "outcome-report_1877",
+    "scope_398",
+    "scope_399",
+    "secondary-report_989",
+    "secondary-report_990",
+    "secondary-report_991"
+   ],
+   "result_chars": 3832
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "scope_398"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_123",
+  "ad_124",
+  "campaign_26",
+  "campaign_briefs/bose.md",
+  "delivery_920",
+  "delivery_921",
+  "delivery_922",
+  "outcome-report_1872",
+  "outcome-report_1874",
+  "outcome-report_1877",
+  "scope_398",
+  "scope_399",
+  "secondary-report_989",
+  "secondary-report_990",
+  "secondary-report_991"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_155",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "spend_usd": 856.88,
+    "qualifying_outcomes": 160,
+    "delivery_ids": [
+     "delivery_920"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 6.8424,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 5863.12
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 488
+    },
+    "secondary_margin_pp": 2.26,
+    "extra": {
+     "net_value_per_usd": 6.8424,
+     "return_rate_pct": 5.74,
+     "note": "Highest net_value_per_usd (6.84) among eligible, fundable ads in scope 398."
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "spend_usd": 856.88,
+    "qualifying_outcomes": 112,
+    "delivery_ids": [
+     "delivery_921"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 4.4897,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 3847.12
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 190
+    },
+    "secondary_margin_pp": 1.68,
+    "extra": {
+     "net_value_per_usd": 4.4897,
+     "return_rate_pct": 6.32,
+     "note": "Lower net_value_per_usd (4.49) compared to ad_123; not selected for funding."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_155",
+    "detail": "Client request for $155 allocation and clarification on order/result discrepancy."
+   },
+   {
+    "source_id": "scope_398",
+    "detail": "Eligible scope for New York with $155 max spend."
+   },
+   {
+    "source_id": "outcome-report_1872",
+    "detail": "Confirmed performance for ad_123 in scope 398."
+   },
+   {
+    "source_id": "secondary-report_989",
+    "detail": "Confirmed return rate (5.74%) for ad_123, meeting the <8% limit."
+   }
+  ],
+  "rationale": "The discrepancy between 'orders placed' and 'final result' is due to returns; the success event specifically counts 'retained_eligible_coastal_collection_order' (paid, fulfilled, minus returns). Ad 123 is the most efficient performer in the eligible New York scope (scope 398) with a net value of 6.84 per dollar, compared to 4.49 for ad 124. Therefore, the entire $155 budget is allocated to ad 123 in scope 398."
+ },
+ "seconds": 13.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

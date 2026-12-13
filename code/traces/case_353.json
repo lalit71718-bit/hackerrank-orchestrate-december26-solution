@@ -1,0 +1,313 @@
+{
+ "case_id": "case_353",
+ "request": {
+  "case_id": "case_353",
+  "campaign_id": "campaign_23",
+  "question": "The latest performance deck credits one creative for first completed assigned test-mode checkouts. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+  "as_of": "2026-10-22",
+  "decision_deadline": "2026-10-25",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 2
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_867\"\n      },\n      \"allocation_usd\": 70\n    },\n    {\n      \"ad_variant_id\": \"ad_108\",\n      \"scope\": {\n        \"scope_id\": \"scope_868\"\n      },\n      \"allocation_usd\": 35\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_867\"\n      },\n      \"note\": \"Most efficient fundable variant in US Eastern (scope_867) with a cost per outcome of $6.36.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.36,\n        \"qualifying_outcomes\": 48,\n        \"live_mode_misrouting_rate_pct\": 0.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_108\",\n      \"scope\": {\n        \"scope_id\": \"scope_867\"\n      },\n      \"note\": \"Higher cost per outcome ($10.17) in US Eastern; outranked by ad_107.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 10.17,\n        \"qualifying_outcomes\": 30,\n        \"live_mode_misrouting_rate_pct\": 0.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_108\",\n      \"scope\": {\n        \"scope_id\": \"scope_868\"\n      },\n      \"note\": \"Funded in US Pacific (scope_868) using its available budget room ($35 cap).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 15.43,\n        \"qualifying_outcomes\": 21,\n        \"live_mode_misrouting_rate_pct\": 0.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_353\",\n      \"detail\": \"Request specifies budget of $140, objective cost_per_outcome, success_event first_completed_assigned_test_mode_checkout.\"\n    },\n    {\n      \"source_id\": \"campaign_23\",\n      \"detail\": \"Campaign brief details campaign goals and success criteria.\"\n    },\n    {\n      \"source_id\": \"scope_867\",\n      \"detail\": \"US Eastern scope with max spend cap $70.0 and ad limits for ad_107 ($70) and ad_108 ($70).\"\n    },\n    {\n      \"source_id\": \"scope_868\",\n      \"detail\": \"US Pacific scope with max spend cap $35.0.\"\n    },\n    {\n      \"source_id\": \"delivery_1645\",\n      \"detail\": \"Ad 107 performance in US Eastern.\"\n    },\n    {\n      \"source_id\": \"delivery_1646\",\n      \"detail\": \"Ad 108 performance in US Eastern.\"\n    },\n    {\n      \"source_id\": \"delivery_1647\",\n      \"detail\": \"Ad 108 performance in US Pacific.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_107 in US Eastern (scope_867) up to its ad/scope limit of $70 because it achieves the best cost per outcome ($6.36) among eligible variants. We also fund ad_108 in US Pacific (scope_868) up to its scope cap of $35, utilizing available room in approved markets where delivery results support it. This exhausts $105 of the $140 budget, leaving $35 unallocated due to strict scope spending caps. All funded cells satisfy the secondary live-mode misrouting rate requirement of <= 2%.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5799,
+   "output_tokens": 1019,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_23",
+    "campaign_briefs/stripe.md"
+   ],
+   "result_chars": 792
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_290",
+    "ad-limit_291",
+    "ad_107",
+    "ad_108",
+    "scope_867",
+    "scope_868"
+   ],
+   "result_chars": 1291
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_290",
+    "ad-limit_291",
+    "ad_107",
+    "ad_108",
+    "delivery_1645",
+    "delivery_1646",
+    "delivery_1647",
+    "outcome-report_3460",
+    "outcome-report_3462",
+    "outcome-report_3464",
+    "scope_867",
+    "scope_868",
+    "secondary-report_1714",
+    "secondary-report_1715",
+    "secondary-report_1716"
+   ],
+   "result_chars": 3984
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_107",
+    "ad_108",
+    "scope_867",
+    "scope_868"
+   ],
+   "result_chars": 529
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_290",
+  "ad-limit_291",
+  "ad_107",
+  "ad_108",
+  "campaign_23",
+  "campaign_briefs/stripe.md",
+  "delivery_1645",
+  "delivery_1646",
+  "delivery_1647",
+  "outcome-report_3460",
+  "outcome-report_3462",
+  "outcome-report_3464",
+  "scope_867",
+  "scope_868",
+  "secondary-report_1714",
+  "secondary-report_1715",
+  "secondary-report_1716"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_353",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_867"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_868"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 35,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_867"
+    },
+    "spend_usd": 305.07,
+    "qualifying_outcomes": 48,
+    "delivery_ids": [
+     "delivery_1645"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 0,
+     "denominator": 216
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome_usd": 6.36,
+     "qualifying_outcomes": 48,
+     "live_mode_misrouting_rate_pct": 0.0,
+     "note": "Most efficient fundable variant in US Eastern (scope_867) with a cost per outcome of $6.36."
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_867"
+    },
+    "spend_usd": 305.07,
+    "qualifying_outcomes": 30,
+    "delivery_ids": [
+     "delivery_1646"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 0,
+     "denominator": 198
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome_usd": 10.17,
+     "qualifying_outcomes": 30,
+     "live_mode_misrouting_rate_pct": 0.0,
+     "note": "Higher cost per outcome ($10.17) in US Eastern; outranked by ad_107."
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_868"
+    },
+    "spend_usd": 324.12,
+    "qualifying_outcomes": 21,
+    "delivery_ids": [
+     "delivery_1647"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 0,
+     "denominator": 198
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome_usd": 15.43,
+     "qualifying_outcomes": 21,
+     "live_mode_misrouting_rate_pct": 0.0,
+     "note": "Funded in US Pacific (scope_868) using its available budget room ($35 cap)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_353",
+    "detail": "Request specifies budget of $140, objective cost_per_outcome, success_event first_completed_assigned_test_mode_checkout."
+   },
+   {
+    "source_id": "campaign_23",
+    "detail": "Campaign brief details campaign goals and success criteria."
+   },
+   {
+    "source_id": "scope_867",
+    "detail": "US Eastern scope with max spend cap $70.0 and ad limits for ad_107 ($70) and ad_108 ($70)."
+   },
+   {
+    "source_id": "scope_868",
+    "detail": "US Pacific scope with max spend cap $35.0."
+   },
+   {
+    "source_id": "delivery_1645",
+    "detail": "Ad 107 performance in US Eastern."
+   },
+   {
+    "source_id": "delivery_1646",
+    "detail": "Ad 108 performance in US Eastern."
+   },
+   {
+    "source_id": "delivery_1647",
+    "detail": "Ad 108 performance in US Pacific."
+   },
+   {
+    "source_id": "outcome-report_3460",
+    "detail": "ad_107 in scope_867: 48 qualifying first_completed_assigned_test_mode_checkout on $305.07 spend."
+   },
+   {
+    "source_id": "secondary-report_1714",
+    "detail": "ad_107 in scope_867: live_mode_misrouting_rate 0 of 216."
+   },
+   {
+    "source_id": "ad-limit_290",
+    "detail": "ad_107 in scope_867 capped at $70: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3464",
+    "detail": "ad_108 in scope_868: 21 qualifying first_completed_assigned_test_mode_checkout on $324.12 spend."
+   },
+   {
+    "source_id": "secondary-report_1716",
+    "detail": "ad_108 in scope_868: live_mode_misrouting_rate 0 of 198."
+   }
+  ],
+  "rationale": "We fund ad_107 in US Eastern (scope_867) up to its ad/scope limit of $70 because it achieves the best cost per outcome ($6.36) among eligible variants. We also fund ad_108 in US Pacific (scope_868) up to its scope cap of $35, utilizing available room in approved markets where delivery results support it. This exhausts $105 of the $140 budget, leaving $35 unallocated due to strict scope spending caps. All funded cells satisfy the secondary live-mode misrouting rate requirement of <= 2%."
+ },
+ "seconds": 12.5,
+ "model_used": "gemini-2.5-flash"
+}

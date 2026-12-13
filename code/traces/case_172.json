@@ -1,0 +1,295 @@
+{
+ "case_id": "case_172",
+ "request": {
+  "case_id": "case_172",
+  "campaign_id": "campaign_17",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for attended eligible Kangoo E-Tech test drives. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-22",
+  "decision_deadline": "2026-04-26",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_406\"\n      },\n      \"allocation_usd\": 77\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_406\"\n      },\n      \"note\": \"Funded up to the ad limit of $77 in eligible scope_406, delivering confirmed outcomes at $12.11 per outcome with a 15.93% no-show rate.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 12.11,\n        \"qualifying_outcomes\": 44,\n        \"dealer_no_show_rate_pct\": 15.93\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_406\"\n      },\n      \"note\": \"Not fundable in scope_406 because primary outcome is unavailable (0 confirmed outcomes), despite a settled count of zero.\",\n      \"extra\": {\n        \"qualifying_outcomes\": 0,\n        \"dealer_no_show_rate_pct\": 15.57\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_407\"\n      },\n      \"note\": \"Not fundable because scope_407 is not eligible (eligible=0).\",\n      \"extra\": {\n        \"qualifying_outcomes\": 8,\n        \"spend_usd\": 224.44\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"Creative follow-up / Test\",\n      \"proposed_change\": \"Recommend a follow-up creative test for ad_75 because its current cohort in scope_406 has a settled count of zero qualifying outcomes.\",\n      \"reference\": null,\n      \"reason\": \"Account note specifies recommending a follow-up creative test for ad_75 only if the current cohort has a settled count of zero.\",\n      \"source_id\": \"case_172\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_172\",\n      \"detail\": \"Request parameters, account notes, and constraints.\"\n    },\n    {\n      \"source_id\": \"campaign_17\",\n      \"detail\": \"Campaign brief defining objectives and budget.\"\n    },\n    {\n      \"source_id\": \"scope_406\",\n      \"detail\": \"Eligible scope with spend cap $155 and ad-limit_88 of $77 for ad_76.\"\n    },\n    {\n      \"source_id\": \"scope_407\",\n      \"detail\": \"Ineligible scope (eligible=0).\"\n    },\n    {\n      \"source_id\": \"delivery_933\",\n      \"detail\": \"Performance data for ad_76 in scope_406 showing confirmed outcomes and cost per outcome.\"\n    },\n    {\n      \"source_id\": \"delivery_932\",\n      \"detail\": \"Performance data for ad_75 in scope_406 showing 0 outcomes.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We commit $77 to ad_76 in scope_406, hitting its approved ad limit exactly while leaving $78 unallocated due to scope and ad limit constraints. Ad_75 is not fundable in scope_406 because its primary outcome count is unavailable/zero, and scope_407 is ineligible. Following the account note, since ad_75 has a settled count of zero qualifying outcomes in its current cohort, we recommend initiating a follow-up creative test for ad_75.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5617,
+   "output_tokens": 986,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_17",
+    "campaign_briefs/renault.md"
+   ],
+   "result_chars": 762
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_88",
+    "ad_76",
+    "scope_406",
+    "scope_407"
+   ],
+   "result_chars": 1070
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_88",
+    "ad_75",
+    "ad_76",
+    "delivery_932",
+    "delivery_933",
+    "delivery_934",
+    "outcome-report_1901",
+    "outcome-report_1903",
+    "outcome-report_1905",
+    "scope_406",
+    "scope_407",
+    "secondary-report_1001",
+    "secondary-report_1002",
+    "secondary-report_1003"
+   ],
+   "result_chars": 3832
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_76",
+    "scope_406"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_88",
+  "ad_75",
+  "ad_76",
+  "campaign_17",
+  "campaign_briefs/renault.md",
+  "delivery_932",
+  "delivery_933",
+  "delivery_934",
+  "outcome-report_1901",
+  "outcome-report_1903",
+  "outcome-report_1905",
+  "scope_406",
+  "scope_407",
+  "secondary-report_1001",
+  "secondary-report_1002",
+  "secondary-report_1003"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_172",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "spend_usd": 533.04,
+    "qualifying_outcomes": 44,
+    "delivery_ids": [
+     "delivery_933"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.93,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 452
+    },
+    "secondary_margin_pp": 2.07,
+    "extra": {
+     "cost_per_outcome_usd": 12.11,
+     "qualifying_outcomes": 44,
+     "dealer_no_show_rate_pct": 15.93,
+     "note": "Funded up to the ad limit of $77 in eligible scope_406, delivering confirmed outcomes at $12.11 per outcome with a 15.93% no-show rate."
+    }
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "spend_usd": 448.88,
+    "qualifying_outcomes": 0,
+    "delivery_ids": [
+     "delivery_932"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 38,
+     "denominator": 244
+    },
+    "secondary_margin_pp": 2.43,
+    "extra": {
+     "qualifying_outcomes": 0,
+     "dealer_no_show_rate_pct": 15.57,
+     "note": "Not fundable in scope_406 because primary outcome is unavailable (0 confirmed outcomes), despite a settled count of zero."
+    }
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_407"
+    },
+    "spend_usd": 224.44,
+    "qualifying_outcomes": 8,
+    "delivery_ids": [
+     "delivery_934"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 28.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 16.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 175
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "qualifying_outcomes": 8,
+     "spend_usd": 224.44,
+     "note": "Not fundable because scope_407 is not eligible (eligible=0)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "Creative follow-up / Test",
+    "proposed_change": "Recommend a follow-up creative test for ad_75 because its current cohort in scope_406 has a settled count of zero qualifying outcomes.",
+    "reference": null,
+    "reason": "Account note specifies recommending a follow-up creative test for ad_75 only if the current cohort has a settled count of zero.",
+    "source_id": "case_172"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_172",
+    "detail": "Request parameters, account notes, and constraints."
+   },
+   {
+    "source_id": "campaign_17",
+    "detail": "Campaign brief defining objectives and budget."
+   },
+   {
+    "source_id": "scope_406",
+    "detail": "Eligible scope with spend cap $155 and ad-limit_88 of $77 for ad_76."
+   },
+   {
+    "source_id": "scope_407",
+    "detail": "Ineligible scope (eligible=0)."
+   },
+   {
+    "source_id": "delivery_933",
+    "detail": "Performance data for ad_76 in scope_406 showing confirmed outcomes and cost per outcome."
+   },
+   {
+    "source_id": "delivery_932",
+    "detail": "Performance data for ad_75 in scope_406 showing 0 outcomes."
+   },
+   {
+    "source_id": "outcome-report_1901",
+    "detail": "ad_76 in scope_406: 44 qualifying attended_eligible_kangoo_e_tech_test_drive on $533.04 spend."
+   },
+   {
+    "source_id": "secondary-report_1002",
+    "detail": "ad_76 in scope_406: dealer_no_show_rate 72 of 452."
+   },
+   {
+    "source_id": "ad-limit_88",
+    "detail": "ad_76 in scope_406 capped at $77: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "We commit $77 to ad_76 in scope_406, hitting its approved ad limit exactly while leaving $78 unallocated due to scope and ad limit constraints. Ad_75 is not fundable in scope_406 because its primary outcome count is unavailable/zero, and scope_407 is ineligible. Following the account note, since ad_75 has a settled count of zero qualifying outcomes in its current cohort, we recommend initiating a follow-up creative test for ad_75."
+ },
+ "seconds": 12.9,
+ "model_used": "gemini-2.5-flash"
+}

@@ -1,0 +1,231 @@
+{
+ "case_id": "case_322",
+ "request": {
+  "case_id": "case_322",
+  "campaign_id": "campaign_22",
+  "question": "Which creative earns the next $135 when the client is optimizing for fulfilled paid featured-drink orders and caps the paid pickup cancellation rate at 8%? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-26",
+  "decision_deadline": "2026-07-28",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_488\"\n      },\n      \"allocation_usd\": 135\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_488\"\n      },\n      \"note\": \"Selected as the most efficient ad in the eligible scope (scope_488) with a cost_per_outcome of $4.34, which is lower than ad_101 ($5.69).\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.34,\n        \"paid_pickup_cancellation_rate\": 8.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_488\"\n      },\n      \"note\": \"Rejected due to higher cost_per_outcome ($5.69) compared to ad_102.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.69,\n        \"paid_pickup_cancellation_rate\": 6.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_488\",\n      \"detail\": \"Only eligible scope for this request.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2191\",\n      \"detail\": \"Confirmed performance for ad_102 in scope_488.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2193\",\n      \"detail\": \"Confirmed performance for ad_101 in scope_488.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_102 is the most efficient performer in the only eligible scope (scope_488) with a cost per outcome of $4.34, compared to $5.69 for ad_101. Both ads meet the secondary metric requirement of a paid pickup cancellation rate <= 8%. Therefore, the entire $135 budget is allocated to ad_102 in scope_488.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5472,
+   "output_tokens": 593,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_22",
+    "campaign_briefs/chagee.md"
+   ],
+   "result_chars": 777
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_488",
+    "scope_489"
+   ],
+   "result_chars": 833
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_101",
+    "ad_102",
+    "delivery_1058",
+    "delivery_1059",
+    "delivery_1060",
+    "outcome-report_2191",
+    "outcome-report_2193",
+    "outcome-report_2195",
+    "scope_488",
+    "scope_489",
+    "secondary-report_1127",
+    "secondary-report_1128",
+    "secondary-report_1129"
+   ],
+   "result_chars": 3675
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_102",
+    "scope_488"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_101",
+  "ad_102",
+  "campaign_22",
+  "campaign_briefs/chagee.md",
+  "delivery_1058",
+  "delivery_1059",
+  "delivery_1060",
+  "outcome-report_2191",
+  "outcome-report_2193",
+  "outcome-report_2195",
+  "scope_488",
+  "scope_489",
+  "secondary-report_1127",
+  "secondary-report_1128",
+  "secondary-report_1129"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_322",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "spend_usd": 1002.1,
+    "qualifying_outcomes": 231,
+    "delivery_ids": [
+     "delivery_1058"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 70,
+     "denominator": 875
+    },
+    "secondary_margin_pp": 0.0,
+    "extra": {
+     "cost_per_outcome": 4.34,
+     "paid_pickup_cancellation_rate": 8.0,
+     "note": "Selected as the most efficient ad in the eligible scope (scope_488) with a cost_per_outcome of $4.34, which is lower than ad_101 ($5.69)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "spend_usd": 1002.1,
+    "qualifying_outcomes": 176,
+    "delivery_ids": [
+     "delivery_1059"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 54,
+     "denominator": 900
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 5.69,
+     "paid_pickup_cancellation_rate": 6.0,
+     "note": "Rejected due to higher cost_per_outcome ($5.69) compared to ad_102."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_322",
+    "detail": "Request: $135 budget, objective cost_per_outcome, secondary paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-26."
+   },
+   {
+    "source_id": "scope_488",
+    "detail": "Only eligible scope for this request."
+   },
+   {
+    "source_id": "outcome-report_2191",
+    "detail": "Confirmed performance for ad_102 in scope_488."
+   },
+   {
+    "source_id": "outcome-report_2193",
+    "detail": "Confirmed performance for ad_101 in scope_488."
+   },
+   {
+    "source_id": "secondary-report_1127",
+    "detail": "ad_102 in scope_488: paid_pickup_cancellation_rate 70 of 875."
+   }
+  ],
+  "rationale": "Ad_102 is the most efficient performer in the only eligible scope (scope_488) with a cost per outcome of $4.34, compared to $5.69 for ad_101. Both ads meet the secondary metric requirement of a paid pickup cancellation rate <= 8%. Therefore, the entire $135 budget is allocated to ad_102 in scope_488."
+ },
+ "seconds": 11.6,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,280 @@
+{
+ "case_id": "case_168",
+ "request": {
+  "case_id": "case_168",
+  "campaign_id": "campaign_06",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for households with four active lines and completed ports. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-11",
+  "decision_deadline": "2026-03-15",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_404\"\n      },\n      \"allocation_usd\": 72.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_404\"},\n      \"note\": \"Funded up to ad limit of $72.00; cost per outcome $9.32 with a 7.55% transfer failure rate.\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_404\"},\n      \"note\": \"Rejected because primary outcome is unavailable (0 confirmed outcomes).\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_405\"},\n      \"note\": \"Rejected because scope is not eligible for this booking.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"element\": \"Creative follow-up / narrative\",\n      \"proposed_change\": \"Revise creative following disappointing launch with zero outcomes.\",\n      \"reference\": null,\n      \"reason\": \"Current cohort for ad_28 has a settled count of zero qualifying outcomes, triggering the account note condition to recommend a follow-up creative test.\",\n      \"source_id\": \"case_168\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_168\",\n      \"detail\": \"Account note requirement to recommend a follow-up creative test for ad_28 when current cohort settled count is zero.\"\n    },\n    {\n      \"source_id\": \"scope_404\",\n      \"detail\": \"Eligible scope with spend cap and ad limit ad-limit_87 of $72.00 for ad_29.\"\n    },\n    {\n      \"source_id\": \"delivery_930\",\n      \"detail\": \"Performance for ad_29 in scope_404: 60 outcomes at $9.32 cost per outcome, transfer failure rate 7.55%.\"\n    },\n    {\n      \"source_id\": \"delivery_929\",\n      \"detail\": \"Performance for ad_28 in scope_404: 0 qualifying outcomes.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We commit $72.00 to ad_29 in scope_404, hitting its exact ad limit. Ad_28 in scope_404 is unfundable due to unavailable primary outcomes (zero outcomes), satisfying the account note condition to recommend a follow-up creative test for ad_28. The remaining budget of $73.00 is left unallocated because no other cells are fundable. The plan fully satisfies the campaign objectives, budget limits, and secondary metric thresholds.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5686,
+   "output_tokens": 775,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_06",
+    "campaign_briefs/att.md"
+   ],
+   "result_chars": 1178
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_87",
+    "ad_29",
+    "scope_404",
+    "scope_405"
+   ],
+   "result_chars": 1048
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_87",
+    "ad_28",
+    "ad_29",
+    "delivery_929",
+    "delivery_930",
+    "delivery_931",
+    "outcome-report_1893",
+    "outcome-report_1895",
+    "outcome-report_1897",
+    "scope_404",
+    "scope_405",
+    "secondary-report_1000",
+    "secondary-report_998",
+    "secondary-report_999"
+   ],
+   "result_chars": 3907
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_29",
+    "scope_404"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_87",
+  "ad_28",
+  "ad_29",
+  "campaign_06",
+  "campaign_briefs/att.md",
+  "delivery_929",
+  "delivery_930",
+  "delivery_931",
+  "outcome-report_1893",
+  "outcome-report_1895",
+  "outcome-report_1897",
+  "scope_404",
+  "scope_405",
+  "secondary-report_1000",
+  "secondary-report_998",
+  "secondary-report_999"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_168",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_404"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_404"
+    },
+    "spend_usd": 558.95,
+    "qualifying_outcomes": 60,
+    "delivery_ids": [
+     "delivery_930"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 318
+    },
+    "secondary_margin_pp": 2.45,
+    "extra": {
+     "note": "Funded up to ad limit of $72.00; cost per outcome $9.32 with a 7.55% transfer failure rate."
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_404"
+    },
+    "spend_usd": 470.7,
+    "qualifying_outcomes": 0,
+    "delivery_ids": [
+     "delivery_929"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.87,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 254
+    },
+    "secondary_margin_pp": 2.13,
+    "extra": {
+     "note": "Rejected because primary outcome is unavailable (0 confirmed outcomes)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_405"
+    },
+    "spend_usd": 235.35,
+    "qualifying_outcomes": 10,
+    "delivery_ids": [
+     "delivery_931"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 23.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.22,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 146
+    },
+    "secondary_margin_pp": 1.78,
+    "extra": {
+     "note": "Rejected because scope is not eligible for this booking."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "Creative follow-up / narrative",
+    "proposed_change": "Revise creative following disappointing launch with zero outcomes.",
+    "reference": null,
+    "reason": "Current cohort for ad_28 has a settled count of zero qualifying outcomes, triggering the account note condition to recommend a follow-up creative test.",
+    "source_id": "case_168"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_168",
+    "detail": "Account note requirement to recommend a follow-up creative test for ad_28 when current cohort settled count is zero."
+   },
+   {
+    "source_id": "scope_404",
+    "detail": "Eligible scope with spend cap and ad limit ad-limit_87 of $72.00 for ad_29."
+   },
+   {
+    "source_id": "delivery_930",
+    "detail": "Performance for ad_29 in scope_404: 60 outcomes at $9.32 cost per outcome, transfer failure rate 7.55%."
+   },
+   {
+    "source_id": "delivery_929",
+    "detail": "Performance for ad_28 in scope_404: 0 qualifying outcomes."
+   },
+   {
+    "source_id": "outcome-report_1893",
+    "detail": "ad_29 in scope_404: 60 qualifying four_distinct_lines_active_and_ports_complete on $558.95 spend."
+   },
+   {
+    "source_id": "secondary-report_999",
+    "detail": "ad_29 in scope_404: number_transfer_failure_rate 24 of 318."
+   },
+   {
+    "source_id": "ad-limit_87",
+    "detail": "ad_29 in scope_404 capped at $72: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "We commit $72.00 to ad_29 in scope_404, hitting its exact ad limit. Ad_28 in scope_404 is unfundable due to unavailable primary outcomes (zero outcomes), satisfying the account note condition to recommend a follow-up creative test for ad_28. The remaining budget of $73.00 is left unallocated because no other cells are fundable. The plan fully satisfies the campaign objectives, budget limits, and secondary metric thresholds."
+ },
+ "seconds": 12.9,
+ "model_used": "gemini-2.5-flash"
+}

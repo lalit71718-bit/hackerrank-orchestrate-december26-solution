@@ -1,0 +1,287 @@
+{
+ "case_id": "case_550",
+ "request": {
+  "case_id": "case_550",
+  "campaign_id": "campaign_02",
+  "question": "Review the A/B report for net fulfilled featured Apple units. Can the team apply the proposed creative edit in Twin Cities before the next flight? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_145\",\n      \"scope\": {\n        \"scope_id\": \"scope_131\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_145\",\n      \"scope\": {\n        \"scope_id\": \"scope_131\"\n      },\n      \"note\": \"Highest performing ad variant in Twin Cities; meets secondary metric limit.\",\n      \"extra\": {\n        \"outcomes_per_100_usd\": 17.81,\n        \"late_gift_fulfillment_rate_pct\": 5.36\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_131\"\n      },\n      \"note\": \"Control variant; lower performance than ad_145.\",\n      \"extra\": {\n        \"outcomes_per_100_usd\": 10.52,\n        \"late_gift_fulfillment_rate_pct\": 5.49\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_145\",\n      \"element\": \"Ad copy opening line\",\n      \"proposed_change\": \"Retain the opening line: “Check holiday pickup availability for this Apple Watch before you order.”\",\n      \"reference\": null,\n      \"reason\": \"The A/B test (ab-test_550) confirms this variant significantly outperformed the control (154 vs 91 outcomes) while maintaining a safe late fulfillment rate (5.36% <= 6%).\",\n      \"source_id\": \"ab-test_550\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_550\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"opening line of ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"body copy\",\n        \"CTA\"\n      ],\n      \"finding\": \"Arm B (ad_145) achieved 154 outcomes at a 5.36% late fulfillment rate, outperforming Arm A (ad_09) which had 91 outcomes at 5.49%. Both met the 6% limit. The creative edit is effective and recommended for continued use.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_550\",\n      \"detail\": \"A/B test results confirming the performance lift of the proposed creative edit.\"\n    },\n    {\n      \"source_id\": \"scope_131\",\n      \"detail\": \"Eligible scope for Twin Cities with $125 budget capacity.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The A/B test results from ab-test_550 demonstrate that the proposed creative edit (ad_145) significantly outperforms the control (ad_09) in net fulfilled units while remaining well within the 6% late fulfillment rate limit. Consequently, the team should apply this creative edit in the Twin Cities. The full $125 budget is allocated to ad_145 in scope_131 to maximize confirmed outcomes.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6337,
+   "output_tokens": 879,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_02",
+    "campaign_briefs/target.md"
+   ],
+   "result_chars": 1004
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_131",
+    "scope_132"
+   ],
+   "result_chars": 804
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_09",
+    "ad_11",
+    "ad_145",
+    "delivery_529",
+    "delivery_530",
+    "delivery_531",
+    "outcome-report_1114",
+    "outcome-report_1116",
+    "outcome-report_1118",
+    "scope_131",
+    "scope_132",
+    "secondary-report_618",
+    "secondary-report_619",
+    "secondary-report_620"
+   ],
+   "result_chars": 3714
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_145",
+    "scope_131"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_550",
+    "ad_09",
+    "ad_145",
+    "delivery_529",
+    "delivery_530",
+    "outcome-report_1114",
+    "outcome-report_1116",
+    "scope_131",
+    "secondary-report_618",
+    "secondary-report_619"
+   ],
+   "result_chars": 2574
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_550",
+  "ad_09",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "campaign_briefs/target.md",
+  "delivery_529",
+  "delivery_530",
+  "delivery_531",
+  "outcome-report_1114",
+  "outcome-report_1116",
+  "outcome-report_1118",
+  "scope_131",
+  "scope_132",
+  "secondary-report_618",
+  "secondary-report_619",
+  "secondary-report_620"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_550",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_145",
+    "scope": {
+     "scope_id": "scope_131"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_145",
+    "scope": {
+     "scope_id": "scope_131"
+    },
+    "spend_usd": 864.64,
+    "qualifying_outcomes": 154,
+    "delivery_ids": [
+     "delivery_530"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 154,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 17.81
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 5.36,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 784
+    },
+    "secondary_margin_pp": 0.64,
+    "extra": {
+     "outcomes_per_100_usd": 17.81,
+     "late_gift_fulfillment_rate_pct": 5.36,
+     "note": "Highest performing ad variant in Twin Cities; meets secondary metric limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_131"
+    },
+    "spend_usd": 864.64,
+    "qualifying_outcomes": 91,
+    "delivery_ids": [
+     "delivery_529"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 91,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 10.52
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 5.49,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 637
+    },
+    "secondary_margin_pp": 0.51,
+    "extra": {
+     "outcomes_per_100_usd": 10.52,
+     "late_gift_fulfillment_rate_pct": 5.49,
+     "note": "Control variant; lower performance than ad_145."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_145",
+    "element": "Ad copy opening line",
+    "proposed_change": "Retain the opening line: “Check holiday pickup availability for this Apple Watch before you order.”",
+    "reference": null,
+    "reason": "The A/B test (ab-test_550) confirms this variant significantly outperformed the control (154 vs 91 outcomes) while maintaining a safe late fulfillment rate (5.36% <= 6%).",
+    "source_id": "ab-test_550"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_550",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line of ad copy"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA"
+    ],
+    "finding": "Arm B (ad_145) achieved 154 outcomes at a 5.36% late fulfillment rate, outperforming Arm A (ad_09) which had 91 outcomes at 5.49%. Both met the 6% limit. The creative edit is effective and recommended for continued use."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_550",
+    "detail": "Request: $125 budget, objective max_confirmed_outcomes, secondary late_gift_fulfillment_rate <= 6%, cutoff 2026-12-19."
+   },
+   {
+    "source_id": "ab-test_550",
+    "detail": "A/B test results confirming the performance lift of the proposed creative edit."
+   },
+   {
+    "source_id": "scope_131",
+    "detail": "Eligible scope for Twin Cities with $125 budget capacity."
+   },
+   {
+    "source_id": "outcome-report_1116",
+    "detail": "ad_145 in scope_131: 154 qualifying net_fulfilled_featured_apple_unit on $864.64 spend."
+   },
+   {
+    "source_id": "secondary-report_619",
+    "detail": "ad_145 in scope_131: late_gift_fulfillment_rate 42 of 784."
+   }
+  ],
+  "rationale": "The A/B test results from ab-test_550 demonstrate that the proposed creative edit (ad_145) significantly outperforms the control (ad_09) in net fulfilled units while remaining well within the 6% late fulfillment rate limit. Consequently, the team should apply this creative edit in the Twin Cities. The full $125 budget is allocated to ad_145 in scope_131 to maximize confirmed outcomes."
+ },
+ "seconds": 13.5,
+ "model_used": "gemini-3.1-flash-lite"
+}

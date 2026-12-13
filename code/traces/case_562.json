@@ -1,0 +1,227 @@
+{
+ "case_id": "case_562",
+ "request": {
+  "case_id": "case_562",
+  "campaign_id": "campaign_12",
+  "question": "Which creative earns the next $130 when the client is optimizing for attended qualified demos and caps the qualified demo no-show rate at 20%? Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-17",
+  "decision_deadline": "2026-01-21",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_623\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_623\"\n      },\n      \"note\": \"Most efficient ad in the eligible scope (CPO $4.27 vs $5.80 for ad_55).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.27,\n        \"qualified_demo_no_show_rate_pct\": 20.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_623\"\n      },\n      \"note\": \"Rejected; higher CPO than ad_54.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.80,\n        \"qualified_demo_no_show_rate_pct\": 18.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_54 in scope_623 has the lowest cost per outcome ($4.27) and meets the no-show rate limit (20.0% <= 20%).\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"scope_623 is the only eligible scope for this budget allocation.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 54 is the most efficient performer in the only eligible scope (scope_623), with a cost per outcome of $4.27 compared to $5.80 for ad 55. Both ads meet the secondary metric requirement of a no-show rate <= 20%. Therefore, the entire $130 budget is allocated to ad 54 to maximize the number of attended qualified demos.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5418,
+   "output_tokens": 554,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_12",
+    "campaign_briefs/ramp.md"
+   ],
+   "result_chars": 831
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_623",
+    "scope_624"
+   ],
+   "result_chars": 807
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_54",
+    "ad_55",
+    "delivery_1264",
+    "delivery_1265",
+    "delivery_1266",
+    "outcome-report_2654",
+    "outcome-report_2656",
+    "outcome-report_2658",
+    "scope_623",
+    "scope_624",
+    "secondary-report_1333",
+    "secondary-report_1334",
+    "secondary-report_1335"
+   ],
+   "result_chars": 3551
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_54",
+    "scope_623"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_54",
+  "ad_55",
+  "campaign_12",
+  "campaign_briefs/ramp.md",
+  "delivery_1264",
+  "delivery_1265",
+  "delivery_1266",
+  "outcome-report_2654",
+  "outcome-report_2656",
+  "outcome-report_2658",
+  "scope_623",
+  "scope_624",
+  "secondary-report_1333",
+  "secondary-report_1334",
+  "secondary-report_1335"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_562",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_623"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_623"
+    },
+    "spend_usd": 324.76,
+    "qualifying_outcomes": 76,
+    "delivery_ids": [
+     "delivery_1264"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 20.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 78,
+     "denominator": 390
+    },
+    "secondary_margin_pp": 0.0,
+    "extra": {
+     "cost_per_outcome_usd": 4.27,
+     "qualified_demo_no_show_rate_pct": 20.0,
+     "note": "Most efficient ad in the eligible scope (CPO $4.27 vs $5.80 for ad_55)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_623"
+    },
+    "spend_usd": 324.76,
+    "qualifying_outcomes": 56,
+    "delivery_ids": [
+     "delivery_1265"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 100
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome_usd": 5.8,
+     "qualified_demo_no_show_rate_pct": 18.0,
+     "note": "Rejected; higher CPO than ad_54."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_562",
+    "detail": "Request: $130 budget, objective cost_per_outcome, secondary qualified_demo_no_show_rate <= 20%, cutoff 2026-01-17."
+   },
+   {
+    "source_id": "scope_623",
+    "detail": "Eligible Northeast placement for Finance leads trying to trace AI charges to teams; scope cap $130."
+   },
+   {
+    "source_id": "outcome-report_2654",
+    "detail": "ad_54 in scope_623: 76 qualifying attended_qualified_token_spend_demo on $324.76 spend."
+   },
+   {
+    "source_id": "secondary-report_1333",
+    "detail": "ad_54 in scope_623: qualified_demo_no_show_rate 78 of 390."
+   }
+  ],
+  "rationale": "Ad 54 is the most efficient performer in the only eligible scope (scope_623), with a cost per outcome of $4.27 compared to $5.80 for ad 55. Both ads meet the secondary metric requirement of a no-show rate <= 20%. Therefore, the entire $130 budget is allocated to ad 54 to maximize the number of attended qualified demos."
+ },
+ "seconds": 12.5,
+ "model_used": "gemini-3.1-flash-lite"
+}

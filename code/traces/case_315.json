@@ -1,0 +1,224 @@
+{
+ "case_id": "case_315",
+ "request": {
+  "case_id": "case_315",
+  "campaign_id": "campaign_25",
+  "question": "Can we commit the last $150 today? The client needs retained Soundgear Clips orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-14",
+  "decision_deadline": "2026-07-17",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 9\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_487\"\n      },\n      \"allocation_usd\": 150\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_487\"\n      },\n      \"note\": \"Most efficient performer (CPO $4.26) with confirmed outcomes (20) exceeding the 9-outcome minimum requirement.\",\n      \"extra\": {\n        \"cpo_usd\": 4.26,\n        \"return_rate_pct\": 7.14\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_487\"\n      },\n      \"note\": \"Less efficient (CPO $7.74) and constrained by a $75 ad-specific spend limit.\",\n      \"extra\": {\n        \"cpo_usd\": 7.74,\n        \"return_rate_pct\": 8.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_315\",\n      \"detail\": \"Request to commit remaining $150 budget for retained Soundgear Clips orders.\"\n    },\n    {\n      \"source_id\": \"scope_487\",\n      \"detail\": \"Eligible scope with $150 max spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2189\",\n      \"detail\": \"Confirmed 20 qualifying outcomes for ad_117.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1125\",\n      \"detail\": \"Confirmed return rate of 7.14% for ad_117, meeting the <= 10% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We are committing the full $150 to ad_117 because it is the most efficient performer with a CPO of $4.26 and a return rate of 7.14%, which is well within the 10% limit. Ad_117 has 20 confirmed outcomes, satisfying the requirement of at least 9 confirmed outcomes. Ad_118 was rejected as an alternative due to its higher CPO of $7.74 and an existing ad-specific spend limit of $75. No budget remains unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 4999,
+   "output_tokens": 667,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_25",
+    "campaign_briefs/jbl.md"
+   ],
+   "result_chars": 719
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_103",
+    "ad_118",
+    "scope_487"
+   ],
+   "result_chars": 658
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_103",
+    "ad_117",
+    "ad_118",
+    "delivery_1056",
+    "delivery_1057",
+    "outcome-report_2187",
+    "outcome-report_2189",
+    "scope_487",
+    "secondary-report_1125",
+    "secondary-report_1126"
+   ],
+   "result_chars": 2665
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_117",
+    "scope_487"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_103",
+  "ad_117",
+  "ad_118",
+  "campaign_25",
+  "campaign_briefs/jbl.md",
+  "delivery_1056",
+  "delivery_1057",
+  "outcome-report_2187",
+  "outcome-report_2189",
+  "scope_487",
+  "secondary-report_1125",
+  "secondary-report_1126"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 9
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 9
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_315",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_487"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_487"
+    },
+    "spend_usd": 85.12,
+    "qualifying_outcomes": 20,
+    "delivery_ids": [
+     "delivery_1056"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 2,
+     "denominator": 28
+    },
+    "secondary_margin_pp": 2.86,
+    "extra": {
+     "cpo_usd": 4.26,
+     "return_rate_pct": 7.14,
+     "note": "Most efficient performer (CPO $4.26) with confirmed outcomes (20) exceeding the 9-outcome minimum requirement."
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_487"
+    },
+    "spend_usd": 85.12,
+    "qualifying_outcomes": 11,
+    "delivery_ids": [
+     "delivery_1057"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 50
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cpo_usd": 7.74,
+     "return_rate_pct": 8.0,
+     "note": "Less efficient (CPO $7.74) and constrained by a $75 ad-specific spend limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_315",
+    "detail": "Request to commit remaining $150 budget for retained Soundgear Clips orders."
+   },
+   {
+    "source_id": "scope_487",
+    "detail": "Eligible scope with $150 max spend."
+   },
+   {
+    "source_id": "outcome-report_2189",
+    "detail": "Confirmed 20 qualifying outcomes for ad_117."
+   },
+   {
+    "source_id": "secondary-report_1125",
+    "detail": "Confirmed return rate of 7.14% for ad_117, meeting the <= 10% limit."
+   }
+  ],
+  "rationale": "We are committing the full $150 to ad_117 because it is the most efficient performer with a CPO of $4.26 and a return rate of 7.14%, which is well within the 10% limit. Ad_117 has 20 confirmed outcomes, satisfying the requirement of at least 9 confirmed outcomes. Ad_118 was rejected as an alternative due to its higher CPO of $7.74 and an existing ad-specific spend limit of $75. No budget remains unallocated."
+ },
+ "seconds": 15.7,
+ "model_used": "gemini-3.1-flash-lite"
+}

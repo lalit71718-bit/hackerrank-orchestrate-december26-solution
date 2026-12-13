@@ -1,0 +1,306 @@
+{
+ "case_id": "case_463",
+ "request": {
+  "case_id": "case_463",
+  "campaign_id": "campaign_20",
+  "question": "The latest performance deck credits one creative for retained eligible Air Monarch IV orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+  "as_of": "2026-09-24",
+  "decision_deadline": "2026-09-27",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_940\"\n      },\n      \"allocation_usd\": 62.0\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_941\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_940\"\n      },\n      \"note\": \"Most efficient fundable cell in scope_940 with a cost per outcome of $3.31. Ad limit restricts allocation to $62.00.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 3.31,\n        \"return_rate_pct\": 6.67\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_940\"\n      },\n      \"note\": \"Higher cost per outcome ($4.73) than ad_92 in scope_940. Outperformed in total orders in planning decks but underperformed on the true qualifying outcome (retained eligible orders).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.73,\n        \"return_rate_pct\": 7.5\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_941\"\n      },\n      \"note\": \"Funded up to the scope spend cap of $35.00 in New York (scope_941).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.40,\n        \"return_rate_pct\": 4.76\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_463\",\n      \"detail\": \"Request parameters including budget ($125) and objective (cost_per_outcome)\"\n    },\n    {\n      \"source_id\": \"scope_940\",\n      \"detail\": \"California scope eligibility, spend cap ($62), and ad limits for ad_92 and ad_93\"\n    },\n    {\n      \"source_id\": \"scope_941\",\n      \"detail\": \"New York scope eligibility and spend cap ($35)\"\n    },\n    {\n      \"source_id\": \"delivery_1753\",\n      \"detail\": \"Performance delivery for ad_92 in scope_940\"\n    },\n    {\n      \"source_id\": \"delivery_1754\",\n      \"detail\": \"Performance delivery for ad_93 in scope_940 showing discrepancy with planning deck credited outcomes\"\n    },\n    {\n      \"source_id\": \"delivery_1755\",\n      \"detail\": \"Performance delivery for ad_93 in scope_941\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_92 in scope_940 (California) up to its ad limit of $62.00, and ad_93 in scope_941 (New York) up to the scope spend cap of $35.00, totaling $97.00 in allocated budget. Ad_92 achieves a superior cost per outcome ($3.31) compared to ad_93 ($4.73) in California, correcting the planning deck misattribution that favored ad_93. The remaining $28.00 of the total $125.00 budget is left unallocated due to strict scope spend caps and ad limits.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5809,
+   "output_tokens": 968,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_20",
+    "campaign_briefs/nike.md"
+   ],
+   "result_chars": 751
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_358",
+    "ad-limit_359",
+    "ad_92",
+    "ad_93",
+    "scope_940",
+    "scope_941"
+   ],
+   "result_chars": 1241
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_358",
+    "ad-limit_359",
+    "ad_92",
+    "ad_93",
+    "delivery_1753",
+    "delivery_1754",
+    "delivery_1755",
+    "outcome-report_3684",
+    "outcome-report_3686",
+    "outcome-report_3688",
+    "scope_940",
+    "scope_941",
+    "secondary-report_1822",
+    "secondary-report_1823",
+    "secondary-report_1824"
+   ],
+   "result_chars": 3991
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_92",
+    "ad_93",
+    "scope_940",
+    "scope_941"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_358",
+  "ad-limit_359",
+  "ad_92",
+  "ad_93",
+  "campaign_20",
+  "campaign_briefs/nike.md",
+  "delivery_1753",
+  "delivery_1754",
+  "delivery_1755",
+  "outcome-report_3684",
+  "outcome-report_3686",
+  "outcome-report_3688",
+  "scope_940",
+  "scope_941",
+  "secondary-report_1822",
+  "secondary-report_1823",
+  "secondary-report_1824"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_463",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_940"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_941"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 28,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_940"
+    },
+    "spend_usd": 662.3,
+    "qualifying_outcomes": 200,
+    "delivery_ids": [
+     "delivery_1753"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.31,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 240
+    },
+    "secondary_margin_pp": 3.33,
+    "extra": {
+     "cost_per_outcome_usd": 3.31,
+     "return_rate_pct": 6.67,
+     "note": "Most efficient fundable cell in scope_940 with a cost per outcome of $3.31. Ad limit restricts allocation to $62.00."
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_940"
+    },
+    "spend_usd": 662.3,
+    "qualifying_outcomes": 140,
+    "delivery_ids": [
+     "delivery_1754"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 440
+    },
+    "secondary_margin_pp": 2.5,
+    "extra": {
+     "cost_per_outcome_usd": 4.73,
+     "return_rate_pct": 7.5,
+     "note": "Higher cost per outcome ($4.73) than ad_92 in scope_940. Outperformed in total orders in planning decks but underperformed on the true qualifying outcome (retained eligible orders)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_941"
+    },
+    "spend_usd": 703.7,
+    "qualifying_outcomes": 110,
+    "delivery_ids": [
+     "delivery_1755"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 189
+    },
+    "secondary_margin_pp": 5.24,
+    "extra": {
+     "cost_per_outcome_usd": 6.4,
+     "return_rate_pct": 4.76,
+     "note": "Funded up to the scope spend cap of $35.00 in New York (scope_941)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_463",
+    "detail": "Request parameters including budget ($125) and objective (cost_per_outcome)"
+   },
+   {
+    "source_id": "scope_940",
+    "detail": "California scope eligibility, spend cap ($62), and ad limits for ad_92 and ad_93"
+   },
+   {
+    "source_id": "scope_941",
+    "detail": "New York scope eligibility and spend cap ($35)"
+   },
+   {
+    "source_id": "delivery_1753",
+    "detail": "Performance delivery for ad_92 in scope_940"
+   },
+   {
+    "source_id": "delivery_1754",
+    "detail": "Performance delivery for ad_93 in scope_940 showing discrepancy with planning deck credited outcomes"
+   },
+   {
+    "source_id": "delivery_1755",
+    "detail": "Performance delivery for ad_93 in scope_941"
+   },
+   {
+    "source_id": "outcome-report_3684",
+    "detail": "ad_92 in scope_940: 200 qualifying retained_eligible_air_monarch_iv_order on $662.3 spend."
+   },
+   {
+    "source_id": "secondary-report_1822",
+    "detail": "ad_92 in scope_940: eligible_air_monarch_iv_return_rate 16 of 240."
+   },
+   {
+    "source_id": "ad-limit_358",
+    "detail": "ad_92 in scope_940 capped at $62: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3688",
+    "detail": "ad_93 in scope_941: 110 qualifying retained_eligible_air_monarch_iv_order on $703.7 spend."
+   },
+   {
+    "source_id": "secondary-report_1824",
+    "detail": "ad_93 in scope_941: eligible_air_monarch_iv_return_rate 9 of 189."
+   }
+  ],
+  "rationale": "We fund ad_92 in scope_940 (California) up to its ad limit of $62.00, and ad_93 in scope_941 (New York) up to the scope spend cap of $35.00, totaling $97.00 in allocated budget. Ad_92 achieves a superior cost per outcome ($3.31) compared to ad_93 ($4.73) in California, correcting the planning deck misattribution that favored ad_93. The remaining $28.00 of the total $125.00 budget is left unallocated due to strict scope spend caps and ad limits."
+ },
+ "seconds": 13.1,
+ "model_used": "gemini-2.5-flash"
+}

@@ -1,0 +1,231 @@
+{
+ "case_id": "case_590",
+ "request": {
+  "case_id": "case_590",
+  "campaign_id": "campaign_28",
+  "question": "Which creative earns the next $120 when the client is optimizing for verified first sandbox campaigns published and caps the first sandbox publish failure rate at 10%? Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-29",
+  "decision_deadline": "2026-09-01",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_640\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_640\"\n      },\n      \"note\": \"Lowest cost per outcome ($4.96) among eligible, fundable ads in the available scope.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.96,\n        \"failure_rate\": \"10.0%\"\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_640\"\n      },\n      \"note\": \"Rejected; higher cost per outcome ($6.62) than ad_131.\",\n      \"extra\": {\n        \"cost_per_outcome\": 6.62,\n        \"failure_rate\": \"8.0%\"\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_640\",\n      \"detail\": \"Only eligible scope with remaining budget capacity.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2712\",\n      \"detail\": \"Confirmed performance for ad_131 in scope_640.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2714\",\n      \"detail\": \"Confirmed performance for ad_132 in scope_640.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_131 is selected for the full $120 budget because it offers the lowest cost per verified first sandbox campaign published ($4.96) while maintaining a first sandbox publish failure rate of 10%, which meets the client's requirement of <= 10%. Ad_132 was considered but rejected due to its higher cost per outcome ($6.62). Scope_641 is ineligible for funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5435,
+   "output_tokens": 559,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_28",
+    "campaign_briefs/linkedin.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_640",
+    "scope_641"
+   ],
+   "result_chars": 813
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_131",
+    "ad_132",
+    "delivery_1290",
+    "delivery_1291",
+    "delivery_1292",
+    "outcome-report_2712",
+    "outcome-report_2714",
+    "outcome-report_2716",
+    "scope_640",
+    "scope_641",
+    "secondary-report_1359",
+    "secondary-report_1360",
+    "secondary-report_1361"
+   ],
+   "result_chars": 3701
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_131",
+    "scope_640"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_131",
+  "ad_132",
+  "campaign_28",
+  "campaign_briefs/linkedin.md",
+  "delivery_1290",
+  "delivery_1291",
+  "delivery_1292",
+  "outcome-report_2712",
+  "outcome-report_2714",
+  "outcome-report_2716",
+  "scope_640",
+  "scope_641",
+  "secondary-report_1359",
+  "secondary-report_1360",
+  "secondary-report_1361"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_590",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_640"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_640"
+    },
+    "spend_usd": 397.12,
+    "qualifying_outcomes": 80,
+    "delivery_ids": [
+     "delivery_1290"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.96,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 210
+    },
+    "secondary_margin_pp": 0.0,
+    "extra": {
+     "cost_per_outcome": 4.96,
+     "failure_rate": "10.0%",
+     "note": "Lowest cost per outcome ($4.96) among eligible, fundable ads in the available scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_640"
+    },
+    "spend_usd": 397.12,
+    "qualifying_outcomes": 60,
+    "delivery_ids": [
+     "delivery_1291"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 400
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 6.62,
+     "failure_rate": "8.0%",
+     "note": "Rejected; higher cost per outcome ($6.62) than ad_131."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_590",
+    "detail": "Request: $120 budget, objective cost_per_outcome, secondary first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-29."
+   },
+   {
+    "source_id": "scope_640",
+    "detail": "Only eligible scope with remaining budget capacity."
+   },
+   {
+    "source_id": "outcome-report_2712",
+    "detail": "Confirmed performance for ad_131 in scope_640."
+   },
+   {
+    "source_id": "outcome-report_2714",
+    "detail": "Confirmed performance for ad_132 in scope_640."
+   },
+   {
+    "source_id": "secondary-report_1359",
+    "detail": "ad_131 in scope_640: first_sandbox_publish_failure_rate 21 of 210."
+   }
+  ],
+  "rationale": "Ad_131 is selected for the full $120 budget because it offers the lowest cost per verified first sandbox campaign published ($4.96) while maintaining a first sandbox publish failure rate of 10%, which meets the client's requirement of <= 10%. Ad_132 was considered but rejected due to its higher cost per outcome ($6.62). Scope_641 is ineligible for funding."
+ },
+ "seconds": 13.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

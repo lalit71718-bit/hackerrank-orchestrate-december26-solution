@@ -1,0 +1,229 @@
+{
+ "case_id": "case_360",
+ "request": {
+  "case_id": "case_360",
+  "campaign_id": "campaign_15",
+  "question": "Which creative earns the next $145 when the client is optimizing for fulfilled featured multipack orders and caps the stock-related cancellation rate at 8%? Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_511\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_511\"\n      },\n      \"note\": \"Only fundable ad variant in an eligible scope meeting the secondary metric limit (6.0% <= 8%).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 3.19\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_511\"\n      },\n      \"note\": \"Rejected: secondary metric (9.0%) exceeds the 8% limit.\",\n      \"extra\": {\n        \"stock_related_cancellation_rate\": \"9.0%\"\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_360\",\n      \"detail\": \"Client objective is to optimize for fulfilled featured multipack orders with a stock-related cancellation rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_511\",\n      \"detail\": \"Only eligible scope for funding.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1162\",\n      \"detail\": \"ad_68 in scope_511 has a confirmed 6.0% cancellation rate, meeting the 8% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1161\",\n      \"detail\": \"ad_67 in scope_511 has a confirmed 9.0% cancellation rate, failing the 8% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 68 is the only creative variant that meets the client's strict stock-related cancellation rate limit of 8% in the eligible scope (Greater London). Ad 67 was rejected because its cancellation rate of 9.0% exceeds the threshold. The full $145 budget is allocated to ad 68 to maximize fulfilled orders within the defined constraints.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5435,
+   "output_tokens": 593,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_15",
+    "campaign_briefs/red-bull.md"
+   ],
+   "result_chars": 740
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_511",
+    "scope_512"
+   ],
+   "result_chars": 818
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_67",
+    "ad_68",
+    "delivery_1092",
+    "delivery_1093",
+    "delivery_1094",
+    "outcome-report_2270",
+    "outcome-report_2272",
+    "outcome-report_2274",
+    "scope_511",
+    "scope_512",
+    "secondary-report_1161",
+    "secondary-report_1162",
+    "secondary-report_1163"
+   ],
+   "result_chars": 3654
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_68",
+    "scope_511"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_67",
+  "ad_68",
+  "campaign_15",
+  "campaign_briefs/red-bull.md",
+  "delivery_1092",
+  "delivery_1093",
+  "delivery_1094",
+  "outcome-report_2270",
+  "outcome-report_2272",
+  "outcome-report_2274",
+  "scope_511",
+  "scope_512",
+  "secondary-report_1161",
+  "secondary-report_1162",
+  "secondary-report_1163"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_360",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_511"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_511"
+    },
+    "spend_usd": 786.76,
+    "qualifying_outcomes": 247,
+    "delivery_ids": [
+     "delivery_1093"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 650
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome_usd": 3.19,
+     "note": "Only fundable ad variant in an eligible scope meeting the secondary metric limit (6.0% <= 8%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_511"
+    },
+    "spend_usd": 786.76,
+    "qualifying_outcomes": 312,
+    "delivery_ids": [
+     "delivery_1092"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 9.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 72,
+     "denominator": 800
+    },
+    "secondary_margin_pp": -1.0,
+    "extra": {
+     "stock_related_cancellation_rate": "9.0%",
+     "note": "Rejected: secondary metric (9.0%) exceeds the 8% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_360",
+    "detail": "Client objective is to optimize for fulfilled featured multipack orders with a stock-related cancellation rate <= 8%."
+   },
+   {
+    "source_id": "scope_511",
+    "detail": "Only eligible scope for funding."
+   },
+   {
+    "source_id": "secondary-report_1162",
+    "detail": "ad_68 in scope_511 has a confirmed 6.0% cancellation rate, meeting the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_1161",
+    "detail": "ad_67 in scope_511 has a confirmed 9.0% cancellation rate, failing the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_2272",
+    "detail": "ad_68 in scope_511: 247 qualifying fulfilled_featured_multipack_order on $786.76 spend."
+   }
+  ],
+  "rationale": "Ad 68 is the only creative variant that meets the client's strict stock-related cancellation rate limit of 8% in the eligible scope (Greater London). Ad 67 was rejected because its cancellation rate of 9.0% exceeds the threshold. The full $145 budget is allocated to ad 68 to maximize fulfilled orders within the defined constraints."
+ },
+ "seconds": 13.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

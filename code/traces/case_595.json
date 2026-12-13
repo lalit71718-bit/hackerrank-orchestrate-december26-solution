@@ -1,0 +1,225 @@
+{
+ "case_id": "case_595",
+ "request": {
+  "case_id": "case_595",
+  "campaign_id": "campaign_16",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would showing the correct parlour name first reduce location errors? Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-21",
+  "decision_deadline": "2026-05-23",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_1355\"\n      },\n      \"allocation_usd\": 150\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_1355\"\n      },\n      \"note\": \"Funded as the only eligible, fundable, and compliant ad in the Nashik region.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.2,\n        \"invalid_campaign_code_rate\": 7.69\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"Storefront creative and parlour name\",\n      \"proposed_change\": \"Update creative to explicitly feature 'Panchvati, Nashik' parlour name and storefront imagery at the start of the ad.\",\n      \"reference\": null,\n      \"reason\": \"Placement approval requires specific 'Panchvati, Nashik' wording and storefront creative; explicitly stating the correct parlour name first is expected to reduce location errors and improve campaign code validity.\",\n      \"source_id\": \"case_595\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current Creative\",\n        \"Panchvati-Specific Creative\"\n      ],\n      \"varied\": [\n        \"Parlour name and storefront imagery\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Budget\"\n      ],\n      \"decision_rule\": \"Switch if invalid_campaign_code_rate decreases significantly below the current 7.69% and remains <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_595\",\n      \"detail\": \"Requirement for Panchvati, Nashik parlour wording and storefront creative.\"\n    },\n    {\n      \"source_id\": \"scope_1355\",\n      \"detail\": \"Eligible scope for Nashik with $150 spend cap.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4912\",\n      \"detail\": \"Confirmed performance for ad_71 in scope_1355.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 71 is the only eligible and fundable ad for the Nashik region, meeting all performance criteria. The full $150 budget is allocated to this cell. To satisfy placement requirements and potentially reduce location errors, the creative must be updated to explicitly feature the 'Panchvati, Nashik' parlour name and storefront imagery. A proposed A/B test is recommended to validate if this change improves the invalid campaign code rate.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5562,
+   "output_tokens": 735,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_16",
+    "campaign_briefs/amul.md"
+   ],
+   "result_chars": 736
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1355",
+    "scope_1356",
+    "scope_1357"
+   ],
+   "result_chars": 1159
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_71",
+    "ad_72",
+    "ad_73",
+    "delivery_2339",
+    "delivery_2340",
+    "delivery_2341",
+    "outcome-report_4912",
+    "outcome-report_4914",
+    "outcome-report_4916",
+    "scope_1355",
+    "scope_1356",
+    "scope_1357",
+    "secondary-report_2353",
+    "secondary-report_2354",
+    "secondary-report_2355"
+   ],
+   "result_chars": 3617
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_71",
+    "scope_1355"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_71",
+  "ad_72",
+  "ad_73",
+  "campaign_16",
+  "campaign_briefs/amul.md",
+  "delivery_2339",
+  "delivery_2340",
+  "delivery_2341",
+  "outcome-report_4912",
+  "outcome-report_4914",
+  "outcome-report_4916",
+  "scope_1355",
+  "scope_1356",
+  "scope_1357",
+  "secondary-report_2353",
+  "secondary-report_2354",
+  "secondary-report_2355"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_595",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1355"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1355"
+    },
+    "spend_usd": 249.36,
+    "qualifying_outcomes": 48,
+    "delivery_ids": [
+     "delivery_2339"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 156
+    },
+    "secondary_margin_pp": 2.31,
+    "extra": {
+     "cost_per_outcome": 5.2,
+     "invalid_campaign_code_rate": 7.69,
+     "note": "Funded as the only eligible, fundable, and compliant ad in the Nashik region."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "Storefront creative and parlour name",
+    "proposed_change": "Update creative to explicitly feature 'Panchvati, Nashik' parlour name and storefront imagery at the start of the ad.",
+    "reference": null,
+    "reason": "Placement approval requires specific 'Panchvati, Nashik' wording and storefront creative; explicitly stating the correct parlour name first is expected to reduce location errors and improve campaign code validity.",
+    "source_id": "case_595"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current Creative",
+     "Panchvati-Specific Creative"
+    ],
+    "varied": [
+     "Parlour name and storefront imagery"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Budget"
+    ],
+    "decision_rule": "Switch if invalid_campaign_code_rate decreases significantly below the current 7.69% and remains <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_595",
+    "detail": "Requirement for Panchvati, Nashik parlour wording and storefront creative."
+   },
+   {
+    "source_id": "scope_1355",
+    "detail": "Eligible scope for Nashik with $150 spend cap."
+   },
+   {
+    "source_id": "outcome-report_4912",
+    "detail": "Confirmed performance for ad_71 in scope_1355."
+   },
+   {
+    "source_id": "secondary-report_2353",
+    "detail": "ad_71 in scope_1355: invalid_campaign_code_rate 12 of 156."
+   }
+  ],
+  "rationale": "Ad 71 is the only eligible and fundable ad for the Nashik region, meeting all performance criteria. The full $150 budget is allocated to this cell. To satisfy placement requirements and potentially reduce location errors, the creative must be updated to explicitly feature the 'Panchvati, Nashik' parlour name and storefront imagery. A proposed A/B test is recommended to validate if this change improves the invalid campaign code rate."
+ },
+ "seconds": 14.2,
+ "model_used": "gemini-3.1-flash-lite"
+}

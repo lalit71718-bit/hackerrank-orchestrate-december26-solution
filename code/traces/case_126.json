@@ -1,0 +1,485 @@
+{
+ "case_id": "case_126",
+ "request": {
+  "case_id": "case_126",
+  "campaign_id": "campaign_24",
+  "question": "The Northeast Lovable account must reserve one workspace creative. The edits came from the same master, so check the portion that actually ran and the current handoff. Explain what the readout supports and give a follow-up test for the eligible edit. Credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-02-06",
+  "decision_deadline": "2026-02-09",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "openrouter",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-4ae3638b-c296-458f-a0c7-6e8e51954e02",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_198"
+     }
+    },
+    {
+     "id": "call-e8aaf578-3f15-4546-bdb0-5fce6406493c",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_199"
+     }
+    }
+   ],
+   "input_tokens": 8538,
+   "output_tokens": 257,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-b8cab246-f68b-4303-9449-4d61f576c6be",
+     "name": "get_reference_allocation",
+     "args": {
+      "request_rules": {
+       "excluded_ad_ids": [
+        "ad_198"
+       ]
+      }
+     }
+    }
+   ],
+   "input_tokens": 9394,
+   "output_tokens": 3003,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 2,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-963ef371-4390-452e-a28a-ea5bc21afcf4",
+     "name": "get_reference_allocation",
+     "args": {
+      "request_rules": {
+       "excluded_ad_ids": [
+        "ad_198"
+       ],
+       "single_full_budget_reservation": true
+      }
+     }
+    }
+   ],
+   "input_tokens": 9587,
+   "output_tokens": 1939,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 3,
+   "text": "{\n  \"request_rules\": {\n    \"excluded_ad_ids\": [\"ad_198\"],\n    \"single_full_budget_reservation\": true\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_199\",\n      \"scope\": {\n        \"scope_id\": \"scope_1120\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_199\",\n      \"scope\": {\n        \"scope_id\": \"scope_1120\"\n      },\n      \"note\": \"Rollout-ready creative: meets handoff requirement (group-chat problem visible at 00:00-00:05 in actual delivery), best cost per outcome ($15.13), secondary metric 6.45% (≤10% limit, margin 3.55 pp), 53 confirmed outcomes.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 15.13,\n        \"secondary_rate_pct\": 6.45,\n        \"secondary_numerator\": 36,\n        \"secondary_denominator\": 558,\n        \"margin_pp\": 3.55,\n        \"if_one_more_failure_pct\": 6.63,\n        \"max_failures_within_limit\": 55,\n        \"projected_outcomes_at_145\": 9\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_198\",\n      \"scope\": {\n        \"scope_id\": \"scope_1120\"\n      },\n      \"note\": \"Excluded: same master asset but the footage that actually played (delivery_2016 segments 00:06-00:12) starts at the build workflow, missing the required group-chat problem (00:00-00:05). Handoff requires 'original group-chat problem to be visible before introducing any build workflow. Apply the limit to the footage that actually played.'\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 20.56,\n        \"secondary_rate_pct\": 7.35,\n        \"secondary_numerator\": 45,\n        \"secondary_denominator\": 612,\n        \"margin_pp\": 2.65,\n        \"if_one_more_failure_pct\": 7.52,\n        \"max_failures_within_limit\": 61,\n        \"delivery_playback_window\": \"00:06-00:12 (segments 543-545)\"\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_199\",\n      \"element\": \"opening hook (00:00-00:05)\",\n      \"proposed_change\": \"Test a tighter opening: show the group-chat problem for 1 second (00:00-00:01) then immediately cut to the explicit problem statement text input (currently 00:02-00:05) to capture the higher CTA engagement seen at 00:02-00:05 (0.64 CTA/100 playbacks) while still satisfying the handoff requirement that the group-chat problem be visible first.\",\n      \"reference\": \"video-segment_546 (00:00-00:02, 0.30 CTA/100) vs video-segment_547 (00:02-00:04, 0.64 CTA/100) and video-segment_548 (00:04-00:05, 0.64 CTA/100) for delivery_2015/ad_199\",\n      \"reason\": \"The current 2-second group-chat-only opening has half the CTA engagement of the subsequent problem-statement segment. Shortening the passive chat view and advancing the explicit hook should lift early engagement without violating the 'group-chat problem visible first' rule.\",\n      \"source_id\": \"video-segment_546, video-segment_547, video-segment_548\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_126\",\n      \"arms\": [\n        \"ad_198 (build-workflow-first playback)\",\n        \"ad_199 (group-chat-problem-first playback)\"\n      ],\n      \"varied\": [\n        \"which portion of the master 15s asset actually played in the placement\"\n      ],\n      \"held_fixed\": [\n        \"same master video file\",\n        \"same copy\",\n        \"same audience (Northeast first-time users, iOS, FB feed)\",\n        \"same placement, dates, offer, destination\",\n        \"same qualifying outcome definition\"\n      ],\n      \"finding\": \"ad_199 (arm_02) delivered 53 outcomes at $15.13 each with 6.45% post-publish failure rate (36/558); ad_198 (arm_01) delivered 39 outcomes at $20.56 each with 7.35% failure rate (45/612). Both meet the ≤10% secondary limit. The difference is the playback window: ad_199's delivery showed the required group-chat problem (00:00-00:05) before the build workflow; ad_198's delivery started at 00:06 (build workflow only), violating the signed handoff. ad_199 is the compliant, better-performing variant.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"current opening (00:00-00:02 group chat only, then problem statement)\",\n        \"tight opening (00:00-00:01 group chat, then immediate problem statement)\"\n      ],\n      \"varied\": [\n        \"duration of passive group-chat display before explicit problem hook\"\n      ],\n      \"held_fixed\": [\n        \"same master asset\",\n        \"same copy\",\n        \"same audience, placement, offer, destination, CTA\",\n        \"group-chat problem still visible first (handoff requirement preserved)\"\n      ],\n      \"decision_rule\": \"Switch to tight opening if it achieves lower cost per verified_first_published_working_project and post_publish_verification_failure_rate stays ≤10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_126\",\n      \"detail\": \"Request parameters: Northeast only, reserve one workspace creative, budget $145, objective cost_per_outcome, success_event verified_first_published_working_project, secondary post_publish_verification_failure_rate ≤10%\"\n    },\n    {\n      \"source_id\": \"scope_1120\",\n      \"detail\": \"Eligible Northeast scope, cap $145, ad limits for ad_198 (ad-limit_808) and ad_199 (ad-limit_807) both $145, handoff requires group-chat problem visible before build workflow, apply to footage that actually played\"\n    },\n    {\n      \"source_id\": \"ad-limit_808, ad-limit_807\",\n      \"detail\": \"Signed trafficking handoffs effective 2026-02-05 requiring original group-chat problem visible before build workflow; limit applies to footage that actually played\"\n    },\n    {\n      \"source_id\": \"delivery_2015, delivery_2016\",\n      \"detail\": \"ad_199 delivery_2015 segments start at 00:00 (group-chat problem); ad_198 delivery_2016 segments start at 00:06 (build workflow only)\"\n    },\n    {\n      \"source_id\": \"video-segment_546, video-segment_547, video-segment_548\",\n      \"detail\": \"ad_199 segment engagement: 00:00-00:02 (0.30 CTA/100), 00:02-00:04 (0.64), 00:04-00:05 (0.64)\"\n    },\n    {\n      \"source_id\": \"video-segment_543, video-segment_544, video-segment_545\",\n      \"detail\": \"ad_198 segment engagement: 00:06-00:08 (0.39), 00:08-00:10 (0.82), 00:10-00:12 (0.84) — but playback starts at build workflow, missing required group-chat problem\"\n    },\n    {\n      \"source_id\": \"outcome-report_5230, outcome-report_5231\",\n      \"detail\": \"Confirmed qualifying outcomes: ad_199 53, ad_198 39\"\n    },\n    {\n      \"source_id\": \"secondary-report_2077, secondary-report_2078\",\n      \"detail\": \"Confirmed secondary metrics: ad_199 6.45% (36/558), ad_198 7.35% (45/612), both ≤10%\"\n    },\n    {\n      \"source_id\": \"ab-test_126\",\n      \"detail\": \"Completed A/B comparison confirming the two arms differed only in which portion of the master asset played; ad_199 outperformed on cost per outcome and secondary rate\"\n    },\n    {\n      \"source_id\": \"inspect_creative ad_198, inspect_creative ad_199\",\n      \"detail\": \"Both ads use identical media file and copy; visual description confirms group-chat problem at 00:00-00:05, build workflow at 00:06-00:13\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The request requires reserving one Northeast workspace creative from the same master. The signed handoff mandates the group-chat problem be visible before any build workflow, applied to the footage that actually played. ad_199's delivery (delivery_2015) played the required group-chat problem at 00:00-00:05; ad_198's delivery (delivery_2016) started at 00:06, showing only the build workflow and violating the handoff. ad_199 also delivers superior performance: $15.13 vs $20.56 cost per outcome, 6.45% vs 7.35% failure rate (both within the ≤10% limit). The verifier confirms ad_199 as the sole fundable cell at the full $145 budget. A follow-up A/B test is proposed on the rollout-ready ad_199: tighten the opening from 2 seconds of passive group-chat to 1 second before the explicit problem statement, leveraging the higher CTA engagement (0.64 vs 0.30 per 100 playbacks) seen in segments 00:02-00:05 while preserving the required group-chat-first sequence.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 9856,
+   "output_tokens": 3384,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_24",
+    "campaign_briefs/lovable.md"
+   ],
+   "result_chars": 761
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_804",
+    "ad-limit_806",
+    "ad-limit_807",
+    "ad-limit_808",
+    "ad_198",
+    "ad_199",
+    "scope_1120",
+    "scope_1121"
+   ],
+   "result_chars": 1907
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_807",
+    "ad-limit_808",
+    "ad_116",
+    "ad_198",
+    "ad_199",
+    "delivery_2015",
+    "delivery_2016",
+    "delivery_2017",
+    "outcome-report_4238",
+    "outcome-report_5230",
+    "outcome-report_5231",
+    "scope_1120",
+    "scope_1121",
+    "secondary-report_2077",
+    "secondary-report_2078",
+    "secondary-report_2079"
+   ],
+   "result_chars": 4872
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_199",
+    "scope_1120"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_126",
+    "ad_198",
+    "ad_199",
+    "delivery_2015",
+    "delivery_2016",
+    "outcome-report_5230",
+    "outcome-report_5231",
+    "scope_1120",
+    "secondary-report_2077",
+    "secondary-report_2078"
+   ],
+   "result_chars": 2360
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_198",
+    "ad_199",
+    "delivery_2015",
+    "delivery_2016",
+    "scope_1120",
+    "video-segment_543",
+    "video-segment_544",
+    "video-segment_545",
+    "video-segment_546",
+    "video-segment_547",
+    "video-segment_548"
+   ],
+   "result_chars": 2156
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_198"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_198"
+   ],
+   "result_chars": 1210
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_199"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_199"
+   ],
+   "result_chars": 1210
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {
+    "request_rules": {
+     "excluded_ad_ids": [
+      "ad_198"
+     ]
+    }
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_198",
+    "ad_199",
+    "scope_1120"
+   ],
+   "result_chars": 451
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {
+    "request_rules": {
+     "excluded_ad_ids": [
+      "ad_198"
+     ],
+     "single_full_budget_reservation": true
+    }
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_198",
+    "ad_199",
+    "scope_1120"
+   ],
+   "result_chars": 616
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_126",
+  "ad-limit_804",
+  "ad-limit_806",
+  "ad-limit_807",
+  "ad-limit_808",
+  "ad_116",
+  "ad_198",
+  "ad_199",
+  "campaign_24",
+  "campaign_briefs/lovable.md",
+  "delivery_2015",
+  "delivery_2016",
+  "delivery_2017",
+  "outcome-report_4238",
+  "outcome-report_5230",
+  "outcome-report_5231",
+  "scope_1120",
+  "scope_1121",
+  "secondary-report_2077",
+  "secondary-report_2078",
+  "secondary-report_2079",
+  "video-segment_543",
+  "video-segment_544",
+  "video-segment_545",
+  "video-segment_546",
+  "video-segment_547",
+  "video-segment_548"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [
+    "ad_198"
+   ],
+   "single_full_budget_reservation": true
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [
+   "ad_198"
+  ],
+  "single_full_budget_reservation": true
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_126",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 53,
+    "delivery_ids": [
+     "delivery_2015"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 558
+    },
+    "secondary_margin_pp": 3.55,
+    "extra": {
+     "cost_per_outcome_usd": 15.13,
+     "secondary_rate_pct": 6.45,
+     "secondary_numerator": 36,
+     "secondary_denominator": 558,
+     "margin_pp": 3.55,
+     "if_one_more_failure_pct": 6.63,
+     "max_failures_within_limit": 55,
+     "projected_outcomes_at_145": 9,
+     "note": "Rollout-ready creative: meets handoff requirement (group-chat problem visible at 00:00-00:05 in actual delivery), best cost per outcome ($15.13), secondary metric 6.45% (≤10% limit, margin 3.55 pp), 53 confirmed outcomes."
+    }
+   },
+   {
+    "ad_variant_id": "ad_198",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 39,
+    "delivery_ids": [
+     "delivery_2016"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 20.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 612
+    },
+    "secondary_margin_pp": 2.65,
+    "extra": {
+     "cost_per_outcome_usd": 20.56,
+     "secondary_rate_pct": 7.35,
+     "secondary_numerator": 45,
+     "secondary_denominator": 612,
+     "margin_pp": 2.65,
+     "if_one_more_failure_pct": 7.52,
+     "max_failures_within_limit": 61,
+     "delivery_playback_window": "00:06-00:12 (segments 543-545)",
+     "note": "Excluded: same master asset but the footage that actually played (delivery_2016 segments 00:06-00:12) starts at the build workflow, missing the required group-chat problem (00:00-00:05). Handoff requires 'original group-chat problem to be visible before introducing any build workflow. Apply the limit to the footage that actually played.'"
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_199",
+    "element": "opening hook (00:00-00:05)",
+    "proposed_change": "Test a tighter opening: show the group-chat problem for 1 second (00:00-00:01) then immediately cut to the explicit problem statement text input (currently 00:02-00:05) to capture the higher CTA engagement seen at 00:02-00:05 (0.64 CTA/100 playbacks) while still satisfying the handoff requirement that the group-chat problem be visible first.",
+    "reference": "video-segment_546 (00:00-00:02, 0.30 CTA/100) vs video-segment_547 (00:02-00:04, 0.64 CTA/100) and video-segment_548 (00:04-00:05, 0.64 CTA/100) for delivery_2015/ad_199",
+    "reason": "The current 2-second group-chat-only opening has half the CTA engagement of the subsequent problem-statement segment. Shortening the passive chat view and advancing the explicit hook should lift early engagement without violating the 'group-chat problem visible first' rule.",
+    "source_id": "video-segment_546, video-segment_547, video-segment_548"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_126",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "which portion of the master 15s asset actually played in the placement"
+    ],
+    "held_fixed": [
+     "same master video file",
+     "same copy",
+     "same audience (Northeast first-time users, iOS, FB feed)",
+     "same placement, dates, offer, destination",
+     "same qualifying outcome definition"
+    ],
+    "finding": "ad_199 (arm_02) delivered 53 outcomes at $15.13 each with 6.45% post-publish failure rate (36/558); ad_198 (arm_01) delivered 39 outcomes at $20.56 each with 7.35% failure rate (45/612). Both meet the ≤10% secondary limit. The difference is the playback window: ad_199's delivery showed the required group-chat problem (00:00-00:05) before the build workflow; ad_198's delivery started at 00:06 (build workflow only), violating the signed handoff. ad_199 is the compliant, better-performing variant."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening (00:00-00:02 group chat only, then problem statement)",
+     "tight opening (00:00-00:01 group chat, then immediate problem statement)"
+    ],
+    "varied": [
+     "duration of passive group-chat display before explicit problem hook"
+    ],
+    "held_fixed": [
+     "same master asset",
+     "same copy",
+     "same audience, placement, offer, destination, CTA",
+     "group-chat problem still visible first (handoff requirement preserved)"
+    ],
+    "decision_rule": "Switch to tight opening if it achieves lower cost per verified_first_published_working_project and post_publish_verification_failure_rate stays ≤10% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_126",
+    "detail": "Request parameters: Northeast only, reserve one workspace creative, budget $145, objective cost_per_outcome, success_event verified_first_published_working_project, secondary post_publish_verification_failure_rate ≤10%"
+   },
+   {
+    "source_id": "scope_1120",
+    "detail": "Eligible Northeast scope, cap $145, ad limits for ad_198 (ad-limit_808) and ad_199 (ad-limit_807) both $145, handoff requires group-chat problem visible before build workflow, apply to footage that actually played"
+   },
+   {
+    "source_id": "ab-test_126",
+    "detail": "Completed A/B comparison confirming the two arms differed only in which portion of the master asset played; ad_199 outperformed on cost per outcome and secondary rate"
+   },
+   {
+    "source_id": "outcome-report_5230",
+    "detail": "ad_199 in scope_1120: 53 qualifying verified_first_published_working_project on $801.9 spend."
+   },
+   {
+    "source_id": "secondary-report_2077",
+    "detail": "ad_199 in scope_1120: post_publish_verification_failure_rate 36 of 558."
+   },
+   {
+    "source_id": "ad-limit_807",
+    "detail": "ad_199 in scope_1120 capped at $145: Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   }
+  ],
+  "rationale": "The request requires reserving one Northeast workspace creative from the same master. The signed handoff mandates the group-chat problem be visible before any build workflow, applied to the footage that actually played. ad_199's delivery (delivery_2015) played the required group-chat problem at 00:00-00:05; ad_198's delivery (delivery_2016) started at 00:06, showing only the build workflow and violating the handoff. ad_199 also delivers superior performance: $15.13 vs $20.56 cost per outcome, 6.45% vs 7.35% failure rate (both within the ≤10% limit). The verifier confirms ad_199 as the sole fundable cell at the full $145 budget. A follow-up A/B test is proposed on the rollout-ready ad_199: tighten the opening from 2 seconds of passive group-chat to 1 second before the explicit problem statement, leveraging the higher CTA engagement (0.64 vs 0.30 per 100 playbacks) seen in segments 00:02-00:05 while preserving the required group-chat-first sequence."
+ },
+ "seconds": 144.8,
+ "model_used": "nvidia/nemotron-3-ultra-550b-a55b:free"
+}

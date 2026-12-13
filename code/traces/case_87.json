@@ -1,0 +1,231 @@
+{
+ "case_id": "case_87",
+ "request": {
+  "case_id": "case_87",
+  "campaign_id": "campaign_03",
+  "question": "Can we commit the last $130 today? The client needs first fulfilled orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+  "as_of": "2026-06-02",
+  "decision_deadline": "2026-06-04",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 11\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_360\"\n      },\n      \"allocation_usd\": 65\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_360\"\n      },\n      \"note\": \"Funded up to the ad-specific limit of $65.00. Primary outcomes (13) and secondary metric (7.84%) are confirmed and meet requirements.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.99,\n        \"seven_day_uninstall_rate_pct\": 7.84\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_360\"\n      },\n      \"note\": \"Rejected: Primary outcomes are pending until 2026-06-05, failing the requirement for confirmed outcomes.\",\n      \"extra\": {\n        \"seven_day_uninstall_rate_pct\": 7.38\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_87\",\n      \"detail\": \"Budget of $130 and requirement for at least 11 confirmed outcomes.\"\n    },\n    {\n      \"source_id\": \"scope_360\",\n      \"detail\": \"Scope cap of $130 and ad-limit_77 capping ad_12 at $65.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1737\",\n      \"detail\": \"Confirmed 13 outcomes for ad_12.\"\n    },\n    {\n      \"source_id\": \"secondary-report_931\",\n      \"detail\": \"Confirmed 7.84% uninstall rate for ad_12, meeting the <= 10% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1738\",\n      \"detail\": \"Primary outcomes for ad_13 are pending.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated $65 to ad_12, which is the maximum allowed by its ad-specific limit. This ad meets all criteria, including having 13 confirmed outcomes (exceeding the 11-outcome minimum) and a 7.84% uninstall rate (below the 10% limit). Ad_13 is ineligible for funding because its primary outcomes are pending until June 5th. The remaining $65 of the requested $130 cannot be allocated today due to the ad-specific limit on the only fundable ad variant.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5078,
+   "output_tokens": 722,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_03",
+    "campaign_briefs/starbucks.md"
+   ],
+   "result_chars": 1183
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_77",
+    "ad_12",
+    "scope_360"
+   ],
+   "result_chars": 656
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_77",
+    "ad_12",
+    "ad_13",
+    "delivery_861",
+    "delivery_862",
+    "outcome-report_1737",
+    "outcome-report_1738",
+    "scope_360",
+    "secondary-report_930",
+    "secondary-report_931"
+   ],
+   "result_chars": 2670
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_12",
+    "scope_360"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_77",
+  "ad_12",
+  "ad_13",
+  "campaign_03",
+  "campaign_briefs/starbucks.md",
+  "delivery_861",
+  "delivery_862",
+  "outcome-report_1737",
+  "outcome-report_1738",
+  "scope_360",
+  "secondary-report_930",
+  "secondary-report_931"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 11
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 11
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_87",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "spend_usd": 77.87,
+    "qualifying_outcomes": 13,
+    "delivery_ids": [
+     "delivery_862"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.99,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 102
+    },
+    "secondary_margin_pp": 2.16,
+    "extra": {
+     "cost_per_outcome_usd": 5.99,
+     "seven_day_uninstall_rate_pct": 7.84,
+     "note": "Funded up to the ad-specific limit of $65.00. Primary outcomes (13) and secondary metric (7.84%) are confirmed and meet requirements."
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "spend_usd": 77.87,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_861"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 122
+    },
+    "secondary_margin_pp": 2.62,
+    "extra": {
+     "seven_day_uninstall_rate_pct": 7.38,
+     "note": "Rejected: Primary outcomes are pending until 2026-06-05, failing the requirement for confirmed outcomes."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_87",
+    "detail": "Budget of $130 and requirement for at least 11 confirmed outcomes."
+   },
+   {
+    "source_id": "scope_360",
+    "detail": "Scope cap of $130 and ad-limit_77 capping ad_12 at $65."
+   },
+   {
+    "source_id": "outcome-report_1737",
+    "detail": "Confirmed 13 outcomes for ad_12."
+   },
+   {
+    "source_id": "secondary-report_931",
+    "detail": "Confirmed 7.84% uninstall rate for ad_12, meeting the <= 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1738",
+    "detail": "Primary outcomes for ad_13 are pending."
+   },
+   {
+    "source_id": "ad-limit_77",
+    "detail": "ad_12 in scope_360 capped at $65: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "I have allocated $65 to ad_12, which is the maximum allowed by its ad-specific limit. This ad meets all criteria, including having 13 confirmed outcomes (exceeding the 11-outcome minimum) and a 7.84% uninstall rate (below the 10% limit). Ad_13 is ineligible for funding because its primary outcomes are pending until June 5th. The remaining $65 of the requested $130 cannot be allocated today due to the ad-specific limit on the only fundable ad variant."
+ },
+ "seconds": 13.8,
+ "model_used": "gemini-3.1-flash-lite"
+}

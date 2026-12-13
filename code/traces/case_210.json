@@ -1,0 +1,240 @@
+{
+ "case_id": "case_210",
+ "request": {
+  "case_id": "case_210",
+  "campaign_id": "campaign_29",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for first submitted reviews of passing agent changes. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-06",
+  "decision_deadline": "2026-10-09",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "```json\n{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_427\"\n      },\n      \"allocation_usd\": 62\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_427\"\n      },\n      \"note\": \"Funded up to the visible ad limit cap of $62.00; confirmed outcomes (55) and meeting secondary failure rate (10.47% vs <=12% limit).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 12.69,\n        \"qualifying_outcomes\": 55,\n        \"spend_usd\": 698.05\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_427\"\n      },\n      \"note\": \"Not fundable due to pending primary outcome status (settles 2026-10-10).\",\n      \"extra\": {\n        \"outcome_status\": \"pending\",\n        \"settles_on\": \"2026-10-10\"\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_210\",\n      \"detail\": \"Request metadata including budget ($125) and deadline.\"\n    },\n    {\n      \"source_id\": \"scope_427\",\n      \"detail\": \"Eligible scope with ad limit ad-limit_90 ($62.00 cap for ad_136).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1974\",\n      \"detail\": \"Confirmed outcomes for ad_136 in scope_427 (55 outcomes).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1034\",\n      \"detail\": \"Confirmed secondary metric for ad_136 meeting limit (10.47% <= 12%).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1975\",\n      \"detail\": \"Pending outcome status for ad_135 in scope_427.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We commit $62.00 to ad_136 in scope_427, utilizing the approved ad limit cap. Ad_135 cannot be funded yet because its primary outcome status is pending until 2026-10-10, and per account notes, a follow-up creative test for ad_135 should only be recommended if the current cohort has a settled count of zero (which is not yet settled). $63.00 of the $125.00 budget remains unallocated due to ad limits and eligibility constraints.\"\n}\n```",
+   "tool_calls": [],
+   "input_tokens": 5659,
+   "output_tokens": 756,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_29",
+    "campaign_briefs/cursor.md"
+   ],
+   "result_chars": 799
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_90",
+    "ad_136",
+    "scope_427",
+    "scope_428"
+   ],
+   "result_chars": 1046
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_90",
+    "ad_135",
+    "ad_136",
+    "delivery_964",
+    "delivery_965",
+    "delivery_966",
+    "outcome-report_1974",
+    "outcome-report_1975",
+    "outcome-report_1978",
+    "scope_427",
+    "scope_428",
+    "secondary-report_1033",
+    "secondary-report_1034",
+    "secondary-report_1035"
+   ],
+   "result_chars": 3945
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_136",
+    "scope_427"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_90",
+  "ad_135",
+  "ad_136",
+  "campaign_29",
+  "campaign_briefs/cursor.md",
+  "delivery_964",
+  "delivery_965",
+  "delivery_966",
+  "outcome-report_1974",
+  "outcome-report_1975",
+  "outcome-report_1978",
+  "scope_427",
+  "scope_428",
+  "secondary-report_1033",
+  "secondary-report_1034",
+  "secondary-report_1035"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_210",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_427"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_427"
+    },
+    "spend_usd": 698.05,
+    "qualifying_outcomes": 55,
+    "delivery_ids": [
+     "delivery_965"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 430
+    },
+    "secondary_margin_pp": 1.53,
+    "extra": {
+     "cost_per_outcome_usd": 12.69,
+     "qualifying_outcomes": 55,
+     "spend_usd": 698.05,
+     "note": "Funded up to the visible ad limit cap of $62.00; confirmed outcomes (55) and meeting secondary failure rate (10.47% vs <=12% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_427"
+    },
+    "spend_usd": 587.85,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_964"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 65,
+     "denominator": 640
+    },
+    "secondary_margin_pp": 1.84,
+    "extra": {
+     "outcome_status": "pending",
+     "settles_on": "2026-10-10",
+     "note": "Not fundable due to pending primary outcome status (settles 2026-10-10)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_210",
+    "detail": "Request metadata including budget ($125) and deadline."
+   },
+   {
+    "source_id": "scope_427",
+    "detail": "Eligible scope with ad limit ad-limit_90 ($62.00 cap for ad_136)."
+   },
+   {
+    "source_id": "outcome-report_1974",
+    "detail": "Confirmed outcomes for ad_136 in scope_427 (55 outcomes)."
+   },
+   {
+    "source_id": "secondary-report_1034",
+    "detail": "Confirmed secondary metric for ad_136 meeting limit (10.47% <= 12%)."
+   },
+   {
+    "source_id": "outcome-report_1975",
+    "detail": "Pending outcome status for ad_135 in scope_427."
+   },
+   {
+    "source_id": "ad-limit_90",
+    "detail": "ad_136 in scope_427 capped at $62: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "We commit $62.00 to ad_136 in scope_427, utilizing the approved ad limit cap. Ad_135 cannot be funded yet because its primary outcome status is pending until 2026-10-10, and per account notes, a follow-up creative test for ad_135 should only be recommended if the current cohort has a settled count of zero (which is not yet settled). $63.00 of the $125.00 budget remains unallocated due to ad limits and eligibility constraints."
+ },
+ "seconds": 12.4,
+ "model_used": "gemini-2.5-flash"
+}

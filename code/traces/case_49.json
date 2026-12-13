@@ -1,0 +1,239 @@
+{
+ "case_id": "case_49",
+ "request": {
+  "case_id": "case_49",
+  "campaign_id": "campaign_16",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for receipt-verified eligible in-store purchases? Explain which breakdown matters. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_666\"\n      },\n      \"allocation_usd\": 150\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_666\"\n      },\n      \"note\": \"Most efficient eligible cell: $5.98 cost per outcome, meets secondary limit (7.59% < 10%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.98,\n        \"invalid_campaign_code_rate\": 7.59\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_668\"\n      },\n      \"note\": \"Second most efficient eligible cell: $8.70 cost per outcome, meets secondary limit (6.76% < 10%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 8.7,\n        \"invalid_campaign_code_rate\": 6.76\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_49\",\n      \"detail\": \"Request budget of $150 and success event definition.\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Eligible scopes identified as scope_666 (Parbhani) and scope_668 (Nashik).\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data for ad_72 in scope_666 ($5.98 CPO) and ad_71 in scope_668 ($8.70 CPO).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The budget of $150 is allocated entirely to ad_72 in scope_666 because it is the most efficient eligible cell with a cost per outcome of $5.98, well within the secondary metric limit of 10% (actual 7.59%). Scope_668 is the only other eligible option but is less efficient at $8.70 per outcome. No budget remains for further allocation.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6133,
+   "output_tokens": 609,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_16",
+    "campaign_briefs/amul.md"
+   ],
+   "result_chars": 736
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_666",
+    "scope_667",
+    "scope_668",
+    "scope_669"
+   ],
+   "result_chars": 1526
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_71",
+    "ad_72",
+    "delivery_1335",
+    "delivery_1336",
+    "delivery_1337",
+    "delivery_1338",
+    "outcome-report_2811",
+    "outcome-report_2813",
+    "outcome-report_2815",
+    "outcome-report_2817",
+    "scope_666",
+    "scope_667",
+    "scope_668",
+    "scope_669",
+    "secondary-report_1404",
+    "secondary-report_1405",
+    "secondary-report_1406",
+    "secondary-report_1407"
+   ],
+   "result_chars": 4780
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_72",
+    "scope_666"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_71",
+  "ad_72",
+  "campaign_16",
+  "campaign_briefs/amul.md",
+  "delivery_1335",
+  "delivery_1336",
+  "delivery_1337",
+  "delivery_1338",
+  "outcome-report_2811",
+  "outcome-report_2813",
+  "outcome-report_2815",
+  "outcome-report_2817",
+  "scope_666",
+  "scope_667",
+  "scope_668",
+  "scope_669",
+  "secondary-report_1404",
+  "secondary-report_1405",
+  "secondary-report_1406",
+  "secondary-report_1407"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_49",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_666"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_666"
+    },
+    "spend_usd": 382.88,
+    "qualifying_outcomes": 64,
+    "delivery_ids": [
+     "delivery_1335"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.59,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 316
+    },
+    "secondary_margin_pp": 2.41,
+    "extra": {
+     "cost_per_outcome": 5.98,
+     "invalid_campaign_code_rate": 7.59,
+     "note": "Most efficient eligible cell: $5.98 cost per outcome, meets secondary limit (7.59% < 10%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_668"
+    },
+    "spend_usd": 382.88,
+    "qualifying_outcomes": 44,
+    "delivery_ids": [
+     "delivery_1337"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 6.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 296
+    },
+    "secondary_margin_pp": 3.24,
+    "extra": {
+     "cost_per_outcome": 8.7,
+     "invalid_campaign_code_rate": 6.76,
+     "note": "Second most efficient eligible cell: $8.70 cost per outcome, meets secondary limit (6.76% < 10%)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_49",
+    "detail": "Request budget of $150 and success event definition."
+   },
+   {
+    "source_id": "scope_666",
+    "detail": "Eligible Parbhani placement for Nearby customers who opened the Amul parlour menu; scope cap $150."
+   },
+   {
+    "source_id": "outcome-report_2811",
+    "detail": "ad_72 in scope_666: 64 qualifying verified_eligible_in_store_purchase on $382.88 spend."
+   },
+   {
+    "source_id": "secondary-report_1404",
+    "detail": "ad_72 in scope_666: invalid_campaign_code_rate 24 of 316."
+   }
+  ],
+  "rationale": "The budget of $150 is allocated entirely to ad_72 in scope_666 because it is the most efficient eligible cell with a cost per outcome of $5.98, well within the secondary metric limit of 10% (actual 7.59%). Scope_668 is the only other eligible option but is less efficient at $8.70 per outcome. No budget remains for further allocation."
+ },
+ "seconds": 14.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,264 @@
+{
+ "case_id": "case_227",
+ "request": {
+  "case_id": "case_227",
+  "campaign_id": "campaign_26",
+  "question": "Can we commit the last $155 today? The client needs net contribution from retained Coastal Collection orders and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-17",
+  "decision_deadline": "2026-06-20",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_11155670506575971791",
+     "name": "calculate",
+     "args": {
+      "expression": "155 - 77"
+     }
+    }
+   ],
+   "input_tokens": 5048,
+   "output_tokens": 20,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 10\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_435\"\n      },\n      \"allocation_usd\": 77\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_435\"},\n      \"note\": \"Funded up to ad limit of $77.00; 12 confirmed outcomes (satisfies rule >= 10), confirmed return rate of 5.83% <= 8%, and net value per USD of 4.3498.\",\n      \"extra\": {\n        \"confirmed_outcomes\": 12,\n        \"spend_usd\": 77.0,\n        \"net_contribution_usd\": 334.93,\n        \"return_rate_pct\": 5.83\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_435\"},\n      \"note\": \"Rejected because primary outcomes are pending (settles 2026-06-21, past the decision deadline).\",\n      \"extra\": {\n        \"outcome_status\": \"pending\"\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_227\",\n      \"detail\": \"Request for committing remaining budget of $155 with net contribution objective and min 10 confirmed outcomes rule.\"\n    },\n    {\n      \"source_id\": \"campaign_26\",\n      \"detail\": \"Campaign brief for Bose Coastal Collection.\"\n    },\n    {\n      \"source_id\": \"scope_435\",\n      \"detail\": \"Eligible scope with ad limit ad-limit_92 capping ad_124 at $77.00.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1999\",\n      \"detail\": \"Confirmed 12 outcomes and net value per USD of 4.3498 for ad_124.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1045\",\n      \"detail\": \"Confirmed return rate of 5.83% for ad_124 (passing <= 8% limit).\"\n    },\n    {\n      \"source_id\": \"outcome-report_2000\",\n      \"detail\": \"Outcome count for ad_123 is pending until 2026-06-21.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We can commit $77.00 to ad_124 in scope_435 today, reaching the ad-limit ceiling of $77.00. Ad_124 meets all criteria with 12 confirmed outcomes (exceeding the 10-outcome minimum rule) and a confirmed return rate of 5.83% (well below the 8% limit). Ad_123 cannot be funded because its outcomes are pending and settle on 2026-06-21, after the decision deadline. The remaining $78.00 of the $155 budget is left unallocated due to the ad spend cap.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5100,
+   "output_tokens": 845,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_26",
+    "campaign_briefs/bose.md"
+   ],
+   "result_chars": 805
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_92",
+    "ad_124",
+    "scope_435"
+   ],
+   "result_chars": 662
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_92",
+    "ad_123",
+    "ad_124",
+    "delivery_975",
+    "delivery_976",
+    "outcome-report_1999",
+    "outcome-report_2000",
+    "scope_435",
+    "secondary-report_1044",
+    "secondary-report_1045"
+   ],
+   "result_chars": 2758
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_124",
+    "scope_435"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "155 - 77"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 41
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_92",
+  "ad_123",
+  "ad_124",
+  "campaign_26",
+  "campaign_briefs/bose.md",
+  "delivery_975",
+  "delivery_976",
+  "outcome-report_1999",
+  "outcome-report_2000",
+  "scope_435",
+  "secondary-report_1044",
+  "secondary-report_1045"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 10
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 10
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_227",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "spend_usd": 94.21,
+    "qualifying_outcomes": 12,
+    "delivery_ids": [
+     "delivery_976"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 4.3498,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 409.79
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.83,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 103
+    },
+    "secondary_margin_pp": 2.17,
+    "extra": {
+     "confirmed_outcomes": 12,
+     "spend_usd": 77.0,
+     "net_contribution_usd": 334.93,
+     "return_rate_pct": 5.83,
+     "note": "Funded up to ad limit of $77.00; 12 confirmed outcomes (satisfies rule >= 10), confirmed return rate of 5.83% <= 8%, and net value per USD of 4.3498."
+    }
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "spend_usd": 94.21,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_975"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": null,
+     "unit": "USD per USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 108
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "outcome_status": "pending",
+     "note": "Rejected because primary outcomes are pending (settles 2026-06-21, past the decision deadline)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_227",
+    "detail": "Request for committing remaining budget of $155 with net contribution objective and min 10 confirmed outcomes rule."
+   },
+   {
+    "source_id": "campaign_26",
+    "detail": "Campaign brief for Bose Coastal Collection."
+   },
+   {
+    "source_id": "scope_435",
+    "detail": "Eligible scope with ad limit ad-limit_92 capping ad_124 at $77.00."
+   },
+   {
+    "source_id": "outcome-report_1999",
+    "detail": "Confirmed 12 outcomes and net value per USD of 4.3498 for ad_124."
+   },
+   {
+    "source_id": "secondary-report_1045",
+    "detail": "Confirmed return rate of 5.83% for ad_124 (passing <= 8% limit)."
+   },
+   {
+    "source_id": "outcome-report_2000",
+    "detail": "Outcome count for ad_123 is pending until 2026-06-21."
+   },
+   {
+    "source_id": "ad-limit_92",
+    "detail": "ad_124 in scope_435 capped at $77: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "We can commit $77.00 to ad_124 in scope_435 today, reaching the ad-limit ceiling of $77.00. Ad_124 meets all criteria with 12 confirmed outcomes (exceeding the 10-outcome minimum rule) and a confirmed return rate of 5.83% (well below the 8% limit). Ad_123 cannot be funded because its outcomes are pending and settle on 2026-06-21, after the decision deadline. The remaining $78.00 of the $155 budget is left unallocated due to the ad spend cap."
+ },
+ "seconds": 24.3,
+ "model_used": "gemini-2.5-flash"
+}

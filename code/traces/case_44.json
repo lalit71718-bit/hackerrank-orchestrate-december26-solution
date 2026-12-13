@@ -1,0 +1,376 @@
+{
+ "case_id": "case_44",
+ "request": {
+  "case_id": "case_44",
+  "campaign_id": "campaign_11",
+  "question": "We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_50 and $25 for ad_51. These amounts already reflect returns and offer credits. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_13703124099947699578",
+     "name": "calculate",
+     "args": {
+      "expression": "200 * 22 - 775.1"
+     }
+    }
+   ],
+   "input_tokens": 4978,
+   "output_tokens": 27,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_3532341106914253604",
+     "name": "calculate",
+     "args": {
+      "expression": "160 * 25 - 775.1"
+     }
+    }
+   ],
+   "input_tokens": 5046,
+   "output_tokens": 27,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_810728491718537355",
+     "name": "calculate",
+     "args": {
+      "expression": "3624.9 / 775.1"
+     }
+    }
+   ],
+   "input_tokens": 5114,
+   "output_tokens": 26,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 3,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_6126382319977733155",
+     "name": "calculate",
+     "args": {
+      "expression": "3224.9 / 775.1"
+     }
+    }
+   ],
+   "input_tokens": 5180,
+   "output_tokens": 26,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 4,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_7258820564284556897",
+     "name": "get_reference_allocation",
+     "args": {
+      "request_rules": {
+       "unit_value_usd_by_ad": {
+        "ad_51": 25,
+        "ad_50": 22
+       }
+      }
+     }
+    }
+   ],
+   "input_tokens": 5246,
+   "output_tokens": 42,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 5,
+   "text": "{\n  \"request_rules\": {\n    \"unit_value_usd_by_ad\": {\n      \"ad_50\": 22,\n      \"ad_51\": 25\n    }\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_1380\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_1380\"\n      },\n      \"note\": \"ad_50 achieves net contribution of $3,624.90 ($22 * 200 - $775.10 spend), yielding a net value per USD of ~4.68, ranking first.\",\n      \"extra\": {\n        \"net_contribution_usd\": 3624.9,\n        \"net_value_per_usd\": 4.6767\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1380\"\n      },\n      \"note\": \"ad_51 achieves net contribution of $3,224.90 ($25 * 160 - $775.10 spend), yielding a net value per USD of ~4.16, ranking second.\",\n      \"extra\": {\n        \"net_contribution_usd\": 3224.9,\n        \"net_value_per_usd\": 4.1606\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_44\",\n      \"detail\": \"Request for one more $125 block for Barnes & Noble maximizing contribution from retained eligible units using signed contributions ($22 for ad_50, $25 for ad_51).\"\n    },\n    {\n      \"source_id\": \"scope_1380\",\n      \"detail\": \"Eligible scope in US Northeast with max spend cap $125.00.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4984\",\n      \"detail\": \"Confirmed 200 qualifying outcomes for ad_50.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4986\",\n      \"detail\": \"Confirmed 160 qualifying outcomes for ad_51.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2385\",\n      \"detail\": \"Confirmed late gift delivery rate for ad_50 is 4.29% (meets <= 8% limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2386\",\n      \"detail\": \"Confirmed late gift delivery rate for ad_51 is 4.84% (meets <= 8% limit).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_50 should lead and receive the full $125 block because it delivers higher net value per dollar of spend (~4.68 USD/USD) compared to ad_51 (~4.16 USD/USD) when applying the signed contribution values ($22 per unit for ad_50 and $25 per unit for ad_51). Both ads meet the secondary delivery rate limit of <= 8% (ad_50 at 4.29% and ad_51 at 4.84%). The entire $125 budget is allocated to ad_50 in scope_1380, leaving $0 unallocated. No budget remains for ad_51.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5483,
+   "output_tokens": 919,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_11",
+    "campaign_briefs/barnes-and-noble.md"
+   ],
+   "result_chars": 920
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1380"
+   ],
+   "result_chars": 444
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_50",
+    "ad_51",
+    "delivery_2374",
+    "delivery_2375",
+    "outcome-report_4984",
+    "outcome-report_4986",
+    "scope_1380",
+    "secondary-report_2385",
+    "secondary-report_2386"
+   ],
+   "result_chars": 2604
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 358
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "200 * 22 - 775.1"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 51
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "160 * 25 - 775.1"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 51
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "3624.9 / 775.1"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 49
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "3224.9 / 775.1"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 49
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {
+    "request_rules": {
+     "unit_value_usd_by_ad": {
+      "ad_51": 25,
+      "ad_50": 22
+     }
+    }
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_50",
+    "scope_1380"
+   ],
+   "result_chars": 498
+  }
+ ],
+ "retrieved_ids": [
+  "ad_50",
+  "ad_51",
+  "campaign_11",
+  "campaign_briefs/barnes-and-noble.md",
+  "delivery_2374",
+  "delivery_2375",
+  "outcome-report_4984",
+  "outcome-report_4986",
+  "scope_1380",
+  "secondary-report_2385",
+  "secondary-report_2386"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "unit_value_usd_by_ad": {
+    "ad_50": 22.0,
+    "ad_51": 25.0
+   }
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "unit_value_usd_by_ad": {
+   "ad_50": 22.0,
+   "ad_51": 25.0
+  }
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_44",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1380"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1380"
+    },
+    "spend_usd": 775.1,
+    "qualifying_outcomes": 200,
+    "delivery_ids": [
+     "delivery_2374"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 4.6767,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 3624.9
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 420
+    },
+    "secondary_margin_pp": 3.71,
+    "extra": {
+     "net_contribution_usd": 3624.9,
+     "net_value_per_usd": 4.6767,
+     "note": "ad_50 achieves net contribution of $3,624.90 ($22 * 200 - $775.10 spend), yielding a net value per USD of ~4.68, ranking first."
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1380"
+    },
+    "spend_usd": 775.1,
+    "qualifying_outcomes": 160,
+    "delivery_ids": [
+     "delivery_2375"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 4.1606,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 3224.9
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 496
+    },
+    "secondary_margin_pp": 3.16,
+    "extra": {
+     "net_contribution_usd": 3224.9,
+     "net_value_per_usd": 4.1606,
+     "note": "ad_51 achieves net contribution of $3,224.90 ($25 * 160 - $775.10 spend), yielding a net value per USD of ~4.16, ranking second."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_44",
+    "detail": "Request for one more $125 block for Barnes & Noble maximizing contribution from retained eligible units using signed contributions ($22 for ad_50, $25 for ad_51)."
+   },
+   {
+    "source_id": "scope_1380",
+    "detail": "Eligible scope in US Northeast with max spend cap $125.00."
+   },
+   {
+    "source_id": "outcome-report_4984",
+    "detail": "Confirmed 200 qualifying outcomes for ad_50."
+   },
+   {
+    "source_id": "outcome-report_4986",
+    "detail": "Confirmed 160 qualifying outcomes for ad_51."
+   },
+   {
+    "source_id": "secondary-report_2385",
+    "detail": "Confirmed late gift delivery rate for ad_50 is 4.29% (meets <= 8% limit)."
+   },
+   {
+    "source_id": "secondary-report_2386",
+    "detail": "Confirmed late gift delivery rate for ad_51 is 4.84% (meets <= 8% limit)."
+   }
+  ],
+  "rationale": "Ad_50 should lead and receive the full $125 block because it delivers higher net value per dollar of spend (~4.68 USD/USD) compared to ad_51 (~4.16 USD/USD) when applying the signed contribution values ($22 per unit for ad_50 and $25 per unit for ad_51). Both ads meet the secondary delivery rate limit of <= 8% (ad_50 at 4.29% and ad_51 at 4.84%). The entire $125 budget is allocated to ad_50 in scope_1380, leaving $0 unallocated. No budget remains for ad_51."
+ },
+ "seconds": 72.7,
+ "model_used": "gemini-2.5-flash"
+}

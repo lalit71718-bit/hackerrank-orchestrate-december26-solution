@@ -1,0 +1,276 @@
+{
+ "case_id": "case_486",
+ "request": {
+  "case_id": "case_486",
+  "campaign_id": "campaign_14",
+  "question": "The account team credits a single creative edit for the improvement in eligible attributed first app opens. What can we claim and where could we repeat it? Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-18",
+  "decision_deadline": "2026-09-20",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 5
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_165\",\n      \"scope\": {\n        \"scope_id\": \"scope_183\"\n      },\n      \"allocation_usd\": 140\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_165\",\n      \"scope\": {\n        \"scope_id\": \"scope_183\"\n      },\n      \"note\": \"Highest efficiency (lowest cost_per_outcome) among eligible, fundable ads.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 3.25,\n        \"secondary_metric_pct\": 4.35\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_183\"\n      },\n      \"note\": \"Rejected: higher cost_per_outcome ($6.75 vs $3.25).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.75,\n        \"secondary_metric_pct\": 3.66\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_486\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"opening line\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"body copy\"\n      ],\n      \"finding\": \"Arm B (ad_165) achieved a lower cost per outcome ($3.25 vs $6.75) while maintaining a secondary metric of 4.35% (below the 5% limit). Because multiple elements changed (opening line and CTA), the improvement cannot be attributed to a single edit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_486\",\n      \"detail\": \"Comparison of ad_63 and ad_165 showing performance improvement.\"\n    },\n    {\n      \"source_id\": \"scope_183\",\n      \"detail\": \"Eligible scope for funding with $140 cap.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We are funding ad_165 in scope_183 with the full $140 budget because it is the most efficient ad (lowest cost per outcome) and meets the secondary metric limit. While the account team credits a single edit, the A/B test changed both the opening line and the CTA, so we cannot isolate the impact of a single element. We recommend repeating this creative strategy in other eligible markets, but note that the improvement is linked to the combined changes.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6293,
+   "output_tokens": 734,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_14",
+    "campaign_briefs/draftkings.md"
+   ],
+   "result_chars": 771
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_183",
+    "scope_184"
+   ],
+   "result_chars": 838
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_165",
+    "ad_63",
+    "ad_64",
+    "delivery_608",
+    "delivery_609",
+    "delivery_610",
+    "outcome-report_1272",
+    "outcome-report_1274",
+    "outcome-report_1276",
+    "scope_183",
+    "scope_184",
+    "secondary-report_700",
+    "secondary-report_701",
+    "secondary-report_702"
+   ],
+   "result_chars": 3628
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_165",
+    "scope_183"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_486",
+    "ad_165",
+    "ad_63",
+    "delivery_608",
+    "delivery_609",
+    "outcome-report_1272",
+    "outcome-report_1274",
+    "scope_183",
+    "secondary-report_700",
+    "secondary-report_701"
+   ],
+   "result_chars": 2760
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_486",
+  "ad_165",
+  "ad_63",
+  "ad_64",
+  "campaign_14",
+  "campaign_briefs/draftkings.md",
+  "delivery_608",
+  "delivery_609",
+  "delivery_610",
+  "outcome-report_1272",
+  "outcome-report_1274",
+  "outcome-report_1276",
+  "scope_183",
+  "scope_184",
+  "secondary-report_700",
+  "secondary-report_701",
+  "secondary-report_702"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_486",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_165",
+    "scope": {
+     "scope_id": "scope_183"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_165",
+    "scope": {
+     "scope_id": "scope_183"
+    },
+    "spend_usd": 614.18,
+    "qualifying_outcomes": 189,
+    "delivery_ids": [
+     "delivery_609"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 4.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 552
+    },
+    "secondary_margin_pp": 0.65,
+    "extra": {
+     "cost_per_outcome_usd": 3.25,
+     "secondary_metric_pct": 4.35,
+     "note": "Highest efficiency (lowest cost_per_outcome) among eligible, fundable ads."
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_183"
+    },
+    "spend_usd": 614.18,
+    "qualifying_outcomes": 91,
+    "delivery_ids": [
+     "delivery_608"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 3.66,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 410
+    },
+    "secondary_margin_pp": 1.34,
+    "extra": {
+     "cost_per_outcome_usd": 6.75,
+     "secondary_metric_pct": 3.66,
+     "note": "Rejected: higher cost_per_outcome ($6.75 vs $3.25)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_486",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line",
+     "CTA"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "body copy"
+    ],
+    "finding": "Arm B (ad_165) achieved a lower cost per outcome ($3.25 vs $6.75) while maintaining a secondary metric of 4.35% (below the 5% limit). Because multiple elements changed (opening line and CTA), the improvement cannot be attributed to a single edit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_486",
+    "detail": "Request: $140 budget, objective cost_per_outcome, secondary install_eligibility_rejection_rate <= 5%, cutoff 2026-09-18."
+   },
+   {
+    "source_id": "ab-test_486",
+    "detail": "Comparison of ad_63 and ad_165 showing performance improvement."
+   },
+   {
+    "source_id": "scope_183",
+    "detail": "Eligible scope for funding with $140 cap."
+   },
+   {
+    "source_id": "outcome-report_1274",
+    "detail": "ad_165 in scope_183: 189 qualifying eligible_attributed_first_app_open on $614.18 spend."
+   },
+   {
+    "source_id": "secondary-report_701",
+    "detail": "ad_165 in scope_183: install_eligibility_rejection_rate 24 of 552."
+   }
+  ],
+  "rationale": "We are funding ad_165 in scope_183 with the full $140 budget because it is the most efficient ad (lowest cost per outcome) and meets the secondary metric limit. While the account team credits a single edit, the A/B test changed both the opening line and the CTA, so we cannot isolate the impact of a single element. We recommend repeating this creative strategy in other eligible markets, but note that the improvement is linked to the combined changes."
+ },
+ "seconds": 13.6,
+ "model_used": "gemini-3.1-flash-lite"
+}

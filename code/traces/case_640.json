@@ -1,0 +1,297 @@
+{
+ "case_id": "case_640",
+ "request": {
+  "case_id": "case_640",
+  "campaign_id": "campaign_19",
+  "question": "Flipkart wants to know whether the Telugu version earned better first-order results in Hyderabad. Where should the next budget go, and what can the team credit to the translation? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-20",
+  "decision_deadline": "2026-11-23",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "organizer",
+ "model": "openai/gpt-oss-20b",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "fc_c99c1beb-758b-43d6-ab29-72bc893b06ad",
+     "name": "calculate",
+     "args": {
+      "expression": "196/706.79"
+     }
+    }
+   ],
+   "input_tokens": 5195,
+   "output_tokens": 571,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 1,
+   "text": "{\"request_rules\": {}, \"allocations\": [{\"ad_variant_id\": \"ad_189\", \"scope\": {\"scope_id\": \"scope_1458\"}, \"allocation_usd\": 120}], \"decision_metrics\": [{\"ad_variant_id\": \"ad_189\", \"scope\": {\"scope_id\": \"scope_1458\"}, \"note\": \"Telugu ad has the lowest cost per outcome (USD 3.61) and meets the 10% delivery failure limit, making it the most efficient use of the remaining budget.\", \"extra\": {\"cost_per_outcome_usd\": 3.61, \"outcomes_per_dollar\": 0.2773, \"secondary_rate_pct\": 9.09}}, {\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1458\"}, \"note\": \"English ad has a higher cost per outcome (USD 7.21) and would waste budget; it is not funded.\", \"extra\": {\"cost_per_outcome_usd\": 7.21, \"outcomes_per_dollar\": 0.1386, \"secondary_rate_pct\": 9.09}}], \"creative_recommendations\": [], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_640\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Primary ad copy language from English to Telugu\"], \"held_fixed\": [\"Audience eligibility, platform, placement, delivery dates, media asset, offer, destination, CTA label, total arm spend\"], \"finding\": \"Telugu arm (arm_02) achieved a cost per outcome of USD 3.61 versus USD 7.21 for the English arm, with identical secondary delivery failure rates (9.09%). The translation change alone accounts for the performance improvement.\"} ], \"evidence_refs\": [{\"source_id\": \"case_640\", \"detail\": \"request and budget details\"}, {\"source_id\": \"scope_1458\", \"detail\": \"Hyderabad Telugu audience scope\"}, {\"source_id\": \"query_performance\", \"detail\": \"ad_189 and ad_85 performance metrics\"}, {\"source_id\": \"ab-test_640\", \"detail\": \"A/B test results showing translation impact\"}], \"deviation_reason\": null, \"rationale\": \"The Telugu ad (ad_189) delivers the lowest cost per first-order outcome while staying within the 10% delivery failure limit, so the entire remaining USD 120 budget is allocated to it. The A/B test isolates the translation change as the sole variable, confirming that the improved performance is attributable to the Telugu copy. No other ad or scope is eligible or more efficient, leaving no unallocated budget.\"}",
+   "tool_calls": [],
+   "input_tokens": 5242,
+   "output_tokens": 1460,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_19",
+    "campaign_briefs/flipkart.md"
+   ],
+   "result_chars": 755
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1458",
+    "scope_1459"
+   ],
+   "result_chars": 834
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_189",
+    "ad_85",
+    "ad_86",
+    "delivery_2476",
+    "delivery_2477",
+    "delivery_2478",
+    "outcome-report_5188",
+    "outcome-report_5190",
+    "outcome-report_5192",
+    "scope_1458",
+    "scope_1459",
+    "secondary-report_2487",
+    "secondary-report_2488",
+    "secondary-report_2489"
+   ],
+   "result_chars": 3673
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_189",
+    "scope_1458"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_640",
+    "ad_189",
+    "ad_85",
+    "delivery_2476",
+    "delivery_2477",
+    "outcome-report_5188",
+    "outcome-report_5190",
+    "scope_1458",
+    "secondary-report_2487",
+    "secondary-report_2488"
+   ],
+   "result_chars": 2665
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "196/706.79"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 45
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_640",
+  "ad_189",
+  "ad_85",
+  "ad_86",
+  "campaign_19",
+  "campaign_briefs/flipkart.md",
+  "delivery_2476",
+  "delivery_2477",
+  "delivery_2478",
+  "outcome-report_5188",
+  "outcome-report_5190",
+  "outcome-report_5192",
+  "scope_1458",
+  "scope_1459",
+  "secondary-report_2487",
+  "secondary-report_2488",
+  "secondary-report_2489"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_640",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_189",
+    "scope": {
+     "scope_id": "scope_1458"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_189",
+    "scope": {
+     "scope_id": "scope_1458"
+    },
+    "spend_usd": 706.79,
+    "qualifying_outcomes": 196,
+    "delivery_ids": [
+     "delivery_2477"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 77,
+     "denominator": 847
+    },
+    "secondary_margin_pp": 0.91,
+    "extra": {
+     "cost_per_outcome_usd": 3.61,
+     "outcomes_per_dollar": 0.2773,
+     "secondary_rate_pct": 9.09,
+     "note": "Telugu ad has the lowest cost per outcome (USD 3.61) and meets the 10% delivery failure limit, making it the most efficient use of the remaining budget."
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1458"
+    },
+    "spend_usd": 706.79,
+    "qualifying_outcomes": 98,
+    "delivery_ids": [
+     "delivery_2476"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 660
+    },
+    "secondary_margin_pp": 0.91,
+    "extra": {
+     "cost_per_outcome_usd": 7.21,
+     "outcomes_per_dollar": 0.1386,
+     "secondary_rate_pct": 9.09,
+     "note": "English ad has a higher cost per outcome (USD 7.21) and would waste budget; it is not funded."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_640",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Primary ad copy language from English to Telugu"
+    ],
+    "held_fixed": [
+     "Audience eligibility, platform, placement, delivery dates, media asset, offer, destination, CTA label, total arm spend"
+    ],
+    "finding": "Telugu arm (arm_02) achieved a cost per outcome of USD 3.61 versus USD 7.21 for the English arm, with identical secondary delivery failure rates (9.09%). The translation change alone accounts for the performance improvement."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_640",
+    "detail": "request and budget details"
+   },
+   {
+    "source_id": "scope_1458",
+    "detail": "Hyderabad Telugu audience scope"
+   },
+   {
+    "source_id": "ab-test_640",
+    "detail": "A/B test results showing translation impact"
+   },
+   {
+    "source_id": "outcome-report_5190",
+    "detail": "ad_189 in scope_1458: 196 qualifying first_paid_delivered_eligible_app_order on $706.79 spend."
+   },
+   {
+    "source_id": "secondary-report_2488",
+    "detail": "ad_189 in scope_1458: first_order_delivery_failure_rate 77 of 847."
+   }
+  ],
+  "rationale": "The Telugu ad (ad_189) delivers the lowest cost per first-order outcome while staying within the 10% delivery failure limit, so the entire remaining USD 120 budget is allocated to it. The A/B test isolates the translation change as the sole variable, confirming that the improved performance is attributable to the Telugu copy. No other ad or scope is eligible or more efficient, leaving no unallocated budget."
+ },
+ "seconds": 119.8,
+ "model_used": "openai/gpt-oss-20b"
+}

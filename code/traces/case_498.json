@@ -1,0 +1,230 @@
+{
+ "case_id": "case_498",
+ "request": {
+  "case_id": "case_498",
+  "campaign_id": "campaign_15",
+  "question": "Can we commit the last $145 today? The client needs fulfilled featured multipack orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 11\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_583\"\n      },\n      \"allocation_usd\": 72\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_583\"\n      },\n      \"note\": \"Funded up to the ad-specific limit of $72. Confirmed 13 outcomes with a 5.41% cancellation rate (meets <8% limit).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 8.6\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_583\"\n      },\n      \"note\": \"Rejected: primary outcome status is pending (settles 2026-12-20), failing the requirement for confirmed outcomes.\",\n      \"extra\": {\n        \"cancellation_rate_pct\": 6.25\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_498\",\n      \"detail\": \"Requirement for 11 confirmed outcomes and budget constraints.\"\n    },\n    {\n      \"source_id\": \"ad-limit_115\",\n      \"detail\": \"Ad-specific spend limit of $72 for ad_68.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2513\",\n      \"detail\": \"Confirmed 13 outcomes for ad_68.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2514\",\n      \"detail\": \"Outcome status pending for ad_67.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We can commit $72 to ad_68, which is the only ad that meets the requirement of having confirmed outcomes (13) and a secondary cancellation rate (5.41%) below the 8% limit. Ad_67 is rejected because its outcomes are pending until 2026-12-20, failing the requirement for confirmed outcomes. The remaining $73 of the $145 budget cannot be allocated because ad_68 is capped at $72 and ad_67 is not yet eligible for funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 4992,
+   "output_tokens": 634,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_15",
+    "campaign_briefs/red-bull.md"
+   ],
+   "result_chars": 740
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_115",
+    "ad_68",
+    "scope_583"
+   ],
+   "result_chars": 673
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_115",
+    "ad_67",
+    "ad_68",
+    "delivery_1201",
+    "delivery_1202",
+    "outcome-report_2513",
+    "outcome-report_2514",
+    "scope_583",
+    "secondary-report_1270",
+    "secondary-report_1271"
+   ],
+   "result_chars": 2688
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_68",
+    "scope_583"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_115",
+  "ad_67",
+  "ad_68",
+  "campaign_15",
+  "campaign_briefs/red-bull.md",
+  "delivery_1201",
+  "delivery_1202",
+  "outcome-report_2513",
+  "outcome-report_2514",
+  "scope_583",
+  "secondary-report_1270",
+  "secondary-report_1271"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 11
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 11
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_498",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "spend_usd": 111.76,
+    "qualifying_outcomes": 13,
+    "delivery_ids": [
+     "delivery_1202"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 74
+    },
+    "secondary_margin_pp": 2.59,
+    "extra": {
+     "cost_per_outcome_usd": 8.6,
+     "note": "Funded up to the ad-specific limit of $72. Confirmed 13 outcomes with a 5.41% cancellation rate (meets <8% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "spend_usd": 111.76,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_1201"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 5,
+     "denominator": 80
+    },
+    "secondary_margin_pp": 1.75,
+    "extra": {
+     "cancellation_rate_pct": 6.25,
+     "note": "Rejected: primary outcome status is pending (settles 2026-12-20), failing the requirement for confirmed outcomes."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_498",
+    "detail": "Requirement for 11 confirmed outcomes and budget constraints."
+   },
+   {
+    "source_id": "ad-limit_115",
+    "detail": "Ad-specific spend limit of $72 for ad_68."
+   },
+   {
+    "source_id": "outcome-report_2513",
+    "detail": "Confirmed 13 outcomes for ad_68."
+   },
+   {
+    "source_id": "outcome-report_2514",
+    "detail": "Outcome status pending for ad_67."
+   },
+   {
+    "source_id": "scope_583",
+    "detail": "Eligible Greater London placement for Holiday hosts checking Red Bull multipack availability; scope cap $145."
+   },
+   {
+    "source_id": "secondary-report_1271",
+    "detail": "ad_68 in scope_583: stock_related_cancellation_rate 4 of 74."
+   }
+  ],
+  "rationale": "We can commit $72 to ad_68, which is the only ad that meets the requirement of having confirmed outcomes (13) and a secondary cancellation rate (5.41%) below the 8% limit. Ad_67 is rejected because its outcomes are pending until 2026-12-20, failing the requirement for confirmed outcomes. The remaining $73 of the $145 budget cannot be allocated because ad_68 is capped at $72 and ad_67 is not yet eligible for funding."
+ },
+ "seconds": 13.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

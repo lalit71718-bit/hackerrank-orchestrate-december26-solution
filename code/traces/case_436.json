@@ -1,0 +1,258 @@
+{
+ "case_id": "case_436",
+ "request": {
+  "case_id": "case_436",
+  "campaign_id": "campaign_15",
+  "question": "Which additional spend can we actually use for fulfilled featured multipack orders before the next operating cutoff? Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_919\"\n      },\n      \"allocation_usd\": 15\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_920\"\n      },\n      \"allocation_usd\": 72\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_919\"\n      },\n      \"note\": \"Ranked 1st by cost_per_outcome ($5.75). Funded up to the scope's max_spend_usd limit of $15.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.75,\n        \"stock_related_cancellation_rate\": 5.56\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_920\"\n      },\n      \"note\": \"Ranked 2nd by cost_per_outcome ($8.62). Funded up to the ad's max_spend_usd limit of $72.\",\n      \"extra\": {\n        \"cost_per_outcome\": 8.62,\n        \"stock_related_cancellation_rate\": 6.35\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_919\",\n      \"detail\": \"Scope cap of $15.00 limits funding for ad_67.\"\n    },\n    {\n      \"source_id\": \"ad-limit_343\",\n      \"detail\": \"Ad limit of $72.00 limits funding for ad_68.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3615\",\n      \"detail\": \"Confirmed primary and secondary metrics for ad_67.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3617\",\n      \"detail\": \"Confirmed primary and secondary metrics for ad_68.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the full available capacity for both eligible ads based on their cost-per-outcome performance. Ad_67 is the most efficient ($5.75) and is funded to its scope cap of $15. Ad_68 is the next most efficient ($8.62) and is funded to its ad-specific limit of $72. This uses $87 of the $145 budget, leaving $58 unallocated as no further capacity is available under current limits.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5277,
+   "output_tokens": 708,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_15",
+    "campaign_briefs/red-bull.md"
+   ],
+   "result_chars": 740
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_342",
+    "ad-limit_343",
+    "ad_67",
+    "ad_68",
+    "scope_919",
+    "scope_920"
+   ],
+   "result_chars": 1289
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_342",
+    "ad-limit_343",
+    "ad_67",
+    "ad_68",
+    "delivery_1720",
+    "delivery_1721",
+    "outcome-report_3615",
+    "outcome-report_3617",
+    "scope_919",
+    "scope_920",
+    "secondary-report_1789",
+    "secondary-report_1790"
+   ],
+   "result_chars": 2760
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_67",
+    "ad_68",
+    "scope_919",
+    "scope_920"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_342",
+  "ad-limit_343",
+  "ad_67",
+  "ad_68",
+  "campaign_15",
+  "campaign_briefs/red-bull.md",
+  "delivery_1720",
+  "delivery_1721",
+  "outcome-report_3615",
+  "outcome-report_3617",
+  "scope_919",
+  "scope_920",
+  "secondary-report_1789",
+  "secondary-report_1790"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_436",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_919"
+    },
+    "allocation_usd": 15
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_920"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 58,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_919"
+    },
+    "spend_usd": 1344.72,
+    "qualifying_outcomes": 234,
+    "delivery_ids": [
+     "delivery_1720"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 41,
+     "denominator": 738
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "cost_per_outcome": 5.75,
+     "stock_related_cancellation_rate": 5.56,
+     "note": "Ranked 1st by cost_per_outcome ($5.75). Funded up to the scope's max_spend_usd limit of $15."
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_920"
+    },
+    "spend_usd": 1344.72,
+    "qualifying_outcomes": 156,
+    "delivery_ids": [
+     "delivery_1721"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 52,
+     "denominator": 819
+    },
+    "secondary_margin_pp": 1.65,
+    "extra": {
+     "cost_per_outcome": 8.62,
+     "stock_related_cancellation_rate": 6.35,
+     "note": "Ranked 2nd by cost_per_outcome ($8.62). Funded up to the ad's max_spend_usd limit of $72."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_436",
+    "detail": "Request: $145 budget, objective cost_per_outcome, secondary stock_related_cancellation_rate <= 8%, cutoff 2026-12-17."
+   },
+   {
+    "source_id": "scope_919",
+    "detail": "Scope cap of $15.00 limits funding for ad_67."
+   },
+   {
+    "source_id": "ad-limit_343",
+    "detail": "Ad limit of $72.00 limits funding for ad_68."
+   },
+   {
+    "source_id": "outcome-report_3615",
+    "detail": "Confirmed primary and secondary metrics for ad_67."
+   },
+   {
+    "source_id": "outcome-report_3617",
+    "detail": "Confirmed primary and secondary metrics for ad_68."
+   },
+   {
+    "source_id": "secondary-report_1789",
+    "detail": "ad_67 in scope_919: stock_related_cancellation_rate 41 of 738."
+   },
+   {
+    "source_id": "ad-limit_342",
+    "detail": "ad_67 in scope_919 capped at $145: Next release for featured multipacks in the local fulfillment window."
+   },
+   {
+    "source_id": "scope_920",
+    "detail": "Eligible West Midlands placement for Grocery shoppers who opened the retailer finder for a festive pack; scope cap $None."
+   },
+   {
+    "source_id": "secondary-report_1790",
+    "detail": "ad_68 in scope_920: stock_related_cancellation_rate 52 of 819."
+   }
+  ],
+  "rationale": "I have allocated the full available capacity for both eligible ads based on their cost-per-outcome performance. Ad_67 is the most efficient ($5.75) and is funded to its scope cap of $15. Ad_68 is the next most efficient ($8.62) and is funded to its ad-specific limit of $72. This uses $87 of the $145 budget, leaving $58 unallocated as no further capacity is available under current limits."
+ },
+ "seconds": 14.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

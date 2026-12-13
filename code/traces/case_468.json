@@ -1,0 +1,237 @@
+{
+ "case_id": "case_468",
+ "request": {
+  "case_id": "case_468",
+  "campaign_id": "campaign_26",
+  "question": "Which additional spend can we actually use for net contribution from retained Coastal Collection orders before the next operating cutoff? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-18",
+  "decision_deadline": "2026-06-21",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_947\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_947\"\n      },\n      \"note\": \"Highest net value per USD (12.21) among fundable cells; fully utilizes the $155 ad limit.\",\n      \"extra\": {\n        \"net_value_per_usd\": 12.2148\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_948\"\n      },\n      \"note\": \"Fundable, but lower net value per USD (8.77) than ad_123; budget exhausted by higher-performing ad_123.\",\n      \"extra\": {\n        \"net_value_per_usd\": 8.7674\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_468\",\n      \"detail\": \"Request for net contribution optimization with $155 budget.\"\n    },\n    {\n      \"source_id\": \"scope_947\",\n      \"detail\": \"Ad limit ad-limit_366 restricts ad_123 to $155.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3707\",\n      \"detail\": \"Confirmed performance for ad_123: 12.21 net value per USD.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3709\",\n      \"detail\": \"Confirmed performance for ad_124: 8.77 net value per USD.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the full $155 budget to ad_123 in scope_947 because it provides the highest net value per USD (12.21) and meets the return rate requirement (<8%). Ad_124 in scope_948 is also fundable but has a lower net value per USD (8.77), and the budget is fully exhausted by the higher-performing ad_123. No additional spend can be utilized for net contribution as the budget is fully allocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5326,
+   "output_tokens": 654,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_26",
+    "campaign_briefs/bose.md"
+   ],
+   "result_chars": 805
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_366",
+    "ad-limit_367",
+    "ad_123",
+    "ad_124",
+    "scope_947",
+    "scope_948"
+   ],
+   "result_chars": 1298
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_366",
+    "ad-limit_367",
+    "ad_123",
+    "ad_124",
+    "delivery_1764",
+    "delivery_1765",
+    "outcome-report_3707",
+    "outcome-report_3709",
+    "scope_947",
+    "scope_948",
+    "secondary-report_1833",
+    "secondary-report_1834"
+   ],
+   "result_chars": 2882
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "scope_947"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_366",
+  "ad-limit_367",
+  "ad_123",
+  "ad_124",
+  "campaign_26",
+  "campaign_briefs/bose.md",
+  "delivery_1764",
+  "delivery_1765",
+  "outcome-report_3707",
+  "outcome-report_3709",
+  "scope_947",
+  "scope_948",
+  "secondary-report_1833",
+  "secondary-report_1834"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_468",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_947"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_947"
+    },
+    "spend_usd": 804.1,
+    "qualifying_outcomes": 253,
+    "delivery_ids": [
+     "delivery_1764"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 12.2148,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 9821.9
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 336
+    },
+    "secondary_margin_pp": 3.24,
+    "extra": {
+     "net_value_per_usd": 12.2148,
+     "note": "Highest net value per USD (12.21) among fundable cells; fully utilizes the $155 ad limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_948"
+    },
+    "spend_usd": 804.1,
+    "qualifying_outcomes": 187,
+    "delivery_ids": [
+     "delivery_1765"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 8.7674,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 7049.9
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 11,
+     "denominator": 253
+    },
+    "secondary_margin_pp": 3.65,
+    "extra": {
+     "net_value_per_usd": 8.7674,
+     "note": "Fundable, but lower net value per USD (8.77) than ad_123; budget exhausted by higher-performing ad_123."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_468",
+    "detail": "Request for net contribution optimization with $155 budget."
+   },
+   {
+    "source_id": "scope_947",
+    "detail": "Ad limit ad-limit_366 restricts ad_123 to $155."
+   },
+   {
+    "source_id": "outcome-report_3707",
+    "detail": "Confirmed performance for ad_123: 12.21 net value per USD."
+   },
+   {
+    "source_id": "outcome-report_3709",
+    "detail": "Confirmed performance for ad_124: 8.77 net value per USD."
+   },
+   {
+    "source_id": "secondary-report_1833",
+    "detail": "ad_123 in scope_947: coastal_collection_return_rate 16 of 336."
+   },
+   {
+    "source_id": "ad-limit_366",
+    "detail": "ad_123 in scope_947 capped at $155: Next release for stock and contribution by Coastal Collection SKU."
+   }
+  ],
+  "rationale": "I allocated the full $155 budget to ad_123 in scope_947 because it provides the highest net value per USD (12.21) and meets the return rate requirement (<8%). Ad_124 in scope_948 is also fundable but has a lower net value per USD (8.77), and the budget is fully exhausted by the higher-performing ad_123. No additional spend can be utilized for net contribution as the budget is fully allocated."
+ },
+ "seconds": 13.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

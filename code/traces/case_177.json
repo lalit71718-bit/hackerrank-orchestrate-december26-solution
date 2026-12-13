@@ -1,0 +1,301 @@
+{
+ "case_id": "case_177",
+ "request": {
+  "case_id": "case_177",
+  "campaign_id": "campaign_11",
+  "question": "Can we commit the last $125 today? The client needs net contribution from retained eligible playsets and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_5126706891398066698",
+     "name": "calculate",
+     "args": {
+      "expression": "125 - 62"
+     }
+    }
+   ],
+   "input_tokens": 5089,
+   "output_tokens": 20,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_18405127984782087480",
+     "name": "get_reference_allocation",
+     "args": {
+      "request_rules": {
+       "min_confirmed_outcomes": 11,
+       "unit_value_usd": 26
+      }
+     }
+    }
+   ],
+   "input_tokens": 5141,
+   "output_tokens": 35,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 11,\n    \"unit_value_usd\": 26\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_408\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_408\"\n      },\n      \"note\": \"Primary efficiency winner (net_value_per_usd 3.7794) with 22 confirmed outcomes (>11 minimum), late gift delivery rate 6.06% (<=8% limit). Fully absorbs the remaining $125 budget.\",\n      \"extra\": {\n        \"net_value_per_usd\": 3.7794,\n        \"net_contribution_usd\": 452.32,\n        \"late_gift_delivery_rate_pct\": 6.06,\n        \"if_one_more_event_pct\": 7.07\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_408\"\n      },\n      \"note\": \"Lower efficiency (net_value_per_usd 1.8242) and constrained by ad limit ad-limit_89 ($62 cap), with 13 confirmed outcomes and late gift delivery rate 5.68%.\",\n      \"extra\": {\n        \"net_value_per_usd\": 1.8242,\n        \"net_contribution_usd\": 218.32,\n        \"late_gift_delivery_rate_pct\": 5.68,\n        \"ad_limit_usd\": 62.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_177\",\n      \"detail\": \"Request for committing the last $125 under net_value objective, success event retained_eligible_playset_order, secondary metric late gift delivery rate <= 8%, minimum 11 confirmed outcomes.\"\n    },\n    {\n      \"source_id\": \"scope_408\",\n      \"detail\": \"Eligible scope with $125 spend cap and ad limit ad-limit_89 ($62 max spend on ad_51).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1911\",\n      \"detail\": \"ad_50 confirmed 22 qualifying outcomes and net value per USD of 3.7794.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1004\",\n      \"detail\": \"ad_50 late gift delivery rate 6.06% (6/99), meeting the <=8% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1909\",\n      \"detail\": \"ad_51 confirmed 13 qualifying outcomes and net value per USD of 1.8242.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1005\",\n      \"detail\": \"ad_51 late gift delivery rate 5.68% (5/88), meeting the <=8% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We commit the full remaining $125 budget to ad_50 in scope_408. Ad_50 ranks highest on net value per USD (3.7794), easily satisfies the minimum 11 confirmed outcomes requirement with 22 confirmed outcomes, and maintains a safe late gift delivery rate of 6.06% against the 8% limit. Ad_51 is bypassed because of its lower efficiency (1.8242) and strict ad limit ($62). Zero budget is left unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5346,
+   "output_tokens": 984,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_11",
+    "campaign_briefs/barnes-and-noble.md"
+   ],
+   "result_chars": 920
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_89",
+    "ad_51",
+    "scope_408"
+   ],
+   "result_chars": 669
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_89",
+    "ad_50",
+    "ad_51",
+    "delivery_935",
+    "delivery_936",
+    "outcome-report_1909",
+    "outcome-report_1911",
+    "scope_408",
+    "secondary-report_1004",
+    "secondary-report_1005"
+   ],
+   "result_chars": 2735
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_50",
+    "scope_408"
+   ],
+   "result_chars": 441
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "125 - 62"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 41
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {
+    "request_rules": {
+     "min_confirmed_outcomes": 11,
+     "unit_value_usd": 26
+    }
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_50",
+    "scope_408"
+   ],
+   "result_chars": 495
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_89",
+  "ad_50",
+  "ad_51",
+  "campaign_11",
+  "campaign_briefs/barnes-and-noble.md",
+  "delivery_935",
+  "delivery_936",
+  "outcome-report_1909",
+  "outcome-report_1911",
+  "scope_408",
+  "secondary-report_1004",
+  "secondary-report_1005"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 11,
+   "unit_value_usd": 26.0
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 11,
+  "unit_value_usd": 26.0
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_177",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_408"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_408"
+    },
+    "spend_usd": 119.68,
+    "qualifying_outcomes": 22,
+    "delivery_ids": [
+     "delivery_935"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 3.7794,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 452.32
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 99
+    },
+    "secondary_margin_pp": 1.94,
+    "extra": {
+     "net_value_per_usd": 3.7794,
+     "net_contribution_usd": 452.32,
+     "late_gift_delivery_rate_pct": 6.06,
+     "if_one_more_event_pct": 7.07,
+     "note": "Primary efficiency winner (net_value_per_usd 3.7794) with 22 confirmed outcomes (>11 minimum), late gift delivery rate 6.06% (<=8% limit). Fully absorbs the remaining $125 budget."
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_408"
+    },
+    "spend_usd": 119.68,
+    "qualifying_outcomes": 13,
+    "delivery_ids": [
+     "delivery_936"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 1.8242,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 218.32
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 5,
+     "denominator": 88
+    },
+    "secondary_margin_pp": 2.32,
+    "extra": {
+     "net_value_per_usd": 1.8242,
+     "net_contribution_usd": 218.32,
+     "late_gift_delivery_rate_pct": 5.68,
+     "ad_limit_usd": 62.0,
+     "note": "Lower efficiency (net_value_per_usd 1.8242) and constrained by ad limit ad-limit_89 ($62 cap), with 13 confirmed outcomes and late gift delivery rate 5.68%."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_177",
+    "detail": "Request for committing the last $125 under net_value objective, success event retained_eligible_playset_order, secondary metric late gift delivery rate <= 8%, minimum 11 confirmed outcomes."
+   },
+   {
+    "source_id": "scope_408",
+    "detail": "Eligible scope with $125 spend cap and ad limit ad-limit_89 ($62 max spend on ad_51)."
+   },
+   {
+    "source_id": "outcome-report_1911",
+    "detail": "ad_50 confirmed 22 qualifying outcomes and net value per USD of 3.7794."
+   },
+   {
+    "source_id": "secondary-report_1004",
+    "detail": "ad_50 late gift delivery rate 6.06% (6/99), meeting the <=8% limit."
+   },
+   {
+    "source_id": "outcome-report_1909",
+    "detail": "ad_51 confirmed 13 qualifying outcomes and net value per USD of 1.8242."
+   },
+   {
+    "source_id": "secondary-report_1005",
+    "detail": "ad_51 late gift delivery rate 5.68% (5/88), meeting the <=8% limit."
+   }
+  ],
+  "rationale": "We commit the full remaining $125 budget to ad_50 in scope_408. Ad_50 ranks highest on net value per USD (3.7794), easily satisfies the minimum 11 confirmed outcomes requirement with 22 confirmed outcomes, and maintains a safe late gift delivery rate of 6.06% against the 8% limit. Ad_51 is bypassed because of its lower efficiency (1.8242) and strict ad limit ($62). Zero budget is left unallocated."
+ },
+ "seconds": 40.3,
+ "model_used": "gemini-2.5-flash"
+}

@@ -1,0 +1,274 @@
+{
+ "case_id": "case_232",
+ "request": {
+  "case_id": "case_232",
+  "campaign_id": "campaign_22",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for fulfilled paid featured-drink orders. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-22",
+  "decision_deadline": "2026-07-24",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_440\"\n      },\n      \"allocation_usd\": 67\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_440\"\n      },\n      \"note\": \"Fundable cell: confirmed outcome status, meets secondary cancellation rate limit (5.94% <= 8%), subject to ad_limit_93 cap of $67.00.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 10.01,\n        \"qualifying_outcomes\": 48\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_440\"\n      },\n      \"note\": \"Not fundable today: primary outcome count is pending and settles on 2026-07-25 (after decision deadline).\",\n      \"extra\": {\n        \"settles_on\": \"2026-07-25\"\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_441\"\n      },\n      \"note\": \"Not fundable today: scope_441 is not eligible for this request (eligible=0).\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_232\",\n      \"detail\": \"Request parameters, budget $135, as_of 2026-07-22, decision deadline 2026-07-24.\"\n    },\n    {\n      \"source_id\": \"scope_440\",\n      \"detail\": \"Eligible scope in Los Angeles with max spend $135.00 and ad limit ad-limit_93 of $67.00 for ad_101.\"\n    },\n    {\n      \"source_id\": \"scope_441\",\n      \"detail\": \"Ineligible scope (eligible=0) in Orange County.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2017\",\n      \"detail\": \"Confirmed outcomes for ad_101 in scope_440 (48 outcomes, cost per outcome $10.01).\"\n    },\n    {\n      \"source_id\": \"outcome-report_2018\",\n      \"detail\": \"Pending outcomes for ad_102 in scope_440, settling on 2026-07-25.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1053\",\n      \"detail\": \"Confirmed secondary metric (paid pickup cancellation rate 5.94% <= 8%) for ad_101 in scope_440.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We commit $67.00 to ad_101 in scope_440, fully exhausting its approved ad limit cap. Ad_102's current cohort in scope_440 has a pending outcome count settling on 2026-07-25 (after the decision deadline of 2026-07-24) and cannot be funded today. Since ad_102's current cohort outcome count is not zero (it has 198 placed orders and pending status), no follow-up creative test should be recommended per the account note. This leaves $68.00 unallocated out of the $135.00 budget.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5656,
+   "output_tokens": 942,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_22",
+    "campaign_briefs/chagee.md"
+   ],
+   "result_chars": 777
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_93",
+    "ad_101",
+    "scope_440",
+    "scope_441"
+   ],
+   "result_chars": 1034
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_93",
+    "ad_101",
+    "ad_102",
+    "delivery_983",
+    "delivery_984",
+    "delivery_985",
+    "outcome-report_2017",
+    "outcome-report_2018",
+    "outcome-report_2021",
+    "scope_440",
+    "scope_441",
+    "secondary-report_1052",
+    "secondary-report_1053",
+    "secondary-report_1054"
+   ],
+   "result_chars": 3956
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_101",
+    "scope_440"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_93",
+  "ad_101",
+  "ad_102",
+  "campaign_22",
+  "campaign_briefs/chagee.md",
+  "delivery_983",
+  "delivery_984",
+  "delivery_985",
+  "outcome-report_2017",
+  "outcome-report_2018",
+  "outcome-report_2021",
+  "scope_440",
+  "scope_441",
+  "secondary-report_1052",
+  "secondary-report_1053",
+  "secondary-report_1054"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_232",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "spend_usd": 480.52,
+    "qualifying_outcomes": 48,
+    "delivery_ids": [
+     "delivery_984"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 202
+    },
+    "secondary_margin_pp": 2.06,
+    "extra": {
+     "cost_per_outcome_usd": 10.01,
+     "qualifying_outcomes": 48,
+     "note": "Fundable cell: confirmed outcome status, meets secondary cancellation rate limit (5.94% <= 8%), subject to ad_limit_93 cap of $67.00."
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "spend_usd": 404.64,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_983"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 11,
+     "denominator": 198
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "settles_on": "2026-07-25",
+     "note": "Not fundable today: primary outcome count is pending and settles on 2026-07-25 (after decision deadline)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_441"
+    },
+    "spend_usd": 202.32,
+    "qualifying_outcomes": 8,
+    "delivery_ids": [
+     "delivery_985"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 25.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 4.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 10,
+     "denominator": 230
+    },
+    "secondary_margin_pp": 3.65,
+    "extra": {
+     "note": "Not fundable today: scope_441 is not eligible for this request (eligible=0)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_232",
+    "detail": "Request parameters, budget $135, as_of 2026-07-22, decision deadline 2026-07-24."
+   },
+   {
+    "source_id": "scope_440",
+    "detail": "Eligible scope in Los Angeles with max spend $135.00 and ad limit ad-limit_93 of $67.00 for ad_101."
+   },
+   {
+    "source_id": "scope_441",
+    "detail": "Ineligible scope (eligible=0) in Orange County."
+   },
+   {
+    "source_id": "outcome-report_2017",
+    "detail": "Confirmed outcomes for ad_101 in scope_440 (48 outcomes, cost per outcome $10.01)."
+   },
+   {
+    "source_id": "outcome-report_2018",
+    "detail": "Pending outcomes for ad_102 in scope_440, settling on 2026-07-25."
+   },
+   {
+    "source_id": "secondary-report_1053",
+    "detail": "Confirmed secondary metric (paid pickup cancellation rate 5.94% <= 8%) for ad_101 in scope_440."
+   },
+   {
+    "source_id": "ad-limit_93",
+    "detail": "ad_101 in scope_440 capped at $67: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "We commit $67.00 to ad_101 in scope_440, fully exhausting its approved ad limit cap. Ad_102's current cohort in scope_440 has a pending outcome count settling on 2026-07-25 (after the decision deadline of 2026-07-24) and cannot be funded today. Since ad_102's current cohort outcome count is not zero (it has 198 placed orders and pending status), no follow-up creative test should be recommended per the account note. This leaves $68.00 unallocated out of the $135.00 budget."
+ },
+ "seconds": 11.5,
+ "model_used": "gemini-2.5-flash"
+}

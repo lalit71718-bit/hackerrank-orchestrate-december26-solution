@@ -1,0 +1,286 @@
+{
+ "case_id": "case_501",
+ "request": {
+  "case_id": "case_501",
+  "campaign_id": "campaign_14",
+  "question": "The account team credits a single creative edit for the improvement in eligible attributed first app opens. What can we claim and where could we repeat it? Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-18",
+  "decision_deadline": "2026-09-20",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 5
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"scope\": {\n        \"scope_id\": \"scope_181\"\n      },\n      \"allocation_usd\": 140\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"scope\": {\n        \"scope_id\": \"scope_181\"\n      },\n      \"note\": \"Highest efficiency ad (CPO $3.19) in the only eligible scope.\",\n      \"extra\": {\n        \"cpo\": 3.19,\n        \"secondary_rate\": 3.74\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_181\"\n      },\n      \"note\": \"Control ad, significantly less efficient (CPO $6.63).\",\n      \"extra\": {\n        \"cpo\": 6.63,\n        \"secondary_rate\": 3.66\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"element\": \"Caption opening\",\n      \"proposed_change\": \"Use the benefit-focused opening: 'Eligible adults can open the fantasy app to see the Battle Royale format.'\",\n      \"reference\": null,\n      \"reason\": \"A/B test ab-test_501 confirmed this edit improved CPO from $6.63 to $3.19 while maintaining eligibility rejection rates well below the 5% limit.\",\n      \"source_id\": \"ab-test_501\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_501\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption opening\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"body copy\",\n        \"CTA label\",\n        \"total spend\"\n      ],\n      \"finding\": \"Arm B (ad_164) achieved 162 outcomes at $3.19 CPO vs Arm A (ad_63) with 78 outcomes at $6.63 CPO. Both met the secondary limit (3.74% vs 3.66% rejection rate). The edit is highly effective.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_501\",\n      \"detail\": \"Confirmed the creative edit in ad_164 significantly improved performance over ad_63.\"\n    },\n    {\n      \"source_id\": \"scope_181\",\n      \"detail\": \"Only eligible scope for funding.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The creative edit in ad_164 (caption opening) is the clear driver of performance, reducing CPO by more than 50% compared to the control ad_63. I have allocated the full $140 budget to ad_164 in scope_181, as it is the most efficient eligible cell. No other scopes are eligible for funding. The secondary metric (eligibility rejection rate) for ad_164 is 3.74%, which is well within the 5% limit.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6273,
+   "output_tokens": 874,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_14",
+    "campaign_briefs/draftkings.md"
+   ],
+   "result_chars": 771
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_181",
+    "scope_182"
+   ],
+   "result_chars": 838
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_164",
+    "ad_63",
+    "ad_64",
+    "delivery_605",
+    "delivery_606",
+    "delivery_607",
+    "outcome-report_1266",
+    "outcome-report_1268",
+    "outcome-report_1270",
+    "scope_181",
+    "scope_182",
+    "secondary-report_697",
+    "secondary-report_698",
+    "secondary-report_699"
+   ],
+   "result_chars": 3630
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_164",
+    "scope_181"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_501",
+    "ad_164",
+    "ad_63",
+    "delivery_605",
+    "delivery_606",
+    "outcome-report_1266",
+    "outcome-report_1268",
+    "scope_181",
+    "secondary-report_697",
+    "secondary-report_698"
+   ],
+   "result_chars": 2679
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_501",
+  "ad_164",
+  "ad_63",
+  "ad_64",
+  "campaign_14",
+  "campaign_briefs/draftkings.md",
+  "delivery_605",
+  "delivery_606",
+  "delivery_607",
+  "outcome-report_1266",
+  "outcome-report_1268",
+  "outcome-report_1270",
+  "scope_181",
+  "scope_182",
+  "secondary-report_697",
+  "secondary-report_698",
+  "secondary-report_699"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_501",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_181"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_181"
+    },
+    "spend_usd": 516.84,
+    "qualifying_outcomes": 162,
+    "delivery_ids": [
+     "delivery_606"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 3.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 321
+    },
+    "secondary_margin_pp": 1.26,
+    "extra": {
+     "cpo": 3.19,
+     "secondary_rate": 3.74,
+     "note": "Highest efficiency ad (CPO $3.19) in the only eligible scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_181"
+    },
+    "spend_usd": 516.84,
+    "qualifying_outcomes": 78,
+    "delivery_ids": [
+     "delivery_605"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 3.66,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 328
+    },
+    "secondary_margin_pp": 1.34,
+    "extra": {
+     "cpo": 6.63,
+     "secondary_rate": 3.66,
+     "note": "Control ad, significantly less efficient (CPO $6.63)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_164",
+    "element": "Caption opening",
+    "proposed_change": "Use the benefit-focused opening: 'Eligible adults can open the fantasy app to see the Battle Royale format.'",
+    "reference": null,
+    "reason": "A/B test ab-test_501 confirmed this edit improved CPO from $6.63 to $3.19 while maintaining eligibility rejection rates well below the 5% limit.",
+    "source_id": "ab-test_501"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_501",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption opening"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA label",
+     "total spend"
+    ],
+    "finding": "Arm B (ad_164) achieved 162 outcomes at $3.19 CPO vs Arm A (ad_63) with 78 outcomes at $6.63 CPO. Both met the secondary limit (3.74% vs 3.66% rejection rate). The edit is highly effective."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_501",
+    "detail": "Request: $140 budget, objective cost_per_outcome, secondary install_eligibility_rejection_rate <= 5%, cutoff 2026-09-18."
+   },
+   {
+    "source_id": "ab-test_501",
+    "detail": "Confirmed the creative edit in ad_164 significantly improved performance over ad_63."
+   },
+   {
+    "source_id": "scope_181",
+    "detail": "Only eligible scope for funding."
+   },
+   {
+    "source_id": "outcome-report_1268",
+    "detail": "ad_164 in scope_181: 162 qualifying eligible_attributed_first_app_open on $516.84 spend."
+   },
+   {
+    "source_id": "secondary-report_698",
+    "detail": "ad_164 in scope_181: install_eligibility_rejection_rate 12 of 321."
+   }
+  ],
+  "rationale": "The creative edit in ad_164 (caption opening) is the clear driver of performance, reducing CPO by more than 50% compared to the control ad_63. I have allocated the full $140 budget to ad_164 in scope_181, as it is the most efficient eligible cell. No other scopes are eligible for funding. The secondary metric (eligibility rejection rate) for ad_164 is 3.74%, which is well within the 5% limit."
+ },
+ "seconds": 14.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,266 @@
+{
+ "case_id": "case_383",
+ "request": {
+  "case_id": "case_383",
+  "campaign_id": "campaign_19",
+  "question": "The client has $120 left. How many dollars can go into next week’s budget to support first paid delivered eligible app orders, and how would you test the second variant later? The shared cap covers ad_85 and ad_86 together. The shared cap published and effective on 2026-11-10 was $128. The shared cap published and effective on 2026-11-16 is $120. The draft creative question is ‘would stating PIN-code eligibility reduce mismatched clicks?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-17",
+  "decision_deadline": "2026-11-20",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "```json\n{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1417\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1417\"\n      },\n      \"note\": \"Most efficient fundable cell supporting next week's budget (effective 2026-11-21), fully exhausting the $120 request budget.\",\n      \"extra\": {\n        \"cost_per_outcome\": 2.12,\n        \"secondary_rate_pct\": 7.97,\n        \"secondary_limit_pct\": 10\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_1418\"\n      },\n      \"note\": \"Alternative fundable cell in Pune, but limited by current spend clearance ($50 limit) and higher cost per outcome ($2.72).\",\n      \"extra\": {\n        \"cost_per_outcome\": 2.72,\n        \"secondary_rate_pct\": 7.79,\n        \"secondary_limit_pct\": 10\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"State PIN-code eligibility directly in the ad copy to reduce mismatched clicks.\",\n      \"reference\": null,\n      \"reason\": \"Addresses the draft creative question regarding whether stating PIN-code eligibility reduces mismatched clicks.\",\n      \"source_id\": \"case_383\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (ad_86)\",\n        \"Variant (ad_86 with PIN-code eligibility)\"\n      ],\n      \"varied\": [\n        \"Ad copy stating PIN-code eligibility\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Targeting\"\n      ],\n      \"decision_rule\": \"Switch if delivery failure rate stays <= 10% and cost per outcome improves for the variant after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_383\",\n      \"detail\": \"Request parameters: $120 budget, success event first_paid_delivered_eligible_app_order, secondary metric first_order_delivery_failure_rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_1417\",\n      \"detail\": \"Eligible scope for ad_85 with next allocation window max spend USD 120.\"\n    },\n    {\n      \"source_id\": \"scope_1418\",\n      \"detail\": \"Eligible scope for ad_86 with max spend USD 50.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5080\",\n      \"detail\": \"Confirmed outcomes and primary cost per outcome of $2.12 for ad_85 in scope_1417.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2433\",\n      \"detail\": \"Confirmed delivery failure rate of 7.97% for ad_85 meeting the 10% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The client's remaining $120 budget is allocated entirely to ad_85 in scope_1417 for next week's budget supporting first paid delivered eligible app orders, achieving a cost per outcome of $2.12 while maintaining a delivery failure rate of 7.97% (below the 10% limit). Ad_86 in scope_1418 is left unallocated due to a lower efficiency ($2.72 per outcome) and restricted spend clearance. A proposed A/B test comparing the current creative with a variant explicitly stating PIN-code eligibility is recommended to address mismatched clicks.\"\n}\n```",
+   "tool_calls": [],
+   "input_tokens": 5386,
+   "output_tokens": 1039,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_19",
+    "campaign_briefs/flipkart.md"
+   ],
+   "result_chars": 755
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_559",
+    "ad-limit_560",
+    "ad_85",
+    "ad_86",
+    "scope_1417",
+    "scope_1418"
+   ],
+   "result_chars": 1293
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_559",
+    "ad-limit_560",
+    "ad_85",
+    "ad_86",
+    "delivery_2422",
+    "delivery_2423",
+    "outcome-report_5080",
+    "outcome-report_5082",
+    "scope_1417",
+    "scope_1418",
+    "secondary-report_2433",
+    "secondary-report_2434"
+   ],
+   "result_chars": 2785
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_85",
+    "scope_1417"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_559",
+  "ad-limit_560",
+  "ad_85",
+  "ad_86",
+  "campaign_19",
+  "campaign_briefs/flipkart.md",
+  "delivery_2422",
+  "delivery_2423",
+  "outcome-report_5080",
+  "outcome-report_5082",
+  "scope_1417",
+  "scope_1418",
+  "secondary-report_2433",
+  "secondary-report_2434"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_383",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1417"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1417"
+    },
+    "spend_usd": 456.88,
+    "qualifying_outcomes": 216,
+    "delivery_ids": [
+     "delivery_2422"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 80,
+     "denominator": 1004
+    },
+    "secondary_margin_pp": 2.03,
+    "extra": {
+     "cost_per_outcome": 2.12,
+     "secondary_rate_pct": 7.97,
+     "secondary_limit_pct": 10,
+     "note": "Most efficient fundable cell supporting next week's budget (effective 2026-11-21), fully exhausting the $120 request budget."
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1418"
+    },
+    "spend_usd": 456.88,
+    "qualifying_outcomes": 168,
+    "delivery_ids": [
+     "delivery_2423"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.79,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 616
+    },
+    "secondary_margin_pp": 2.21,
+    "extra": {
+     "cost_per_outcome": 2.72,
+     "secondary_rate_pct": 7.79,
+     "secondary_limit_pct": 10,
+     "note": "Alternative fundable cell in Pune, but limited by current spend clearance ($50 limit) and higher cost per outcome ($2.72)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "element": "copy",
+    "proposed_change": "State PIN-code eligibility directly in the ad copy to reduce mismatched clicks.",
+    "reference": null,
+    "reason": "Addresses the draft creative question regarding whether stating PIN-code eligibility reduces mismatched clicks.",
+    "source_id": "case_383"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control (ad_86)",
+     "Variant (ad_86 with PIN-code eligibility)"
+    ],
+    "varied": [
+     "Ad copy stating PIN-code eligibility"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Targeting"
+    ],
+    "decision_rule": "Switch if delivery failure rate stays <= 10% and cost per outcome improves for the variant after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_383",
+    "detail": "Request parameters: $120 budget, success event first_paid_delivered_eligible_app_order, secondary metric first_order_delivery_failure_rate <= 10%."
+   },
+   {
+    "source_id": "scope_1417",
+    "detail": "Eligible scope for ad_85 with next allocation window max spend USD 120."
+   },
+   {
+    "source_id": "scope_1418",
+    "detail": "Eligible scope for ad_86 with max spend USD 50."
+   },
+   {
+    "source_id": "outcome-report_5080",
+    "detail": "Confirmed outcomes and primary cost per outcome of $2.12 for ad_85 in scope_1417."
+   },
+   {
+    "source_id": "secondary-report_2433",
+    "detail": "Confirmed delivery failure rate of 7.97% for ad_85 meeting the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_560",
+    "detail": "ad_85 in scope_1417 capped at $120: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "The client's remaining $120 budget is allocated entirely to ad_85 in scope_1417 for next week's budget supporting first paid delivered eligible app orders, achieving a cost per outcome of $2.12 while maintaining a delivery failure rate of 7.97% (below the 10% limit). Ad_86 in scope_1418 is left unallocated due to a lower efficiency ($2.72 per outcome) and restricted spend clearance. A proposed A/B test comparing the current creative with a variant explicitly stating PIN-code eligibility is recommended to address mismatched clicks."
+ },
+ "seconds": 14.2,
+ "model_used": "gemini-2.5-flash"
+}

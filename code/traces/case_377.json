@@ -1,0 +1,433 @@
+{
+ "case_id": "case_377",
+ "request": {
+  "case_id": "case_377",
+  "campaign_id": "campaign_03",
+  "question": "Can we use Dunkin’ to set an engagement target for the next creative test? Which client spend still makes sense for first fulfilled orders? Use delivery_2218 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+  "as_of": "2026-06-06",
+  "decision_deadline": "2026-06-08",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_10052405090397897984",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_13"
+     }
+    }
+   ],
+   "input_tokens": 5582,
+   "output_tokens": 21,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_8169810338276065258",
+     "name": "get_peer_ads",
+     "args": {}
+    }
+   ],
+   "input_tokens": 6115,
+   "output_tokens": 12,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_13252492757003489690",
+     "name": "calculate",
+     "args": {
+      "expression": "1296 / 37016"
+     }
+    }
+   ],
+   "input_tokens": 7506,
+   "output_tokens": 24,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 3,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_2008804758214868494",
+     "name": "calculate",
+     "args": {
+      "expression": "80 / 555.20"
+     }
+    }
+   ],
+   "input_tokens": 7567,
+   "output_tokens": 23,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 4,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_17644233199279749140",
+     "name": "calculate",
+     "args": {
+      "expression": "555.20 / 80"
+     }
+    }
+   ],
+   "input_tokens": 7627,
+   "output_tokens": 23,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 5,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_1266\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_1266\"\n      },\n      \"note\": \"Best performing fundable cell for cost_per_outcome ($4.42 per order, uninstall rate 6.52% <= 10%).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.42,\n        \"seven_day_uninstall_rate_pct\": 6.52\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_1266\"\n      },\n      \"note\": \"Higher cost per outcome ($5.53) than ad_13; lower priority under cost_per_outcome objective.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.53,\n        \"seven_day_uninstall_rate_pct\": 7.69\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"offer / bundling detail\",\n      \"proposed_change\": \"Incorporate a clear value bundle or combo deal inspired by competitor offers (such as Dunkin's breakfast bundle ad_17) while retaining mobile-ordering convenience.\",\n      \"reference\": \"ad_17 copy: 'Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'.'\",\n      \"reason\": \"Dunkin' benchmark delivery_2218 achieved an engagement rate of approximately 3.50% (1,296 interactions across 37,016 impressions) under comparable audience targeting, suggesting explicit value bundles drive strong engagement.\",\n      \"source_id\": \"delivery_2218\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Standard ad_13\",\n        \"Bundle-focused creative test\"\n      ],\n      \"varied\": [\n        \"Inclusion of a prominent breakfast/combo offer in copy and visual\"\n      ],\n      \"held_fixed\": [\n        \"Audience (New iPhone customers in Seattle)\",\n        \"Placement (Facebook feed)\",\n        \"Call to Action (Install Now)\"\n      ],\n      \"decision_rule\": \"Switch if the bundle-focused creative achieves a lower cost per first fulfilled order while keeping the 7-day uninstall rate at or below 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_377\",\n      \"detail\": \"Request parameters including $130 budget, as_of date 2026-06-06, and success event first_fulfilled_attributed_app_order.\"\n    },\n    {\n      \"source_id\": \"campaign_03\",\n      \"brief\": \"Starbucks campaign brief defining attribution windows and success criteria.\"\n    },\n    {\n      \"source_id\": \"scope_1266\",\n      \"detail\": \"Eligible scope in Seattle with $130 spend cap.\"\n    },\n    {\n      \"source_id\": \"delivery_2215\",\n      \"detail\": \"Performance for ad_13 in scope_1266 showing confirmed cost per outcome of $4.42 and 6.52% uninstall rate.\"\n    },\n    {\n      \"source_id\": \"delivery_2218\",\n      \"detail\": \"Dunkin' peer delivery reference extract for engagement target setting.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the entire $130 budget to ad_13 in scope_1266 because it delivers the lowest cost per qualifying outcome ($4.42) with a confirmed 7-day uninstall rate of 6.52% (well below the 10% ceiling). Using Dunkin' reference delivery_2218 (engagement interaction count of 1,296 over 37,016 impressions, yielding a ~3.50% interaction rate), we set an engagement target of >= 3.50% for future creative tests. No budget is left unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7699,
+   "output_tokens": 1110,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_03",
+    "campaign_briefs/starbucks.md"
+   ],
+   "result_chars": 1183
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1266",
+    "scope_1267"
+   ],
+   "result_chars": 813
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_12",
+    "ad_13",
+    "delivery_2215",
+    "delivery_2216",
+    "delivery_2217",
+    "outcome-report_4655",
+    "outcome-report_4657",
+    "outcome-report_4659",
+    "scope_1266",
+    "scope_1267",
+    "secondary-report_2245",
+    "secondary-report_2246",
+    "secondary-report_2247"
+   ],
+   "result_chars": 3685
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_13",
+    "scope_1266"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_13"
+   ],
+   "result_chars": 1522
+  },
+  {
+   "tool": "get_peer_ads",
+   "args": {},
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_17",
+    "delivery_2218",
+    "delivery_2348",
+    "delivery_724",
+    "delivery_725",
+    "outcome-report_1049",
+    "outcome-report_1050",
+    "outcome-report_1051",
+    "outcome-report_1052",
+    "outcome-report_4661",
+    "outcome-report_4662",
+    "outcome-report_4930",
+    "outcome-report_4931",
+    "scope_1265",
+    "scope_1360",
+    "scope_261",
+    "scope_262",
+    "secondary-report_586",
+    "secondary-report_587"
+   ],
+   "result_chars": 3850
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "1296 / 37016"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 46
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "80 / 555.20"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 46
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "555.20 / 80"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 44
+  }
+ ],
+ "retrieved_ids": [
+  "ad_12",
+  "ad_13",
+  "ad_17",
+  "campaign_03",
+  "campaign_briefs/starbucks.md",
+  "delivery_2215",
+  "delivery_2216",
+  "delivery_2217",
+  "delivery_2218",
+  "delivery_2348",
+  "delivery_724",
+  "delivery_725",
+  "outcome-report_1049",
+  "outcome-report_1050",
+  "outcome-report_1051",
+  "outcome-report_1052",
+  "outcome-report_4655",
+  "outcome-report_4657",
+  "outcome-report_4659",
+  "outcome-report_4661",
+  "outcome-report_4662",
+  "outcome-report_4930",
+  "outcome-report_4931",
+  "scope_1265",
+  "scope_1266",
+  "scope_1267",
+  "scope_1360",
+  "scope_261",
+  "scope_262",
+  "secondary-report_2245",
+  "secondary-report_2246",
+  "secondary-report_2247",
+  "secondary-report_586",
+  "secondary-report_587"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_377",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "spend_usd": 1414.72,
+    "qualifying_outcomes": 320,
+    "delivery_ids": [
+     "delivery_2215"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 598
+    },
+    "secondary_margin_pp": 3.48,
+    "extra": {
+     "cost_per_outcome_usd": 4.42,
+     "seven_day_uninstall_rate_pct": 6.52,
+     "note": "Best performing fundable cell for cost_per_outcome ($4.42 per order, uninstall rate 6.52% <= 10%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "spend_usd": 1414.72,
+    "qualifying_outcomes": 256,
+    "delivery_ids": [
+     "delivery_2216"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.53,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 780
+    },
+    "secondary_margin_pp": 2.31,
+    "extra": {
+     "cost_per_outcome_usd": 5.53,
+     "seven_day_uninstall_rate_pct": 7.69,
+     "note": "Higher cost per outcome ($5.53) than ad_13; lower priority under cost_per_outcome objective."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "offer / bundling detail",
+    "proposed_change": "Incorporate a clear value bundle or combo deal inspired by competitor offers (such as Dunkin's breakfast bundle ad_17) while retaining mobile-ordering convenience.",
+    "reference": "ad_17 copy: 'Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'.'",
+    "reason": "Dunkin' benchmark delivery_2218 achieved an engagement rate of approximately 3.50% (1,296 interactions across 37,016 impressions) under comparable audience targeting, suggesting explicit value bundles drive strong engagement.",
+    "source_id": "delivery_2218"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Standard ad_13",
+     "Bundle-focused creative test"
+    ],
+    "varied": [
+     "Inclusion of a prominent breakfast/combo offer in copy and visual"
+    ],
+    "held_fixed": [
+     "Audience (New iPhone customers in Seattle)",
+     "Placement (Facebook feed)",
+     "Call to Action (Install Now)"
+    ],
+    "decision_rule": "Switch if the bundle-focused creative achieves a lower cost per first fulfilled order while keeping the 7-day uninstall rate at or below 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_377",
+    "detail": "Request parameters including $130 budget, as_of date 2026-06-06, and success event first_fulfilled_attributed_app_order."
+   },
+   {
+    "source_id": "campaign_03",
+    "detail": ""
+   },
+   {
+    "source_id": "scope_1266",
+    "detail": "Eligible scope in Seattle with $130 spend cap."
+   },
+   {
+    "source_id": "delivery_2215",
+    "detail": "Performance for ad_13 in scope_1266 showing confirmed cost per outcome of $4.42 and 6.52% uninstall rate."
+   },
+   {
+    "source_id": "delivery_2218",
+    "detail": "Dunkin' peer delivery reference extract for engagement target setting."
+   },
+   {
+    "source_id": "outcome-report_4655",
+    "detail": "ad_13 in scope_1266: 320 qualifying first_fulfilled_attributed_app_order on $1414.72 spend."
+   },
+   {
+    "source_id": "secondary-report_2245",
+    "detail": "ad_13 in scope_1266: seven_day_uninstall_rate 39 of 598."
+   }
+  ],
+  "rationale": "We allocate the entire $130 budget to ad_13 in scope_1266 because it delivers the lowest cost per qualifying outcome ($4.42) with a confirmed 7-day uninstall rate of 6.52% (well below the 10% ceiling). Using Dunkin' reference delivery_2218 (engagement interaction count of 1,296 over 37,016 impressions, yielding a ~3.50% interaction rate), we set an engagement target of >= 3.50% for future creative tests. No budget is left unallocated."
+ },
+ "seconds": 80.4,
+ "model_used": "gemini-2.5-flash"
+}

@@ -1,0 +1,283 @@
+{
+ "case_id": "case_411",
+ "request": {
+  "case_id": "case_411",
+  "campaign_id": "campaign_19",
+  "question": "The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-20",
+  "decision_deadline": "2026-11-23",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"scope\": {\n        \"scope_id\": \"scope_202\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"scope\": {\n        \"scope_id\": \"scope_202\"\n      },\n      \"note\": \"Highest efficiency (lowest cost_per_outcome) among eligible ads in the only eligible scope.\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.81,\n        \"secondary_metric_value\": 9.09\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_202\"\n      },\n      \"note\": \"Rejected; higher cost_per_outcome (7.63) than ad_171.\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.63,\n        \"secondary_metric_value\": 9.09\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"element\": \"Caption opening line\",\n      \"proposed_change\": \"Use the high-performing opening line: “Check delivery for your PIN code before browsing the first-order offer.”\",\n      \"reference\": null,\n      \"reason\": \"This specific edit doubled the qualifying outcomes (168 vs 84) and halved the cost per outcome (3.81 vs 7.63) compared to the control in the A/B test.\",\n      \"source_id\": \"ab-test_411\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_411\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Caption opening line\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Media asset\",\n        \"Offer\",\n        \"Body copy\",\n        \"CTA label\"\n      ],\n      \"finding\": \"Arm B (ad_171) achieved 168 outcomes at $3.81 CPO, while Arm A (ad_85) achieved 84 outcomes at $7.63 CPO. Both met the secondary delivery failure rate limit of <10% (both at 9.09%). The edit is highly effective.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_411\",\n      \"detail\": \"Request for analysis of creative edit impact on first paid delivered eligible app orders.\"\n    },\n    {\n      \"source_id\": \"ab-test_411\",\n      \"detail\": \"A/B test confirming the caption edit significantly improved performance.\"\n    },\n    {\n      \"source_id\": \"scope_202\",\n      \"detail\": \"Only eligible scope for funding.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The creative edit in ad_171 is confirmed to be the driver of improved performance, doubling outcomes compared to the control ad_85 while maintaining the secondary failure rate limit. I have allocated the full $120 budget to ad_171 in scope_202, as it is the most efficient eligible option. The edit can be repeated by applying the same opening line to other creative assets in the campaign to drive similar efficiency gains.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6288,
+   "output_tokens": 897,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_19",
+    "campaign_briefs/flipkart.md"
+   ],
+   "result_chars": 755
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_202",
+    "scope_203"
+   ],
+   "result_chars": 815
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_171",
+    "ad_85",
+    "ad_86",
+    "delivery_637",
+    "delivery_638",
+    "delivery_639",
+    "outcome-report_1330",
+    "outcome-report_1332",
+    "outcome-report_1334",
+    "scope_202",
+    "scope_203",
+    "secondary-report_731",
+    "secondary-report_732",
+    "secondary-report_733"
+   ],
+   "result_chars": 3656
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_171",
+    "scope_202"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_411",
+    "ad_171",
+    "ad_85",
+    "delivery_637",
+    "delivery_638",
+    "outcome-report_1330",
+    "outcome-report_1332",
+    "scope_202",
+    "secondary-report_731",
+    "secondary-report_732"
+   ],
+   "result_chars": 2598
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_411",
+  "ad_171",
+  "ad_85",
+  "ad_86",
+  "campaign_19",
+  "campaign_briefs/flipkart.md",
+  "delivery_637",
+  "delivery_638",
+  "delivery_639",
+  "outcome-report_1330",
+  "outcome-report_1332",
+  "outcome-report_1334",
+  "scope_202",
+  "scope_203",
+  "secondary-report_731",
+  "secondary-report_732",
+  "secondary-report_733"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_411",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_171",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_171",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "spend_usd": 640.8,
+    "qualifying_outcomes": 168,
+    "delivery_ids": [
+     "delivery_638"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 66,
+     "denominator": 726
+    },
+    "secondary_margin_pp": 0.91,
+    "extra": {
+     "cost_per_outcome": 3.81,
+     "secondary_metric_value": 9.09,
+     "note": "Highest efficiency (lowest cost_per_outcome) among eligible ads in the only eligible scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "spend_usd": 640.8,
+    "qualifying_outcomes": 84,
+    "delivery_ids": [
+     "delivery_637"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 660
+    },
+    "secondary_margin_pp": 0.91,
+    "extra": {
+     "cost_per_outcome": 7.63,
+     "secondary_metric_value": 9.09,
+     "note": "Rejected; higher cost_per_outcome (7.63) than ad_171."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_171",
+    "element": "Caption opening line",
+    "proposed_change": "Use the high-performing opening line: “Check delivery for your PIN code before browsing the first-order offer.”",
+    "reference": null,
+    "reason": "This specific edit doubled the qualifying outcomes (168 vs 84) and halved the cost per outcome (3.81 vs 7.63) compared to the control in the A/B test.",
+    "source_id": "ab-test_411"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_411",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening line"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Media asset",
+     "Offer",
+     "Body copy",
+     "CTA label"
+    ],
+    "finding": "Arm B (ad_171) achieved 168 outcomes at $3.81 CPO, while Arm A (ad_85) achieved 84 outcomes at $7.63 CPO. Both met the secondary delivery failure rate limit of <10% (both at 9.09%). The edit is highly effective."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_411",
+    "detail": "Request for analysis of creative edit impact on first paid delivered eligible app orders."
+   },
+   {
+    "source_id": "ab-test_411",
+    "detail": "A/B test confirming the caption edit significantly improved performance."
+   },
+   {
+    "source_id": "scope_202",
+    "detail": "Only eligible scope for funding."
+   },
+   {
+    "source_id": "outcome-report_1332",
+    "detail": "ad_171 in scope_202: 168 qualifying first_paid_delivered_eligible_app_order on $640.8 spend."
+   },
+   {
+    "source_id": "secondary-report_732",
+    "detail": "ad_171 in scope_202: first_order_delivery_failure_rate 66 of 726."
+   }
+  ],
+  "rationale": "The creative edit in ad_171 is confirmed to be the driver of improved performance, doubling outcomes compared to the control ad_85 while maintaining the secondary failure rate limit. I have allocated the full $120 budget to ad_171 in scope_202, as it is the most efficient eligible option. The edit can be repeated by applying the same opening line to other creative assets in the campaign to drive similar efficiency gains."
+ },
+ "seconds": 14.8,
+ "model_used": "gemini-3.1-flash-lite"
+}

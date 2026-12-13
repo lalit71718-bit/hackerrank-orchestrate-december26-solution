@@ -1,0 +1,273 @@
+{
+ "case_id": "case_643",
+ "request": {
+  "case_id": "case_643",
+  "campaign_id": "campaign_23",
+  "question": "Stripe must commit today’s budget for the US Eastern Payment Link rollout. Both English and Spanish arms used the same video. Find the latest routing audit for the Spanish delivery. It covers a fixed 100-checkout cohort: 98 have been adjudicated and two are unresolved. The reconciler confirmed that each unresolved checkout can add at most one misroute and that the denominator stays 100. The audit handoff records 1 misroutes among the 98 adjudicated checkouts. Require the Spanish variant’s worst-case rate to be at or below the 2% limit before spending today. For today’s authorization, assume no new reports after the request cutoff. Report the best- and worst-case rates, the most additional misroutes the option can tolerate, and what evidence would change your decision. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+  "as_of": "2026-10-24",
+  "decision_deadline": "2026-10-27",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 2
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_1464\"\n      },\n      \"allocation_usd\": 140\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_1464\"\n      },\n      \"note\": \"Funded as the only eligible ad with a confirmed secondary metric meeting the 2% limit.\",\n      \"extra\": {\n        \"best_case_misrouting_rate_pct\": 1.0,\n        \"worst_case_misrouting_rate_pct\": 2.0,\n        \"tolerance_additional_misroutes\": 1\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_191\",\n      \"scope\": {\n        \"scope_id\": \"scope_1464\"\n      },\n      \"note\": \"Rejected; secondary metric is pending and cannot be funded today.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_643\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Primary ad copy language\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Platform\",\n        \"Placement\",\n        \"Media asset\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA label\"\n      ],\n      \"finding\": \"Arm 01 (English) had 14 outcomes at $8.05 CPO and 0.99% misrouting (confirmed). Arm 02 (Spanish) had 28 outcomes at $4.03 CPO, but secondary metric is pending. Only Arm 01 is fundable.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_643\",\n      \"detail\": \"Requirement for Spanish variant worst-case misrouting rate <= 2%.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2496\",\n      \"detail\": \"Confirmed misrouting for ad_107 (1/101 = 0.99%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2497\",\n      \"detail\": \"Pending misrouting for ad_191.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The Spanish variant (ad_191) has a pending secondary metric and cannot be funded today per the 2% limit requirement. Ad_107 is the only fundable ad in the eligible US Eastern scope. For the Spanish audit (100-checkout cohort, 98 adjudicated with 1 misroute, 2 unresolved), the best-case rate is 1% (1/100) and the worst-case is 2% (2/100), meaning it can tolerate at most 1 additional misroute. The decision would change if the Spanish variant's secondary metric settles at or below 2%.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6502,
+   "output_tokens": 815,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_23",
+    "campaign_briefs/stripe.md"
+   ],
+   "result_chars": 792
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1464",
+    "scope_1465"
+   ],
+   "result_chars": 827
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_107",
+    "ad_108",
+    "ad_191",
+    "delivery_2485",
+    "delivery_2486",
+    "delivery_2487",
+    "outcome-report_5206",
+    "outcome-report_5208",
+    "outcome-report_5210",
+    "scope_1464",
+    "scope_1465",
+    "secondary-report_2496",
+    "secondary-report_2497",
+    "secondary-report_2498"
+   ],
+   "result_chars": 3633
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_107",
+    "scope_1464"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_643",
+    "ad_107",
+    "ad_191",
+    "delivery_2485",
+    "delivery_2486",
+    "outcome-report_5206",
+    "outcome-report_5208",
+    "scope_1464",
+    "secondary-report_2496",
+    "secondary-report_2497"
+   ],
+   "result_chars": 2650
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_643",
+  "ad_107",
+  "ad_108",
+  "ad_191",
+  "campaign_23",
+  "campaign_briefs/stripe.md",
+  "delivery_2485",
+  "delivery_2486",
+  "delivery_2487",
+  "outcome-report_5206",
+  "outcome-report_5208",
+  "outcome-report_5210",
+  "scope_1464",
+  "scope_1465",
+  "secondary-report_2496",
+  "secondary-report_2497",
+  "secondary-report_2498"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_643",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1464"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1464"
+    },
+    "spend_usd": 112.7,
+    "qualifying_outcomes": 14,
+    "delivery_ids": [
+     "delivery_2485"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.99,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 101
+    },
+    "secondary_margin_pp": 1.01,
+    "extra": {
+     "best_case_misrouting_rate_pct": 1.0,
+     "worst_case_misrouting_rate_pct": 2.0,
+     "tolerance_additional_misroutes": 1,
+     "note": "Funded as the only eligible ad with a confirmed secondary metric meeting the 2% limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_191",
+    "scope": {
+     "scope_id": "scope_1464"
+    },
+    "spend_usd": 112.7,
+    "qualifying_outcomes": 28,
+    "delivery_ids": [
+     "delivery_2486"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 2,
+     "meets_limit": null,
+     "numerator": null,
+     "denominator": 100
+    },
+    "extra": {
+     "note": "Rejected; secondary metric is pending and cannot be funded today."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_643",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Primary ad copy language"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Platform",
+     "Placement",
+     "Media asset",
+     "Offer",
+     "Destination",
+     "CTA label"
+    ],
+    "finding": "Arm 01 (English) had 14 outcomes at $8.05 CPO and 0.99% misrouting (confirmed). Arm 02 (Spanish) had 28 outcomes at $4.03 CPO, but secondary metric is pending. Only Arm 01 is fundable."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_643",
+    "detail": "Requirement for Spanish variant worst-case misrouting rate <= 2%."
+   },
+   {
+    "source_id": "secondary-report_2496",
+    "detail": "Confirmed misrouting for ad_107 (1/101 = 0.99%)."
+   },
+   {
+    "source_id": "secondary-report_2497",
+    "detail": "Pending misrouting for ad_191."
+   },
+   {
+    "source_id": "scope_1464",
+    "detail": "Eligible US Eastern placement for eligible small merchants in the test exercise. Preferred language: Spanish; scope cap $140."
+   },
+   {
+    "source_id": "outcome-report_5206",
+    "detail": "ad_107 in scope_1464: 14 qualifying first_completed_assigned_test_mode_checkout on $112.7 spend."
+   }
+  ],
+  "rationale": "The Spanish variant (ad_191) has a pending secondary metric and cannot be funded today per the 2% limit requirement. Ad_107 is the only fundable ad in the eligible US Eastern scope. For the Spanish audit (100-checkout cohort, 98 adjudicated with 1 misroute, 2 unresolved), the best-case rate is 1% (1/100) and the worst-case is 2% (2/100), meaning it can tolerate at most 1 additional misroute. The decision would change if the Spanish variant's secondary metric settles at or below 2%."
+ },
+ "seconds": 11.9,
+ "model_used": "gemini-3.1-flash-lite"
+}

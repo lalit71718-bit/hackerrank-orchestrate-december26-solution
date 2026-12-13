@@ -1,0 +1,233 @@
+{
+ "case_id": "case_370",
+ "request": {
+  "case_id": "case_370",
+  "campaign_id": "campaign_09",
+  "question": "Which additional spend can we actually use for retained Fold8 switcher orders before the next operating cutoff? Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-25",
+  "decision_deadline": "2026-03-28",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_883\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_883\"\n      },\n      \"note\": \"Highest efficiency (lowest cost_per_outcome of $4.05) and meets secondary return rate limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.05,\n        \"eligible_fold8_return_rate\": 7.94\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_884\"\n      },\n      \"note\": \"Rejected: lower efficiency ($5.67 cost_per_outcome) compared to ad_41, and budget is exhausted by the higher-performing ad.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.67,\n        \"eligible_fold8_return_rate\": 4.88\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_370\",\n      \"detail\": \"Request budget of $160 and success criteria.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data for ad_41 and ad_42 confirming both meet the secondary return rate limit of <= 10%.\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Ad limits for ad_41 ($160) and ad_42 ($80).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the full $160 budget to ad_41 in scope_883 because it has the lowest cost_per_outcome ($4.05) and meets the secondary return rate limit (7.94%). Ad_42 in scope_884 is also eligible and meets the secondary limit, but it is less efficient ($5.67 cost_per_outcome) and the budget is fully exhausted by the higher-performing ad_41. No additional spend can be used for retained Fold8 switcher orders beyond this $160 allocation.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5268,
+   "output_tokens": 636,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_09",
+    "campaign_briefs/samsung.md"
+   ],
+   "result_chars": 850
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_310",
+    "ad-limit_311",
+    "ad_41",
+    "ad_42",
+    "scope_883",
+    "scope_884"
+   ],
+   "result_chars": 1276
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_310",
+    "ad-limit_311",
+    "ad_41",
+    "ad_42",
+    "delivery_1668",
+    "delivery_1669",
+    "outcome-report_3507",
+    "outcome-report_3509",
+    "scope_883",
+    "scope_884",
+    "secondary-report_1737",
+    "secondary-report_1738"
+   ],
+   "result_chars": 2753
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_41",
+    "scope_883"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_310",
+  "ad-limit_311",
+  "ad_41",
+  "ad_42",
+  "campaign_09",
+  "campaign_briefs/samsung.md",
+  "delivery_1668",
+  "delivery_1669",
+  "outcome-report_3507",
+  "outcome-report_3509",
+  "scope_883",
+  "scope_884",
+  "secondary-report_1737",
+  "secondary-report_1738"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_370",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_883"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_883"
+    },
+    "spend_usd": 679.84,
+    "qualifying_outcomes": 168,
+    "delivery_ids": [
+     "delivery_1668"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 315
+    },
+    "secondary_margin_pp": 2.06,
+    "extra": {
+     "cost_per_outcome": 4.05,
+     "eligible_fold8_return_rate": 7.94,
+     "note": "Highest efficiency (lowest cost_per_outcome of $4.05) and meets secondary return rate limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_884"
+    },
+    "spend_usd": 679.84,
+    "qualifying_outcomes": 120,
+    "delivery_ids": [
+     "delivery_1669"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 4.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 328
+    },
+    "secondary_margin_pp": 5.12,
+    "extra": {
+     "cost_per_outcome": 5.67,
+     "eligible_fold8_return_rate": 4.88,
+     "note": "Rejected: lower efficiency ($5.67 cost_per_outcome) compared to ad_41, and budget is exhausted by the higher-performing ad."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_370",
+    "detail": "Request budget of $160 and success criteria."
+   },
+   {
+    "source_id": "scope_883",
+    "detail": "Eligible California placement for Phone switchers checking whether their chats and photos will transfer; scope cap $None."
+   },
+   {
+    "source_id": "outcome-report_3507",
+    "detail": "ad_41 in scope_883: 168 qualifying retained_eligible_fold8_switcher_order on $679.84 spend."
+   },
+   {
+    "source_id": "secondary-report_1737",
+    "detail": "ad_41 in scope_883: eligible_fold8_return_rate 25 of 315."
+   },
+   {
+    "source_id": "ad-limit_310",
+    "detail": "ad_41 in scope_883 capped at $160: Next release for inventory for eligible Fold8 switchers."
+   }
+  ],
+  "rationale": "I allocated the full $160 budget to ad_41 in scope_883 because it has the lowest cost_per_outcome ($4.05) and meets the secondary return rate limit (7.94%). Ad_42 in scope_884 is also eligible and meets the secondary limit, but it is less efficient ($5.67 cost_per_outcome) and the budget is fully exhausted by the higher-performing ad_41. No additional spend can be used for retained Fold8 switcher orders beyond this $160 allocation."
+ },
+ "seconds": 12.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

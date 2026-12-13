@@ -1,0 +1,252 @@
+{
+ "case_id": "case_340",
+ "request": {
+  "case_id": "case_340",
+  "campaign_id": "campaign_24",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for verified first published working projects? Explain which breakdown matters. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-07",
+  "decision_deadline": "2026-02-10",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_854\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_854\"\n      },\n      \"note\": \"Most efficient eligible cell (CPO $5.94) meeting secondary failure rate limit (<10%).\",\n      \"extra\": {\n        \"cpo_usd\": 5.94,\n        \"failure_rate_pct\": 6.45\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_854\"\n      },\n      \"note\": \"Eligible but less efficient (CPO $10.26) than ad_113.\",\n      \"extra\": {\n        \"cpo_usd\": 10.26,\n        \"failure_rate_pct\": 7.62\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_854\",\n      \"detail\": \"Only eligible scope with remaining spend capacity.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3410\",\n      \"detail\": \"Confirmed performance for ad_113 in scope_854.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3412\",\n      \"detail\": \"Confirmed performance for ad_114 in scope_854.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The entire $145 budget is allocated to ad_113 in scope_854, as it is the most efficient eligible cell with a confirmed cost per outcome of $5.94 and a post-publish verification failure rate of 6.45%, well within the 10% limit. Scope 855 has a $0 spend cap and scope 856 is ineligible, leaving no other options for funding. The breakdown by scope and ad efficiency was the primary factor in this decision.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6978,
+   "output_tokens": 583,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_24",
+    "campaign_briefs/lovable.md"
+   ],
+   "result_chars": 761
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_854",
+    "scope_855",
+    "scope_856"
+   ],
+   "result_chars": 1231
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_113",
+    "ad_114",
+    "delivery_1621",
+    "delivery_1622",
+    "delivery_1623",
+    "delivery_1624",
+    "delivery_1625",
+    "delivery_1626",
+    "outcome-report_3410",
+    "outcome-report_3412",
+    "outcome-report_3414",
+    "outcome-report_3416",
+    "outcome-report_3418",
+    "outcome-report_3420",
+    "scope_854",
+    "scope_855",
+    "scope_856",
+    "secondary-report_1690",
+    "secondary-report_1691",
+    "secondary-report_1692",
+    "secondary-report_1693",
+    "secondary-report_1694",
+    "secondary-report_1695"
+   ],
+   "result_chars": 7204
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_113",
+    "scope_854"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_113",
+  "ad_114",
+  "campaign_24",
+  "campaign_briefs/lovable.md",
+  "delivery_1621",
+  "delivery_1622",
+  "delivery_1623",
+  "delivery_1624",
+  "delivery_1625",
+  "delivery_1626",
+  "outcome-report_3410",
+  "outcome-report_3412",
+  "outcome-report_3414",
+  "outcome-report_3416",
+  "outcome-report_3418",
+  "outcome-report_3420",
+  "scope_854",
+  "scope_855",
+  "scope_856",
+  "secondary-report_1690",
+  "secondary-report_1691",
+  "secondary-report_1692",
+  "secondary-report_1693",
+  "secondary-report_1694",
+  "secondary-report_1695"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_340",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_854"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_854"
+    },
+    "spend_usd": 902.96,
+    "qualifying_outcomes": 152,
+    "delivery_ids": [
+     "delivery_1621"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.94,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 496
+    },
+    "secondary_margin_pp": 3.55,
+    "extra": {
+     "cpo_usd": 5.94,
+     "failure_rate_pct": 6.45,
+     "note": "Most efficient eligible cell (CPO $5.94) meeting secondary failure rate limit (<10%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_854"
+    },
+    "spend_usd": 902.96,
+    "qualifying_outcomes": 88,
+    "delivery_ids": [
+     "delivery_1622"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 840
+    },
+    "secondary_margin_pp": 2.38,
+    "extra": {
+     "cpo_usd": 10.26,
+     "failure_rate_pct": 7.62,
+     "note": "Eligible but less efficient (CPO $10.26) than ad_113."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_340",
+    "detail": "Request: $145 budget, objective cost_per_outcome, secondary post_publish_verification_failure_rate <= 10%, cutoff 2026-02-07."
+   },
+   {
+    "source_id": "scope_854",
+    "detail": "Only eligible scope with remaining spend capacity."
+   },
+   {
+    "source_id": "outcome-report_3410",
+    "detail": "Confirmed performance for ad_113 in scope_854."
+   },
+   {
+    "source_id": "outcome-report_3412",
+    "detail": "Confirmed performance for ad_114 in scope_854."
+   },
+   {
+    "source_id": "secondary-report_1690",
+    "detail": "ad_113 in scope_854: post_publish_verification_failure_rate 32 of 496."
+   }
+  ],
+  "rationale": "The entire $145 budget is allocated to ad_113 in scope_854, as it is the most efficient eligible cell with a confirmed cost per outcome of $5.94 and a post-publish verification failure rate of 6.45%, well within the 10% limit. Scope 855 has a $0 spend cap and scope 856 is ineligible, leaving no other options for funding. The breakdown by scope and ad efficiency was the primary factor in this decision."
+ },
+ "seconds": 11.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

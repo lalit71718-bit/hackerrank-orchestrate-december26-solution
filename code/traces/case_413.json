@@ -1,0 +1,236 @@
+{
+ "case_id": "case_413",
+ "request": {
+  "case_id": "case_413",
+  "campaign_id": "campaign_27",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained orders containing a featured Creme Bar? Use delivery_2244 as the reference extract for this review. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-09",
+  "decision_deadline": "2026-05-13",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1284\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1284\"\n      },\n      \"note\": \"Most efficient fundable ad in the only eligible scope.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.66,\n        \"substitution_rate_pct\": 8.11\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_1284\"\n      },\n      \"note\": \"Rejected: higher cost per outcome ($5.70) than ad_127.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.7,\n        \"substitution_rate_pct\": 7.81\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2244\",\n      \"detail\": \"Reference delivery provided in request; shows no qualifying outcomes or secondary metric data, making it unusable as a benchmark.\"\n    },\n    {\n      \"source_id\": \"scope_1284\",\n      \"detail\": \"Only eligible scope for current campaign budget.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4709\",\n      \"detail\": \"Confirms ad_127 performance in scope_1284.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Delivery 2244 is not a usable benchmark because it lacks qualifying outcome data and secondary metric reporting. Only scope_1284 is eligible for funding. Within this scope, ad_127 is the most efficient option with a cost per outcome of $4.66, compared to $5.70 for ad_128. The entire $160 budget is allocated to ad_127 in scope_1284.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6093,
+   "output_tokens": 571,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_27",
+    "campaign_briefs/hersheys.md"
+   ],
+   "result_chars": 790
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1283",
+    "scope_1284",
+    "scope_1285"
+   ],
+   "result_chars": 1186
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_127",
+    "ad_128",
+    "delivery_2241",
+    "delivery_2242",
+    "delivery_2243",
+    "delivery_2244",
+    "outcome-report_4709",
+    "outcome-report_4711",
+    "outcome-report_4713",
+    "scope_1283",
+    "scope_1284",
+    "scope_1285",
+    "secondary-report_2269",
+    "secondary-report_2270",
+    "secondary-report_2271"
+   ],
+   "result_chars": 4966
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_127",
+    "scope_1284"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad_127",
+  "ad_128",
+  "campaign_27",
+  "campaign_briefs/hersheys.md",
+  "delivery_2241",
+  "delivery_2242",
+  "delivery_2243",
+  "delivery_2244",
+  "outcome-report_4709",
+  "outcome-report_4711",
+  "outcome-report_4713",
+  "scope_1283",
+  "scope_1284",
+  "scope_1285",
+  "secondary-report_2269",
+  "secondary-report_2270",
+  "secondary-report_2271"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_413",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1284"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1284"
+    },
+    "spend_usd": 923.49,
+    "qualifying_outcomes": 198,
+    "delivery_ids": [
+     "delivery_2241"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 333
+    },
+    "secondary_margin_pp": 1.89,
+    "extra": {
+     "cost_per_outcome_usd": 4.66,
+     "substitution_rate_pct": 8.11,
+     "note": "Most efficient fundable ad in the only eligible scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1284"
+    },
+    "spend_usd": 923.49,
+    "qualifying_outcomes": 162,
+    "delivery_ids": [
+     "delivery_2242"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.81,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 448
+    },
+    "secondary_margin_pp": 2.19,
+    "extra": {
+     "cost_per_outcome_usd": 5.7,
+     "substitution_rate_pct": 7.81,
+     "note": "Rejected: higher cost per outcome ($5.70) than ad_127."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_413",
+    "detail": "Request: $160 budget, objective cost_per_outcome, secondary featured_bar_substitution_rate <= 10%, cutoff 2026-05-09."
+   },
+   {
+    "source_id": "delivery_2244",
+    "detail": "Reference delivery provided in request; shows no qualifying outcomes or secondary metric data, making it unusable as a benchmark."
+   },
+   {
+    "source_id": "scope_1284",
+    "detail": "Only eligible scope for current campaign budget."
+   },
+   {
+    "source_id": "outcome-report_4709",
+    "detail": "Confirms ad_127 performance in scope_1284."
+   },
+   {
+    "source_id": "secondary-report_2269",
+    "detail": "ad_127 in scope_1284: featured_bar_substitution_rate 27 of 333."
+   }
+  ],
+  "rationale": "Delivery 2244 is not a usable benchmark because it lacks qualifying outcome data and secondary metric reporting. Only scope_1284 is eligible for funding. Within this scope, ad_127 is the most efficient option with a cost per outcome of $4.66, compared to $5.70 for ad_128. The entire $160 budget is allocated to ad_127 in scope_1284."
+ },
+ "seconds": 11.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

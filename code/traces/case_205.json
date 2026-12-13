@@ -1,0 +1,297 @@
+{
+ "case_id": "case_205",
+ "request": {
+  "case_id": "case_205",
+  "campaign_id": "campaign_14",
+  "question": "How should we split $140 across the two approved markets for eligible attributed first app opens? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would explaining the first session more plainly improve verified opens?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-15",
+  "decision_deadline": "2026-09-17",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 5
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_1392\"\n      },\n      \"allocation_usd\": 140\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_1392\",\n        \"scope_spend_cap\": 140.0\n      },\n      \"note\": \"Funded up to the $140 limit; lowest cost per qualifying outcome ($3.13) with a compliant secondary rejection rate (2.80% <= 5%).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 3.13,\n        \"secondary_rate_pct\": 2.8\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_1393\",\n        \"scope_spend_cap\": 80.0\n      },\n      \"note\": \"Fundable with a compliant secondary rate (2.65%), but higher cost per outcome ($4.35) and lower rank than ad_63; budget ran out before reaching this scope.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.35,\n        \"secondary_rate_pct\": 2.65\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"scope\": {\n        \"scope_id\": \"scope_1392\",\n        \"scope_spend_cap\": 140.0\n      },\n      \"note\": \"Not fundable because the secondary install eligibility rejection rate (9.57%) exceeds the 5% maximum limit.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 2.37,\n        \"secondary_rate_pct\": 9.57\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control\",\n        \"Test\"\n      ],\n      \"varied\": [\n        \"Plain explanation of the first session\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Platform\",\n        \"Placement\"\n      ],\n      \"decision_rule\": \"Switch or adopt if the plain explanation test successfully improves verified first app opens while keeping the install eligibility rejection rate <= 5%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_205\",\n      \"detail\": \"Request parameters for $140 budget, as_of date 2026-09-15, and secondary limit <= 5% install eligibility rejection rate.\"\n    },\n    {\n      \"source_id\": \"scope_1392\",\n      \"detail\": \"Eligible scope for ad_63 with $140 max spend and ad limit ad-limit_512.\"\n    },\n    {\n      \"source_id\": \"scope_1393\",\n      \"detail\": \"Eligible scope for ad_64 with $80 spend clearance via ad limit ad-limit_511.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5016\",\n      \"detail\": \"Confirmed qualifying outcomes and performance for ad_63 in scope_1392.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2401\",\n      \"detail\": \"Confirmed secondary rate of 2.8% for ad_63 meeting the <= 5% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the entire $140 budget to ad_63 in scope_1392 because it is fundable, meets the secondary install eligibility rejection rate of 2.80% (well below the 5% limit), and achieves a better cost per qualifying outcome ($3.13) than ad_64 ($4.35). Ad_164 is excluded due to failing the secondary rejection rate threshold (9.57%). The proposed creative comparison regarding whether explaining the first session more plainly improves verified opens is currently awaiting approval and should not affect today's spend. There is $0 left unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5756,
+   "output_tokens": 1076,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_14",
+    "campaign_briefs/draftkings.md"
+   ],
+   "result_chars": 771
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_511",
+    "ad-limit_512",
+    "ad_63",
+    "ad_64",
+    "scope_1392",
+    "scope_1393"
+   ],
+   "result_chars": 1291
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_511",
+    "ad-limit_512",
+    "ad_164",
+    "ad_63",
+    "ad_64",
+    "delivery_2390",
+    "delivery_2391",
+    "delivery_2392",
+    "outcome-report_5016",
+    "outcome-report_5018",
+    "outcome-report_5020",
+    "scope_1392",
+    "scope_1393",
+    "secondary-report_2401",
+    "secondary-report_2402",
+    "secondary-report_2403"
+   ],
+   "result_chars": 3923
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_63",
+    "scope_1392"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_511",
+  "ad-limit_512",
+  "ad_164",
+  "ad_63",
+  "ad_64",
+  "campaign_14",
+  "campaign_briefs/draftkings.md",
+  "delivery_2390",
+  "delivery_2391",
+  "delivery_2392",
+  "outcome-report_5016",
+  "outcome-report_5018",
+  "outcome-report_5020",
+  "scope_1392",
+  "scope_1393",
+  "secondary-report_2401",
+  "secondary-report_2402",
+  "secondary-report_2403"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_205",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1392"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1392"
+    },
+    "spend_usd": 860.97,
+    "qualifying_outcomes": 275,
+    "delivery_ids": [
+     "delivery_2390"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 642
+    },
+    "secondary_margin_pp": 2.2,
+    "extra": {
+     "cost_per_outcome_usd": 3.13,
+     "secondary_rate_pct": 2.8,
+     "note": "Funded up to the $140 limit; lowest cost per qualifying outcome ($3.13) with a compliant secondary rejection rate (2.80% <= 5%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1393"
+    },
+    "spend_usd": 860.97,
+    "qualifying_outcomes": 198,
+    "delivery_ids": [
+     "delivery_2391"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 565
+    },
+    "secondary_margin_pp": 2.35,
+    "extra": {
+     "cost_per_outcome_usd": 4.35,
+     "secondary_rate_pct": 2.65,
+     "note": "Fundable with a compliant secondary rate (2.65%), but higher cost per outcome ($4.35) and lower rank than ad_63; budget ran out before reaching this scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_1392"
+    },
+    "spend_usd": 860.97,
+    "qualifying_outcomes": 363,
+    "delivery_ids": [
+     "delivery_2392"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 9.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": false,
+     "numerator": 45,
+     "denominator": 470
+    },
+    "secondary_margin_pp": -4.57,
+    "extra": {
+     "cost_per_outcome_usd": 2.37,
+     "secondary_rate_pct": 9.57,
+     "note": "Not fundable because the secondary install eligibility rejection rate (9.57%) exceeds the 5% maximum limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control",
+     "Test"
+    ],
+    "varied": [
+     "Plain explanation of the first session"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Platform",
+     "Placement"
+    ],
+    "decision_rule": "Switch or adopt if the plain explanation test successfully improves verified first app opens while keeping the install eligibility rejection rate <= 5%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_205",
+    "detail": "Request parameters for $140 budget, as_of date 2026-09-15, and secondary limit <= 5% install eligibility rejection rate."
+   },
+   {
+    "source_id": "scope_1392",
+    "detail": "Eligible scope for ad_63 with $140 max spend and ad limit ad-limit_512."
+   },
+   {
+    "source_id": "scope_1393",
+    "detail": "Eligible scope for ad_64 with $80 spend clearance via ad limit ad-limit_511."
+   },
+   {
+    "source_id": "outcome-report_5016",
+    "detail": "Confirmed qualifying outcomes and performance for ad_63 in scope_1392."
+   },
+   {
+    "source_id": "secondary-report_2401",
+    "detail": "Confirmed secondary rate of 2.8% for ad_63 meeting the <= 5% limit."
+   },
+   {
+    "source_id": "ad-limit_512",
+    "detail": "ad_63 in scope_1392 capped at $140: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "We allocate the entire $140 budget to ad_63 in scope_1392 because it is fundable, meets the secondary install eligibility rejection rate of 2.80% (well below the 5% limit), and achieves a better cost per qualifying outcome ($3.13) than ad_64 ($4.35). Ad_164 is excluded due to failing the secondary rejection rate threshold (9.57%). The proposed creative comparison regarding whether explaining the first session more plainly improves verified opens is currently awaiting approval and should not affect today's spend. There is $0 left unallocated."
+ },
+ "seconds": 13.4,
+ "model_used": "gemini-2.5-flash"
+}

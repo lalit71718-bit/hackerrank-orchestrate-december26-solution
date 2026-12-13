@@ -1,0 +1,231 @@
+{
+ "case_id": "case_619",
+ "request": {
+  "case_id": "case_619",
+  "campaign_id": "campaign_18",
+  "question": "Can we commit the last $160 today? The client needs fulfilled first grocery orders and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-01",
+  "decision_deadline": "2026-07-05",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 10\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_647\"\n      },\n      \"allocation_usd\": 80\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_647\"\n      },\n      \"note\": \"Funded up to the ad-specific limit of $80.00 as it has confirmed outcomes and meets the secondary metric limit.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 8.91,\n        \"substitution_rate_pct\": 7.53\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_647\"\n      },\n      \"note\": \"Rejected: primary outcome is pending (settles 2026-07-06) and it does not meet the requirement of 10 confirmed outcomes.\",\n      \"extra\": {\n        \"substitution_rate_pct\": 7.89\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_619\",\n      \"detail\": \"Request to commit $160 with a requirement of 10 confirmed outcomes.\"\n    },\n    {\n      \"source_id\": \"ad-limit_127\",\n      \"detail\": \"Ad-specific spend limit of $80.00 for ad_82.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2736\",\n      \"detail\": \"Confirmed 12 outcomes for ad_82.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2737\",\n      \"detail\": \"Outcome count pending for ad_81.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We can commit $80 to ad_82, which is the only ad that meets the requirement of 10 confirmed outcomes and the secondary metric limit. Ad_81 is rejected because its primary outcome is pending and it has not reached the 10 confirmed outcome threshold. The remaining $80 of the requested $160 cannot be allocated because ad_82 is capped at $80 and ad_81 is not yet fundable.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 4982,
+   "output_tokens": 633,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_18",
+    "campaign_briefs/amazon.md"
+   ],
+   "result_chars": 737
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_127",
+    "ad_82",
+    "scope_647"
+   ],
+   "result_chars": 674
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_127",
+    "ad_81",
+    "ad_82",
+    "delivery_1300",
+    "delivery_1301",
+    "outcome-report_2736",
+    "outcome-report_2737",
+    "scope_647",
+    "secondary-report_1369",
+    "secondary-report_1370"
+   ],
+   "result_chars": 2675
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_82",
+    "scope_647"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_127",
+  "ad_81",
+  "ad_82",
+  "campaign_18",
+  "campaign_briefs/amazon.md",
+  "delivery_1300",
+  "delivery_1301",
+  "outcome-report_2736",
+  "outcome-report_2737",
+  "scope_647",
+  "secondary-report_1369",
+  "secondary-report_1370"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 10
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 10
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_619",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_647"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 80,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_647"
+    },
+    "spend_usd": 106.89,
+    "qualifying_outcomes": 12,
+    "delivery_ids": [
+     "delivery_1301"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 7,
+     "denominator": 93
+    },
+    "secondary_margin_pp": 2.47,
+    "extra": {
+     "cost_per_outcome_usd": 8.91,
+     "substitution_rate_pct": 7.53,
+     "note": "Funded up to the ad-specific limit of $80.00 as it has confirmed outcomes and meets the secondary metric limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_647"
+    },
+    "spend_usd": 106.89,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_1300"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 114
+    },
+    "secondary_margin_pp": 2.11,
+    "extra": {
+     "substitution_rate_pct": 7.89,
+     "note": "Rejected: primary outcome is pending (settles 2026-07-06) and it does not meet the requirement of 10 confirmed outcomes."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_619",
+    "detail": "Request to commit $160 with a requirement of 10 confirmed outcomes."
+   },
+   {
+    "source_id": "ad-limit_127",
+    "detail": "Ad-specific spend limit of $80.00 for ad_82."
+   },
+   {
+    "source_id": "outcome-report_2736",
+    "detail": "Confirmed 12 outcomes for ad_82."
+   },
+   {
+    "source_id": "outcome-report_2737",
+    "detail": "Outcome count pending for ad_81."
+   },
+   {
+    "source_id": "scope_647",
+    "detail": "Eligible Atlanta placement for New grocery customers who opened the delivery postcode checker; scope cap $160."
+   },
+   {
+    "source_id": "secondary-report_1370",
+    "detail": "ad_82 in scope_647: substitution_rate 7 of 93."
+   }
+  ],
+  "rationale": "We can commit $80 to ad_82, which is the only ad that meets the requirement of 10 confirmed outcomes and the secondary metric limit. Ad_81 is rejected because its primary outcome is pending and it has not reached the 10 confirmed outcome threshold. The remaining $80 of the requested $160 cannot be allocated because ad_82 is capped at $80 and ad_81 is not yet fundable."
+ },
+ "seconds": 12.9,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,335 @@
+{
+ "case_id": "case_638",
+ "request": {
+  "case_id": "case_638",
+  "campaign_id": "campaign_16",
+  "question": "The Panchvati, Nashik Amul parlour needs a rollout decision. Both arms use the same storefront image. Check the address visible in the asset and the account’s production rule before authorizing spend. A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address. The creative team can ship a signed placement crop before the deadline: display only the top 76% of the image, and keep the copy and CTA unchanged. No other asset changes are approved. What can go live, and what did the historical test isolate? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_188\",\n      \"scope\": {\n        \"scope_id\": \"scope_1453\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_188\",\n      \"scope\": {\n        \"scope_id\": \"scope_1453\"\n      },\n      \"note\": \"Highest efficiency in Nashik (scope_1453) with confirmed cost per outcome of $4.28 and invalid campaign code rate of 8.41% (meeting the <= 10% limit).\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_1453\"\n      },\n      \"note\": \"Control variant in Nashik with higher cost per outcome ($7.23).\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1454\"\n      },\n      \"note\": \"Parbhani scope is ineligible for this booking.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_188\",\n      \"element\": \"Creative asset placement crop\",\n      \"proposed_change\": \"Display only the top 76% of the image to remove incorrect store address details, keeping copy and CTA unchanged.\",\n      \"reference\": \"Storefront image asset showing address details\",\n      \"reason\": \"Aligns asset with production rules and correct location display for Panchvati, Nashik.\",\n      \"source_id\": \"case_638\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_638\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Primary ad copy language from English (ad_71) to Marathi (ad_188)\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"destination\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm A (ad_71) spent $115.62, delivered 16 outcomes at $7.23 per outcome, with a secondary rate of 9.17% (10/109), meeting the limit. Arm B (ad_188) spent $115.62, delivered 27 outcomes at $4.28 per outcome, with a secondary rate of 8.41% (9/107), meeting the limit. The Marathi copy variant outperformed the English control.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_638\",\n      \"detail\": \"Request parameters, budget, and creative instructions.\"\n    },\n    {\n      \"source_id\": \"scope_1453\",\n      \"detail\": \"Eligible scope in Nashik with max spend cap USD 150.0.\"\n    },\n    {\n      \"source_id\": \"scope_1454\",\n      \"detail\": \"Ineligible scope in Parbhani.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance metrics for ad_188, ad_71, and ad_72.\"\n    },\n    {\n      \"source_id\": \"ab-test_638\",\n      \"detail\": \"Completed A/B test comparing English control (ad_71) and Marathi treatment (ad_188).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The full $150 budget is allocated to ad_188 in scope_1453 (Nashik), which achieved the best efficiency with a cost per verified outcome of $4.28 and an invalid campaign code rate of 8.41%, comfortably below the 10% limit. Ad_71 in the same scope was less efficient at $7.23 per outcome, and scope_1454 (Parbhani) is ineligible. The historical test isolated the Marathi language copy update, showing improved performance over English. With zero budget unallocated, the rollout proceeds using the winning Marathi variant with the approved top 76% placement crop.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6794,
+   "output_tokens": 1127,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_16",
+    "campaign_briefs/amul.md"
+   ],
+   "result_chars": 736
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1453",
+    "scope_1454"
+   ],
+   "result_chars": 805
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_188",
+    "ad_71",
+    "ad_72",
+    "delivery_2468",
+    "delivery_2469",
+    "delivery_2470",
+    "delivery_2471",
+    "outcome-report_5172",
+    "outcome-report_5174",
+    "outcome-report_5176",
+    "outcome-report_5178",
+    "scope_1453",
+    "scope_1454",
+    "secondary-report_2479",
+    "secondary-report_2480",
+    "secondary-report_2481",
+    "secondary-report_2482"
+   ],
+   "result_chars": 4012
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_188",
+    "scope_1453"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_638",
+    "ad_188",
+    "ad_71",
+    "delivery_2468",
+    "delivery_2469",
+    "delivery_2470",
+    "outcome-report_5172",
+    "outcome-report_5174",
+    "outcome-report_5176",
+    "scope_1453",
+    "secondary-report_2479",
+    "secondary-report_2480",
+    "secondary-report_2481"
+   ],
+   "result_chars": 3184
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_638",
+  "ad_188",
+  "ad_71",
+  "ad_72",
+  "campaign_16",
+  "campaign_briefs/amul.md",
+  "delivery_2468",
+  "delivery_2469",
+  "delivery_2470",
+  "delivery_2471",
+  "outcome-report_5172",
+  "outcome-report_5174",
+  "outcome-report_5176",
+  "outcome-report_5178",
+  "scope_1453",
+  "scope_1454",
+  "secondary-report_2479",
+  "secondary-report_2480",
+  "secondary-report_2481",
+  "secondary-report_2482"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_638",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_188",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_188",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "spend_usd": 115.62,
+    "qualifying_outcomes": 27,
+    "delivery_ids": [
+     "delivery_2469",
+     "delivery_2470"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 107
+    },
+    "secondary_margin_pp": 1.59,
+    "extra": {
+     "note": "Highest efficiency in Nashik (scope_1453) with confirmed cost per outcome of $4.28 and invalid campaign code rate of 8.41% (meeting the <= 10% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "spend_usd": 115.62,
+    "qualifying_outcomes": 16,
+    "delivery_ids": [
+     "delivery_2468"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 9.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 10,
+     "denominator": 109
+    },
+    "secondary_margin_pp": 0.83,
+    "extra": {
+     "note": "Control variant in Nashik with higher cost per outcome ($7.23)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1454"
+    },
+    "spend_usd": 98.27,
+    "qualifying_outcomes": 32,
+    "delivery_ids": [
+     "delivery_2471"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.87,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 11,
+     "denominator": 124
+    },
+    "secondary_margin_pp": 1.13,
+    "extra": {
+     "note": "Parbhani scope is ineligible for this booking."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_188",
+    "element": "Creative asset placement crop",
+    "proposed_change": "Display only the top 76% of the image to remove incorrect store address details, keeping copy and CTA unchanged.",
+    "reference": "Storefront image asset showing address details",
+    "reason": "Aligns asset with production rules and correct location display for Panchvati, Nashik.",
+    "source_id": "case_638"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_638",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Primary ad copy language from English (ad_71) to Marathi (ad_188)"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "destination",
+     "CTA label",
+     "total arm spend"
+    ],
+    "finding": "Arm A (ad_71) spent $115.62, delivered 16 outcomes at $7.23 per outcome, with a secondary rate of 9.17% (10/109), meeting the limit. Arm B (ad_188) spent $115.62, delivered 27 outcomes at $4.28 per outcome, with a secondary rate of 8.41% (9/107), meeting the limit. The Marathi copy variant outperformed the English control."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_638",
+    "detail": "Request parameters, budget, and creative instructions."
+   },
+   {
+    "source_id": "scope_1453",
+    "detail": "Eligible scope in Nashik with max spend cap USD 150.0."
+   },
+   {
+    "source_id": "scope_1454",
+    "detail": "Ineligible scope in Parbhani."
+   },
+   {
+    "source_id": "ab-test_638",
+    "detail": "Completed A/B test comparing English control (ad_71) and Marathi treatment (ad_188)."
+   },
+   {
+    "source_id": "outcome-report_5174",
+    "detail": "ad_188 in scope_1453: 27 qualifying verified_eligible_in_store_purchase on $115.62 spend."
+   },
+   {
+    "source_id": "outcome-report_5176",
+    "detail": "ad_188 in scope_1453: 27 qualifying verified_eligible_in_store_purchase on $115.62 spend."
+   },
+   {
+    "source_id": "secondary-report_2480",
+    "detail": "ad_188 in scope_1453: invalid_campaign_code_rate 9 of 107."
+   },
+   {
+    "source_id": "secondary-report_2481",
+    "detail": "ad_188 in scope_1453: invalid_campaign_code_rate 9 of 107."
+   }
+  ],
+  "rationale": "The full $150 budget is allocated to ad_188 in scope_1453 (Nashik), which achieved the best efficiency with a cost per verified outcome of $4.28 and an invalid campaign code rate of 8.41%, comfortably below the 10% limit. Ad_71 in the same scope was less efficient at $7.23 per outcome, and scope_1454 (Parbhani) is ineligible. The historical test isolated the Marathi language copy update, showing improved performance over English. With zero budget unallocated, the rollout proceeds using the winning Marathi variant with the approved top 76% placement crop."
+ },
+ "seconds": 12.3,
+ "model_used": "gemini-2.5-flash"
+}

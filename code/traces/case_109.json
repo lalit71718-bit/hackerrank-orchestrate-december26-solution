@@ -1,0 +1,248 @@
+{
+ "case_id": "case_109",
+ "request": {
+  "case_id": "case_109",
+  "campaign_id": "campaign_13",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for first verified two-channel cross-posts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-07",
+  "decision_deadline": "2026-04-10",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_366\"\n      },\n      \"allocation_usd\": 67.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_366\"\n      },\n      \"note\": \"Funded up to the ad limit ceiling of $67.00 with confirmed qualifying outcomes and cost per outcome of $7.33.\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_366\"\n      },\n      \"note\": \"Not fundable because primary qualifying outcomes are currently unavailable (settled count of zero confirmed outcomes).\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"Creative follow-up / test\",\n      \"proposed_change\": \"Recommend a follow-up creative test for ad_58 since the current cohort has a settled count of zero qualifying outcomes.\",\n      \"reference\": null,\n      \"reason\": \"Account note specifies recommending a follow-up creative test for ad_58 only if the current cohort has a settled count of zero.\",\n      \"source_id\": \"case_109\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_109\",\n      \"detail\": \"Request parameters, decision deadline, and account note regarding ad_58 creative test.\"\n    },\n    {\n      \"source_id\": \"scope_366\",\n      \"detail\": \"Eligible scope in US Eastern with ad_limit ad-limit_79 restricting ad_61 to $67.00.\"\n    },\n    {\n      \"source_id\": \"delivery_872\",\n      \"detail\": \"Delivery results for ad_6 in scope_366 showing 44 confirmed qualifying outcomes and cost per outcome of $7.33.\"\n    },\n    {\n      \"source_id\": \"delivery_871\",\n      \"detail\": \"Delivery results for ad_58 in scope_366 showing 0 qualifying outcomes and unavailable primary status.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We commit $67.00 to ad_61 in scope_366, matching its approved ad limit ceiling, where performance is strong with a confirmed cost per outcome of $7.33. Ad_58 in scope_366 is not fundable because its primary qualifying outcome count is settled at zero. Per the account instructions, we recommend a follow-up creative test for ad_58 since its current cohort outcome count is zero. The remaining $68.00 of the $135.00 budget is left unallocated due to ad spending caps.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5603,
+   "output_tokens": 744,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_13",
+    "campaign_briefs/fanout.md"
+   ],
+   "result_chars": 803
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_79",
+    "ad_61",
+    "scope_366",
+    "scope_367"
+   ],
+   "result_chars": 1042
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_79",
+    "ad_58",
+    "ad_61",
+    "delivery_871",
+    "delivery_872",
+    "delivery_873",
+    "outcome-report_1760",
+    "outcome-report_1762",
+    "outcome-report_1764",
+    "scope_366",
+    "scope_367",
+    "secondary-report_940",
+    "secondary-report_941",
+    "secondary-report_942"
+   ],
+   "result_chars": 3923
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_61",
+    "scope_366"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_79",
+  "ad_58",
+  "ad_61",
+  "campaign_13",
+  "campaign_briefs/fanout.md",
+  "delivery_871",
+  "delivery_872",
+  "delivery_873",
+  "outcome-report_1760",
+  "outcome-report_1762",
+  "outcome-report_1764",
+  "scope_366",
+  "scope_367",
+  "secondary-report_940",
+  "secondary-report_941",
+  "secondary-report_942"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_109",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_366"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_366"
+    },
+    "spend_usd": 322.44,
+    "qualifying_outcomes": 44,
+    "delivery_ids": [
+     "delivery_872"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 356
+    },
+    "secondary_margin_pp": 1.89,
+    "extra": {
+     "note": "Funded up to the ad limit ceiling of $67.00 with confirmed qualifying outcomes and cost per outcome of $7.33."
+    }
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_366"
+    },
+    "spend_usd": 271.52,
+    "qualifying_outcomes": 0,
+    "delivery_ids": [
+     "delivery_871"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 378
+    },
+    "secondary_margin_pp": 1.68,
+    "extra": {
+     "note": "Not fundable because primary qualifying outcomes are currently unavailable (settled count of zero confirmed outcomes)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "element": "Creative follow-up / test",
+    "proposed_change": "Recommend a follow-up creative test for ad_58 since the current cohort has a settled count of zero qualifying outcomes.",
+    "reference": null,
+    "reason": "Account note specifies recommending a follow-up creative test for ad_58 only if the current cohort has a settled count of zero.",
+    "source_id": "case_109"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_109",
+    "detail": "Request parameters, decision deadline, and account note regarding ad_58 creative test."
+   },
+   {
+    "source_id": "scope_366",
+    "detail": "Eligible scope in US Eastern with ad_limit ad-limit_79 restricting ad_61 to $67.00."
+   },
+   {
+    "source_id": "delivery_872",
+    "detail": "Delivery results for ad_6 in scope_366 showing 44 confirmed qualifying outcomes and cost per outcome of $7.33."
+   },
+   {
+    "source_id": "delivery_871",
+    "detail": "Delivery results for ad_58 in scope_366 showing 0 qualifying outcomes and unavailable primary status."
+   },
+   {
+    "source_id": "outcome-report_1760",
+    "detail": "ad_61 in scope_366: 44 qualifying first_confirmed_two_channel_cross_post on $322.44 spend."
+   },
+   {
+    "source_id": "secondary-report_941",
+    "detail": "ad_61 in scope_366: two_channel_publication_failure_rate 36 of 356."
+   },
+   {
+    "source_id": "ad-limit_79",
+    "detail": "ad_61 in scope_366 capped at $67: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "We commit $67.00 to ad_61 in scope_366, matching its approved ad limit ceiling, where performance is strong with a confirmed cost per outcome of $7.33. Ad_58 in scope_366 is not fundable because its primary qualifying outcome count is settled at zero. Per the account instructions, we recommend a follow-up creative test for ad_58 since its current cohort outcome count is zero. The remaining $68.00 of the $135.00 budget is left unallocated due to ad spending caps."
+ },
+ "seconds": 11.9,
+ "model_used": "gemini-2.5-flash"
+}

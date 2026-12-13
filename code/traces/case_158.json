@@ -1,0 +1,378 @@
+{
+ "case_id": "case_158",
+ "request": {
+  "case_id": "case_158",
+  "campaign_id": "campaign_26",
+  "question": "We can run one more $155 block for Bose. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-06-16 are $22 per qualifying unit for ad_123 and $25 for ad_124. These amounts already reflect returns and offer credits. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-17",
+  "decision_deadline": "2026-06-20",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_14824887510324062200",
+     "name": "get_reference_allocation",
+     "args": {
+      "request_rules": {
+       "unit_value_usd_by_ad": {
+        "ad_123": 22,
+        "ad_124": 25
+       }
+      }
+     }
+    }
+   ],
+   "input_tokens": 4963,
+   "output_tokens": 44,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_12176729992923466683",
+     "name": "calculate",
+     "args": {
+      "expression": "220 / 996.93"
+     }
+    }
+   ],
+   "input_tokens": 5191,
+   "output_tokens": 24,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_10661262191682459199",
+     "name": "calculate",
+     "args": {
+      "expression": "176 / 996.93"
+     }
+    }
+   ],
+   "input_tokens": 5253,
+   "output_tokens": 24,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 3,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_13171960832333816682",
+     "name": "calculate",
+     "args": {
+      "expression": "(220 * 22) - 996.93"
+     }
+    }
+   ],
+   "input_tokens": 5315,
+   "output_tokens": 30,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 4,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_17512752194096943718",
+     "name": "calculate",
+     "args": {
+      "expression": "(176 * 25) - 996.93"
+     }
+    }
+   ],
+   "input_tokens": 5389,
+   "output_tokens": 30,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 5,
+   "text": "{\n  \"request_rules\": {\n    \"unit_value_usd_by_ad\": {\n      \"ad_123\": 22,\n      \"ad_124\": 25\n    }\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1387\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1387\"\n      },\n      \"note\": \"ad_123 delivers higher efficiency in qualifying outcomes per dollar (0.2207 outcomes/$ vs 0.1765 outcomes/$) and positive net value ($3,843.07 historical net contribution at unit value $22 vs $3,403.07 for ad_124 at $25), while staying well within the return rate limit (5.13% <= 8%).\",\n      \"extra\": {\n        \"historical_net_value_usd\": 3843.07,\n        \"outcomes_per_dollar\": 0.2207,\n        \"return_rate_pct\": 5.13\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1387\"\n      },\n      \"note\": \"ad_124 is less efficient in qualifying outcomes per dollar (0.1765 outcomes/$) and yields lower net contribution ($3,403.07 at unit value $25), ranking second.\",\n      \"extra\": {\n        \"historical_net_value_usd\": 3403.07,\n        \"outcomes_per_dollar\": 0.1765,\n        \"return_rate_pct\": 4.17\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_158\",\n      \"detail\": \"Request for $155 block for Bose maximizing contribution from retained eligible units with signed contribution $22 for ad_123 and $25 for ad_124.\"\n    },\n    {\n      \"source_id\": \"scope_1387\",\n      \"detail\": \"Eligible scope in New York on Instagram Stories with max spend $155.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5002\",\n      \"detail\": \"ad_123 delivered 220 confirmed qualifying outcomes for $996.93 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5004\",\n      \"detail\": \"ad_124 delivered 176 confirmed qualifying outcomes for $996.93 spend.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2394\",\n      \"detail\": \"ad_123 return rate is 5.13%, meeting the <= 8% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2395\",\n      \"detail\": \"ad_124 return rate is 4.17%, meeting the <= 8% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the entire $155 block to ad_123 because it achieves superior outcome efficiency (0.2207 outcomes per dollar) and higher net contribution ($3,843.07 historical net value using the $22 signed contribution) compared to ad_124 ($3,403.07 at $25). Both ads satisfy the secondary return rate limit of 8% (ad_123 at 5.13% and ad_124 at 4.17%). No budget is left unallocated, and all scope spend caps are fully respected.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5477,
+   "output_tokens": 990,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_26",
+    "campaign_briefs/bose.md"
+   ],
+   "result_chars": 805
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1387"
+   ],
+   "result_chars": 463
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "ad_124",
+    "delivery_2383",
+    "delivery_2384",
+    "outcome-report_5002",
+    "outcome-report_5004",
+    "scope_1387",
+    "secondary-report_2394",
+    "secondary-report_2395"
+   ],
+   "result_chars": 2644
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 358
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {
+    "request_rules": {
+     "unit_value_usd_by_ad": {
+      "ad_123": 22,
+      "ad_124": 25
+     }
+    }
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "scope_1387"
+   ],
+   "result_chars": 501
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "220 / 996.93"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 47
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "176 / 996.93"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 47
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "(220 * 22) - 996.93"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 55
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "(176 * 25) - 996.93"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 55
+  }
+ ],
+ "retrieved_ids": [
+  "ad_123",
+  "ad_124",
+  "campaign_26",
+  "campaign_briefs/bose.md",
+  "delivery_2383",
+  "delivery_2384",
+  "outcome-report_5002",
+  "outcome-report_5004",
+  "scope_1387",
+  "secondary-report_2394",
+  "secondary-report_2395"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "unit_value_usd_by_ad": {
+    "ad_123": 22.0,
+    "ad_124": 25.0
+   }
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "unit_value_usd_by_ad": {
+   "ad_123": 22.0,
+   "ad_124": 25.0
+  }
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_158",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1387"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1387"
+    },
+    "spend_usd": 996.93,
+    "qualifying_outcomes": 220,
+    "delivery_ids": [
+     "delivery_2383"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 3.8549,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 3843.07
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.13,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 858
+    },
+    "secondary_margin_pp": 2.87,
+    "extra": {
+     "historical_net_value_usd": 3843.07,
+     "outcomes_per_dollar": 0.2207,
+     "return_rate_pct": 5.13,
+     "note": "ad_123 delivers higher efficiency in qualifying outcomes per dollar (0.2207 outcomes/$ vs 0.1765 outcomes/$) and positive net value ($3,843.07 historical net contribution at unit value $22 vs $3,403.07 for ad_124 at $25), while staying well within the return rate limit (5.13% <= 8%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1387"
+    },
+    "spend_usd": 996.93,
+    "qualifying_outcomes": 176,
+    "delivery_ids": [
+     "delivery_2384"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 3.4135,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 3403.07
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 720
+    },
+    "secondary_margin_pp": 3.83,
+    "extra": {
+     "historical_net_value_usd": 3403.07,
+     "outcomes_per_dollar": 0.1765,
+     "return_rate_pct": 4.17,
+     "note": "ad_124 is less efficient in qualifying outcomes per dollar (0.1765 outcomes/$) and yields lower net contribution ($3,403.07 at unit value $25), ranking second."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_158",
+    "detail": "Request for $155 block for Bose maximizing contribution from retained eligible units with signed contribution $22 for ad_123 and $25 for ad_124."
+   },
+   {
+    "source_id": "scope_1387",
+    "detail": "Eligible scope in New York on Instagram Stories with max spend $155."
+   },
+   {
+    "source_id": "outcome-report_5002",
+    "detail": "ad_123 delivered 220 confirmed qualifying outcomes for $996.93 spend."
+   },
+   {
+    "source_id": "outcome-report_5004",
+    "detail": "ad_124 delivered 176 confirmed qualifying outcomes for $996.93 spend."
+   },
+   {
+    "source_id": "secondary-report_2394",
+    "detail": "ad_123 return rate is 5.13%, meeting the <= 8% limit."
+   },
+   {
+    "source_id": "secondary-report_2395",
+    "detail": "ad_124 return rate is 4.17%, meeting the <= 8% limit."
+   }
+  ],
+  "rationale": "We allocate the entire $155 block to ad_123 because it achieves superior outcome efficiency (0.2207 outcomes per dollar) and higher net contribution ($3,843.07 historical net value using the $22 signed contribution) compared to ad_124 ($3,403.07 at $25). Both ads satisfy the secondary return rate limit of 8% (ad_123 at 5.13% and ad_124 at 4.17%). No budget is left unallocated, and all scope spend caps are fully respected."
+ },
+ "seconds": 79.7,
+ "model_used": "gemini-2.5-flash"
+}

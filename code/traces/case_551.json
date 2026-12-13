@@ -1,0 +1,235 @@
+{
+ "case_id": "case_551",
+ "request": {
+  "case_id": "case_551",
+  "campaign_id": "campaign_29",
+  "question": "Which creative earns the next $125 when the client is optimizing for first submitted reviews of passing agent changes and caps the first exercise test failure rate at 12%? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-10",
+  "decision_deadline": "2026-10-13",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_613\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_613\"\n      },\n      \"note\": \"Rejected because its first exercise test failure rate is 13.0%, which fails the <= 12% secondary limit.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.66,\n        \"first_exercise_test_failure_rate_pct\": 13.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_613\"\n      },\n      \"note\": \"Funded because it is in an eligible scope, has confirmed outcomes, and its first exercise test failure rate is 10.0%, meeting the <= 12% limit.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.03,\n        \"first_exercise_test_failure_rate_pct\": 10.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_551\",\n      \"detail\": \"Request for budget allocation prioritizing cost_per_outcome under a 12% test failure rate limit.\"\n    },\n    {\n      \"source_id\": \"scope_613\",\n      \"detail\": \"Eligible scope with max spend cap of USD 125.\"\n    },\n    {\n      \"source_id\": \"ad_136\",\n      \"detail\": \"Ad variant meeting secondary limit with 10.0% test failure rate.\"\n    },\n    {\n      \"source_id\": \"ad_135\",\n      \"detail\": \"Ad variant failing secondary limit with 13.0% test failure rate in scope_613.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 136 earns the next $125 in scope_613 because it is fundable with a confirmed first exercise test failure rate of 10.0%, which satisfies the <= 12% limit. Ad 135 is excluded in this scope due to failing the secondary limit at 13.0%. The entire $125 budget is allocated to ad_136, leaving $0 unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5469,
+   "output_tokens": 658,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_29",
+    "campaign_briefs/cursor.md"
+   ],
+   "result_chars": 799
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_613",
+    "scope_614"
+   ],
+   "result_chars": 821
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_135",
+    "ad_136",
+    "delivery_1248",
+    "delivery_1249",
+    "delivery_1250",
+    "outcome-report_2618",
+    "outcome-report_2620",
+    "outcome-report_2622",
+    "scope_613",
+    "scope_614",
+    "secondary-report_1317",
+    "secondary-report_1318",
+    "secondary-report_1319"
+   ],
+   "result_chars": 3672
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_136",
+    "scope_613"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_135",
+  "ad_136",
+  "campaign_29",
+  "campaign_briefs/cursor.md",
+  "delivery_1248",
+  "delivery_1249",
+  "delivery_1250",
+  "outcome-report_2618",
+  "outcome-report_2620",
+  "outcome-report_2622",
+  "scope_613",
+  "scope_614",
+  "secondary-report_1317",
+  "secondary-report_1318",
+  "secondary-report_1319"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_551",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_613"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_613"
+    },
+    "spend_usd": 307.74,
+    "qualifying_outcomes": 66,
+    "delivery_ids": [
+     "delivery_1248"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 13.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": false,
+     "numerator": 26,
+     "denominator": 200
+    },
+    "secondary_margin_pp": -1.0,
+    "extra": {
+     "cost_per_outcome_usd": 4.66,
+     "first_exercise_test_failure_rate_pct": 13.0,
+     "note": "Rejected because its first exercise test failure rate is 13.0%, which fails the <= 12% secondary limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_613"
+    },
+    "spend_usd": 307.74,
+    "qualifying_outcomes": 51,
+    "delivery_ids": [
+     "delivery_1249"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 26,
+     "denominator": 260
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome_usd": 6.03,
+     "first_exercise_test_failure_rate_pct": 10.0,
+     "note": "Funded because it is in an eligible scope, has confirmed outcomes, and its first exercise test failure rate is 10.0%, meeting the <= 12% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_551",
+    "detail": "Request for budget allocation prioritizing cost_per_outcome under a 12% test failure rate limit."
+   },
+   {
+    "source_id": "scope_613",
+    "detail": "Eligible scope with max spend cap of USD 125."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "Ad variant meeting secondary limit with 10.0% test failure rate."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "Ad variant failing secondary limit with 13.0% test failure rate in scope_613."
+   },
+   {
+    "source_id": "outcome-report_2620",
+    "detail": "ad_136 in scope_613: 51 qualifying first_submitted_review_of_passing_agent_change on $307.74 spend."
+   },
+   {
+    "source_id": "secondary-report_1318",
+    "detail": "ad_136 in scope_613: first_exercise_test_failure_rate 26 of 260."
+   }
+  ],
+  "rationale": "Ad 136 earns the next $125 in scope_613 because it is fundable with a confirmed first exercise test failure rate of 10.0%, which satisfies the <= 12% limit. Ad 135 is excluded in this scope due to failing the secondary limit at 13.0%. The entire $125 budget is allocated to ad_136, leaving $0 unallocated."
+ },
+ "seconds": 13.2,
+ "model_used": "gemini-2.5-flash"
+}

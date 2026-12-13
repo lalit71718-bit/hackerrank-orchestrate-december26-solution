@@ -1,0 +1,384 @@
+{
+ "case_id": "case_603",
+ "request": {
+  "case_id": "case_603",
+  "campaign_id": "campaign_15",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled featured multipack orders? Explain which breakdown matters. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "organizer",
+ "model": "openai/gpt-oss-20b",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\"request_rules\":{},\"allocations\":[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1050\"},\"allocation_usd\":145}],\"decision_metrics\":[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1050\"},\"note\":\"ad_67 delivers the lowest cost per fulfilled multipack order and meets the stock cancellation limit, making it the most efficient choice for the remaining budget.\",\"extra\":{\"cost_per_outcome_usd\":5.06,\"outcomes_per_dollar\":0.1976,\"outcomes_per_100_usd\":19.76,\"stock_cancellation_rate_pct\":5.35}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1050\"},\"note\":\"ad_68 has a higher cost per outcome (9.56) and lower outcomes per dollar, so it is not selected for the next spend.\",\"extra\":{\"cost_per_outcome_usd\":9.56,\"outcomes_per_dollar\":0.1046,\"outcomes_per_100_usd\":10.46,\"stock_cancellation_rate_pct\":5.33}},{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1051\"},\"note\":\"scope_1051 is ineligible for booking (eligible=0), so no spend can be allocated here.\",\"extra\":{}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1051\"},\"note\":\"scope_1051 is ineligible for booking (eligible=0).\",\"extra\":{}},{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1052\"},\"note\":\"scope_1052 is ineligible for booking (eligible=0).\",\"extra\":{}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1052\"},\"note\":\"scope_1052 is ineligible for booking (eligible=0).\",\"extra\":{}}],\"creative_recommendations\":[],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"campaign_briefs/red-bull.md\",\"detail\":\"campaign brief defines primary metric cost per verified multipack order and success event fulfilled_featured_multipack_order\"},{\"source_id\":\"case_603\",\"detail\":\"list_scopes shows only scope_1050 is eligible with a spend cap of 145\"},{\"source_id\":\"query_performance\",\"detail\":\"performance cells show ad_67 cost per outcome 5.06, 85 outcomes, 5.35% cancellation rate; ad_68 cost per outcome 9.56, 45 outcomes, 5.33% cancellation rate; both meet secondary limit\"}],\"deviation_reason\":null,\"rationale\":\"The next spend should go to ad_67 in scope_1050 because it has the lowest cost per fulfilled multipack order (USD 5.06) and meets the stock cancellation limit of 8 %. Ad_68 is less efficient (USD 9.56 per order) and would waste budget. Only scope_1050 is eligible, so the entire remaining budget of USD 145 is allocated to ad_67. No creative changes or tests are recommended at this time.\"}",
+   "tool_calls": [],
+   "input_tokens": 5668,
+   "output_tokens": 1691,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_15",
+    "campaign_briefs/red-bull.md"
+   ],
+   "result_chars": 740
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1050",
+    "scope_1051",
+    "scope_1052"
+   ],
+   "result_chars": 1203
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_67",
+    "ad_68",
+    "delivery_1911",
+    "delivery_1912",
+    "delivery_1913",
+    "delivery_1914",
+    "delivery_1915",
+    "delivery_1916",
+    "outcome-report_4018",
+    "outcome-report_4020",
+    "outcome-report_4022",
+    "outcome-report_4024",
+    "outcome-report_4026",
+    "outcome-report_4028",
+    "scope_1050",
+    "scope_1051",
+    "scope_1052",
+    "secondary-report_1980",
+    "secondary-report_1981",
+    "secondary-report_1982",
+    "secondary-report_1983",
+    "secondary-report_1984",
+    "secondary-report_1985"
+   ],
+   "result_chars": 7143
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_67",
+    "scope_1050"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_67",
+  "ad_68",
+  "campaign_15",
+  "campaign_briefs/red-bull.md",
+  "delivery_1911",
+  "delivery_1912",
+  "delivery_1913",
+  "delivery_1914",
+  "delivery_1915",
+  "delivery_1916",
+  "outcome-report_4018",
+  "outcome-report_4020",
+  "outcome-report_4022",
+  "outcome-report_4024",
+  "outcome-report_4026",
+  "outcome-report_4028",
+  "scope_1050",
+  "scope_1051",
+  "scope_1052",
+  "secondary-report_1980",
+  "secondary-report_1981",
+  "secondary-report_1982",
+  "secondary-report_1983",
+  "secondary-report_1984",
+  "secondary-report_1985"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_603",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1050"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1050"
+    },
+    "spend_usd": 430.25,
+    "qualifying_outcomes": 85,
+    "delivery_ids": [
+     "delivery_1911"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.06,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 50,
+     "denominator": 935
+    },
+    "secondary_margin_pp": 2.65,
+    "extra": {
+     "cost_per_outcome_usd": 5.06,
+     "outcomes_per_dollar": 0.1976,
+     "outcomes_per_100_usd": 19.76,
+     "stock_cancellation_rate_pct": 5.35,
+     "note": "ad_67 delivers the lowest cost per fulfilled multipack order and meets the stock cancellation limit, making it the most efficient choice for the remaining budget."
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1050"
+    },
+    "spend_usd": 430.25,
+    "qualifying_outcomes": 45,
+    "delivery_ids": [
+     "delivery_1912"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 375
+    },
+    "secondary_margin_pp": 2.67,
+    "extra": {
+     "cost_per_outcome_usd": 9.56,
+     "outcomes_per_dollar": 0.1046,
+     "outcomes_per_100_usd": 10.46,
+     "stock_cancellation_rate_pct": 5.33,
+     "note": "ad_68 has a higher cost per outcome (9.56) and lower outcomes per dollar, so it is not selected for the next spend."
+    }
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1051"
+    },
+    "spend_usd": 430.25,
+    "qualifying_outcomes": 40,
+    "delivery_ids": [
+     "delivery_1913"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 432
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "note": "scope_1051 is ineligible for booking (eligible=0), so no spend can be allocated here."
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1051"
+    },
+    "spend_usd": 430.25,
+    "qualifying_outcomes": 105,
+    "delivery_ids": [
+     "delivery_1914"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 465
+    },
+    "secondary_margin_pp": 2.62,
+    "extra": {
+     "note": "scope_1051 is ineligible for booking (eligible=0)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1052"
+    },
+    "spend_usd": 1147.35,
+    "qualifying_outcomes": 100,
+    "delivery_ids": [
+     "delivery_1915"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.49,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 455
+    },
+    "secondary_margin_pp": 2.51,
+    "extra": {
+     "note": "scope_1052 is ineligible for booking (eligible=0)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1052"
+    },
+    "spend_usd": 812.7,
+    "qualifying_outcomes": 145,
+    "delivery_ids": [
+     "delivery_1916"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 690
+    },
+    "secondary_margin_pp": 2.2,
+    "extra": {
+     "note": "scope_1052 is ineligible for booking (eligible=0)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "campaign_briefs/red-bull.md",
+    "detail": "campaign brief defines primary metric cost per verified multipack order and success event fulfilled_featured_multipack_order"
+   },
+   {
+    "source_id": "case_603",
+    "detail": "list_scopes shows only scope_1050 is eligible with a spend cap of 145"
+   },
+   {
+    "source_id": "scope_1050",
+    "detail": "Eligible Greater London placement for Holiday hosts checking Red Bull multipack availability; scope cap $145."
+   },
+   {
+    "source_id": "outcome-report_4018",
+    "detail": "ad_67 in scope_1050: 85 qualifying fulfilled_featured_multipack_order on $430.25 spend."
+   },
+   {
+    "source_id": "secondary-report_1980",
+    "detail": "ad_67 in scope_1050: stock_related_cancellation_rate 50 of 935."
+   }
+  ],
+  "rationale": "The next spend should go to ad_67 in scope_1050 because it has the lowest cost per fulfilled multipack order (USD 5.06) and meets the stock cancellation limit of 8 %. Ad_68 is less efficient (USD 9.56 per order) and would waste budget. Only scope_1050 is eligible, so the entire remaining budget of USD 145 is allocated to ad_67. No creative changes or tests are recommended at this time."
+ },
+ "seconds": 62.6,
+ "model_used": "openai/gpt-oss-20b"
+}

@@ -1,0 +1,224 @@
+{
+ "case_id": "case_621",
+ "request": {
+  "case_id": "case_621",
+  "campaign_id": "campaign_19",
+  "question": "Can we commit the last $120 today? The client needs first paid delivered eligible app orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-17",
+  "decision_deadline": "2026-11-20",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 11\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_648\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_648\"\n      },\n      \"note\": \"Most efficient ad (CPO $4.46) with 22 confirmed outcomes, exceeding the 11-outcome requirement.\",\n      \"extra\": {\n        \"cpo_usd\": 4.46,\n        \"delivery_failure_rate_pct\": 7.08\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_648\"\n      },\n      \"note\": \"Rejected due to higher CPO ($7.54) and an ad-specific spend limit of $60.00.\",\n      \"extra\": {\n        \"cpo_usd\": 7.54,\n        \"delivery_failure_rate_pct\": 8.22\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_621\",\n      \"detail\": \"Requirement of at least 11 confirmed outcomes for funding.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data for ad_85 (22 outcomes, $4.46 CPO) and ad_86 (13 outcomes, $7.54 CPO).\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Scope scope_648 has a $120 total spend cap.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We can commit the full $120 to ad_85 in scope_648. Ad_85 is the most efficient option with 22 confirmed outcomes (meeting the 11-outcome requirement) and a CPO of $4.46, well within the secondary metric limit of 10%. Ad_86 is less efficient and constrained by a $60 ad-specific limit. No budget remains unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5007,
+   "output_tokens": 612,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_19",
+    "campaign_briefs/flipkart.md"
+   ],
+   "result_chars": 755
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_128",
+    "ad_86",
+    "scope_648"
+   ],
+   "result_chars": 663
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_128",
+    "ad_85",
+    "ad_86",
+    "delivery_1302",
+    "delivery_1303",
+    "outcome-report_2741",
+    "outcome-report_2743",
+    "scope_648",
+    "secondary-report_1371",
+    "secondary-report_1372"
+   ],
+   "result_chars": 2664
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_85",
+    "scope_648"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_128",
+  "ad_85",
+  "ad_86",
+  "campaign_19",
+  "campaign_briefs/flipkart.md",
+  "delivery_1302",
+  "delivery_1303",
+  "outcome-report_2741",
+  "outcome-report_2743",
+  "scope_648",
+  "secondary-report_1371",
+  "secondary-report_1372"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 11
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 11
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_621",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_648"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_648"
+    },
+    "spend_usd": 98.05,
+    "qualifying_outcomes": 22,
+    "delivery_ids": [
+     "delivery_1302"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 113
+    },
+    "secondary_margin_pp": 2.92,
+    "extra": {
+     "cpo_usd": 4.46,
+     "delivery_failure_rate_pct": 7.08,
+     "note": "Most efficient ad (CPO $4.46) with 22 confirmed outcomes, exceeding the 11-outcome requirement."
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_648"
+    },
+    "spend_usd": 98.05,
+    "qualifying_outcomes": 13,
+    "delivery_ids": [
+     "delivery_1303"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 8.22,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 73
+    },
+    "secondary_margin_pp": 1.78,
+    "extra": {
+     "cpo_usd": 7.54,
+     "delivery_failure_rate_pct": 8.22,
+     "note": "Rejected due to higher CPO ($7.54) and an ad-specific spend limit of $60.00."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_621",
+    "detail": "Requirement of at least 11 confirmed outcomes for funding."
+   },
+   {
+    "source_id": "scope_648",
+    "detail": "Eligible Hyderabad placement for New app shoppers who saved an eligible clothing item; scope cap $120."
+   },
+   {
+    "source_id": "outcome-report_2743",
+    "detail": "ad_85 in scope_648: 22 qualifying first_paid_delivered_eligible_app_order on $98.05 spend."
+   },
+   {
+    "source_id": "secondary-report_1371",
+    "detail": "ad_85 in scope_648: first_order_delivery_failure_rate 8 of 113."
+   }
+  ],
+  "rationale": "We can commit the full $120 to ad_85 in scope_648. Ad_85 is the most efficient option with 22 confirmed outcomes (meeting the 11-outcome requirement) and a CPO of $4.46, well within the secondary metric limit of 10%. Ad_86 is less efficient and constrained by a $60 ad-specific limit. No budget remains unallocated."
+ },
+ "seconds": 7.9,
+ "model_used": "gemini-3.1-flash-lite"
+}

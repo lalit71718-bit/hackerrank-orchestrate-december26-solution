@@ -1,0 +1,294 @@
+{
+ "case_id": "case_556",
+ "request": {
+  "case_id": "case_556",
+  "campaign_id": "campaign_06",
+  "question": "The latest performance deck credits one creative for households with four active lines and completed ports. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-12",
+  "decision_deadline": "2026-03-16",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1015\"\n      },\n      \"allocation_usd\": 72\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_1016\"\n      },\n      \"allocation_usd\": 35\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1015\"\n      },\n      \"note\": \"Most efficient variant ($4.20 CPO) in Dallas–Fort Worth; funded to ad-limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.2,\n        \"secondary_rate\": 8.06\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_1016\"\n      },\n      \"note\": \"Only eligible variant in Houston; funded to scope cap.\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.55,\n        \"secondary_rate\": 5.88\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_1015\"\n      },\n      \"note\": \"Less efficient than ad_28 ($5.77 CPO); rejected in favor of ad_28.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.77,\n        \"secondary_rate\": 8.51\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_556\",\n      \"detail\": \"Request to fund based on performance deck findings for households with four active lines.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance metrics confirm ad_28 is the most efficient variant in scope_1015 (CPO $4.20) and ad_29 is the only eligible variant in scope_1016.\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Scope caps and ad limits for scope_1015 (ad_28: $72) and scope_1016 ($35).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I prioritized ad_28 in Dallas–Fort Worth (scope_1015) due to its superior cost per outcome of $4.20 compared to ad_29's $5.77. I allocated the full $72 ad limit for ad_28 in this scope. In Houston (scope_1016), I allocated the full $35 scope cap to ad_29, as it is the only eligible variant. This leaves $38 of the $145 budget unallocated, as no further capacity exists in these scopes.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5875,
+   "output_tokens": 792,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_06",
+    "campaign_briefs/att.md"
+   ],
+   "result_chars": 1178
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_426",
+    "ad-limit_427",
+    "ad_28",
+    "ad_29",
+    "scope_1015",
+    "scope_1016"
+   ],
+   "result_chars": 1271
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_426",
+    "ad-limit_427",
+    "ad_28",
+    "ad_29",
+    "delivery_1861",
+    "delivery_1862",
+    "delivery_1863",
+    "outcome-report_3912",
+    "outcome-report_3914",
+    "outcome-report_3916",
+    "scope_1015",
+    "scope_1016",
+    "secondary-report_1930",
+    "secondary-report_1931",
+    "secondary-report_1932"
+   ],
+   "result_chars": 3976
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_28",
+    "ad_29",
+    "scope_1015",
+    "scope_1016"
+   ],
+   "result_chars": 529
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_426",
+  "ad-limit_427",
+  "ad_28",
+  "ad_29",
+  "campaign_06",
+  "campaign_briefs/att.md",
+  "delivery_1861",
+  "delivery_1862",
+  "delivery_1863",
+  "outcome-report_3912",
+  "outcome-report_3914",
+  "outcome-report_3916",
+  "scope_1015",
+  "scope_1016",
+  "secondary-report_1930",
+  "secondary-report_1931",
+  "secondary-report_1932"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_556",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1015"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1016"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 38,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1015"
+    },
+    "spend_usd": 369.32,
+    "qualifying_outcomes": 88,
+    "delivery_ids": [
+     "delivery_1861"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 248
+    },
+    "secondary_margin_pp": 1.94,
+    "extra": {
+     "cost_per_outcome": 4.2,
+     "secondary_rate": 8.06,
+     "note": "Most efficient variant ($4.20 CPO) in Dallas–Fort Worth; funded to ad-limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1016"
+    },
+    "spend_usd": 392.44,
+    "qualifying_outcomes": 52,
+    "delivery_ids": [
+     "delivery_1863"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 153
+    },
+    "secondary_margin_pp": 4.12,
+    "extra": {
+     "cost_per_outcome": 7.55,
+     "secondary_rate": 5.88,
+     "note": "Only eligible variant in Houston; funded to scope cap."
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1015"
+    },
+    "spend_usd": 369.32,
+    "qualifying_outcomes": 64,
+    "delivery_ids": [
+     "delivery_1862"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.77,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 141
+    },
+    "secondary_margin_pp": 1.49,
+    "extra": {
+     "cost_per_outcome": 5.77,
+     "secondary_rate": 8.51,
+     "note": "Less efficient than ad_28 ($5.77 CPO); rejected in favor of ad_28."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_556",
+    "detail": "Request to fund based on performance deck findings for households with four active lines."
+   },
+   {
+    "source_id": "scope_1015",
+    "detail": "Eligible Dallas–Fort Worth placement for Households that priced four lines on the plan calculator; scope cap $72."
+   },
+   {
+    "source_id": "outcome-report_3912",
+    "detail": "ad_28 in scope_1015: 88 qualifying four_distinct_lines_active_and_ports_complete on $369.32 spend."
+   },
+   {
+    "source_id": "secondary-report_1930",
+    "detail": "ad_28 in scope_1015: number_transfer_failure_rate 20 of 248."
+   },
+   {
+    "source_id": "ad-limit_426",
+    "detail": "ad_28 in scope_1015 capped at $72: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "scope_1016",
+    "detail": "Eligible Houston placement for Households that priced four lines on the plan calculator; scope cap $35."
+   },
+   {
+    "source_id": "outcome-report_3916",
+    "detail": "ad_29 in scope_1016: 52 qualifying four_distinct_lines_active_and_ports_complete on $392.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1932",
+    "detail": "ad_29 in scope_1016: number_transfer_failure_rate 9 of 153."
+   }
+  ],
+  "rationale": "I prioritized ad_28 in Dallas–Fort Worth (scope_1015) due to its superior cost per outcome of $4.20 compared to ad_29's $5.77. I allocated the full $72 ad limit for ad_28 in this scope. In Houston (scope_1016), I allocated the full $35 scope cap to ad_29, as it is the only eligible variant. This leaves $38 of the $145 budget unallocated, as no further capacity exists in these scopes."
+ },
+ "seconds": 13.6,
+ "model_used": "gemini-3.1-flash-lite"
+}

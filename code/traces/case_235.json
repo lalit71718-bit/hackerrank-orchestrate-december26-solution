@@ -1,0 +1,273 @@
+{
+ "case_id": "case_235",
+ "request": {
+  "case_id": "case_235",
+  "campaign_id": "campaign_12",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-13",
+  "decision_deadline": "2026-01-17",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_442\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_442\"\n      },\n      \"note\": \"Funded up to the ad limit ($65.00). Confirmed outcomes (50), cost per outcome ($9.86), secondary rate 18.06% (meets <=20%).\",\n      \"extra\": {\n        \"cushion_pp\": 1.94,\n        \"if_one_more_event_pct\": 18.4\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_442\"\n      },\n      \"note\": \"Not fundable at the cutoff because outcome count is pending (settles 2026-01-18).\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_443\"\n      },\n      \"note\": \"Not fundable because scope_443 is ineligible (eligible=0).\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_235\",\n      \"detail\": \"Request context and account note: recommend a follow-up creative test for ad_54 only if current cohort has a settled count of zero.\"\n    },\n    {\n      \"source_id\": \"scope_442\",\n      \"detail\": \"Eligible scope with ad_55 limit of $65.00.\"\n    },\n    {\n      \"source_id\": \"scope_443\",\n      \"detail\": \"Ineligible scope (eligible=0).\"\n    },\n    {\n      \"source_id\": \"outcome-report_2025\",\n      \"detail\": \"Confirmed outcomes for ad_55 in scope_442 (50 outcomes).\"\n    },\n    {\n      \"source_id\": \"outcome-report_2026\",\n      \"detail\": \"Outcome count for ad_54 in scope_442 is pending settlement until 2026-01-18.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We commit $65.00 to ad_55 in scope_442, reaching its published ad limit. Ad_54's outcome count in scope_442 is pending and settles on 2026-01-18, so it cannot be funded today. Regarding the account note instruction to recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero: because ad_54's outcome status is currently pending rather than settled at zero, we do not recommend a follow-up creative test at this time. The remaining $65.00 of the $130.00 budget is left unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5608,
+   "output_tokens": 811,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_12",
+    "campaign_briefs/ramp.md"
+   ],
+   "result_chars": 831
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_94",
+    "ad_55",
+    "scope_442",
+    "scope_443"
+   ],
+   "result_chars": 1025
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_94",
+    "ad_54",
+    "ad_55",
+    "delivery_986",
+    "delivery_987",
+    "delivery_988",
+    "outcome-report_2025",
+    "outcome-report_2026",
+    "outcome-report_2029",
+    "scope_442",
+    "scope_443",
+    "secondary-report_1055",
+    "secondary-report_1056",
+    "secondary-report_1057"
+   ],
+   "result_chars": 3845
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_55",
+    "scope_442"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_94",
+  "ad_54",
+  "ad_55",
+  "campaign_12",
+  "campaign_briefs/ramp.md",
+  "delivery_986",
+  "delivery_987",
+  "delivery_988",
+  "outcome-report_2025",
+  "outcome-report_2026",
+  "outcome-report_2029",
+  "scope_442",
+  "scope_443",
+  "secondary-report_1055",
+  "secondary-report_1056",
+  "secondary-report_1057"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_235",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "spend_usd": 493.1,
+    "qualifying_outcomes": 50,
+    "delivery_ids": [
+     "delivery_987"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 52,
+     "denominator": 288
+    },
+    "secondary_margin_pp": 1.94,
+    "extra": {
+     "cushion_pp": 1.94,
+     "if_one_more_event_pct": 18.4,
+     "note": "Funded up to the ad limit ($65.00). Confirmed outcomes (50), cost per outcome ($9.86), secondary rate 18.06% (meets <=20%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "spend_usd": 415.25,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_986"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 170
+    },
+    "secondary_margin_pp": 2.35,
+    "extra": {
+     "note": "Not fundable at the cutoff because outcome count is pending (settles 2026-01-18)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_443"
+    },
+    "spend_usd": 207.6,
+    "qualifying_outcomes": 10,
+    "delivery_ids": [
+     "delivery_988"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 20.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 16.98,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 159
+    },
+    "secondary_margin_pp": 3.02,
+    "extra": {
+     "note": "Not fundable because scope_443 is ineligible (eligible=0)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_235",
+    "detail": "Request context and account note: recommend a follow-up creative test for ad_54 only if current cohort has a settled count of zero."
+   },
+   {
+    "source_id": "scope_442",
+    "detail": "Eligible scope with ad_55 limit of $65.00."
+   },
+   {
+    "source_id": "scope_443",
+    "detail": "Ineligible scope (eligible=0)."
+   },
+   {
+    "source_id": "outcome-report_2025",
+    "detail": "Confirmed outcomes for ad_55 in scope_442 (50 outcomes)."
+   },
+   {
+    "source_id": "outcome-report_2026",
+    "detail": "Outcome count for ad_54 in scope_442 is pending settlement until 2026-01-18."
+   },
+   {
+    "source_id": "secondary-report_1056",
+    "detail": "ad_55 in scope_442: qualified_demo_no_show_rate 52 of 288."
+   },
+   {
+    "source_id": "ad-limit_94",
+    "detail": "ad_55 in scope_442 capped at $65: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "We commit $65.00 to ad_55 in scope_442, reaching its published ad limit. Ad_54's outcome count in scope_442 is pending and settles on 2026-01-18, so it cannot be funded today. Regarding the account note instruction to recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero: because ad_54's outcome status is currently pending rather than settled at zero, we do not recommend a follow-up creative test at this time. The remaining $65.00 of the $130.00 budget is left unallocated."
+ },
+ "seconds": 13.1,
+ "model_used": "gemini-2.5-flash"
+}

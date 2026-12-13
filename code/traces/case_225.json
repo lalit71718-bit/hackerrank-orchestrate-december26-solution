@@ -1,0 +1,290 @@
+{
+ "case_id": "case_225",
+ "request": {
+  "case_id": "case_225",
+  "campaign_id": "campaign_16",
+  "question": "Can we commit the last $150 today? The client needs receipt-verified eligible in-store purchases and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-19",
+  "decision_deadline": "2026-05-21",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "openrouter",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-f1ceb483-ce1a-4f20-bb2c-f1274932ca1a",
+     "name": "get_reference_allocation",
+     "args": {
+      "request_rules": {
+       "min_confirmed_outcomes": 8
+      }
+     }
+    }
+   ],
+   "input_tokens": 5674,
+   "output_tokens": 817,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 1,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 8\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_432\"\n      },\n      \"allocation_usd\": 75\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_432\"\n      },\n      \"note\": \"Fundable: 10 confirmed verified_eligible_in_store_purchase outcomes at $6.79 each; invalid_campaign_code_rate 7.96% (9/113) meets ≤10% limit with 2.04 pp margin; ad limit $75 binds; scope cap $150 leaves $75 room but no other fundable ads.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.79,\n        \"confirmed_outcomes\": 10,\n        \"invalid_code_rate_pct\": 7.96,\n        \"invalid_code_margin_pp\": 2.04,\n        \"ad_limit_usd\": 75,\n        \"scope_remaining_after_allocation_usd\": 75\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_431\"\n      },\n      \"note\": \"Not fundable today: qualifying outcomes pending (settles 2026-05-22, after 2026-05-21 decision deadline); secondary metric 7.56% (9/119) meets ≤10% limit but primary outcome unconfirmed.\",\n      \"extra\": {\n        \"outcome_status\": \"pending\",\n        \"outcome_settles\": \"2026-05-22\",\n        \"invalid_code_rate_pct\": 7.56,\n        \"invalid_code_margin_pp\": 2.44\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_225\",\n      \"detail\": \"Request: commit last $150, require ≥8 confirmed outcomes, success_event=verified_eligible_in_store_purchase, secondary=invalid_campaign_code_rate ≤10%, deadline 2026-05-21\"\n    },\n    {\n      \"source_id\": \"campaign_16\",\n      \"detail\": \"Brief: Amul parlour visits → paid in-store purchases; budget $450 total, testing allowance $220; qualifying outcome = one eligible paid purchase per campaign code confirmed by synthetic store receipt\"\n    },\n    {\n      \"source_id\": \"scope_431\",\n      \"detail\": \"Parbhani, iOS, eligible=1, cap $150, no ad limits\"\n    },\n    {\n      \"source_id\": \"scope_432\",\n      \"detail\": \"Nashik, Android, eligible=1, cap $150, ad_71 limit $75 (ad-limit_91, effective 2026-05-18)\"\n    },\n    {\n      \"source_id\": \"delivery_970\",\n      \"detail\": \"ad_72 in scope_431: spend $67.94, 119 parlour_directions_tap, outcomes pending (report outcome-report_1989, settles 2026-05-22)\"\n    },\n    {\n      \"source_id\": \"delivery_971\",\n      \"detail\": \"ad_71 in scope_432: spend $67.94, 10 confirmed outcomes (report outcome-report_1988), 113 parlour_directions_tap\"\n    },\n    {\n      \"source_id\": \"secondary-report_1039\",\n      \"detail\": \"ad_72/scope_431 invalid_campaign_code_rate 7.56% (9/119), confirmed, meets ≤10%\"\n    },\n    {\n      \"source_id\": \"secondary-report_1040\",\n      \"detail\": \"ad_71/scope_432 invalid_campaign_code_rate 7.96% (9/113), confirmed, meets ≤10%\"\n    },\n    {\n      \"source_id\": \"get_reference_allocation (min_confirmed_outcomes=8)\",\n      \"detail\": \"Verifier allocates $75 to ad_71/scope_432, leaves $75 unallocated; ad_72 excluded due to pending primary outcome\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Only ad_71 in scope_432 (Nashik, Android) is fundable today: it has 10 confirmed verified_eligible_in_store_purchase outcomes (exceeding the 8-outcome minimum), cost per outcome $6.79, and invalid_campaign_code_rate 7.96% which meets the ≤10% limit. Its ad-specific limit of $75 binds, so $75 is allocated. ad_72 in scope_431 (Parbhani, iOS) has a confirmed secondary metric (7.56%) but its primary outcomes are pending until 2026-05-22, which is after the 2026-05-21 decision deadline, so it cannot be funded today. The remaining $75 of the $150 budget stays unallocated because no other fundable ad/scope cells exist. The client cannot commit the full $150 today; only $75 can be committed now. Revisit ad_72/scope_431 after 2026-05-22 when outcomes settle.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5864,
+   "output_tokens": 1640,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_16",
+    "campaign_briefs/amul.md"
+   ],
+   "result_chars": 736
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_91",
+    "ad_71",
+    "scope_431",
+    "scope_432"
+   ],
+   "result_chars": 1028
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_91",
+    "ad_71",
+    "ad_72",
+    "delivery_970",
+    "delivery_971",
+    "outcome-report_1988",
+    "outcome-report_1989",
+    "scope_431",
+    "scope_432",
+    "secondary-report_1039",
+    "secondary-report_1040"
+   ],
+   "result_chars": 2679
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_71",
+    "scope_432"
+   ],
+   "result_chars": 441
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {
+    "request_rules": {
+     "min_confirmed_outcomes": 8
+    }
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_71",
+    "scope_432"
+   ],
+   "result_chars": 470
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_91",
+  "ad_71",
+  "ad_72",
+  "campaign_16",
+  "campaign_briefs/amul.md",
+  "delivery_970",
+  "delivery_971",
+  "outcome-report_1988",
+  "outcome-report_1989",
+  "scope_431",
+  "scope_432",
+  "secondary-report_1039",
+  "secondary-report_1040"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 8
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 8
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_225",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_432"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 75,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_432"
+    },
+    "spend_usd": 67.94,
+    "qualifying_outcomes": 10,
+    "delivery_ids": [
+     "delivery_971"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 113
+    },
+    "secondary_margin_pp": 2.04,
+    "extra": {
+     "cost_per_outcome_usd": 6.79,
+     "confirmed_outcomes": 10,
+     "invalid_code_rate_pct": 7.96,
+     "invalid_code_margin_pp": 2.04,
+     "ad_limit_usd": 75,
+     "scope_remaining_after_allocation_usd": 75,
+     "note": "Fundable: 10 confirmed verified_eligible_in_store_purchase outcomes at $6.79 each; invalid_campaign_code_rate 7.96% (9/113) meets ≤10% limit with 2.04 pp margin; ad limit $75 binds; scope cap $150 leaves $75 room but no other fundable ads."
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_431"
+    },
+    "spend_usd": 67.94,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_970"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 119
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "outcome_status": "pending",
+     "outcome_settles": "2026-05-22",
+     "invalid_code_rate_pct": 7.56,
+     "invalid_code_margin_pp": 2.44,
+     "note": "Not fundable today: qualifying outcomes pending (settles 2026-05-22, after 2026-05-21 decision deadline); secondary metric 7.56% (9/119) meets ≤10% limit but primary outcome unconfirmed."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_225",
+    "detail": "Request: commit last $150, require ≥8 confirmed outcomes, success_event=verified_eligible_in_store_purchase, secondary=invalid_campaign_code_rate ≤10%, deadline 2026-05-21"
+   },
+   {
+    "source_id": "campaign_16",
+    "detail": "Brief: Amul parlour visits → paid in-store purchases; budget $450 total, testing allowance $220; qualifying outcome = one eligible paid purchase per campaign code confirmed by synthetic store receipt"
+   },
+   {
+    "source_id": "scope_431",
+    "detail": "Parbhani, iOS, eligible=1, cap $150, no ad limits"
+   },
+   {
+    "source_id": "scope_432",
+    "detail": "Nashik, Android, eligible=1, cap $150, ad_71 limit $75 (ad-limit_91, effective 2026-05-18)"
+   },
+   {
+    "source_id": "delivery_970",
+    "detail": "ad_72 in scope_431: spend $67.94, 119 parlour_directions_tap, outcomes pending (report outcome-report_1989, settles 2026-05-22)"
+   },
+   {
+    "source_id": "delivery_971",
+    "detail": "ad_71 in scope_432: spend $67.94, 10 confirmed outcomes (report outcome-report_1988), 113 parlour_directions_tap"
+   },
+   {
+    "source_id": "secondary-report_1039",
+    "detail": "ad_72/scope_431 invalid_campaign_code_rate 7.56% (9/119), confirmed, meets ≤10%"
+   },
+   {
+    "source_id": "secondary-report_1040",
+    "detail": "ad_71/scope_432 invalid_campaign_code_rate 7.96% (9/113), confirmed, meets ≤10%"
+   },
+   {
+    "source_id": "outcome-report_1988",
+    "detail": "ad_71 in scope_432: 10 qualifying verified_eligible_in_store_purchase on $67.94 spend."
+   },
+   {
+    "source_id": "ad-limit_91",
+    "detail": "ad_71 in scope_432 capped at $75: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "Only ad_71 in scope_432 (Nashik, Android) is fundable today: it has 10 confirmed verified_eligible_in_store_purchase outcomes (exceeding the 8-outcome minimum), cost per outcome $6.79, and invalid_campaign_code_rate 7.96% which meets the ≤10% limit. Its ad-specific limit of $75 binds, so $75 is allocated. ad_72 in scope_431 (Parbhani, iOS) has a confirmed secondary metric (7.56%) but its primary outcomes are pending until 2026-05-22, which is after the 2026-05-21 decision deadline, so it cannot be funded today. The remaining $75 of the $150 budget stays unallocated because no other fundable ad/scope cells exist. The client cannot commit the full $150 today; only $75 can be committed now. Revisit ad_72/scope_431 after 2026-05-22 when outcomes settle."
+ },
+ "seconds": 50.9,
+ "model_used": "nvidia/nemotron-3-ultra-550b-a55b:free"
+}

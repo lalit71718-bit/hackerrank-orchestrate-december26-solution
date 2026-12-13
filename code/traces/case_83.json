@@ -1,0 +1,264 @@
+{
+ "case_id": "case_83",
+ "request": {
+  "case_id": "case_83",
+  "campaign_id": "campaign_17",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for attended eligible Kangoo E-Tech test drives. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-22",
+  "decision_deadline": "2026-04-26",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_356\"\n      },\n      \"allocation_usd\": 77\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_356\"\n      },\n      \"note\": \"Funded to the ad-limit as it is the only eligible, confirmed, and compliant cell.\",\n      \"extra\": {\n        \"cost_per_outcome\": 11.59,\n        \"dealer_no_show_rate\": 15.93\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_356\"\n      },\n      \"note\": \"Not funded; primary outcome is pending until 2026-04-27.\",\n      \"extra\": {\n        \"dealer_no_show_rate\": 15.57\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"Creative Strategy\",\n      \"proposed_change\": \"A/B test a new creative variant.\",\n      \"reference\": null,\n      \"reason\": \"The current cohort for ad_75 has a settled count of 0 qualifying outcomes, meeting the criteria for a follow-up creative test.\",\n      \"source_id\": \"case_83\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (ad_75)\",\n        \"New Creative\"\n      ],\n      \"varied\": [\n        \"Creative content\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\"\n      ],\n      \"decision_rule\": \"Switch to new creative if it achieves a lower cost_per_outcome while maintaining a dealer_no_show_rate <= 18%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_83\",\n      \"detail\": \"Account note regarding ad_75 creative test criteria.\"\n    },\n    {\n      \"source_id\": \"scope_356\",\n      \"detail\": \"Ad-limit ad-limit_76 restricts funding for ad_76 to $77.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1724\",\n      \"detail\": \"ad_75 outcome count is pending.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1723\",\n      \"detail\": \"ad_76 confirmed 66 outcomes.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We are committing $77 to ad_76 in scope_356, as it is the only currently eligible and confirmed cell meeting the secondary metric limit. ad_75 is not funded because its primary outcome is pending. Per the account note, since ad_75 has zero settled outcomes, we recommend initiating a creative test for it. $78 remains unallocated due to the ad-limit on ad_76 and the lack of other eligible, confirmed cells.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5628,
+   "output_tokens": 843,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_17",
+    "campaign_briefs/renault.md"
+   ],
+   "result_chars": 762
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_76",
+    "ad_76",
+    "scope_356",
+    "scope_357"
+   ],
+   "result_chars": 1069
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_76",
+    "ad_75",
+    "ad_76",
+    "delivery_855",
+    "delivery_856",
+    "delivery_857",
+    "outcome-report_1723",
+    "outcome-report_1724",
+    "outcome-report_1727",
+    "scope_356",
+    "scope_357",
+    "secondary-report_924",
+    "secondary-report_925",
+    "secondary-report_926"
+   ],
+   "result_chars": 3855
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_76",
+    "scope_356"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_76",
+  "ad_75",
+  "ad_76",
+  "campaign_17",
+  "campaign_briefs/renault.md",
+  "delivery_855",
+  "delivery_856",
+  "delivery_857",
+  "outcome-report_1723",
+  "outcome-report_1724",
+  "outcome-report_1727",
+  "scope_356",
+  "scope_357",
+  "secondary-report_924",
+  "secondary-report_925",
+  "secondary-report_926"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_83",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_356"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_356"
+    },
+    "spend_usd": 764.64,
+    "qualifying_outcomes": 66,
+    "delivery_ids": [
+     "delivery_856"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.93,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 452
+    },
+    "secondary_margin_pp": 2.07,
+    "extra": {
+     "cost_per_outcome": 11.59,
+     "dealer_no_show_rate": 15.93,
+     "note": "Funded to the ad-limit as it is the only eligible, confirmed, and compliant cell."
+    }
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_356"
+    },
+    "spend_usd": 643.86,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_855"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 19,
+     "denominator": 122
+    },
+    "secondary_margin_pp": 2.43,
+    "extra": {
+     "dealer_no_show_rate": 15.57,
+     "note": "Not funded; primary outcome is pending until 2026-04-27."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "Creative Strategy",
+    "proposed_change": "A/B test a new creative variant.",
+    "reference": null,
+    "reason": "The current cohort for ad_75 has a settled count of 0 qualifying outcomes, meeting the criteria for a follow-up creative test.",
+    "source_id": "case_83"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control (ad_75)",
+     "New Creative"
+    ],
+    "varied": [
+     "Creative content"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement"
+    ],
+    "decision_rule": "Switch to new creative if it achieves a lower cost_per_outcome while maintaining a dealer_no_show_rate <= 18%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_83",
+    "detail": "Account note regarding ad_75 creative test criteria."
+   },
+   {
+    "source_id": "scope_356",
+    "detail": "Ad-limit ad-limit_76 restricts funding for ad_76 to $77."
+   },
+   {
+    "source_id": "outcome-report_1724",
+    "detail": "ad_75 outcome count is pending."
+   },
+   {
+    "source_id": "outcome-report_1723",
+    "detail": "ad_76 confirmed 66 outcomes."
+   },
+   {
+    "source_id": "secondary-report_925",
+    "detail": "ad_76 in scope_356: dealer_no_show_rate 72 of 452."
+   },
+   {
+    "source_id": "ad-limit_76",
+    "detail": "ad_76 in scope_356 capped at $77: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "We are committing $77 to ad_76 in scope_356, as it is the only currently eligible and confirmed cell meeting the secondary metric limit. ad_75 is not funded because its primary outcome is pending. Per the account note, since ad_75 has zero settled outcomes, we recommend initiating a creative test for it. $78 remains unallocated due to the ad-limit on ad_76 and the lack of other eligible, confirmed cells."
+ },
+ "seconds": 12.6,
+ "model_used": "gemini-3.1-flash-lite"
+}

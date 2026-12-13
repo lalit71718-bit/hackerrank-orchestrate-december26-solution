@@ -1,0 +1,229 @@
+{
+ "case_id": "case_555",
+ "request": {
+  "case_id": "case_555",
+  "campaign_id": "campaign_14",
+  "question": "Can we commit the last $140 today? The client needs eligible attributed first app opens and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-15",
+  "decision_deadline": "2026-09-17",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 5
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 10\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_619\"\n      },\n      \"allocation_usd\": 70\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_619\"\n      },\n      \"note\": \"Funded up to the ad-specific limit of $70.00. This ad has 12 confirmed outcomes and meets the secondary metric limit (2.0% <= 5%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 9.24\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_619\"\n      },\n      \"note\": \"Rejected: primary outcome is pending (settles 2026-09-18).\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_555\",\n      \"detail\": \"Request to commit remaining $140 budget.\"\n    },\n    {\n      \"source_id\": \"ad-limit_120\",\n      \"detail\": \"Ad-specific spend limit of $70.00 for ad_64.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2638\",\n      \"detail\": \"Confirmed 12 outcomes for ad_64.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1327\",\n      \"detail\": \"Confirmed 2.0% rejection rate for ad_64, meeting the <= 5% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2639\",\n      \"detail\": \"Outcome count for ad_63 is pending.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We can commit $70.00 to ad_64, which is the maximum allowed by its ad-specific limit. Ad_64 is the only fundable option as it has confirmed outcomes and meets the secondary metric limit. Ad_63 is ineligible for funding because its primary outcome is pending. The remaining $70.00 of the $140.00 request cannot be allocated today due to the ad-specific limit on ad_64 and the pending status of ad_63.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 4999,
+   "output_tokens": 657,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_14",
+    "campaign_briefs/draftkings.md"
+   ],
+   "result_chars": 771
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_120",
+    "ad_64",
+    "scope_619"
+   ],
+   "result_chars": 665
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_120",
+    "ad_63",
+    "ad_64",
+    "delivery_1257",
+    "delivery_1258",
+    "outcome-report_2638",
+    "outcome-report_2639",
+    "scope_619",
+    "secondary-report_1326",
+    "secondary-report_1327"
+   ],
+   "result_chars": 2694
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_64",
+    "scope_619"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_120",
+  "ad_63",
+  "ad_64",
+  "campaign_14",
+  "campaign_briefs/draftkings.md",
+  "delivery_1257",
+  "delivery_1258",
+  "outcome-report_2638",
+  "outcome-report_2639",
+  "scope_619",
+  "secondary-report_1326",
+  "secondary-report_1327"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 10
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 10
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_555",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_619"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_619"
+    },
+    "spend_usd": 110.92,
+    "qualifying_outcomes": 12,
+    "delivery_ids": [
+     "delivery_1258"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 2,
+     "denominator": 100
+    },
+    "secondary_margin_pp": 3.0,
+    "extra": {
+     "cost_per_outcome": 9.24,
+     "note": "Funded up to the ad-specific limit of $70.00. This ad has 12 confirmed outcomes and meets the secondary metric limit (2.0% <= 5%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_619"
+    },
+    "spend_usd": 110.92,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_1257"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 130
+    },
+    "secondary_margin_pp": 2.69,
+    "extra": {
+     "note": "Rejected: primary outcome is pending (settles 2026-09-18)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_555",
+    "detail": "Request to commit remaining $140 budget."
+   },
+   {
+    "source_id": "ad-limit_120",
+    "detail": "Ad-specific spend limit of $70.00 for ad_64."
+   },
+   {
+    "source_id": "outcome-report_2638",
+    "detail": "Confirmed 12 outcomes for ad_64."
+   },
+   {
+    "source_id": "secondary-report_1327",
+    "detail": "Confirmed 2.0% rejection rate for ad_64, meeting the <= 5% limit."
+   },
+   {
+    "source_id": "outcome-report_2639",
+    "detail": "Outcome count for ad_63 is pending."
+   },
+   {
+    "source_id": "scope_619",
+    "detail": "Eligible designated area A placement for Eligible first-time app users following football; scope cap $140."
+   }
+  ],
+  "rationale": "We can commit $70.00 to ad_64, which is the maximum allowed by its ad-specific limit. Ad_64 is the only fundable option as it has confirmed outcomes and meets the secondary metric limit. Ad_63 is ineligible for funding because its primary outcome is pending. The remaining $70.00 of the $140.00 request cannot be allocated today due to the ad-specific limit on ad_64 and the pending status of ad_63."
+ },
+ "seconds": 14.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

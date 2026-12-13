@@ -1,0 +1,236 @@
+{
+ "case_id": "case_350",
+ "request": {
+  "case_id": "case_350",
+  "campaign_id": "campaign_18",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first grocery orders? Use delivery_2195 as the reference extract for this review. Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-05",
+  "decision_deadline": "2026-07-09",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1249\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1249\"\n      },\n      \"note\": \"Most efficient fundable ad in the only eligible scope (scope_1249).\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.52,\n        \"substitution_rate\": 6.25\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_1249\"\n      },\n      \"note\": \"Fundable but less efficient (CPO 4.35) than ad_81.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.35,\n        \"substitution_rate\": 7.94\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2195\",\n      \"detail\": \"Reference delivery provided for review; scope_1248 is not eligible for funding.\"\n    },\n    {\n      \"source_id\": \"scope_1249\",\n      \"detail\": \"Only eligible scope for this request.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4606\",\n      \"detail\": \"Confirmed performance for ad_81 in scope_1249.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Delivery 2195 is not a usable benchmark because it occurred in an ineligible scope (scope_1248) and lacks outcome data. For the current request, only scope_1249 is eligible. Ad 81 is the most efficient option in this scope with a cost per outcome of $3.52 and a substitution rate of 6.25%, which is well within the 10% limit. The entire $160 budget is allocated to ad 81 in scope 1249.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5987,
+   "output_tokens": 580,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_18",
+    "campaign_briefs/amazon.md"
+   ],
+   "result_chars": 737
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1248",
+    "scope_1249",
+    "scope_1250"
+   ],
+   "result_chars": 1179
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_81",
+    "ad_82",
+    "delivery_2192",
+    "delivery_2193",
+    "delivery_2194",
+    "delivery_2195",
+    "outcome-report_4606",
+    "outcome-report_4608",
+    "outcome-report_4610",
+    "scope_1248",
+    "scope_1249",
+    "scope_1250",
+    "secondary-report_2227",
+    "secondary-report_2228",
+    "secondary-report_2229"
+   ],
+   "result_chars": 4815
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_81",
+    "scope_1249"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_81",
+  "ad_82",
+  "campaign_18",
+  "campaign_briefs/amazon.md",
+  "delivery_2192",
+  "delivery_2193",
+  "delivery_2194",
+  "delivery_2195",
+  "outcome-report_4606",
+  "outcome-report_4608",
+  "outcome-report_4610",
+  "scope_1248",
+  "scope_1249",
+  "scope_1250",
+  "secondary-report_2227",
+  "secondary-report_2228",
+  "secondary-report_2229"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_350",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "spend_usd": 960.57,
+    "qualifying_outcomes": 273,
+    "delivery_ids": [
+     "delivery_2192"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 26,
+     "denominator": 416
+    },
+    "secondary_margin_pp": 3.75,
+    "extra": {
+     "cost_per_outcome": 3.52,
+     "substitution_rate": 6.25,
+     "note": "Most efficient fundable ad in the only eligible scope (scope_1249)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "spend_usd": 960.57,
+    "qualifying_outcomes": 221,
+    "delivery_ids": [
+     "delivery_2193"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 65,
+     "denominator": 819
+    },
+    "secondary_margin_pp": 2.06,
+    "extra": {
+     "cost_per_outcome": 4.35,
+     "substitution_rate": 7.94,
+     "note": "Fundable but less efficient (CPO 4.35) than ad_81."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_350",
+    "detail": "Request: $160 budget, objective cost_per_outcome, secondary substitution_rate <= 10%, cutoff 2026-07-05."
+   },
+   {
+    "source_id": "delivery_2195",
+    "detail": "Reference delivery provided for review; scope_1248 is not eligible for funding."
+   },
+   {
+    "source_id": "scope_1249",
+    "detail": "Only eligible scope for this request."
+   },
+   {
+    "source_id": "outcome-report_4606",
+    "detail": "Confirmed performance for ad_81 in scope_1249."
+   },
+   {
+    "source_id": "secondary-report_2227",
+    "detail": "ad_81 in scope_1249: substitution_rate 26 of 416."
+   }
+  ],
+  "rationale": "Delivery 2195 is not a usable benchmark because it occurred in an ineligible scope (scope_1248) and lacks outcome data. For the current request, only scope_1249 is eligible. Ad 81 is the most efficient option in this scope with a cost per outcome of $3.52 and a substitution rate of 6.25%, which is well within the 10% limit. The entire $160 budget is allocated to ad 81 in scope 1249."
+ },
+ "seconds": 13.7,
+ "model_used": "gemini-3.1-flash-lite"
+}

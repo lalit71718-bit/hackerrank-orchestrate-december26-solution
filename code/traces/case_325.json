@@ -1,0 +1,236 @@
+{
+ "case_id": "case_325",
+ "request": {
+  "case_id": "case_325",
+  "campaign_id": "campaign_10",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for unique confirmed AI factory guide downloads? Use delivery_2180 as the reference extract for this review. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-23",
+  "decision_deadline": "2026-08-26",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1238\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1238\"\n      },\n      \"note\": \"Most efficient fundable cell (CPO $4.86) within the eligible scope.\",\n      \"extra\": {\n        \"cpo_usd\": 4.86,\n        \"failed_guide_delivery_rate_pct\": 4.08\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_1238\"\n      },\n      \"note\": \"Fundable but less efficient (CPO $6.07) than ad_46 in the same scope.\",\n      \"extra\": {\n        \"cpo_usd\": 6.07,\n        \"failed_guide_delivery_rate_pct\": 6.12\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_325\",\n      \"detail\": \"Request for unique confirmed AI factory guide downloads.\"\n    },\n    {\n      \"source_id\": \"scope_1238\",\n      \"detail\": \"Only eligible scope with remaining budget capacity.\"\n    },\n    {\n      \"source_id\": \"delivery_2180\",\n      \"detail\": \"Reference extract provided; confirmed as ineligible for funding due to scope status.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4573\",\n      \"detail\": \"Confirmed outcomes for ad_46 in scope_1238.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Delivery_2180 is not a usable benchmark because it lacks confirmed outcomes and secondary metrics, and its scope (scope_1237) is currently ineligible. Among eligible scopes, scope_1238 is the only option. Ad_46 is the most efficient choice in this scope with a cost per outcome of $4.86 and a failed delivery rate of 4.08%, well within the 8% limit. The entire $120 budget is allocated to ad_46 in scope_1238.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5985,
+   "output_tokens": 628,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_10",
+    "campaign_briefs/nvidia.md"
+   ],
+   "result_chars": 788
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1237",
+    "scope_1238",
+    "scope_1239"
+   ],
+   "result_chars": 1147
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_46",
+    "ad_47",
+    "delivery_2177",
+    "delivery_2178",
+    "delivery_2179",
+    "delivery_2180",
+    "outcome-report_4573",
+    "outcome-report_4575",
+    "outcome-report_4577",
+    "scope_1237",
+    "scope_1238",
+    "scope_1239",
+    "secondary-report_2215",
+    "secondary-report_2216",
+    "secondary-report_2217"
+   ],
+   "result_chars": 4875
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_46",
+    "scope_1238"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_46",
+  "ad_47",
+  "campaign_10",
+  "campaign_briefs/nvidia.md",
+  "delivery_2177",
+  "delivery_2178",
+  "delivery_2179",
+  "delivery_2180",
+  "outcome-report_4573",
+  "outcome-report_4575",
+  "outcome-report_4577",
+  "scope_1237",
+  "scope_1238",
+  "scope_1239",
+  "secondary-report_2215",
+  "secondary-report_2216",
+  "secondary-report_2217"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_325",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1238"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1238"
+    },
+    "spend_usd": 291.36,
+    "qualifying_outcomes": 60,
+    "delivery_ids": [
+     "delivery_2177"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 98
+    },
+    "secondary_margin_pp": 3.92,
+    "extra": {
+     "cpo_usd": 4.86,
+     "failed_guide_delivery_rate_pct": 4.08,
+     "note": "Most efficient fundable cell (CPO $4.86) within the eligible scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1238"
+    },
+    "spend_usd": 291.36,
+    "qualifying_outcomes": 48,
+    "delivery_ids": [
+     "delivery_2178"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 147
+    },
+    "secondary_margin_pp": 1.88,
+    "extra": {
+     "cpo_usd": 6.07,
+     "failed_guide_delivery_rate_pct": 6.12,
+     "note": "Fundable but less efficient (CPO $6.07) than ad_46 in the same scope."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_325",
+    "detail": "Request for unique confirmed AI factory guide downloads."
+   },
+   {
+    "source_id": "scope_1238",
+    "detail": "Only eligible scope with remaining budget capacity."
+   },
+   {
+    "source_id": "delivery_2180",
+    "detail": "Reference extract provided; confirmed as ineligible for funding due to scope status."
+   },
+   {
+    "source_id": "outcome-report_4573",
+    "detail": "Confirmed outcomes for ad_46 in scope_1238."
+   },
+   {
+    "source_id": "secondary-report_2215",
+    "detail": "ad_46 in scope_1238: failed_guide_delivery_rate 4 of 98."
+   }
+  ],
+  "rationale": "Delivery_2180 is not a usable benchmark because it lacks confirmed outcomes and secondary metrics, and its scope (scope_1237) is currently ineligible. Among eligible scopes, scope_1238 is the only option. Ad_46 is the most efficient choice in this scope with a cost per outcome of $4.86 and a failed delivery rate of 4.08%, well within the 8% limit. The entire $120 budget is allocated to ad_46 in scope_1238."
+ },
+ "seconds": 15.5,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,457 @@
+{
+ "case_id": "case_192",
+ "request": {
+  "case_id": "case_192",
+  "campaign_id": "campaign_25",
+  "question": "JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-07-16",
+  "decision_deadline": "2026-07-19",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "openrouter",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-4d597769-63bd-432c-94d9-55921b220eaa",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_200"
+     }
+    },
+    {
+     "id": "call-f69557ee-686f-49eb-b00e-8cbeff34db90",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_201"
+     }
+    }
+   ],
+   "input_tokens": 8619,
+   "output_tokens": 250,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-c3abc4a2-bdef-4207-b936-fa3273943273",
+     "name": "get_reference_allocation",
+     "args": {
+      "request_rules": {
+       "excluded_ad_ids": [
+        "ad_200"
+       ]
+      }
+     }
+    }
+   ],
+   "input_tokens": 9611,
+   "output_tokens": 1702,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 2,
+   "text": "{\n  \"request_rules\": {\n    \"excluded_ad_ids\": [\"ad_200\"]\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"scope\": {\n        \"scope_id\": \"scope_1161\"\n      },\n      \"allocation_usd\": 150\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"scope\": {\n        \"scope_id\": \"scope_1161\"\n      },\n      \"note\": \"Rollout-ready: confirmed 69 retained orders at $9.94 CPO, return rate 6.35% (≤10% limit), creative shows required side-on clip view at 00:35\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 9.94,\n        \"return_rate_pct\": 6.35,\n        \"return_rate_numerator\": 20,\n        \"return_rate_denominator\": 315,\n        \"margin_pp\": 3.65,\n        \"if_one_more_return_pct\": 6.67\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_200\",\n      \"scope\": {\n        \"scope_id\": \"scope_1161\"\n      },\n      \"note\": \"Excluded: footage played (00:00-00:04) lacks required side-on view of blue clip while wearer moves; confirmed 51 orders at $13.45 CPO, return rate 6.67%\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 13.45,\n        \"return_rate_pct\": 6.67,\n        \"return_rate_numerator\": 20,\n        \"return_rate_denominator\": 300,\n        \"margin_pp\": 3.33,\n        \"if_one_more_return_pct\": 7.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"element\": \"opening 3 seconds\",\n      \"proposed_change\": \"Replace the current opening (00:32-00:33, race crowd wide shot, 0.32 CTA clicks/100 playbacks) with the close-up side-on view of the blue clip on ear (00:35-00:36, 0.68 CTA clicks/100 playbacks) to front-load the highest-engagement frame that also satisfies the fit-placement requirement.\",\n      \"reference\": \"video-segment_563 (00:35-00:36) shows close-up of product on woman's ear with 0.68 CTA clicks per 100 playbacks at start; video-segment_561 (00:32-00:33) shows race crowd with 0.32. Ad limit ad-limit_826 requires side-on view of blue clip while wearer moves.\",\n      \"reason\": \"The current opening of ad_201 underperforms on early CTA engagement; the required side-on view occurs later. Moving it to the hook could lift early engagement without changing cue, audience, placement, offer, destination, or CTA.\",\n      \"source_id\": \"video-segment_563\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_192\",\n      \"arms\": [\n        \"ad_201 (00:32-00:36 segment)\",\n        \"ad_200 (00:00-00:04 segment)\"\n      ],\n      \"varied\": [\n        \"video segment played (presentation)\"\n      ],\n      \"held_fixed\": [\n        \"eligible randomized audience\",\n        \"placement (Instagram feed, iOS, CA, 45-54)\",\n        \"delivery dates (2026-06-23)\",\n        \"offer and destination\",\n        \"CTA (Shop now)\",\n        \"ad copy\"\n      ],\n      \"finding\": \"ad_201 spent $685.71 for 69 retained orders ($9.94 CPO, return rate 6.35%, 20/315); ad_200 spent $685.71 for 51 retained orders ($13.45 CPO, return rate 6.67%, 20/300). Both meet secondary limit (≤10%). ad_201's segment includes the required side-on close-up of the blue clip at 00:35; ad_200's does not. The 35% lower CPO for ad_201 is attributed to the presentation change (different video window from same asset).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_201_current (opening 00:32-00:33)\",\n        \"ad_201_hook_swap (opening replaced with 00:35-00:36 close-up)\"\n      ],\n      \"varied\": [\n        \"first 3 seconds of video (hook frame)\"\n      ],\n      \"held_fixed\": [\n        \"cue, audience, placement, offer, destination, CTA, ad copy, remaining video sequence\"\n      ],\n      \"decision_rule\": \"Switch if ad_201_hook_swap achieves lower cost per retained order and eligible_soundgear_clips_return_rate stays ≤10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_192\",\n      \"detail\": \"Request parameters: California open-ear placement, success_event=retained_eligible_soundgear_clips_order, secondary=return_rate ≤10%, budget $150, objective cost_per_outcome\"\n    },\n    {\n      \"source_id\": \"scope_1161\",\n      \"detail\": \"Only eligible CA scope (eligible=1, cap $150, Instagram feed iOS 45-54); scope_1162 (FL) ineligible\"\n    },\n    {\n      \"source_id\": \"ad-limit_825\",\n      \"detail\": \"ad_200 limit $150, requires side-on view of blue clip while wearer moves; applies to footage actually played\"\n    },\n    {\n      \"source_id\": \"ad-limit_826\",\n      \"detail\": \"ad_201 limit $150, same creative requirement\"\n    },\n    {\n      \"source_id\": \"delivery_2072\",\n      \"detail\": \"ad_200 delivery, played 00:00-00:04 (segments 564-566), 51 outcomes, $13.45 CPO, return rate 6.67%\"\n    },\n    {\n      \"source_id\": \"delivery_2073\",\n      \"detail\": \"ad_201 delivery, played 00:32-00:36 (segments 561-563), 69 outcomes, $9.94 CPO, return rate 6.35%\"\n    },\n    {\n      \"source_id\": \"video-segment_561\",\n      \"detail\": \"ad_201 segment 00:32-00:33: race crowd, 0.32 CTA clicks/100 playbacks\"\n    },\n    {\n      \"source_id\": \"video-segment_563\",\n      \"detail\": \"ad_201 segment 00:35-00:36: close-up of product on ear, 0.68 CTA clicks/100 playbacks\"\n    },\n    {\n      \"source_id\": \"inspect_creative ad_200\",\n      \"detail\": \"Visual description confirms ad_200 plays from 00:00; side-on close-up at 00:35 not in its playback window\"\n    },\n    {\n      \"source_id\": \"inspect_creative ad_201\",\n      \"detail\": \"Visual description confirms ad_201 plays from 00:32; includes side-on close-up at 00:35\"\n    },\n    {\n      \"source_id\": \"ab-test_192\",\n      \"detail\": \"Completed randomized trial comparing the two video segments; same spend, audience, dates; ad_201 won on CPO\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Only ad_201 meets the fit-placement creative requirement: its played segment (00:32-00:36) includes the mandatory side-on view of the blue open-ear clip on a moving wearer at 00:35, while ad_200's segment (00:00-00:04) does not. The completed A/B test (ab-test_192) confirmed ad_201 delivers 35% lower cost per retained order ($9.94 vs $13.45) with both arms meeting the ≤10% return-rate limit. With $150 budget and a $150 ad limit in the sole eligible California scope (scope_1161), the full budget is allocated to ad_201. A follow-up A/B test is proposed: swap ad_201's low-engagement opening (00:32-00:33, 0.32 CTA clicks/100 playbacks) for its highest-engagement frame (00:35-00:36, 0.68 CTA clicks/100 playbacks), holding cue, audience, placement, offer, destination, and CTA fixed. No funds remain unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 9804,
+   "output_tokens": 2900,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_25",
+    "campaign_briefs/jbl.md"
+   ],
+   "result_chars": 719
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_822",
+    "ad-limit_824",
+    "ad-limit_825",
+    "ad-limit_826",
+    "ad_200",
+    "ad_201",
+    "scope_1161",
+    "scope_1162"
+   ],
+   "result_chars": 1891
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_825",
+    "ad-limit_826",
+    "ad_181",
+    "ad_200",
+    "ad_201",
+    "delivery_2072",
+    "delivery_2073",
+    "delivery_2074",
+    "outcome-report_4358",
+    "outcome-report_5236",
+    "outcome-report_5237",
+    "scope_1161",
+    "scope_1162",
+    "secondary-report_2125",
+    "secondary-report_2126",
+    "secondary-report_2127"
+   ],
+   "result_chars": 4885
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_201",
+    "scope_1161"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_192",
+    "ad_200",
+    "ad_201",
+    "delivery_2072",
+    "delivery_2073",
+    "outcome-report_5236",
+    "outcome-report_5237",
+    "scope_1161",
+    "secondary-report_2125",
+    "secondary-report_2126"
+   ],
+   "result_chars": 2361
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_200",
+    "ad_201",
+    "delivery_2072",
+    "delivery_2073",
+    "scope_1161",
+    "video-segment_561",
+    "video-segment_562",
+    "video-segment_563",
+    "video-segment_564",
+    "video-segment_565",
+    "video-segment_566"
+   ],
+   "result_chars": 2169
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_200"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_200"
+   ],
+   "result_chars": 1370
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_201"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_201"
+   ],
+   "result_chars": 1370
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {
+    "request_rules": {
+     "excluded_ad_ids": [
+      "ad_200"
+     ]
+    }
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_200",
+    "ad_201",
+    "scope_1161"
+   ],
+   "result_chars": 451
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_192",
+  "ad-limit_822",
+  "ad-limit_824",
+  "ad-limit_825",
+  "ad-limit_826",
+  "ad_181",
+  "ad_200",
+  "ad_201",
+  "campaign_25",
+  "campaign_briefs/jbl.md",
+  "delivery_2072",
+  "delivery_2073",
+  "delivery_2074",
+  "outcome-report_4358",
+  "outcome-report_5236",
+  "outcome-report_5237",
+  "scope_1161",
+  "scope_1162",
+  "secondary-report_2125",
+  "secondary-report_2126",
+  "secondary-report_2127",
+  "video-segment_561",
+  "video-segment_562",
+  "video-segment_563",
+  "video-segment_564",
+  "video-segment_565",
+  "video-segment_566"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [
+    "ad_200"
+   ]
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [
+   "ad_200"
+  ]
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_192",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_201",
+    "scope": {
+     "scope_id": "scope_1161"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_201",
+    "scope": {
+     "scope_id": "scope_1161"
+    },
+    "spend_usd": 685.71,
+    "qualifying_outcomes": 69,
+    "delivery_ids": [
+     "delivery_2073"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.94,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 315
+    },
+    "secondary_margin_pp": 3.65,
+    "extra": {
+     "cost_per_outcome_usd": 9.94,
+     "return_rate_pct": 6.35,
+     "return_rate_numerator": 20,
+     "return_rate_denominator": 315,
+     "margin_pp": 3.65,
+     "if_one_more_return_pct": 6.67,
+     "note": "Rollout-ready: confirmed 69 retained orders at $9.94 CPO, return rate 6.35% (≤10% limit), creative shows required side-on clip view at 00:35"
+    }
+   },
+   {
+    "ad_variant_id": "ad_200",
+    "scope": {
+     "scope_id": "scope_1161"
+    },
+    "spend_usd": 685.71,
+    "qualifying_outcomes": 51,
+    "delivery_ids": [
+     "delivery_2072"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 300
+    },
+    "secondary_margin_pp": 3.33,
+    "extra": {
+     "cost_per_outcome_usd": 13.45,
+     "return_rate_pct": 6.67,
+     "return_rate_numerator": 20,
+     "return_rate_denominator": 300,
+     "margin_pp": 3.33,
+     "if_one_more_return_pct": 7.0,
+     "note": "Excluded: footage played (00:00-00:04) lacks required side-on view of blue clip while wearer moves; confirmed 51 orders at $13.45 CPO, return rate 6.67%"
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_201",
+    "element": "opening 3 seconds",
+    "proposed_change": "Replace the current opening (00:32-00:33, race crowd wide shot, 0.32 CTA clicks/100 playbacks) with the close-up side-on view of the blue clip on ear (00:35-00:36, 0.68 CTA clicks/100 playbacks) to front-load the highest-engagement frame that also satisfies the fit-placement requirement.",
+    "reference": "video-segment_563 (00:35-00:36) shows close-up of product on woman's ear with 0.68 CTA clicks per 100 playbacks at start; video-segment_561 (00:32-00:33) shows race crowd with 0.32. Ad limit ad-limit_826 requires side-on view of blue clip while wearer moves.",
+    "reason": "The current opening of ad_201 underperforms on early CTA engagement; the required side-on view occurs later. Moving it to the hook could lift early engagement without changing cue, audience, placement, offer, destination, or CTA.",
+    "source_id": "video-segment_563"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_192",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "video segment played (presentation)"
+    ],
+    "held_fixed": [
+     "eligible randomized audience",
+     "placement (Instagram feed, iOS, CA, 45-54)",
+     "delivery dates (2026-06-23)",
+     "offer and destination",
+     "CTA (Shop now)",
+     "ad copy"
+    ],
+    "finding": "ad_201 spent $685.71 for 69 retained orders ($9.94 CPO, return rate 6.35%, 20/315); ad_200 spent $685.71 for 51 retained orders ($13.45 CPO, return rate 6.67%, 20/300). Both meet secondary limit (≤10%). ad_201's segment includes the required side-on close-up of the blue clip at 00:35; ad_200's does not. The 35% lower CPO for ad_201 is attributed to the presentation change (different video window from same asset)."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_201_current (opening 00:32-00:33)",
+     "ad_201_hook_swap (opening replaced with 00:35-00:36 close-up)"
+    ],
+    "varied": [
+     "first 3 seconds of video (hook frame)"
+    ],
+    "held_fixed": [
+     "cue, audience, placement, offer, destination, CTA, ad copy, remaining video sequence"
+    ],
+    "decision_rule": "Switch if ad_201_hook_swap achieves lower cost per retained order and eligible_soundgear_clips_return_rate stays ≤10% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_192",
+    "detail": "Request parameters: California open-ear placement, success_event=retained_eligible_soundgear_clips_order, secondary=return_rate ≤10%, budget $150, objective cost_per_outcome"
+   },
+   {
+    "source_id": "scope_1161",
+    "detail": "Only eligible CA scope (eligible=1, cap $150, Instagram feed iOS 45-54); scope_1162 (FL) ineligible"
+   },
+   {
+    "source_id": "ad-limit_825",
+    "detail": "ad_200 limit $150, requires side-on view of blue clip while wearer moves; applies to footage actually played"
+   },
+   {
+    "source_id": "ad-limit_826",
+    "detail": "ad_201 limit $150, same creative requirement"
+   },
+   {
+    "source_id": "delivery_2072",
+    "detail": "ad_200 delivery, played 00:00-00:04 (segments 564-566), 51 outcomes, $13.45 CPO, return rate 6.67%"
+   },
+   {
+    "source_id": "delivery_2073",
+    "detail": "ad_201 delivery, played 00:32-00:36 (segments 561-563), 69 outcomes, $9.94 CPO, return rate 6.35%"
+   },
+   {
+    "source_id": "video-segment_561",
+    "detail": "ad_201 segment 00:32-00:33: race crowd, 0.32 CTA clicks/100 playbacks"
+   },
+   {
+    "source_id": "video-segment_563",
+    "detail": "ad_201 segment 00:35-00:36: close-up of product on ear, 0.68 CTA clicks/100 playbacks"
+   },
+   {
+    "source_id": "ab-test_192",
+    "detail": "Completed randomized trial comparing the two video segments; same spend, audience, dates; ad_201 won on CPO"
+   },
+   {
+    "source_id": "outcome-report_5237",
+    "detail": "ad_201 in scope_1161: 69 qualifying retained_eligible_soundgear_clips_order on $685.71 spend."
+   },
+   {
+    "source_id": "secondary-report_2126",
+    "detail": "ad_201 in scope_1161: eligible_soundgear_clips_return_rate 20 of 315."
+   }
+  ],
+  "rationale": "Only ad_201 meets the fit-placement creative requirement: its played segment (00:32-00:36) includes the mandatory side-on view of the blue open-ear clip on a moving wearer at 00:35, while ad_200's segment (00:00-00:04) does not. The completed A/B test (ab-test_192) confirmed ad_201 delivers 35% lower cost per retained order ($9.94 vs $13.45) with both arms meeting the ≤10% return-rate limit. With $150 budget and a $150 ad limit in the sole eligible California scope (scope_1161), the full budget is allocated to ad_201. A follow-up A/B test is proposed: swap ad_201's low-engagement opening (00:32-00:33, 0.32 CTA clicks/100 playbacks) for its highest-engagement frame (00:35-00:36, 0.68 CTA clicks/100 playbacks), holding cue, audience, placement, offer, destination, and CTA fixed. No funds remain unallocated."
+ },
+ "seconds": 122.2,
+ "model_used": "nvidia/nemotron-3-ultra-550b-a55b:free"
+}

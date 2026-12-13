@@ -1,0 +1,286 @@
+{
+ "case_id": "case_318",
+ "request": {
+  "case_id": "case_318",
+  "campaign_id": "campaign_08",
+  "question": "The account team credits a single creative edit for the improvement in first completed eligible trade-in estimates. What can we claim and where could we repeat it? Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-07",
+  "decision_deadline": "2026-11-11",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_154\",\n      \"scope\": {\n        \"scope_id\": \"scope_156\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_154\",\n      \"scope\": {\n        \"scope_id\": \"scope_156\"\n      },\n      \"note\": \"Highest efficiency (lowest cost_per_outcome) in the eligible scope.\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.83,\n        \"invalid_estimate_rate\": 6.9\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"scope\": {\n        \"scope_id\": \"scope_156\"\n      },\n      \"note\": \"Control variant, significantly less efficient than the treatment.\",\n      \"extra\": {\n        \"cost_per_outcome\": 8.71,\n        \"invalid_estimate_rate\": 7.02\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_154\",\n      \"element\": \"Caption opening line\",\n      \"proposed_change\": \"Use the treatment opening line: 'Check whether your Android model qualifies before starting an estimate.'\",\n      \"reference\": null,\n      \"reason\": \"This edit significantly improved performance (150 vs 66 outcomes) and lowered cost per outcome from $8.71 to $3.83 while maintaining an invalid estimate rate well within the 8% limit.\",\n      \"source_id\": \"ab-test_318\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_318\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_154) achieved 150 outcomes at $3.83 CPO vs Arm A (ad_37) with 66 outcomes at $8.71 CPO. Both met the <8% invalid estimate rate limit. The edit is highly effective.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_318\",\n      \"detail\": \"Confirmed the performance improvement of the creative edit.\"\n    },\n    {\n      \"source_id\": \"scope_156\",\n      \"detail\": \"Only eligible scope for funding.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The creative edit in ad_154 (the treatment) is proven to be significantly more efficient than the control (ad_37), reducing the cost per trade-in estimate from $8.71 to $3.83. Since scope_156 is the only eligible scope, I have allocated the full $155 budget to ad_154. This decision maximizes outcomes while keeping the invalid estimate rate at 6.9%, well below the 8% limit.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6260,
+   "output_tokens": 848,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_08",
+    "campaign_briefs/apple.md"
+   ],
+   "result_chars": 800
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_156",
+    "scope_157"
+   ],
+   "result_chars": 816
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_154",
+    "ad_37",
+    "ad_38",
+    "delivery_567",
+    "delivery_568",
+    "delivery_569",
+    "outcome-report_1190",
+    "outcome-report_1192",
+    "outcome-report_1194",
+    "scope_156",
+    "scope_157",
+    "secondary-report_658",
+    "secondary-report_659",
+    "secondary-report_660"
+   ],
+   "result_chars": 3612
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_154",
+    "scope_156"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_318",
+    "ad_154",
+    "ad_37",
+    "delivery_567",
+    "delivery_568",
+    "outcome-report_1190",
+    "outcome-report_1192",
+    "scope_156",
+    "secondary-report_658",
+    "secondary-report_659"
+   ],
+   "result_chars": 2564
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_318",
+  "ad_154",
+  "ad_37",
+  "ad_38",
+  "campaign_08",
+  "campaign_briefs/apple.md",
+  "delivery_567",
+  "delivery_568",
+  "delivery_569",
+  "outcome-report_1190",
+  "outcome-report_1192",
+  "outcome-report_1194",
+  "scope_156",
+  "scope_157",
+  "secondary-report_658",
+  "secondary-report_659",
+  "secondary-report_660"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_318",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_154",
+    "scope": {
+     "scope_id": "scope_156"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_154",
+    "scope": {
+     "scope_id": "scope_156"
+    },
+    "spend_usd": 574.98,
+    "qualifying_outcomes": 150,
+    "delivery_ids": [
+     "delivery_568"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 6.9,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 696
+    },
+    "secondary_margin_pp": 1.1,
+    "extra": {
+     "cost_per_outcome": 3.83,
+     "invalid_estimate_rate": 6.9,
+     "note": "Highest efficiency (lowest cost_per_outcome) in the eligible scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_156"
+    },
+    "spend_usd": 574.98,
+    "qualifying_outcomes": 66,
+    "delivery_ids": [
+     "delivery_567"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 456
+    },
+    "secondary_margin_pp": 0.98,
+    "extra": {
+     "cost_per_outcome": 8.71,
+     "invalid_estimate_rate": 7.02,
+     "note": "Control variant, significantly less efficient than the treatment."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_154",
+    "element": "Caption opening line",
+    "proposed_change": "Use the treatment opening line: 'Check whether your Android model qualifies before starting an estimate.'",
+    "reference": null,
+    "reason": "This edit significantly improved performance (150 vs 66 outcomes) and lowered cost per outcome from $8.71 to $3.83 while maintaining an invalid estimate rate well within the 8% limit.",
+    "source_id": "ab-test_318"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_318",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption opening line"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "finding": "Arm B (ad_154) achieved 150 outcomes at $3.83 CPO vs Arm A (ad_37) with 66 outcomes at $8.71 CPO. Both met the <8% invalid estimate rate limit. The edit is highly effective."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_318",
+    "detail": "Request: $155 budget, objective cost_per_outcome, secondary invalid_estimate_rate <= 8%, cutoff 2026-11-07."
+   },
+   {
+    "source_id": "ab-test_318",
+    "detail": "Confirmed the performance improvement of the creative edit."
+   },
+   {
+    "source_id": "scope_156",
+    "detail": "Only eligible scope for funding."
+   },
+   {
+    "source_id": "outcome-report_1192",
+    "detail": "ad_154 in scope_156: 150 qualifying first_completed_eligible_trade_in_estimate on $574.98 spend."
+   },
+   {
+    "source_id": "secondary-report_659",
+    "detail": "ad_154 in scope_156: invalid_estimate_rate 48 of 696."
+   }
+  ],
+  "rationale": "The creative edit in ad_154 (the treatment) is proven to be significantly more efficient than the control (ad_37), reducing the cost per trade-in estimate from $8.71 to $3.83. Since scope_156 is the only eligible scope, I have allocated the full $155 budget to ad_154. This decision maximizes outcomes while keeping the invalid estimate rate at 6.9%, well below the 8% limit."
+ },
+ "seconds": 11.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

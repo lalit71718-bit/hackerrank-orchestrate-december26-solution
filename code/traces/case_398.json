@@ -1,0 +1,239 @@
+{
+ "case_id": "case_398",
+ "request": {
+  "case_id": "case_398",
+  "campaign_id": "campaign_29",
+  "question": "Which additional spend can we actually use for first submitted reviews of passing agent changes before the next operating cutoff? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-07",
+  "decision_deadline": "2026-10-10",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_900\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_900\",\n        \"scope_id_str\": \"scope_900\"\n      },\n      \"note\": \"Most efficient fundable cell (cost per outcome $4.06, failure rate 9.72% <= 12% limit); consumes the entire $125 budget requested.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.06,\n        \"secondary_rate_pct\": 9.72,\n        \"ad_limit_usd\": 125.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_901\",\n        \"scope_id_str\": \"scope_901\"\n      },\n      \"note\": \"Second-ranked fundable cell (cost per outcome $5.59, failure rate 10.34%); skipped as the budget is fully exhausted by scope_900.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.59,\n        \"secondary_rate_pct\": 10.34,\n        \"ad_limit_usd\": 62.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_398\",\n      \"detail\": \"Request for additional spend allocation of $125 with objective cost_per_outcome.\"\n    },\n    {\n      \"source_id\": \"scope_900\",\n      \"detail\": \"Eligible scope with ad_135 having an ad limit / max spend of $125.0.\"\n    },\n    {\n      \"source_id\": \"scope_901\",\n      \"detail\": \"Eligible scope with ad_136 having an ad limit / max spend of $62.0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3565\",\n      \"detail\": \"Confirmed outcomes and performance for ad_135 in scope_900.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1765\",\n      \"detail\": \"Confirmed secondary metric (9.72% test failure rate vs 12% limit) for ad_135.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full requested budget of $125 to ad_135 in scope_900, which achieves the lowest cost per outcome ($4.06) and a confirmed secondary test failure rate of 9.72% (meeting the <= 12% limit). Scope_901 (ad_136) is left unallocated because the $125 budget is completely exhausted by scope_900, whose ad limit is exactly $125.0. No further funds remain unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5262,
+   "output_tokens": 813,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_29",
+    "campaign_briefs/cursor.md"
+   ],
+   "result_chars": 799
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_322",
+    "ad-limit_323",
+    "ad_135",
+    "ad_136",
+    "scope_900",
+    "scope_901"
+   ],
+   "result_chars": 1259
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_322",
+    "ad-limit_323",
+    "ad_135",
+    "ad_136",
+    "delivery_1696",
+    "delivery_1697",
+    "outcome-report_3565",
+    "outcome-report_3567",
+    "scope_900",
+    "scope_901",
+    "secondary-report_1765",
+    "secondary-report_1766"
+   ],
+   "result_chars": 2774
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_135",
+    "scope_900"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_322",
+  "ad-limit_323",
+  "ad_135",
+  "ad_136",
+  "campaign_29",
+  "campaign_briefs/cursor.md",
+  "delivery_1696",
+  "delivery_1697",
+  "outcome-report_3565",
+  "outcome-report_3567",
+  "scope_900",
+  "scope_901",
+  "secondary-report_1765",
+  "secondary-report_1766"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_398",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_900"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_900"
+    },
+    "spend_usd": 446.95,
+    "qualifying_outcomes": 110,
+    "delivery_ids": [
+     "delivery_1696"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.06,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.72,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 49,
+     "denominator": 504
+    },
+    "secondary_margin_pp": 2.28,
+    "extra": {
+     "cost_per_outcome_usd": 4.06,
+     "secondary_rate_pct": 9.72,
+     "ad_limit_usd": 125.0,
+     "note": "Most efficient fundable cell (cost per outcome $4.06, failure rate 9.72% <= 12% limit); consumes the entire $125 budget requested."
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_901"
+    },
+    "spend_usd": 446.95,
+    "qualifying_outcomes": 80,
+    "delivery_ids": [
+     "delivery_1697"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.34,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 377
+    },
+    "secondary_margin_pp": 1.66,
+    "extra": {
+     "cost_per_outcome_usd": 5.59,
+     "secondary_rate_pct": 10.34,
+     "ad_limit_usd": 62.0,
+     "note": "Second-ranked fundable cell (cost per outcome $5.59, failure rate 10.34%); skipped as the budget is fully exhausted by scope_900."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_398",
+    "detail": "Request for additional spend allocation of $125 with objective cost_per_outcome."
+   },
+   {
+    "source_id": "scope_900",
+    "detail": "Eligible scope with ad_135 having an ad limit / max spend of $125.0."
+   },
+   {
+    "source_id": "scope_901",
+    "detail": "Eligible scope with ad_136 having an ad limit / max spend of $62.0."
+   },
+   {
+    "source_id": "outcome-report_3565",
+    "detail": "Confirmed outcomes and performance for ad_135 in scope_900."
+   },
+   {
+    "source_id": "secondary-report_1765",
+    "detail": "Confirmed secondary metric (9.72% test failure rate vs 12% limit) for ad_135."
+   },
+   {
+    "source_id": "ad-limit_322",
+    "detail": "ad_135 in scope_900 capped at $125: Next release for worker slots for the assigned tests and review exercise."
+   }
+  ],
+  "rationale": "We allocate the full requested budget of $125 to ad_135 in scope_900, which achieves the lowest cost per outcome ($4.06) and a confirmed secondary test failure rate of 9.72% (meeting the <= 12% limit). Scope_901 (ad_136) is left unallocated because the $125 budget is completely exhausted by scope_900, whose ad limit is exactly $125.0. No further funds remain unallocated."
+ },
+ "seconds": 13.4,
+ "model_used": "gemini-2.5-flash"
+}

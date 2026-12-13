@@ -1,0 +1,299 @@
+{
+ "case_id": "case_352",
+ "request": {
+  "case_id": "case_352",
+  "campaign_id": "campaign_06",
+  "question": "AT&T is seeing interest from households that may have fewer than four eligible phones. Recommend a test that could qualify them earlier. Use the mature evidence to fund the approved rollout placements in Dallas–Fort Worth and Houston up to their applicable caps. Assess a separate test slot in Dallas–Fort Worth using the balance after those rollout allocations. A useful comparison requires at least $32 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-11",
+  "decision_deadline": "2026-03-15",
+  "budget_usd": 215,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"test_arms\": 2,\n    \"test_cost_per_arm_usd\": 32,\n    \"test_delivery_days\": 7,\n    \"test_reporting_days\": 7,\n    \"test_result_needed_by\": \"2026-03-15\"\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_299\"\n      },\n      \"allocation_usd\": 69\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_300\"\n      },\n      \"allocation_usd\": 75\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_299\"\n      },\n      \"note\": \"Funded to cap; lowest cost_per_outcome ($3.58) in scope.\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.58,\n        \"secondary_rate\": 7.55\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_300\"\n      },\n      \"note\": \"Funded to cap; meets secondary limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.43,\n        \"secondary_rate\": 7.84\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Offer structure\",\n      \"proposed_change\": \"Test a 'flexible line' offer allowing activation with fewer than 4 lines initially, with a bonus for completing the 4th line within 30 days.\",\n      \"reference\": null,\n      \"reason\": \"Current campaign requires 4 lines active for qualification; testing a lower threshold may increase top-of-funnel interest.\",\n      \"source_id\": \"case_352\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (4 lines)\",\n        \"Test (Flexible lines)\"\n      ],\n      \"varied\": [\n        \"Qualification threshold\"\n      ],\n      \"held_fixed\": [\n        \"Creative assets\",\n        \"Targeting\"\n      ],\n      \"decision_rule\": \"Switch if Test arm achieves a lower cost_per_outcome and the number_transfer_failure_rate remains <= 10%.\",\n      \"estimated_cost_usd\": 64,\n      \"available_for_test_usd\": 71,\n      \"fits_budget\": true,\n      \"fits_deadline\": false\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_352\",\n      \"detail\": \"Request to test qualification threshold for households with fewer than 4 lines.\"\n    },\n    {\n      \"source_id\": \"scope_299\",\n      \"detail\": \"Ad-limit ad-limit_28 caps ad_28 at $69.\"\n    },\n    {\n      \"source_id\": \"scope_300\",\n      \"detail\": \"Scope cap of $75 limits total spend in Houston.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the remaining rollout budget to the eligible, high-performing ads in Dallas–Fort Worth and Houston, respecting all caps. The remaining $71 is sufficient for the proposed A/B test ($64). While the test fits the budget, it cannot be completed by the 2026-03-15 deadline given the required 7-day delivery and 7-day reporting windows.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5814,
+   "output_tokens": 961,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_06",
+    "campaign_briefs/att.md"
+   ],
+   "result_chars": 1178
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_28",
+    "ad-limit_29",
+    "ad_28",
+    "scope_299",
+    "scope_300"
+   ],
+   "result_chars": 1003
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_28",
+    "ad_28",
+    "ad_29",
+    "delivery_768",
+    "delivery_769",
+    "delivery_770",
+    "outcome-report_1535",
+    "outcome-report_1537",
+    "outcome-report_1539",
+    "scope_299",
+    "scope_300",
+    "secondary-report_837",
+    "secondary-report_838",
+    "secondary-report_839"
+   ],
+   "result_chars": 3738
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_28",
+    "ad_29",
+    "scope_299",
+    "scope_300"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_28",
+  "ad-limit_29",
+  "ad_28",
+  "ad_29",
+  "campaign_06",
+  "campaign_briefs/att.md",
+  "delivery_768",
+  "delivery_769",
+  "delivery_770",
+  "outcome-report_1535",
+  "outcome-report_1537",
+  "outcome-report_1539",
+  "scope_299",
+  "scope_300",
+  "secondary-report_837",
+  "secondary-report_838",
+  "secondary-report_839"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "test_cost_per_arm_usd": 32.0,
+   "test_delivery_days": 7.0,
+   "test_reporting_days": 7.0,
+   "test_arms": 2,
+   "test_result_needed_by": "2026-03-15"
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "test_cost_per_arm_usd": 32.0,
+  "test_delivery_days": 7.0,
+  "test_reporting_days": 7.0,
+  "test_arms": 2,
+  "test_result_needed_by": "2026-03-15"
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_352",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_300"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 71,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "spend_usd": 93,
+    "qualifying_outcomes": 26,
+    "delivery_ids": [
+     "delivery_768"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 53
+    },
+    "secondary_margin_pp": 2.45,
+    "extra": {
+     "cost_per_outcome": 3.58,
+     "secondary_rate": 7.55,
+     "note": "Funded to cap; lowest cost_per_outcome ($3.58) in scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_300"
+    },
+    "spend_usd": 93,
+    "qualifying_outcomes": 21,
+    "delivery_ids": [
+     "delivery_769"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 51
+    },
+    "secondary_margin_pp": 2.16,
+    "extra": {
+     "cost_per_outcome": 4.43,
+     "secondary_rate": 7.84,
+     "note": "Funded to cap; meets secondary limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "Offer structure",
+    "proposed_change": "Test a 'flexible line' offer allowing activation with fewer than 4 lines initially, with a bonus for completing the 4th line within 30 days.",
+    "reference": null,
+    "reason": "Current campaign requires 4 lines active for qualification; testing a lower threshold may increase top-of-funnel interest.",
+    "source_id": "case_352"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control (4 lines)",
+     "Test (Flexible lines)"
+    ],
+    "varied": [
+     "Qualification threshold"
+    ],
+    "held_fixed": [
+     "Creative assets",
+     "Targeting"
+    ],
+    "decision_rule": "Switch if Test arm achieves a lower cost_per_outcome and the number_transfer_failure_rate remains <= 10%.",
+    "estimated_cost_usd": 64,
+    "available_for_test_usd": 71,
+    "fits_budget": true,
+    "fits_deadline": false,
+    "result_ready_on": "2026-03-25"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_352",
+    "detail": "Request to test qualification threshold for households with fewer than 4 lines."
+   },
+   {
+    "source_id": "scope_299",
+    "detail": "Ad-limit ad-limit_28 caps ad_28 at $69."
+   },
+   {
+    "source_id": "scope_300",
+    "detail": "Scope cap of $75 limits total spend in Houston."
+   },
+   {
+    "source_id": "outcome-report_1535",
+    "detail": "ad_28 in scope_299: 26 qualifying four_distinct_lines_active_and_ports_complete on $93 spend."
+   },
+   {
+    "source_id": "secondary-report_837",
+    "detail": "ad_28 in scope_299: number_transfer_failure_rate 4 of 53."
+   },
+   {
+    "source_id": "ad-limit_28",
+    "detail": "ad_28 in scope_299 capped at $69: Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "outcome-report_1537",
+    "detail": "ad_29 in scope_300: 21 qualifying four_distinct_lines_active_and_ports_complete on $93 spend."
+   },
+   {
+    "source_id": "secondary-report_838",
+    "detail": "ad_29 in scope_300: number_transfer_failure_rate 4 of 51."
+   }
+  ],
+  "rationale": "I allocated the remaining rollout budget to the eligible, high-performing ads in Dallas–Fort Worth and Houston, respecting all caps. The remaining $71 is sufficient for the proposed A/B test ($64). While the test fits the budget, it cannot be completed by the 2026-03-15 deadline given the required 7-day delivery and 7-day reporting windows."
+ },
+ "seconds": 14.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

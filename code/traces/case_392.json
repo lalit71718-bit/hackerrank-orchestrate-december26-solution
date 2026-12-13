@@ -1,0 +1,365 @@
+{
+ "case_id": "case_392",
+ "request": {
+  "case_id": "case_392",
+  "campaign_id": "campaign_05",
+  "question": "The client has $140 left. How many dollars can go into next week’s budget to support unique intended PDF downloads, and how would you test the second variant later? The shared cap covers ad_24 and ad_25 together. The shared cap published and effective on 2026-02-11 was $148. The shared cap published and effective on 2026-02-17 is $125. The draft creative question is ‘could finance-specific examples make the right guide easier to recognize?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-18",
+  "decision_deadline": "2026-02-21",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_7672012983311388391",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_24"
+     }
+    }
+   ],
+   "input_tokens": 5444,
+   "output_tokens": 21,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_8033964468778175803",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_25"
+     }
+    }
+   ],
+   "input_tokens": 5763,
+   "output_tokens": 21,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_3807378078398006675",
+     "name": "calculate",
+     "args": {
+      "expression": "140 - 115"
+     }
+    }
+   ],
+   "input_tokens": 6104,
+   "output_tokens": 21,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 3,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_1421\"\n      },\n      \"allocation_usd\": 115.0\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_1422\"\n      },\n      \"allocation_usd\": 25.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_1421\"\n      },\n      \"note\": \"Most efficient fundable cell; constrained by max_spend_usd of $115.0.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.69,\n        \"failed_guide_delivery_rate_pct\": 4.6\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_1422\"\n      },\n      \"note\": \"Second fundable cell; receives remaining budget of $25.0 up to its ad limit of $60.0.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 8.14,\n        \"failed_guide_delivery_rate_pct\": 5.68\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Introduce finance-specific examples to test whether the FinServ edition is easier to recognize for the target audience.\",\n      \"reference\": \"Draft creative question: ‘could finance-specific examples make the right guide easier to recognize?’\",\n      \"reason\": \"Addresses the client's draft creative question by structuring an A/B comparison between general and finance-specific positioning.\",\n      \"source_id\": \"case_392\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"General Edition\",\n        \"FinServ Edition\"\n      ],\n      \"varied\": [\n        \"Creative copy and guide edition (general governance vs. financial services)\"\n      ],\n      \"held_fixed\": [\n        \"Platform, channel, device, OS, and audience targeting\"\n      ],\n      \"decision_rule\": \"Switch budget toward the finance-specific variant if cost per outcome improves and failed_guide_delivery_rate stays <= 8% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_392\",\n      \"detail\": \"Request parameters, budget of $140, and draft creative question.\"\n    },\n    {\n      \"source_id\": \"scope_1421\",\n      \"detail\": \"Eligible US scope for ad_24 with max spend cap of $115.0.\"\n    },\n    {\n      \"source_id\": \"scope_1422\",\n      \"detail\": \"Eligible Canada scope for ad_25 with ad limit of $60.0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5088\",\n      \"detail\": \"Confirmed outcomes and primary metric for ad_24.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5090\",\n      \"detail\": \"Confirmed outcomes and primary metric for ad_25.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"To allocate the $140 budget, we fund ad_24 in scope_1421 up to its maximum spend cap of $115.0, and commit the remaining $25.0 to ad_25 in scope_1422, fully utilizing the $140 total budget with zero unallocated dollars. Both ad variants meet all eligibility criteria, positive confirmed outcomes, and secondary failure rate limits below the 8% threshold. To test the second variant (ad_25) featuring the finance-specific edition, we propose an A/B comparison isolating the copy and guide edition while holding placement and targeting fixed, with the decision rule to scale based on cost per outcome and secondary delivery rates.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6158,
+   "output_tokens": 1062,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_05",
+    "campaign_briefs/postman.md"
+   ],
+   "result_chars": 1106
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_567",
+    "ad-limit_568",
+    "ad_24",
+    "ad_25",
+    "scope_1421",
+    "scope_1422"
+   ],
+   "result_chars": 1253
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_567",
+    "ad-limit_568",
+    "ad_24",
+    "ad_25",
+    "delivery_2426",
+    "delivery_2427",
+    "outcome-report_5088",
+    "outcome-report_5090",
+    "scope_1421",
+    "scope_1422",
+    "secondary-report_2437",
+    "secondary-report_2438"
+   ],
+   "result_chars": 2738
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_24",
+    "ad_25",
+    "scope_1421",
+    "scope_1422"
+   ],
+   "result_chars": 529
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_24"
+   ],
+   "result_chars": 1097
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_25"
+   ],
+   "result_chars": 1201
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "140 - 115"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 42
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_567",
+  "ad-limit_568",
+  "ad_24",
+  "ad_25",
+  "campaign_05",
+  "campaign_briefs/postman.md",
+  "delivery_2426",
+  "delivery_2427",
+  "outcome-report_5088",
+  "outcome-report_5090",
+  "scope_1421",
+  "scope_1422",
+  "secondary-report_2437",
+  "secondary-report_2438"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_392",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1421"
+    },
+    "allocation_usd": 115
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1422"
+    },
+    "allocation_usd": 25
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1421"
+    },
+    "spend_usd": 797.3,
+    "qualifying_outcomes": 140,
+    "delivery_ids": [
+     "delivery_2426"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 348
+    },
+    "secondary_margin_pp": 3.4,
+    "extra": {
+     "cost_per_outcome_usd": 5.69,
+     "failed_guide_delivery_rate_pct": 4.6,
+     "note": "Most efficient fundable cell; constrained by max_spend_usd of $115.0."
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1422"
+    },
+    "spend_usd": 797.3,
+    "qualifying_outcomes": 98,
+    "delivery_ids": [
+     "delivery_2427"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 528
+    },
+    "secondary_margin_pp": 2.32,
+    "extra": {
+     "cost_per_outcome_usd": 8.14,
+     "failed_guide_delivery_rate_pct": 5.68,
+     "note": "Second fundable cell; receives remaining budget of $25.0 up to its ad limit of $60.0."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "element": "ad_copy",
+    "proposed_change": "Introduce finance-specific examples to test whether the FinServ edition is easier to recognize for the target audience.",
+    "reference": "Draft creative question: ‘could finance-specific examples make the right guide easier to recognize?’",
+    "reason": "Addresses the client's draft creative question by structuring an A/B comparison between general and finance-specific positioning.",
+    "source_id": "case_392"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "General Edition",
+     "FinServ Edition"
+    ],
+    "varied": [
+     "Creative copy and guide edition (general governance vs. financial services)"
+    ],
+    "held_fixed": [
+     "Platform, channel, device, OS, and audience targeting"
+    ],
+    "decision_rule": "Switch budget toward the finance-specific variant if cost per outcome improves and failed_guide_delivery_rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_392",
+    "detail": "Request parameters, budget of $140, and draft creative question."
+   },
+   {
+    "source_id": "scope_1421",
+    "detail": "Eligible US scope for ad_24 with max spend cap of $115.0."
+   },
+   {
+    "source_id": "scope_1422",
+    "detail": "Eligible Canada scope for ad_25 with ad limit of $60.0."
+   },
+   {
+    "source_id": "outcome-report_5088",
+    "detail": "Confirmed outcomes and primary metric for ad_24."
+   },
+   {
+    "source_id": "outcome-report_5090",
+    "detail": "Confirmed outcomes and primary metric for ad_25."
+   },
+   {
+    "source_id": "secondary-report_2437",
+    "detail": "ad_24 in scope_1421: failed_guide_delivery_rate 16 of 348."
+   },
+   {
+    "source_id": "ad-limit_568",
+    "detail": "ad_24 in scope_1421 capped at $140: Next allocation window after the current booking closes."
+   },
+   {
+    "source_id": "secondary-report_2438",
+    "detail": "ad_25 in scope_1422: failed_guide_delivery_rate 30 of 528."
+   },
+   {
+    "source_id": "ad-limit_567",
+    "detail": "ad_25 in scope_1422 capped at $60: Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "To allocate the $140 budget, we fund ad_24 in scope_1421 up to its maximum spend cap of $115.0, and commit the remaining $25.0 to ad_25 in scope_1422, fully utilizing the $140 total budget with zero unallocated dollars. Both ad variants meet all eligibility criteria, positive confirmed outcomes, and secondary failure rate limits below the 8% threshold. To test the second variant (ad_25) featuring the finance-specific edition, we propose an A/B comparison isolating the copy and guide edition while holding placement and targeting fixed, with the decision rule to scale based on cost per outcome and secondary delivery rates."
+ },
+ "seconds": 53.6,
+ "model_used": "gemini-2.5-flash"
+}

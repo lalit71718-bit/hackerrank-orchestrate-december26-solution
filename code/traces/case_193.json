@@ -1,0 +1,406 @@
+{
+ "case_id": "case_193",
+ "request": {
+  "case_id": "case_193",
+  "campaign_id": "campaign_22",
+  "question": "Can we use Gong cha Vietnam to set an engagement target for the next creative test? Which client spend still makes sense for fulfilled paid featured-drink orders? Use delivery_2078 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-26",
+  "decision_deadline": "2026-07-28",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_6602141686678518556",
+     "name": "get_peer_ads",
+     "args": {}
+    }
+   ],
+   "input_tokens": 6057,
+   "output_tokens": 12,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_11319846662309157708",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_102"
+     }
+    }
+   ],
+   "input_tokens": 6848,
+   "output_tokens": 22,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_13514867793015284747",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_105"
+     }
+    }
+   ],
+   "input_tokens": 7251,
+   "output_tokens": 22,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 3,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_416711895852941659",
+     "name": "calculate",
+     "args": {
+      "expression": "749.52/120"
+     }
+    }
+   ],
+   "input_tokens": 7635,
+   "output_tokens": 23,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 4,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_12060892373720657049",
+     "name": "calculate",
+     "args": {
+      "expression": "936.84/216"
+     }
+    }
+   ],
+   "input_tokens": 7694,
+   "output_tokens": 23,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 5,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1164\"\n      },\n      \"allocation_usd\": 135\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1164\"\n      },\n      \"note\": \"Fundable eligible cell with confirmed outcome cost of $3.92 and cancellation rate of 4.35% (well within the <=8% limit).\",\n      \"extra\": {\n        \"spend_usd\": 596.32,\n        \"qualifying_outcomes\": 152,\n        \"cost_per_outcome_usd\": 3.92,\n        \"secondary_rate_pct\": 4.35\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_1164\"\n      },\n      \"note\": \"Alternative ad in Los Angeles scope; higher cost per outcome ($4.97 vs $3.92) so budget is committed to ad_102 first.\",\n      \"extra\": {\n        \"spend_usd\": 596.32,\n        \"qualifying_outcomes\": 120,\n        \"cost_per_outcome_usd\": 4.97,\n        \"secondary_rate_pct\": 5.56\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"visual arrangement and themed styling\",\n      \"proposed_change\": \"Incorporate a multi-product hero arrangement showcasing the full collection of tiramisu drink options alongside seasonal garnish props (similar to Gong cha Vietnam's 3-drink showcase).\",\n      \"reference\": \"media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg\",\n      \"reason\": \"Gong cha Vietnam's Ho Chi Minh City delivery (delivery_740) achieved 120 fulfilled pickup orders with a 0% pickup cancellation rate, while their Hanoi delivery (delivery_741) achieved 216 fulfilled orders at $4.34 cost per order. Adopting a multi-beverage visual spread highlights the variety and drives higher engagement.\",\n      \"source_id\": \"delivery_740\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_193\",\n      \"detail\": \"Question and constraints for review, referencing delivery_2078 and budget of $135.\"\n    },\n    {\n      \"source_id\": \"campaign_22\",\n      \"detail\": \"Campaign brief for CHAGEE tiramisu teas campaign in Los Angeles and Orange County.\"\n    },\n    {\n      \"source_id\": \"scope_1164\",\n      \"detail\": \"Eligible scope in Los Angeles with $135 spend cap.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4360\",\n      \"detail\": \"Confirmed outcomes and performance for ad_102 in scope_1164 (delivery_2075).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2128\",\n      \"detail\": \"Confirmed paid pickup cancellation rate (4.35%) for ad_102 in scope_1164.\"\n    },\n    {\n      \"source_id\": \"delivery_740\",\n      \"detail\": \"Gong cha Vietnam peer delivery reference in Ho Chi Minh City.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We commit the full $135 budget to ad_102 in scope_1164 (Los Angeles), which delivered a confirmed cost per outcome of $3.92 and a cancellation rate of 4.35% (passing the <=8% limit). Scope_1163 and Orange County (scope_1165) are ineligible. Inspired by Gong cha Vietnam's multi-product hero showcase (delivery_740), we recommend updating future creatives to feature both tiramisu tea variants together. No budget is left unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7768,
+   "output_tokens": 1065,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_22",
+    "campaign_briefs/chagee.md"
+   ],
+   "result_chars": 777
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1163",
+    "scope_1164",
+    "scope_1165"
+   ],
+   "result_chars": 1214
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_101",
+    "ad_102",
+    "delivery_2075",
+    "delivery_2076",
+    "delivery_2077",
+    "delivery_2078",
+    "outcome-report_4360",
+    "outcome-report_4362",
+    "outcome-report_4364",
+    "scope_1163",
+    "scope_1164",
+    "scope_1165",
+    "secondary-report_2128",
+    "secondary-report_2129",
+    "secondary-report_2130"
+   ],
+   "result_chars": 4890
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_102",
+    "scope_1164"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_peer_ads",
+   "args": {},
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_105",
+    "delivery_740",
+    "delivery_741",
+    "outcome-report_1081",
+    "outcome-report_1082",
+    "outcome-report_1083",
+    "outcome-report_1084",
+    "scope_277",
+    "scope_278",
+    "secondary-report_602",
+    "secondary-report_603"
+   ],
+   "result_chars": 2157
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_102"
+   ],
+   "result_chars": 1332
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_105"
+   ],
+   "result_chars": 1293
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "749.52/120"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 44
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "936.84/216"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 45
+  }
+ ],
+ "retrieved_ids": [
+  "ad_101",
+  "ad_102",
+  "ad_105",
+  "campaign_22",
+  "campaign_briefs/chagee.md",
+  "delivery_2075",
+  "delivery_2076",
+  "delivery_2077",
+  "delivery_2078",
+  "delivery_740",
+  "delivery_741",
+  "outcome-report_1081",
+  "outcome-report_1082",
+  "outcome-report_1083",
+  "outcome-report_1084",
+  "outcome-report_4360",
+  "outcome-report_4362",
+  "outcome-report_4364",
+  "scope_1163",
+  "scope_1164",
+  "scope_1165",
+  "scope_277",
+  "scope_278",
+  "secondary-report_2128",
+  "secondary-report_2129",
+  "secondary-report_2130",
+  "secondary-report_602",
+  "secondary-report_603"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_193",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1164"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1164"
+    },
+    "spend_usd": 596.32,
+    "qualifying_outcomes": 152,
+    "delivery_ids": [
+     "delivery_2075"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 4.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 13,
+     "denominator": 299
+    },
+    "secondary_margin_pp": 3.65,
+    "extra": {
+     "spend_usd": 596.32,
+     "qualifying_outcomes": 152,
+     "cost_per_outcome_usd": 3.92,
+     "secondary_rate_pct": 4.35,
+     "note": "Fundable eligible cell with confirmed outcome cost of $3.92 and cancellation rate of 4.35% (well within the <=8% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1164"
+    },
+    "spend_usd": 596.32,
+    "qualifying_outcomes": 120,
+    "delivery_ids": [
+     "delivery_2076"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 432
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "spend_usd": 596.32,
+     "qualifying_outcomes": 120,
+     "cost_per_outcome_usd": 4.97,
+     "secondary_rate_pct": 5.56,
+     "note": "Alternative ad in Los Angeles scope; higher cost per outcome ($4.97 vs $3.92) so budget is committed to ad_102 first."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "visual arrangement and themed styling",
+    "proposed_change": "Incorporate a multi-product hero arrangement showcasing the full collection of tiramisu drink options alongside seasonal garnish props (similar to Gong cha Vietnam's 3-drink showcase).",
+    "reference": "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg",
+    "reason": "Gong cha Vietnam's Ho Chi Minh City delivery (delivery_740) achieved 120 fulfilled pickup orders with a 0% pickup cancellation rate, while their Hanoi delivery (delivery_741) achieved 216 fulfilled orders at $4.34 cost per order. Adopting a multi-beverage visual spread highlights the variety and drives higher engagement.",
+    "source_id": "delivery_740"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_193",
+    "detail": "Question and constraints for review, referencing delivery_2078 and budget of $135."
+   },
+   {
+    "source_id": "campaign_22",
+    "detail": "Campaign brief for CHAGEE tiramisu teas campaign in Los Angeles and Orange County."
+   },
+   {
+    "source_id": "scope_1164",
+    "detail": "Eligible scope in Los Angeles with $135 spend cap."
+   },
+   {
+    "source_id": "outcome-report_4360",
+    "detail": "Confirmed outcomes and performance for ad_102 in scope_1164 (delivery_2075)."
+   },
+   {
+    "source_id": "secondary-report_2128",
+    "detail": "Confirmed paid pickup cancellation rate (4.35%) for ad_102 in scope_1164."
+   },
+   {
+    "source_id": "delivery_740",
+    "detail": "Gong cha Vietnam peer delivery reference in Ho Chi Minh City."
+   }
+  ],
+  "rationale": "We commit the full $135 budget to ad_102 in scope_1164 (Los Angeles), which delivered a confirmed cost per outcome of $3.92 and a cancellation rate of 4.35% (passing the <=8% limit). Scope_1163 and Orange County (scope_1165) are ineligible. Inspired by Gong cha Vietnam's multi-product hero showcase (delivery_740), we recommend updating future creatives to feature both tiramisu tea variants together. No budget is left unallocated."
+ },
+ "seconds": 80.5,
+ "model_used": "gemini-2.5-flash"
+}

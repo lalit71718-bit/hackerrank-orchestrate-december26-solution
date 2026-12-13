@@ -1,0 +1,258 @@
+{
+ "case_id": "case_473",
+ "request": {
+  "case_id": "case_473",
+  "campaign_id": "campaign_08",
+  "question": "Which additional spend can we actually use for first completed eligible trade-in estimates before the next operating cutoff? Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-05",
+  "decision_deadline": "2026-11-09",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"scope\": {\n        \"scope_id\": \"scope_951\"\n      },\n      \"allocation_usd\": 70\n    },\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_952\"\n      },\n      \"allocation_usd\": 77\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"scope\": {\n        \"scope_id\": \"scope_951\"\n      },\n      \"note\": \"Most efficient ad (CPO $8.06). Allocation limited by scope cap of $70.\",\n      \"extra\": {\n        \"cpo_usd\": 8.06,\n        \"invalid_estimate_rate_pct\": 4.6\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_952\"\n      },\n      \"note\": \"Second most efficient ad (CPO $14.10). Allocation limited by ad-specific limit of $77.\",\n      \"extra\": {\n        \"cpo_usd\": 14.1,\n        \"invalid_estimate_rate_pct\": 5.26\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Scope 951 has a $70 max spend; Ad 38 in Scope 952 has a $77 ad limit.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Both ads have confirmed primary and secondary metrics meeting the <8% invalid_estimate_rate limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the full available capacity for both eligible cells. Ad 37 (California) is the most efficient at $8.06 CPO and is capped by the scope limit of $70. Ad 38 (New York) is the next most efficient at $14.10 CPO and is capped by its specific ad limit of $77. This utilizes $147 of the $155 budget, leaving $8 unallocated as no further capacity exists.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5271,
+   "output_tokens": 610,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_08",
+    "campaign_briefs/apple.md"
+   ],
+   "result_chars": 800
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_372",
+    "ad-limit_373",
+    "ad_37",
+    "ad_38",
+    "scope_951",
+    "scope_952"
+   ],
+   "result_chars": 1265
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_372",
+    "ad-limit_373",
+    "ad_37",
+    "ad_38",
+    "delivery_1769",
+    "delivery_1770",
+    "outcome-report_3718",
+    "outcome-report_3720",
+    "scope_951",
+    "scope_952",
+    "secondary-report_1838",
+    "secondary-report_1839"
+   ],
+   "result_chars": 2742
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_37",
+    "ad_38",
+    "scope_951",
+    "scope_952"
+   ],
+   "result_chars": 526
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_372",
+  "ad-limit_373",
+  "ad_37",
+  "ad_38",
+  "campaign_08",
+  "campaign_briefs/apple.md",
+  "delivery_1769",
+  "delivery_1770",
+  "outcome-report_3718",
+  "outcome-report_3720",
+  "scope_951",
+  "scope_952",
+  "secondary-report_1838",
+  "secondary-report_1839"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_473",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_951"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_952"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 8,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_951"
+    },
+    "spend_usd": 789.53,
+    "qualifying_outcomes": 98,
+    "delivery_ids": [
+     "delivery_1769"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.06,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 4.6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 609
+    },
+    "secondary_margin_pp": 3.4,
+    "extra": {
+     "cpo_usd": 8.06,
+     "invalid_estimate_rate_pct": 4.6,
+     "note": "Most efficient ad (CPO $8.06). Allocation limited by scope cap of $70."
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_952"
+    },
+    "spend_usd": 789.53,
+    "qualifying_outcomes": 56,
+    "delivery_ids": [
+     "delivery_1770"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 14.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 34,
+     "denominator": 646
+    },
+    "secondary_margin_pp": 2.74,
+    "extra": {
+     "cpo_usd": 14.1,
+     "invalid_estimate_rate_pct": 5.26,
+     "note": "Second most efficient ad (CPO $14.10). Allocation limited by ad-specific limit of $77."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_473",
+    "detail": "Request: $155 budget, objective cost_per_outcome, secondary invalid_estimate_rate <= 8%, cutoff 2026-11-05."
+   },
+   {
+    "source_id": "scope_951",
+    "detail": "Eligible California placement for Phone owners comparing the upgrade price after trade-in; scope cap $70."
+   },
+   {
+    "source_id": "outcome-report_3718",
+    "detail": "ad_37 in scope_951: 98 qualifying first_completed_eligible_trade_in_estimate on $789.53 spend."
+   },
+   {
+    "source_id": "secondary-report_1838",
+    "detail": "ad_37 in scope_951: invalid_estimate_rate 28 of 609."
+   },
+   {
+    "source_id": "ad-limit_372",
+    "detail": "ad_37 in scope_951 capped at $155: Next release for supported trade-in devices before the price list changes."
+   },
+   {
+    "source_id": "scope_952",
+    "detail": "Eligible New York placement for Phone owners comparing the upgrade price after trade-in; scope cap $None."
+   },
+   {
+    "source_id": "outcome-report_3720",
+    "detail": "ad_38 in scope_952: 56 qualifying first_completed_eligible_trade_in_estimate on $789.53 spend."
+   },
+   {
+    "source_id": "secondary-report_1839",
+    "detail": "ad_38 in scope_952: invalid_estimate_rate 34 of 646."
+   },
+   {
+    "source_id": "ad-limit_373",
+    "detail": "ad_38 in scope_952 capped at $77: Approved local backup capacity."
+   }
+  ],
+  "rationale": "I have allocated the full available capacity for both eligible cells. Ad 37 (California) is the most efficient at $8.06 CPO and is capped by the scope limit of $70. Ad 38 (New York) is the next most efficient at $14.10 CPO and is capped by its specific ad limit of $77. This utilizes $147 of the $155 budget, leaving $8 unallocated as no further capacity exists."
+ },
+ "seconds": 13.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

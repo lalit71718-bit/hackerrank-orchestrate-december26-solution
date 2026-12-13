@@ -1,0 +1,417 @@
+{
+ "case_id": "case_494",
+ "request": {
+  "case_id": "case_494",
+  "campaign_id": "campaign_02",
+  "question": "Can we use Best Buy to set an engagement target for the next creative test? Which client spend still makes sense for net fulfilled featured Apple units? Use delivery_2290 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_7912979704033942019",
+     "name": "get_peer_ads",
+     "args": {}
+    },
+    {
+     "id": "call_7912979704033941994",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_09"
+     }
+    },
+    {
+     "id": "call_7912979704033941969",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_11"
+     }
+    }
+   ],
+   "input_tokens": 5572,
+   "output_tokens": 54,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_3986208617136634305",
+     "name": "calculate",
+     "args": {
+      "expression": "3072 / 90480"
+     }
+    }
+   ],
+   "input_tokens": 7727,
+   "output_tokens": 24,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1318\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1318\",\n        \"scope_spend_cap_usd\": 125.0\n      },\n      \"note\": \"Funded up to the $125 scope spend cap. Achieves 26.77 confirmed outcomes per $100 and meets the late gift fulfillment rate limit (2.7% <= 6%).\",\n      \"extra\": {\n        \"spend_usd\": 1195.36,\n        \"confirmed_outcomes\": 320,\n        \"outcomes_per_100_usd\": 26.77,\n        \"late_gift_fulfillment_rate_pct\": 2.7\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_1318\"\n      },\n      \"note\": \"Alternative ad in scope_1318; has lower efficiency (21.42 outcomes per $100) than ad_09.\",\n      \"extra\": {\n        \"spend_usd\": 1195.36,\n        \"confirmed_outcomes\": 256,\n        \"outcomes_per_100_usp\": 21.42,\n        \"late_gift_fulfillment_rate_pct\": 4.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_1319\"\n      },\n      \"note\": \"Excluded from funding because scope_1319 is ineligible for this request (eligible=0).\",\n      \"extra\": {\n        \"eligible\": 0\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"element\": \"Ad copy and value proposition\",\n      \"proposed_change\": \"Incorporate an engagement-based framing or localized pickup/fulfillment messaging inspired by Best Buy's peer ad (delivery_2290), targeting a ~3.4% interaction rate benchmark.\",\n      \"reference\": \"Best Buy peer delivery_2290 in Twin Cities (scope_1317) achieving 3,072 engagement interactions across 90,480 impressions (3.4% interaction rate).\",\n      \"reason\": \"Best Buy's peer ad delivery_2290 successfully generated robust engagement and fulfilled Garmin units among Twin Cities gift buyers. Setting a similar engagement target of ~3.4% interaction rate can guide future creative variants for Apple products.\",\n      \"source_id\": \"delivery_2290\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_494\",\n      \"detail\": \"Request parameters including budget ($125), objective (max_confirmed_outcomes), success event (net_fulfilled_featured_apple_unit), secondary metric (late_gift_fulfillment_rate <= 6%), and as_of date (2026-12-20).\"\n    },\n    {\n      \"source_id\": \"scope_1318\",\n      \"detail\": \"Eligible scope in Twin Cities with max spend cap $125.\"\n    },\n    {\n      \"source_id\": \"scope_1319\",\n      \"detail\": \"Ineligible scope in Chicago (eligible=0).\"\n    },\n    {\n      \"source_id\": \"delivery_2287\",\n      \"detail\": \"Ad_09 performance in scope_1318: spend $1195.36, 320 confirmed outcomes, 2.7% late gift fulfillment rate.\"\n    },\n    {\n      \"source_id\": \"delivery_2288\",\n      \"detail\": \"Ad_11 performance in scope_1318: spend $1195.36, 256 confirmed outcomes, 4.0% late gift fulfillment rate.\"\n    },\n    {\n      \"source_id\": \"delivery_2290\",\n      \"detail\": \"Best Buy peer ad delivery in Twin Cities showing 3,072 engagement interactions on 90,480 impressions (~3.4% interaction rate).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full $125 budget to ad_09 in scope_1318, which is the most efficient fundable cell with 26.77 confirmed outcomes per $100 and a 2.7% late gift fulfillment rate (well below the 6% ceiling). Ad_11 is less efficient in the same scope, and scope_1319 is ineligible. Based on Best Buy peer delivery_2290 in the Twin Cities, which achieved a 3.4% engagement interaction rate (3,072 interactions on 90,480 impressions), we can establish an engagement target of ~3.4% for future creative tests. Net fulfilled featured Apple units are counted using paid and fulfilled units minus cancellations and returns.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7788,
+   "output_tokens": 1302,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_02",
+    "campaign_briefs/target.md"
+   ],
+   "result_chars": 1004
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1318",
+    "scope_1319"
+   ],
+   "result_chars": 824
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_09",
+    "ad_11",
+    "delivery_2287",
+    "delivery_2288",
+    "delivery_2289",
+    "outcome-report_4803",
+    "outcome-report_4805",
+    "outcome-report_4807",
+    "scope_1318",
+    "scope_1319",
+    "secondary-report_2308",
+    "secondary-report_2309",
+    "secondary-report_2310"
+   ],
+   "result_chars": 3786
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_09",
+    "scope_1318"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_peer_ads",
+   "args": {},
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_10",
+    "delivery_2024",
+    "delivery_2290",
+    "delivery_722",
+    "delivery_723",
+    "outcome-report_1045",
+    "outcome-report_1046",
+    "outcome-report_1047",
+    "outcome-report_1048",
+    "outcome-report_4252",
+    "outcome-report_4253",
+    "outcome-report_4809",
+    "outcome-report_4810",
+    "scope_1124",
+    "scope_1317",
+    "scope_259",
+    "scope_260",
+    "secondary-report_584",
+    "secondary-report_585"
+   ],
+   "result_chars": 3743
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_09"
+   ],
+   "result_chars": 1383
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_11"
+   ],
+   "result_chars": 1283
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "3072 / 90480"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 46
+  }
+ ],
+ "retrieved_ids": [
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "campaign_02",
+  "campaign_briefs/target.md",
+  "delivery_2024",
+  "delivery_2287",
+  "delivery_2288",
+  "delivery_2289",
+  "delivery_2290",
+  "delivery_722",
+  "delivery_723",
+  "outcome-report_1045",
+  "outcome-report_1046",
+  "outcome-report_1047",
+  "outcome-report_1048",
+  "outcome-report_4252",
+  "outcome-report_4253",
+  "outcome-report_4803",
+  "outcome-report_4805",
+  "outcome-report_4807",
+  "outcome-report_4809",
+  "outcome-report_4810",
+  "scope_1124",
+  "scope_1317",
+  "scope_1318",
+  "scope_1319",
+  "scope_259",
+  "scope_260",
+  "secondary-report_2308",
+  "secondary-report_2309",
+  "secondary-report_2310",
+  "secondary-report_584",
+  "secondary-report_585"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_494",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "spend_usd": 1195.36,
+    "qualifying_outcomes": 320,
+    "delivery_ids": [
+     "delivery_2287"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 320,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 26.77
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 592
+    },
+    "secondary_margin_pp": 3.3,
+    "extra": {
+     "spend_usd": 1195.36,
+     "confirmed_outcomes": 320,
+     "outcomes_per_100_usd": 26.77,
+     "late_gift_fulfillment_rate_pct": 2.7,
+     "note": "Funded up to the $125 scope spend cap. Achieves 26.77 confirmed outcomes per $100 and meets the late gift fulfillment rate limit (2.7% <= 6%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "spend_usd": 1195.36,
+    "qualifying_outcomes": 256,
+    "delivery_ids": [
+     "delivery_2288"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 256,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 21.42
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 800
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "spend_usd": 1195.36,
+     "confirmed_outcomes": 256,
+     "outcomes_per_100_usp": 21.42,
+     "late_gift_fulfillment_rate_pct": 4.0,
+     "note": "Alternative ad in scope_1318; has lower efficiency (21.42 outcomes per $100) than ad_09."
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1319"
+    },
+    "spend_usd": 1407.84,
+    "qualifying_outcomes": 480,
+    "delivery_ids": [
+     "delivery_2289"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 480,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 34.09
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 1440
+    },
+    "secondary_margin_pp": 2.67,
+    "extra": {
+     "eligible": 0,
+     "note": "Excluded from funding because scope_1319 is ineligible for this request (eligible=0)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "Ad copy and value proposition",
+    "proposed_change": "Incorporate an engagement-based framing or localized pickup/fulfillment messaging inspired by Best Buy's peer ad (delivery_2290), targeting a ~3.4% interaction rate benchmark.",
+    "reference": "Best Buy peer delivery_2290 in Twin Cities (scope_1317) achieving 3,072 engagement interactions across 90,480 impressions (3.4% interaction rate).",
+    "reason": "Best Buy's peer ad delivery_2290 successfully generated robust engagement and fulfilled Garmin units among Twin Cities gift buyers. Setting a similar engagement target of ~3.4% interaction rate can guide future creative variants for Apple products.",
+    "source_id": "delivery_2290"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_494",
+    "detail": "Request parameters including budget ($125), objective (max_confirmed_outcomes), success event (net_fulfilled_featured_apple_unit), secondary metric (late_gift_fulfillment_rate <= 6%), and as_of date (2026-12-20)."
+   },
+   {
+    "source_id": "scope_1318",
+    "detail": "Eligible scope in Twin Cities with max spend cap $125."
+   },
+   {
+    "source_id": "scope_1319",
+    "detail": "Ineligible scope in Chicago (eligible=0)."
+   },
+   {
+    "source_id": "delivery_2287",
+    "detail": "Ad_09 performance in scope_1318: spend $1195.36, 320 confirmed outcomes, 2.7% late gift fulfillment rate."
+   },
+   {
+    "source_id": "delivery_2288",
+    "detail": "Ad_11 performance in scope_1318: spend $1195.36, 256 confirmed outcomes, 4.0% late gift fulfillment rate."
+   },
+   {
+    "source_id": "delivery_2290",
+    "detail": "Best Buy peer ad delivery in Twin Cities showing 3,072 engagement interactions on 90,480 impressions (~3.4% interaction rate)."
+   },
+   {
+    "source_id": "outcome-report_4803",
+    "detail": "ad_09 in scope_1318: 320 qualifying net_fulfilled_featured_apple_unit on $1195.36 spend."
+   },
+   {
+    "source_id": "secondary-report_2308",
+    "detail": "ad_09 in scope_1318: late_gift_fulfillment_rate 16 of 592."
+   }
+  ],
+  "rationale": "We allocate the full $125 budget to ad_09 in scope_1318, which is the most efficient fundable cell with 26.77 confirmed outcomes per $100 and a 2.7% late gift fulfillment rate (well below the 6% ceiling). Ad_11 is less efficient in the same scope, and scope_1319 is ineligible. Based on Best Buy peer delivery_2290 in the Twin Cities, which achieved a 3.4% engagement interaction rate (3,072 interactions on 90,480 impressions), we can establish an engagement target of ~3.4% for future creative tests. Net fulfilled featured Apple units are counted using paid and fulfilled units minus cancellations and returns."
+ },
+ "seconds": 39.5,
+ "model_used": "gemini-2.5-flash"
+}

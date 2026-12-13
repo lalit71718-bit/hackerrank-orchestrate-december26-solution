@@ -1,0 +1,311 @@
+{
+ "case_id": "case_52",
+ "request": {
+  "case_id": "case_52",
+  "campaign_id": "campaign_16",
+  "question": "Use the Nashik receipt pilot to reserve the next slot. The treatment looks better on the dashboard. Reconcile the assignment audit, paid receipts and rejected codes, state what can be credited to the new opening line, and give a clean comparison if needed. Count one paid receipt-verified purchase per eligible campaign code. Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_191\"\n      },\n      \"allocation_usd\": 150\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_191\"\n      },\n      \"note\": \"Incumbent ad_71 in eligible Nashik scope_191 has a lower cost per outcome ($7.34) than ad_167 ($8.80) and fully absorbs the $150 budget.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 7.34,\n        \"secondary_rate_pct\": 9.17\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope\": {\n        \"scope_id\": \"scope_191\"\n      },\n      \"note\": \"Treatment ad_167 in scope_191 has a higher cost per outcome ($8.80). Furthermore, its pooled dashboard figure mixes in ineligible out-of-scope deliveries (scope_193), so only $8.80 is credited to the new opening line in scope_191.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 8.80,\n        \"secondary_rate_pct\": 8.33\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"Storefront Artwork & Caption\",\n      \"proposed_change\": \"Render the common storefront photo cropped to the top 76% of its height with the supplied Nashik caption and CTA unchanged. Exclude any artwork showing another store address.\",\n      \"reference\": \"ad-limit_704 / ad-limit_703\",\n      \"reason\": \"Clearance rules state that only the top 76% height render is cleared for the Nashik placement, and artwork showing another store address must be excluded.\",\n      \"source_id\": \"ad-limit_704\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_52\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The treatment caption adds 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"\n      ],\n      \"finding\": \"Arm 01 (ad_71 in scope_191) spent $352.23 for 48 outcomes at $7.34 per outcome with a 9.17% secondary rate. Arm 02 (ad_167) shows a pooled dashboard figure of $4.35 per outcome, but within the eligible Nashik scope_191 (delivery_622) it spent $211.32 for 24 outcomes at $8.80 per outcome with an 8.33% secondary rate. Because arm_02's dashboard pooling mixes in ineligible out-of-scope deliveries (delivery_623 in scope_193), only the valid scope_191 performance ($8.80 per outcome) can be credited to the new opening line. Both arms met the <=10% invalid campaign code limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_52\",\n      \"detail\": \"Request parameters for case_52 including budget of $150 and Nashik receipt pilot\"\n    },\n    {\n      \"source_id\": \"campaign_16\",\n      \"detail\": \"Campaign brief for Amul campaign_16\"\n    },\n    {\n      \"source_id\": \"scope_191\",\n      \"detail\": \"Eligible Nashik scope with max spend cap $150\"\n    },\n    {\n      \"source_id\": \"ad-limit_703\",\n      \"detail\": \"Storefront artwork clearance limit for ad_71\"\n    },\n    {\n      \"source_id\": \"ad-limit_704\",\n      \"detail\": \"Storefront artwork clearance limit for ad_167\"\n    },\n    {\n      \"source_id\": \"ab-test_52\",\n      \"detail\": \"Completed A/B test comparing incumbent ad_71 and treatment ad_167\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full $150 budget to incumbent ad_71 in eligible Nashik scope_191 because it achieves a lower cost per outcome ($7.34) than the treatment ad_167 ($8.80). Reconciling the assignment audit and dashboard reveals that ad_167's apparent better dashboard performance ($4.35) is an artifact of pooling an ineligible out-of-scope delivery (scope_193); strictly within scope_191, only $8.80 per outcome can be credited to the new opening line. Both ads successfully met the secondary invalid campaign code rate limit of <=10%. For the next booking, storefront artwork must display the top 76% cropped height render of the common storefront photo with the supplied Nashik caption and CTA unchanged, excluding any other store address.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7469,
+   "output_tokens": 1339,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_16",
+    "campaign_briefs/amul.md"
+   ],
+   "result_chars": 736
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_703",
+    "ad-limit_704",
+    "ad_167",
+    "ad_71",
+    "scope_191",
+    "scope_192",
+    "scope_193"
+   ],
+   "result_chars": 2058
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_703",
+    "ad-limit_704",
+    "ad_167",
+    "ad_71",
+    "ad_72",
+    "delivery_621",
+    "delivery_622",
+    "delivery_623",
+    "delivery_624",
+    "outcome-report_1298",
+    "outcome-report_1300",
+    "outcome-report_1302",
+    "outcome-report_1304",
+    "scope_191",
+    "scope_192",
+    "scope_193",
+    "secondary-report_714",
+    "secondary-report_715",
+    "secondary-report_716",
+    "secondary-report_717"
+   ],
+   "result_chars": 5491
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_71",
+    "scope_191"
+   ],
+   "result_chars": 441
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_52",
+    "ad_167",
+    "ad_71",
+    "delivery_621",
+    "delivery_622",
+    "delivery_623",
+    "outcome-report_1298",
+    "outcome-report_1300",
+    "outcome-report_1302",
+    "scope_191",
+    "scope_193",
+    "secondary-report_714",
+    "secondary-report_715",
+    "secondary-report_716"
+   ],
+   "result_chars": 2875
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_52",
+  "ad-limit_703",
+  "ad-limit_704",
+  "ad_167",
+  "ad_71",
+  "ad_72",
+  "campaign_16",
+  "campaign_briefs/amul.md",
+  "delivery_621",
+  "delivery_622",
+  "delivery_623",
+  "delivery_624",
+  "outcome-report_1298",
+  "outcome-report_1300",
+  "outcome-report_1302",
+  "outcome-report_1304",
+  "scope_191",
+  "scope_192",
+  "scope_193",
+  "secondary-report_714",
+  "secondary-report_715",
+  "secondary-report_716",
+  "secondary-report_717"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_52",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_191"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_191"
+    },
+    "spend_usd": 352.23,
+    "qualifying_outcomes": 48,
+    "delivery_ids": [
+     "delivery_621"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 9.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 327
+    },
+    "secondary_margin_pp": 0.83,
+    "extra": {
+     "cost_per_outcome_usd": 7.34,
+     "secondary_rate_pct": 9.17,
+     "note": "Incumbent ad_71 in eligible Nashik scope_191 has a lower cost per outcome ($7.34) than ad_167 ($8.80) and fully absorbs the $150 budget."
+    }
+   },
+   {
+    "ad_variant_id": "ad_167",
+    "scope": {
+     "scope_id": "scope_191"
+    },
+    "spend_usd": 211.32,
+    "qualifying_outcomes": 24,
+    "delivery_ids": [
+     "delivery_622"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 180
+    },
+    "secondary_margin_pp": 1.67,
+    "extra": {
+     "cost_per_outcome_usd": 8.8,
+     "secondary_rate_pct": 8.33,
+     "note": "Treatment ad_167 in scope_191 has a higher cost per outcome ($8.80). Furthermore, its pooled dashboard figure mixes in ineligible out-of-scope deliveries (scope_193), so only $8.80 is credited to the new opening line in scope_191."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "Storefront Artwork & Caption",
+    "proposed_change": "Render the common storefront photo cropped to the top 76% of its height with the supplied Nashik caption and CTA unchanged. Exclude any artwork showing another store address.",
+    "reference": "ad-limit_704 / ad-limit_703",
+    "reason": "Clearance rules state that only the top 76% height render is cleared for the Nashik placement, and artwork showing another store address must be excluded.",
+    "source_id": "ad-limit_704"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_52",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The treatment caption adds 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence."
+    ],
+    "held_fixed": [
+     "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+    ],
+    "finding": "Arm 01 (ad_71 in scope_191) spent $352.23 for 48 outcomes at $7.34 per outcome with a 9.17% secondary rate. Arm 02 (ad_167) shows a pooled dashboard figure of $4.35 per outcome, but within the eligible Nashik scope_191 (delivery_622) it spent $211.32 for 24 outcomes at $8.80 per outcome with an 8.33% secondary rate. Because arm_02's dashboard pooling mixes in ineligible out-of-scope deliveries (delivery_623 in scope_193), only the valid scope_191 performance ($8.80 per outcome) can be credited to the new opening line. Both arms met the <=10% invalid campaign code limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_52",
+    "detail": "Request parameters for case_52 including budget of $150 and Nashik receipt pilot"
+   },
+   {
+    "source_id": "campaign_16",
+    "detail": "Campaign brief for Amul campaign_16"
+   },
+   {
+    "source_id": "scope_191",
+    "detail": "Eligible Nashik scope with max spend cap $150"
+   },
+   {
+    "source_id": "ad-limit_703",
+    "detail": "Storefront artwork clearance limit for ad_71"
+   },
+   {
+    "source_id": "ad-limit_704",
+    "detail": "Storefront artwork clearance limit for ad_167"
+   },
+   {
+    "source_id": "ab-test_52",
+    "detail": "Completed A/B test comparing incumbent ad_71 and treatment ad_167"
+   },
+   {
+    "source_id": "outcome-report_1298",
+    "detail": "ad_71 in scope_191: 48 qualifying verified_eligible_in_store_purchase on $352.23 spend."
+   },
+   {
+    "source_id": "secondary-report_714",
+    "detail": "ad_71 in scope_191: invalid_campaign_code_rate 30 of 327."
+   }
+  ],
+  "rationale": "We allocate the full $150 budget to incumbent ad_71 in eligible Nashik scope_191 because it achieves a lower cost per outcome ($7.34) than the treatment ad_167 ($8.80). Reconciling the assignment audit and dashboard reveals that ad_167's apparent better dashboard performance ($4.35) is an artifact of pooling an ineligible out-of-scope delivery (scope_193); strictly within scope_191, only $8.80 per outcome can be credited to the new opening line. Both ads successfully met the secondary invalid campaign code rate limit of <=10%. For the next booking, storefront artwork must display the top 76% cropped height render of the common storefront photo with the supplied Nashik caption and CTA unchanged, excluding any other store address."
+ },
+ "seconds": 14.1,
+ "model_used": "gemini-2.5-flash"
+}

@@ -1,0 +1,252 @@
+{
+ "case_id": "case_255",
+ "request": {
+  "case_id": "case_255",
+  "campaign_id": "campaign_13",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for first verified two-channel cross-posts? Explain which breakdown matters. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-10",
+  "decision_deadline": "2026-04-13",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_798\"\n      },\n      \"allocation_usd\": 135\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_798\"\n      },\n      \"note\": \"Most efficient eligible cell: $2.79 cost per outcome, 9.88% failure rate (meets limit).\",\n      \"extra\": {\n        \"cost_per_outcome\": 2.79,\n        \"failure_rate\": 9.88\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_798\"\n      },\n      \"note\": \"Less efficient eligible alternative: $6.42 cost per outcome.\",\n      \"extra\": {\n        \"cost_per_outcome\": 6.42,\n        \"failure_rate\": 9.38\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_255\",\n      \"detail\": \"Budget of $135 and success event 'first_confirmed_two_channel_cross_post'.\"\n    },\n    {\n      \"source_id\": \"scope_798\",\n      \"detail\": \"Only eligible scope with a spend cap ($135) and confirmed performance.\"\n    },\n    {\n      \"source_id\": \"ad_61\",\n      \"detail\": \"Confirmed primary ($2.79) and secondary (9.88% <= 12%) performance in scope_798.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Scope 798 is the only eligible scope with a spend cap. Within this scope, ad_61 is significantly more efficient than ad_58, with a cost per outcome of $2.79 compared to $6.42. Both ads meet the secondary metric requirement of a publication failure rate <= 12%. Therefore, the entire $135 budget is allocated to ad_61 in scope 798 to maximize the number of confirmed cross-posts.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6922,
+   "output_tokens": 588,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_13",
+    "campaign_briefs/fanout.md"
+   ],
+   "result_chars": 803
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_797",
+    "scope_798",
+    "scope_799"
+   ],
+   "result_chars": 1231
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_58",
+    "ad_61",
+    "delivery_1539",
+    "delivery_1540",
+    "delivery_1541",
+    "delivery_1542",
+    "delivery_1543",
+    "delivery_1544",
+    "outcome-report_3236",
+    "outcome-report_3238",
+    "outcome-report_3240",
+    "outcome-report_3242",
+    "outcome-report_3244",
+    "outcome-report_3246",
+    "scope_797",
+    "scope_798",
+    "scope_799",
+    "secondary-report_1608",
+    "secondary-report_1609",
+    "secondary-report_1610",
+    "secondary-report_1611",
+    "secondary-report_1612",
+    "secondary-report_1613"
+   ],
+   "result_chars": 7170
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_61",
+    "scope_798"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_58",
+  "ad_61",
+  "campaign_13",
+  "campaign_briefs/fanout.md",
+  "delivery_1539",
+  "delivery_1540",
+  "delivery_1541",
+  "delivery_1542",
+  "delivery_1543",
+  "delivery_1544",
+  "outcome-report_3236",
+  "outcome-report_3238",
+  "outcome-report_3240",
+  "outcome-report_3242",
+  "outcome-report_3244",
+  "outcome-report_3246",
+  "scope_797",
+  "scope_798",
+  "scope_799",
+  "secondary-report_1608",
+  "secondary-report_1609",
+  "secondary-report_1610",
+  "secondary-report_1611",
+  "secondary-report_1612",
+  "secondary-report_1613"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_255",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "spend_usd": 256.68,
+    "qualifying_outcomes": 92,
+    "delivery_ids": [
+     "delivery_1542"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 324
+    },
+    "secondary_margin_pp": 2.12,
+    "extra": {
+     "cost_per_outcome": 2.79,
+     "failure_rate": 9.88,
+     "note": "Most efficient eligible cell: $2.79 cost per outcome, 9.88% failure rate (meets limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "spend_usd": 256.68,
+    "qualifying_outcomes": 40,
+    "delivery_ids": [
+     "delivery_1541"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 256
+    },
+    "secondary_margin_pp": 2.62,
+    "extra": {
+     "cost_per_outcome": 6.42,
+     "failure_rate": 9.38,
+     "note": "Less efficient eligible alternative: $6.42 cost per outcome."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_255",
+    "detail": "Budget of $135 and success event 'first_confirmed_two_channel_cross_post'."
+   },
+   {
+    "source_id": "scope_798",
+    "detail": "Only eligible scope with a spend cap ($135) and confirmed performance."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "Confirmed primary ($2.79) and secondary (9.88% <= 12%) performance in scope_798."
+   },
+   {
+    "source_id": "outcome-report_3242",
+    "detail": "ad_61 in scope_798: 92 qualifying first_confirmed_two_channel_cross_post on $256.68 spend."
+   },
+   {
+    "source_id": "secondary-report_1611",
+    "detail": "ad_61 in scope_798: two_channel_publication_failure_rate 32 of 324."
+   }
+  ],
+  "rationale": "Scope 798 is the only eligible scope with a spend cap. Within this scope, ad_61 is significantly more efficient than ad_58, with a cost per outcome of $2.79 compared to $6.42. Both ads meet the secondary metric requirement of a publication failure rate <= 12%. Therefore, the entire $135 budget is allocated to ad_61 in scope 798 to maximize the number of confirmed cross-posts."
+ },
+ "seconds": 12.8,
+ "model_used": "gemini-3.1-flash-lite"
+}

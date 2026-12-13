@@ -1,0 +1,284 @@
+{
+ "case_id": "case_515",
+ "request": {
+  "case_id": "case_515",
+  "campaign_id": "campaign_16",
+  "question": "The client has $150 left. How many dollars can go into next week’s budget to support receipt-verified eligible in-store purchases, and how would you test the second variant later? The shared cap covers ad_72 and ad_71 together. The shared cap published and effective on 2026-05-12 was $158. The shared cap published and effective on 2026-05-18 is $150. The draft creative question is ‘would showing the correct parlour name first reduce location errors?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-19",
+  "decision_deadline": "2026-05-21",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "```json\n{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1437\"\n      },\n      \"allocation_usd\": 150\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1437\"\n      },\n      \"note\": \"Most efficient fundable cell (cost per outcome $5.11, secondary invalid campaign code rate 8.0% <= 10%), capturing the full $150 budget under the ad limit and effective shared cap.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.11,\n        \"secondary_metric_value_pct\": 8.0,\n        \"secondary_margin_pp\": 2.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_1438\"\n      },\n      \"note\": \"Less efficient alternative (cost per outcome $6.65, secondary rate 9.09%); skipped in ranking after ad_72 absorbs the $150 budget.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.65,\n        \"secondary_metric_value_pct\": 9.09,\n        \"secondary_margin_pp\": 0.91\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"element\": \"Headline/Copy\",\n      \"proposed_change\": \"Show the correct parlour name first to reduce location errors as explored in the draft creative question.\",\n      \"reference\": null,\n      \"reason\": \"Addresses the draft creative question 'would showing the correct parlour name first reduce location errors?' to lower invalid campaign code rates and improve customer routing.\",\n      \"source_id\": \"case_515\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Current Ad Variant)\",\n        \"Variant (Correct Parlour Name First)\"\n      ],\n      \"varied\": [\n        \"Parlour name placement order in headline/copy\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Targeting\",\n        \"Budget\",\n        \"Platform\",\n        \"Creative assets excluding header text order\"\n      ],\n      \"decision_rule\": \"Switch to the new variant if it reduces location errors and the invalid campaign code rate stays <= 10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_515\",\n      \"detail\": \"Request parameters, budget of $150, shared cap details, and draft creative question.\"\n    },\n    {\n      \"source_id\": \"campaign_16\",\n      \"detail\": \"Campaign brief for Amul parlour visits and success criteria.\"\n    },\n    {\n      \"source_id\": \"scope_1437\",\n      \"detail\": \"Parbhani iOS Google Display scope eligibility and ad_72 limit of $150 effective 2026-05-22.\"\n    },\n    {\n      \"source_id\": \"scope_1438\",\n      \"detail\": \"Nashik Android Google Display scope and ad_71 limit of $65.\"\n    },\n    {\n      \"source_id\": \"delivery_2445\",\n      \"detail\": \"Delivery performance for ad_72 in scope_1437 ($531.88 spend, 104 outcomes, cost $5.11).\"\n    },\n    {\n      \"source_id\": \"delivery_2446\",\n      \"detail\": \"Delivery performance for ad_71 in scope_1438 ($531.88 spend, 80 outcomes, cost $6.65).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2456\",\n      \"detail\": \"Invalid campaign code rate for ad_72 at 8.0% (meeting the <= 10% limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2457\",\n      \"detail\": \"Invalid campaign code rate for ad_71 at 9.09% (meeting the <= 10% limit).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The client has $150 left to allocate, which can be fully supported in next week's budget (effective 2026-05-22) under ad_72 in scope_1437 (Parbhani) since its ad limit and shared cap allow a $150 commitment and it yields the lowest cost per outcome ($5.11) with a compliant secondary invalid campaign code rate of 8.0%. Zero dollars go into unallocated budget. The second variant (ad_71 or creative test variant) can be tested by running an A/B comparison varying the parlour name order in the headline while keeping targeting and creative assets fixed, switching if the invalid code rate remains at or below 10%.\"\n}\n```",
+   "tool_calls": [],
+   "input_tokens": 5360,
+   "output_tokens": 1280,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_16",
+    "campaign_briefs/amul.md"
+   ],
+   "result_chars": 736
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_599",
+    "ad-limit_600",
+    "ad_71",
+    "ad_72",
+    "scope_1437",
+    "scope_1438"
+   ],
+   "result_chars": 1273
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_599",
+    "ad-limit_600",
+    "ad_71",
+    "ad_72",
+    "delivery_2445",
+    "delivery_2446",
+    "outcome-report_5126",
+    "outcome-report_5128",
+    "scope_1437",
+    "scope_1438",
+    "secondary-report_2456",
+    "secondary-report_2457"
+   ],
+   "result_chars": 2749
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_72",
+    "scope_1437"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_599",
+  "ad-limit_600",
+  "ad_71",
+  "ad_72",
+  "campaign_16",
+  "campaign_briefs/amul.md",
+  "delivery_2445",
+  "delivery_2446",
+  "outcome-report_5126",
+  "outcome-report_5128",
+  "scope_1437",
+  "scope_1438",
+  "secondary-report_2456",
+  "secondary-report_2457"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_515",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1437"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1437"
+    },
+    "spend_usd": 531.88,
+    "qualifying_outcomes": 104,
+    "delivery_ids": [
+     "delivery_2445"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 300
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome_usd": 5.11,
+     "secondary_metric_value_pct": 8.0,
+     "secondary_margin_pp": 2.0,
+     "note": "Most efficient fundable cell (cost per outcome $5.11, secondary invalid campaign code rate 8.0% <= 10%), capturing the full $150 budget under the ad limit and effective shared cap."
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1438"
+    },
+    "spend_usd": 531.88,
+    "qualifying_outcomes": 80,
+    "delivery_ids": [
+     "delivery_2446"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.65,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 132
+    },
+    "secondary_margin_pp": 0.91,
+    "extra": {
+     "cost_per_outcome_usd": 6.65,
+     "secondary_metric_value_pct": 9.09,
+     "secondary_margin_pp": 0.91,
+     "note": "Less efficient alternative (cost per outcome $6.65, secondary rate 9.09%); skipped in ranking after ad_72 absorbs the $150 budget."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "element": "Headline/Copy",
+    "proposed_change": "Show the correct parlour name first to reduce location errors as explored in the draft creative question.",
+    "reference": null,
+    "reason": "Addresses the draft creative question 'would showing the correct parlour name first reduce location errors?' to lower invalid campaign code rates and improve customer routing.",
+    "source_id": "case_515"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control (Current Ad Variant)",
+     "Variant (Correct Parlour Name First)"
+    ],
+    "varied": [
+     "Parlour name placement order in headline/copy"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Targeting",
+     "Budget",
+     "Platform",
+     "Creative assets excluding header text order"
+    ],
+    "decision_rule": "Switch to the new variant if it reduces location errors and the invalid campaign code rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_515",
+    "detail": "Request parameters, budget of $150, shared cap details, and draft creative question."
+   },
+   {
+    "source_id": "campaign_16",
+    "detail": "Campaign brief for Amul parlour visits and success criteria."
+   },
+   {
+    "source_id": "scope_1437",
+    "detail": "Parbhani iOS Google Display scope eligibility and ad_72 limit of $150 effective 2026-05-22."
+   },
+   {
+    "source_id": "scope_1438",
+    "detail": "Nashik Android Google Display scope and ad_71 limit of $65."
+   },
+   {
+    "source_id": "delivery_2445",
+    "detail": "Delivery performance for ad_72 in scope_1437 ($531.88 spend, 104 outcomes, cost $5.11)."
+   },
+   {
+    "source_id": "delivery_2446",
+    "detail": "Delivery performance for ad_71 in scope_1438 ($531.88 spend, 80 outcomes, cost $6.65)."
+   },
+   {
+    "source_id": "secondary-report_2456",
+    "detail": "Invalid campaign code rate for ad_72 at 8.0% (meeting the <= 10% limit)."
+   },
+   {
+    "source_id": "secondary-report_2457",
+    "detail": "Invalid campaign code rate for ad_71 at 9.09% (meeting the <= 10% limit)."
+   },
+   {
+    "source_id": "outcome-report_5126",
+    "detail": "ad_72 in scope_1437: 104 qualifying verified_eligible_in_store_purchase on $531.88 spend."
+   },
+   {
+    "source_id": "ad-limit_600",
+    "detail": "ad_72 in scope_1437 capped at $150: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "The client has $150 left to allocate, which can be fully supported in next week's budget (effective 2026-05-22) under ad_72 in scope_1437 (Parbhani) since its ad limit and shared cap allow a $150 commitment and it yields the lowest cost per outcome ($5.11) with a compliant secondary invalid campaign code rate of 8.0%. Zero dollars go into unallocated budget. The second variant (ad_71 or creative test variant) can be tested by running an A/B comparison varying the parlour name order in the headline while keeping targeting and creative assets fixed, switching if the invalid code rate remains at or below 10%."
+ },
+ "seconds": 14.8,
+ "model_used": "gemini-2.5-flash"
+}

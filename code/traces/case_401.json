@@ -1,0 +1,337 @@
+{
+ "case_id": "case_401",
+ "request": {
+  "case_id": "case_401",
+  "campaign_id": "campaign_10",
+  "question": "The client has $120 left. How many dollars can go into next week’s budget to support unique confirmed AI factory guide downloads, and how would you test the second variant later? The shared cap covers ad_46 and ad_47 together. The shared cap published and effective on 2026-08-12 was $128. The shared cap published and effective on 2026-08-18 is $120. The draft creative question is ‘should the sizing guide show its audience more explicitly?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-19",
+  "decision_deadline": "2026-08-22",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_3347949835267679288",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_46"
+     }
+    },
+    {
+     "id": "call_3347949835267678397",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_47"
+     }
+    }
+   ],
+   "input_tokens": 5342,
+   "output_tokens": 42,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_7925438901680419307",
+     "name": "calculate",
+     "args": {
+      "expression": "120 - 120"
+     }
+    }
+   ],
+   "input_tokens": 5994,
+   "output_tokens": 21,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1423\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1423\"\n      },\n      \"note\": \"Funded up to the $120 ad limit and scope cap in scope_1423 with lowest cost per outcome ($4.52).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.52,\n        \"failed_guide_delivery_rate_pct\": 3.03\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_1424\"\n      },\n      \"note\": \"Alternative in scope_1424; higher cost per outcome ($6.03) and budget exhausted by ad_46.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.03,\n        \"failed_guide_delivery_rate_pct\": 5.26\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"visual and copy sizing focus\",\n      \"proposed_change\": \"Incorporate explicit sizing details and rack capacity comparisons directly into the visual and copy to address whether the sizing guide should show its audience more explicitly.\",\n      \"reference\": \"ad_46 static image and copy referencing general overview vs. sizing specifics\",\n      \"reason\": \"Addresses the draft creative question: 'should the sizing guide show its audience more explicitly?' by testing a more explicit sizing variant.\",\n      \"source_id\": \"case_401\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_46 (General Overview)\",\n        \"ad_46_explicit (Explicit Sizing Guide)\"\n      ],\n      \"varied\": [\n        \"Visual and copy emphasis on explicit sizing and rack capacity details\"\n      ],\n      \"held_fixed\": [\n        \"Audience (Data center planners)\",\n        \"Platform (Facebook feed)\",\n        \"Call to action and landing page\"\n      ],\n      \"decision_rule\": \"Switch to the explicit sizing variant if cost per unique confirmed AI factory guide download is lower and failed_guide_delivery_rate stays <= 8% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_401\",\n      \"detail\": \"Request parameters, remaining budget $120, decision deadline, and draft creative question.\"\n    },\n    {\n      \"source_id\": \"campaign_briefs/nvidia.md\",\n      \"detail\": \"Campaign 10 goal and qualifying outcome definition.\"\n    },\n    {\n      \"source_id\": \"scope_1423\",\n      \"detail\": \"Eligible scope with spend cap $120 and ad limit ad-limit_572 of $120 for ad_46.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5092\",\n      \"detail\": \"Confirmed outcomes and performance for ad_46 in scope_1423.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The remaining budget of $120 is fully allocated to ad_46 in scope_1423 because it delivers the lowest cost per outcome ($4.52) while maintaining a failed guide delivery rate of 3.03% (well below the 8% ceiling). No funds remain for scope_1424 or next week's budget. To address the draft creative question regarding whether the sizing guide should show its audience more explicitly, we propose testing a new variant with explicit sizing details against ad_46 once testing approval is granted.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6047,
+   "output_tokens": 994,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_10",
+    "campaign_briefs/nvidia.md"
+   ],
+   "result_chars": 788
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_571",
+    "ad-limit_572",
+    "ad_46",
+    "ad_47",
+    "scope_1423",
+    "scope_1424"
+   ],
+   "result_chars": 1272
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_571",
+    "ad-limit_572",
+    "ad_46",
+    "ad_47",
+    "delivery_2428",
+    "delivery_2429",
+    "outcome-report_5092",
+    "outcome-report_5094",
+    "scope_1423",
+    "scope_1424",
+    "secondary-report_2439",
+    "secondary-report_2440"
+   ],
+   "result_chars": 2741
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_46",
+    "scope_1423"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_46"
+   ],
+   "result_chars": 1221
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_47"
+   ],
+   "result_chars": 1199
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "120 - 120"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 41
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_571",
+  "ad-limit_572",
+  "ad_46",
+  "ad_47",
+  "campaign_10",
+  "campaign_briefs/nvidia.md",
+  "delivery_2428",
+  "delivery_2429",
+  "outcome-report_5092",
+  "outcome-report_5094",
+  "scope_1423",
+  "scope_1424",
+  "secondary-report_2439",
+  "secondary-report_2440"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_401",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1423"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1423"
+    },
+    "spend_usd": 434.04,
+    "qualifying_outcomes": 96,
+    "delivery_ids": [
+     "delivery_2428"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 3.03,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 132
+    },
+    "secondary_margin_pp": 4.97,
+    "extra": {
+     "cost_per_outcome_usd": 4.52,
+     "failed_guide_delivery_rate_pct": 3.03,
+     "note": "Funded up to the $120 ad limit and scope cap in scope_1423 with lowest cost per outcome ($4.52)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1424"
+    },
+    "spend_usd": 434.04,
+    "qualifying_outcomes": 72,
+    "delivery_ids": [
+     "delivery_2429"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 380
+    },
+    "secondary_margin_pp": 2.74,
+    "extra": {
+     "cost_per_outcome_usd": 6.03,
+     "failed_guide_delivery_rate_pct": 5.26,
+     "note": "Alternative in scope_1424; higher cost per outcome ($6.03) and budget exhausted by ad_46."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "visual and copy sizing focus",
+    "proposed_change": "Incorporate explicit sizing details and rack capacity comparisons directly into the visual and copy to address whether the sizing guide should show its audience more explicitly.",
+    "reference": "ad_46 static image and copy referencing general overview vs. sizing specifics",
+    "reason": "Addresses the draft creative question: 'should the sizing guide show its audience more explicitly?' by testing a more explicit sizing variant.",
+    "source_id": "case_401"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_46 (General Overview)",
+     "ad_46_explicit (Explicit Sizing Guide)"
+    ],
+    "varied": [
+     "Visual and copy emphasis on explicit sizing and rack capacity details"
+    ],
+    "held_fixed": [
+     "Audience (Data center planners)",
+     "Platform (Facebook feed)",
+     "Call to action and landing page"
+    ],
+    "decision_rule": "Switch to the explicit sizing variant if cost per unique confirmed AI factory guide download is lower and failed_guide_delivery_rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_401",
+    "detail": "Request parameters, remaining budget $120, decision deadline, and draft creative question."
+   },
+   {
+    "source_id": "campaign_briefs/nvidia.md",
+    "detail": "Campaign 10 goal and qualifying outcome definition."
+   },
+   {
+    "source_id": "scope_1423",
+    "detail": "Eligible scope with spend cap $120 and ad limit ad-limit_572 of $120 for ad_46."
+   },
+   {
+    "source_id": "outcome-report_5092",
+    "detail": "Confirmed outcomes and performance for ad_46 in scope_1423."
+   },
+   {
+    "source_id": "secondary-report_2439",
+    "detail": "ad_46 in scope_1423: failed_guide_delivery_rate 4 of 132."
+   },
+   {
+    "source_id": "ad-limit_572",
+    "detail": "ad_46 in scope_1423 capped at $120: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "The remaining budget of $120 is fully allocated to ad_46 in scope_1423 because it delivers the lowest cost per outcome ($4.52) while maintaining a failed guide delivery rate of 3.03% (well below the 8% ceiling). No funds remain for scope_1424 or next week's budget. To address the draft creative question regarding whether the sizing guide should show its audience more explicitly, we propose testing a new variant with explicit sizing details against ad_46 once testing approval is granted."
+ },
+ "seconds": 42.8,
+ "model_used": "gemini-2.5-flash"
+}

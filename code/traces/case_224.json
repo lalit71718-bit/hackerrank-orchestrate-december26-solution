@@ -1,0 +1,311 @@
+{
+ "case_id": "case_224",
+ "request": {
+  "case_id": "case_224",
+  "campaign_id": "campaign_21",
+  "question": "How should we split $130 across the two approved markets for fulfilled first app orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘does moving the first-order cue earlier reduce low-intent installs?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-14",
+  "decision_deadline": "2026-10-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_5027474149665321749",
+     "name": "get_ab_tests",
+     "args": {}
+    }
+   ],
+   "input_tokens": 5781,
+   "output_tokens": 12,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1398\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1398\"\n      },\n      \"note\": \"Most efficient fundable cell (cost per outcome $5.50 <= $10 secondary limit at 7.69%) with an available ad spend cap of $130.\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1399\"\n      },\n      \"note\": \"Fundable cell (cost $8.47, 6.76% uninstall rate), but budget is fully allocated to higher-efficiency ad_97 in scope_1398.\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_99\",\n      \"scope\": {\n        \"scope_id\": \"scope_1398\"\n      },\n      \"note\": \"Not fundable because secondary seven-day uninstall rate (15.0%) exceeds the <= 10% limit.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Early Cue\",\n        \"Standard Cue\"\n      ],\n      \"varied\": [\n        \"Timing of the first-order cue in the creative\"\n      ],\n      \"held_fixed\": [\n        \"Audience, placement, and overall offer\"\n      ],\n      \"decision_rule\": \"Switch if the early cue variant reduces low-intent installs and maintains a seven-day uninstall rate <= 10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_224\",\n      \"detail\": \"Request for $130 budget split across approved markets for fulfilled first app orders.\"\n    },\n    {\n      \"source_id\": \"scope_1398\",\n      \"detail\": \"Eligible scope for ad_97 in Colorado with a visible limit of $130.0.\"\n    },\n    {\n      \"source_id\": \"scope_1399\",\n      \"detail\": \"Eligible scope for ad_98 in Texas with a limit of $75.0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5030\",\n      \"detail\": \"Confirmed outcomes and primary/secondary metrics for ad_97 in scope_1398.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the entire $130 budget to ad_97 in scope_1398 (Colorado), which delivers a cost per fulfilled first app order of $5.50 and a confirmed seven-day uninstall rate of 7.69% (meeting the <= 10% limit). Ad_98 in Texas is fundable but lower efficiency ($8.47 per outcome), and ad_99 fails the secondary limit (15.0%). The proposed creative test ('does moving the first-order cue earlier reduce low-intent installs?') is awaiting approval and does not affect today's spend or current rollout allocation. Zero budget is left unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5851,
+   "output_tokens": 869,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_21",
+    "campaign_briefs/puma.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_523",
+    "ad-limit_524",
+    "ad_97",
+    "ad_98",
+    "scope_1398",
+    "scope_1399"
+   ],
+   "result_chars": 1264
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_523",
+    "ad-limit_524",
+    "ad_97",
+    "ad_98",
+    "ad_99",
+    "delivery_2397",
+    "delivery_2398",
+    "delivery_2399",
+    "outcome-report_5030",
+    "outcome-report_5032",
+    "outcome-report_5034",
+    "scope_1398",
+    "scope_1399",
+    "secondary-report_2408",
+    "secondary-report_2409",
+    "secondary-report_2410"
+   ],
+   "result_chars": 3931
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_97",
+    "scope_1398"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 134
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_523",
+  "ad-limit_524",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "campaign_21",
+  "campaign_briefs/puma.md",
+  "delivery_2397",
+  "delivery_2398",
+  "delivery_2399",
+  "outcome-report_5030",
+  "outcome-report_5032",
+  "outcome-report_5034",
+  "scope_1398",
+  "scope_1399",
+  "secondary-report_2408",
+  "secondary-report_2409",
+  "secondary-report_2410"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_224",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1398"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1398"
+    },
+    "spend_usd": 880.64,
+    "qualifying_outcomes": 160,
+    "delivery_ids": [
+     "delivery_2397"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 312
+    },
+    "secondary_margin_pp": 2.31,
+    "extra": {
+     "note": "Most efficient fundable cell (cost per outcome $5.50 <= $10 secondary limit at 7.69%) with an available ad spend cap of $130."
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1399"
+    },
+    "spend_usd": 880.64,
+    "qualifying_outcomes": 104,
+    "delivery_ids": [
+     "delivery_2398"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 518
+    },
+    "secondary_margin_pp": 3.24,
+    "extra": {
+     "note": "Fundable cell (cost $8.47, 6.76% uninstall rate), but budget is fully allocated to higher-efficiency ad_97 in scope_1398."
+    }
+   },
+   {
+    "ad_variant_id": "ad_99",
+    "scope": {
+     "scope_id": "scope_1398"
+    },
+    "spend_usd": 880.64,
+    "qualifying_outcomes": 224,
+    "delivery_ids": [
+     "delivery_2399"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 15.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 48,
+     "denominator": 320
+    },
+    "secondary_margin_pp": -5.0,
+    "extra": {
+     "note": "Not fundable because secondary seven-day uninstall rate (15.0%) exceeds the <= 10% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Early Cue",
+     "Standard Cue"
+    ],
+    "varied": [
+     "Timing of the first-order cue in the creative"
+    ],
+    "held_fixed": [
+     "Audience, placement, and overall offer"
+    ],
+    "decision_rule": "Switch if the early cue variant reduces low-intent installs and maintains a seven-day uninstall rate <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_224",
+    "detail": "Request for $130 budget split across approved markets for fulfilled first app orders."
+   },
+   {
+    "source_id": "scope_1398",
+    "detail": "Eligible scope for ad_97 in Colorado with a visible limit of $130.0."
+   },
+   {
+    "source_id": "scope_1399",
+    "detail": "Eligible scope for ad_98 in Texas with a limit of $75.0."
+   },
+   {
+    "source_id": "outcome-report_5030",
+    "detail": "Confirmed outcomes and primary/secondary metrics for ad_97 in scope_1398."
+   },
+   {
+    "source_id": "secondary-report_2408",
+    "detail": "ad_97 in scope_1398: seven_day_uninstall_rate 24 of 312."
+   },
+   {
+    "source_id": "ad-limit_524",
+    "detail": "ad_97 in scope_1398 capped at $130: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "We allocate the entire $130 budget to ad_97 in scope_1398 (Colorado), which delivers a cost per fulfilled first app order of $5.50 and a confirmed seven-day uninstall rate of 7.69% (meeting the <= 10% limit). Ad_98 in Texas is fundable but lower efficiency ($8.47 per outcome), and ad_99 fails the secondary limit (15.0%). The proposed creative test ('does moving the first-order cue earlier reduce low-intent installs?') is awaiting approval and does not affect today's spend or current rollout allocation. Zero budget is left unallocated."
+ },
+ "seconds": 28.2,
+ "model_used": "gemini-2.5-flash"
+}

@@ -1,0 +1,323 @@
+{
+ "case_id": "case_121",
+ "request": {
+  "case_id": "case_121",
+  "campaign_id": "campaign_20",
+  "question": "Nike wants more first purchases to stay sold after the returns window. Propose a test that gives buyers a size cue earlier. Use the mature evidence to fund the approved rollout placements in California and New York up to their applicable caps. Assess a separate test slot in California using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm plus a one-time $6 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+  "as_of": "2026-09-23",
+  "decision_deadline": "2026-09-26",
+  "budget_usd": 184,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_319\"\n      },\n      \"allocation_usd\": 52\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_320\"\n      },\n      \"allocation_usd\": 70\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_319\"\n      },\n      \"note\": \"Funded up to ad-limit_58 cap of $52; meets secondary return rate limit (7.55% <= 10%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.54\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_320\"\n      },\n      \"note\": \"Funded up to scope_320 cap of $70; meets secondary return rate limit (8.16% <= 10%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.84\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_319\"\n      },\n      \"note\": \"Rejected; secondary return rate (13.11%) exceeds 10% limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 2.79\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Size Cue\",\n      \"proposed_change\": \"Add a 'True-to-Size' or 'Size Guide' overlay to the creative.\",\n      \"reference\": null,\n      \"reason\": \"To reduce returns by helping customers select the correct size before purchase.\",\n      \"source_id\": \"case_121\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Current)\",\n        \"Size Cue Test\"\n      ],\n      \"varied\": [\n        \"Size cue overlay\"\n      ],\n      \"held_fixed\": [\n        \"Product imagery\",\n        \"Copy\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch if the 'Size Cue' arm achieves a lower return rate than the control while maintaining a cost per retained order within 10% of the control.\",\n      \"estimated_cost_usd\": 60,\n      \"available_for_test_usd\": 62,\n      \"fits_budget\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_121\",\n      \"detail\": \"Request for size cue test and rollout funding.\"\n    },\n    {\n      \"source_id\": \"ad-limit_58\",\n      \"detail\": \"Ad limit of $52 for ad_92 in scope_319.\"\n    },\n    {\n      \"source_id\": \"secondary-report_867\",\n      \"detail\": \"ad_92 in scope_319 return rate 7.55% (meets limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_868\",\n      \"detail\": \"ad_93 in scope_320 return rate 8.16% (meets limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_869\",\n      \"detail\": \"ad_93 in scope_319 return rate 13.11% (fails limit).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated $52 to ad_92 in California (scope_319) and $70 to ad_93 in New York (scope_320) based on their eligibility and confirmed secondary metrics. Ad_93 in California was excluded due to its 13.11% return rate exceeding the 10% limit. The remaining $62 budget supports the proposed size-cue test ($60 estimated cost), which fits within the budget and allows for a robust comparison.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5775,
+   "output_tokens": 1103,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_20",
+    "campaign_briefs/nike.md"
+   ],
+   "result_chars": 751
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_58",
+    "ad-limit_59",
+    "ad_92",
+    "scope_319",
+    "scope_320"
+   ],
+   "result_chars": 1002
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_58",
+    "ad_92",
+    "ad_93",
+    "delivery_798",
+    "delivery_799",
+    "delivery_800",
+    "outcome-report_1595",
+    "outcome-report_1597",
+    "outcome-report_1599",
+    "scope_319",
+    "scope_320",
+    "secondary-report_867",
+    "secondary-report_868",
+    "secondary-report_869"
+   ],
+   "result_chars": 3764
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_92",
+    "ad_93",
+    "scope_319",
+    "scope_320"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_58",
+  "ad-limit_59",
+  "ad_92",
+  "ad_93",
+  "campaign_20",
+  "campaign_briefs/nike.md",
+  "delivery_798",
+  "delivery_799",
+  "delivery_800",
+  "outcome-report_1595",
+  "outcome-report_1597",
+  "outcome-report_1599",
+  "scope_319",
+  "scope_320",
+  "secondary-report_867",
+  "secondary-report_868",
+  "secondary-report_869"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_121",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "allocation_usd": 52
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_320"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 62,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "spend_usd": 92,
+    "qualifying_outcomes": 26,
+    "delivery_ids": [
+     "delivery_798"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 53
+    },
+    "secondary_margin_pp": 2.45,
+    "extra": {
+     "cost_per_outcome": 3.54,
+     "note": "Funded up to ad-limit_58 cap of $52; meets secondary return rate limit (7.55% <= 10%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_320"
+    },
+    "spend_usd": 92,
+    "qualifying_outcomes": 19,
+    "delivery_ids": [
+     "delivery_799"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 8.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 49
+    },
+    "secondary_margin_pp": 1.84,
+    "extra": {
+     "cost_per_outcome": 4.84,
+     "note": "Funded up to scope_320 cap of $70; meets secondary return rate limit (8.16% <= 10%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "spend_usd": 92,
+    "qualifying_outcomes": 33,
+    "delivery_ids": [
+     "delivery_800"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 13.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 8,
+     "denominator": 61
+    },
+    "secondary_margin_pp": -3.11,
+    "extra": {
+     "cost_per_outcome": 2.79,
+     "note": "Rejected; secondary return rate (13.11%) exceeds 10% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "Size Cue",
+    "proposed_change": "Add a 'True-to-Size' or 'Size Guide' overlay to the creative.",
+    "reference": null,
+    "reason": "To reduce returns by helping customers select the correct size before purchase.",
+    "source_id": "case_121"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control (Current)",
+     "Size Cue Test"
+    ],
+    "varied": [
+     "Size cue overlay"
+    ],
+    "held_fixed": [
+     "Product imagery",
+     "Copy",
+     "CTA"
+    ],
+    "decision_rule": "Switch if the 'Size Cue' arm achieves a lower return rate than the control while maintaining a cost per retained order within 10% of the control.",
+    "estimated_cost_usd": 60,
+    "available_for_test_usd": 62,
+    "fits_budget": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_121",
+    "detail": "Request for size cue test and rollout funding."
+   },
+   {
+    "source_id": "ad-limit_58",
+    "detail": "Ad limit of $52 for ad_92 in scope_319."
+   },
+   {
+    "source_id": "secondary-report_867",
+    "detail": "ad_92 in scope_319 return rate 7.55% (meets limit)."
+   },
+   {
+    "source_id": "secondary-report_868",
+    "detail": "ad_93 in scope_320 return rate 8.16% (meets limit)."
+   },
+   {
+    "source_id": "secondary-report_869",
+    "detail": "ad_93 in scope_319 return rate 13.11% (fails limit)."
+   },
+   {
+    "source_id": "scope_319",
+    "detail": "Eligible California placement for eligible Air Monarch IV shoppers; scope cap $91."
+   },
+   {
+    "source_id": "outcome-report_1595",
+    "detail": "ad_92 in scope_319: 26 qualifying retained_eligible_air_monarch_iv_order on $92 spend."
+   },
+   {
+    "source_id": "scope_320",
+    "detail": "Eligible New York placement for eligible Air Monarch IV shoppers; scope cap $70."
+   },
+   {
+    "source_id": "outcome-report_1597",
+    "detail": "ad_93 in scope_320: 19 qualifying retained_eligible_air_monarch_iv_order on $92 spend."
+   }
+  ],
+  "rationale": "I allocated $52 to ad_92 in California (scope_319) and $70 to ad_93 in New York (scope_320) based on their eligibility and confirmed secondary metrics. Ad_93 in California was excluded due to its 13.11% return rate exceeding the 10% limit. The remaining $62 budget supports the proposed size-cue test ($60 estimated cost), which fits within the budget and allows for a robust comparison."
+ },
+ "seconds": 13.2,
+ "model_used": "gemini-3.1-flash-lite"
+}

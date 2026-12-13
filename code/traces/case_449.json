@@ -1,0 +1,301 @@
+{
+ "case_id": "case_449",
+ "request": {
+  "case_id": "case_449",
+  "campaign_id": "campaign_20",
+  "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window.",
+  "as_of": "2026-09-26",
+  "decision_deadline": "2026-09-29",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"scope\": {\n        \"scope_id\": \"scope_206\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"scope\": {\n        \"scope_id\": \"scope_206\"\n      },\n      \"note\": \"Selected as the winner based on superior cost per outcome ($5.32 vs $9.83) while maintaining a return rate (9.17%) well within the 10% limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.32,\n        \"return_rate\": 9.17\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_206\"\n      },\n      \"note\": \"Control variant; outperformed by ad_173 in cost efficiency.\",\n      \"extra\": {\n        \"cost_per_outcome\": 9.83,\n        \"return_rate\": 9.35\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"element\": \"Caption\",\n      \"proposed_change\": \"Retain the size check message, but add a clear 'Size Guide' link or visual size chart to further reduce return risk.\",\n      \"reference\": null,\n      \"reason\": \"The test confirms that the size check message improves conversion efficiency, and adding a direct size guide may further lower the return rate.\",\n      \"source_id\": \"ab-test_449\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_449\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Caption size check message\"\n      ],\n      \"held_fixed\": [\n        \"Offer\",\n        \"CTA\",\n        \"Media\",\n        \"Body copy\",\n        \"Market\",\n        \"Channel\"\n      ],\n      \"finding\": \"The treatment (ad_173) achieved a cost per outcome of $5.32 compared to the control's (ad_92) $9.83, with both meeting the return rate limit. The test supports the effectiveness of the size check message in driving retained orders.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_449\",\n      \"detail\": \"Completed A/B test comparing the original caption with the new size check message.\"\n    },\n    {\n      \"source_id\": \"scope_206\",\n      \"detail\": \"Eligible scope for California with $125 budget.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1344/1346\",\n      \"detail\": \"Confirmed outcomes for ad_173.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_173 is the clear winner, delivering a cost per outcome of $5.32 compared to $9.83 for the control, while keeping the return rate at 9.17%, well below the 10% limit. The A/B test confirms that the size check message is effective at driving retained orders. I have allocated the full $125 budget to ad_173 in scope_206. To further mitigate return risk, I recommend adding a direct size guide link to the creative.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6646,
+   "output_tokens": 904,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_20",
+    "campaign_briefs/nike.md"
+   ],
+   "result_chars": 751
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_206",
+    "scope_207"
+   ],
+   "result_chars": 818
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_173",
+    "ad_92",
+    "ad_93",
+    "delivery_643",
+    "delivery_644",
+    "delivery_645",
+    "delivery_646",
+    "outcome-report_1342",
+    "outcome-report_1344",
+    "outcome-report_1346",
+    "outcome-report_1348",
+    "scope_206",
+    "scope_207",
+    "secondary-report_737",
+    "secondary-report_738",
+    "secondary-report_739",
+    "secondary-report_740"
+   ],
+   "result_chars": 4064
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_173",
+    "scope_206"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_449",
+    "ad_173",
+    "ad_92",
+    "delivery_643",
+    "delivery_644",
+    "delivery_645",
+    "outcome-report_1342",
+    "outcome-report_1344",
+    "outcome-report_1346",
+    "scope_206",
+    "secondary-report_737",
+    "secondary-report_738",
+    "secondary-report_739"
+   ],
+   "result_chars": 3058
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_449",
+  "ad_173",
+  "ad_92",
+  "ad_93",
+  "campaign_20",
+  "campaign_briefs/nike.md",
+  "delivery_643",
+  "delivery_644",
+  "delivery_645",
+  "delivery_646",
+  "outcome-report_1342",
+  "outcome-report_1344",
+  "outcome-report_1346",
+  "outcome-report_1348",
+  "scope_206",
+  "scope_207",
+  "secondary-report_737",
+  "secondary-report_738",
+  "secondary-report_739",
+  "secondary-report_740"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_449",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_173",
+    "scope": {
+     "scope_id": "scope_206"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_173",
+    "scope": {
+     "scope_id": "scope_206"
+    },
+    "spend_usd": 638.85,
+    "qualifying_outcomes": 120,
+    "delivery_ids": [
+     "delivery_644",
+     "delivery_645"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 9.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 50,
+     "denominator": 545
+    },
+    "secondary_margin_pp": 0.83,
+    "extra": {
+     "cost_per_outcome": 5.32,
+     "return_rate": 9.17,
+     "note": "Selected as the winner based on superior cost per outcome ($5.32 vs $9.83) while maintaining a return rate (9.17%) well within the 10% limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_206"
+    },
+    "spend_usd": 638.85,
+    "qualifying_outcomes": 65,
+    "delivery_ids": [
+     "delivery_643"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 9.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 50,
+     "denominator": 535
+    },
+    "secondary_margin_pp": 0.65,
+    "extra": {
+     "cost_per_outcome": 9.83,
+     "return_rate": 9.35,
+     "note": "Control variant; outperformed by ad_173 in cost efficiency."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_173",
+    "element": "Caption",
+    "proposed_change": "Retain the size check message, but add a clear 'Size Guide' link or visual size chart to further reduce return risk.",
+    "reference": null,
+    "reason": "The test confirms that the size check message improves conversion efficiency, and adding a direct size guide may further lower the return rate.",
+    "source_id": "ab-test_449"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_449",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption size check message"
+    ],
+    "held_fixed": [
+     "Offer",
+     "CTA",
+     "Media",
+     "Body copy",
+     "Market",
+     "Channel"
+    ],
+    "finding": "The treatment (ad_173) achieved a cost per outcome of $5.32 compared to the control's (ad_92) $9.83, with both meeting the return rate limit. The test supports the effectiveness of the size check message in driving retained orders."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_449",
+    "detail": "Request: $125 budget, objective cost_per_outcome, secondary eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-26."
+   },
+   {
+    "source_id": "ab-test_449",
+    "detail": "Completed A/B test comparing the original caption with the new size check message."
+   },
+   {
+    "source_id": "scope_206",
+    "detail": "Eligible scope for California with $125 budget."
+   },
+   {
+    "source_id": "outcome-report_1344",
+    "detail": "ad_173 in scope_206: 120 qualifying retained_eligible_air_monarch_iv_order on $638.85 spend."
+   },
+   {
+    "source_id": "outcome-report_1346",
+    "detail": "ad_173 in scope_206: 120 qualifying retained_eligible_air_monarch_iv_order on $638.85 spend."
+   },
+   {
+    "source_id": "secondary-report_738",
+    "detail": "ad_173 in scope_206: eligible_air_monarch_iv_return_rate 50 of 545."
+   },
+   {
+    "source_id": "secondary-report_739",
+    "detail": "ad_173 in scope_206: eligible_air_monarch_iv_return_rate 50 of 545."
+   }
+  ],
+  "rationale": "Ad_173 is the clear winner, delivering a cost per outcome of $5.32 compared to $9.83 for the control, while keeping the return rate at 9.17%, well below the 10% limit. The A/B test confirms that the size check message is effective at driving retained orders. I have allocated the full $125 budget to ad_173 in scope_206. To further mitigate return risk, I recommend adding a direct size guide link to the creative."
+ },
+ "seconds": 14.5,
+ "model_used": "gemini-3.1-flash-lite"
+}

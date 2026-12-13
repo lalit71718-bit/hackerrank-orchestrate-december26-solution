@@ -1,0 +1,237 @@
+{
+ "case_id": "case_534",
+ "request": {
+  "case_id": "case_534",
+  "campaign_id": "campaign_28",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first sandbox campaigns published? Use delivery_2308 as the reference extract for this review. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-29",
+  "decision_deadline": "2026-09-01",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "organizer",
+ "model": "openai/gpt-oss-20b",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\"request_rules\":{},\"allocations\":[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1331\"},\"allocation_usd\":120}],\"decision_metrics\":[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1331\"},\"note\":\"Funded cell: cost per outcome $7.54, secondary failure rate 8.33% meets <10% limit, 90 confirmed outcomes. Allocation uses full scope cap of $120.\",\"extra\":{\"cost_per_outcome_usd\":7.54,\"secondary_rate_pct\":8.33,\"qualifying_outcomes\":90,\"spend_usd\":678.9,\"budget_allocated_usd\":120}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1331\"},\"note\":\"Rejected alternative: higher cost per outcome $9.70, secondary 7.69% meets limit, 70 outcomes. Would be less efficient than ad_131.\",\"extra\":{\"cost_per_outcome_usd\":9.7,\"secondary_rate_pct\":7.69,\"qualifying_outcomes\":70,\"spend_usd\":678.9}}],\"creative_recommendations\":[],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"case_534\",\"detail\":\"Scope eligibility and cap for scope_1331 (eligible, max_spend 120).\"},{\"source_id\":\"case_534\",\"detail\":\"Performance cell for ad_131 in scope_1331: 90 outcomes, cost per outcome 7.54, secondary 8.33% meets limit.\"},{\"source_id\":\"case_534\",\"detail\":\"Performance cell for ad_132 in scope_1331: 70 outcomes, cost per outcome 9.7, secondary 7.69% meets limit.\"},{\"source_id\":\"case_534\",\"detail\":\"Scope_1330 (delivery_2308) is not eligible, so its data cannot serve as a benchmark.\"}],\"deviation_reason\":null,\"rationale\":\"The only eligible scope is scope_1331 with a $120 cap. Both ad_131 and ad_132 meet the secondary failure‑rate limit, but ad_131 has a lower cost per outcome ($7.54 vs $9.70) and more outcomes, making it the optimal spend. The past campaign report (delivery_2308) is in an ineligible scope and has no outcomes, so it cannot be used as a benchmark. All $120 is allocated to ad_131; no budget remains for ad_132 or other scopes.\"}",
+   "tool_calls": [],
+   "input_tokens": 4921,
+   "output_tokens": 1640,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_28",
+    "campaign_briefs/linkedin.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1330",
+    "scope_1331",
+    "scope_1332"
+   ],
+   "result_chars": 1175
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_131",
+    "ad_132",
+    "delivery_2305",
+    "delivery_2306",
+    "delivery_2307",
+    "delivery_2308",
+    "outcome-report_4842",
+    "outcome-report_4844",
+    "outcome-report_4846",
+    "scope_1330",
+    "scope_1331",
+    "scope_1332",
+    "secondary-report_2323",
+    "secondary-report_2324",
+    "secondary-report_2325"
+   ],
+   "result_chars": 5001
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_131",
+    "scope_1331"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad_131",
+  "ad_132",
+  "campaign_28",
+  "campaign_briefs/linkedin.md",
+  "delivery_2305",
+  "delivery_2306",
+  "delivery_2307",
+  "delivery_2308",
+  "outcome-report_4842",
+  "outcome-report_4844",
+  "outcome-report_4846",
+  "scope_1330",
+  "scope_1331",
+  "scope_1332",
+  "secondary-report_2323",
+  "secondary-report_2324",
+  "secondary-report_2325"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_534",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1331"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1331"
+    },
+    "spend_usd": 678.9,
+    "qualifying_outcomes": 90,
+    "delivery_ids": [
+     "delivery_2305"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 240
+    },
+    "secondary_margin_pp": 1.67,
+    "extra": {
+     "cost_per_outcome_usd": 7.54,
+     "secondary_rate_pct": 8.33,
+     "qualifying_outcomes": 90,
+     "spend_usd": 678.9,
+     "budget_allocated_usd": 120,
+     "note": "Funded cell: cost per outcome $7.54, secondary failure rate 8.33% meets <10% limit, 90 confirmed outcomes. Allocation uses full scope cap of $120."
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1331"
+    },
+    "spend_usd": 678.9,
+    "qualifying_outcomes": 70,
+    "delivery_ids": [
+     "delivery_2306"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 260
+    },
+    "secondary_margin_pp": 2.31,
+    "extra": {
+     "cost_per_outcome_usd": 9.7,
+     "secondary_rate_pct": 7.69,
+     "qualifying_outcomes": 70,
+     "spend_usd": 678.9,
+     "note": "Rejected alternative: higher cost per outcome $9.70, secondary 7.69% meets limit, 70 outcomes. Would be less efficient than ad_131."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_534",
+    "detail": "Scope eligibility and cap for scope_1331 (eligible, max_spend 120)."
+   },
+   {
+    "source_id": "scope_1331",
+    "detail": "Eligible Texas placement for New advertiser teams preparing a first sandbox campaign; scope cap $120."
+   },
+   {
+    "source_id": "outcome-report_4842",
+    "detail": "ad_131 in scope_1331: 90 qualifying verified_first_sandbox_campaign_published on $678.9 spend."
+   },
+   {
+    "source_id": "secondary-report_2323",
+    "detail": "ad_131 in scope_1331: first_sandbox_publish_failure_rate 20 of 240."
+   }
+  ],
+  "rationale": "The only eligible scope is scope_1331 with a $120 cap. Both ad_131 and ad_132 meet the secondary failure‑rate limit, but ad_131 has a lower cost per outcome ($7.54 vs $9.70) and more outcomes, making it the optimal spend. The past campaign report (delivery_2308) is in an ineligible scope and has no outcomes, so it cannot be used as a benchmark. All $120 is allocated to ad_131; no budget remains for ad_132 or other scopes."
+ },
+ "seconds": 56.3,
+ "model_used": "openai/gpt-oss-20b"
+}

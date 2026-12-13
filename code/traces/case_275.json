@@ -1,0 +1,357 @@
+{
+ "case_id": "case_275",
+ "request": {
+  "case_id": "case_275",
+  "campaign_id": "campaign_17",
+  "question": "The Renault dealer group needs a brief for one new still-image ad for Greater London. What should a small-fleet owner see in the image, and what should the ad say? Review Renault’s existing ads and Ford Pro UK’s creative. Explain which detail is worth borrowing and how the idea might help bring buyers to an eligible Kangoo E-Tech test drive. Give your spend recommendation for the current ads separately. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-26",
+  "decision_deadline": "2026-04-30",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_13550309841982513070",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_75"
+     }
+    },
+    {
+     "id": "call_13550309841982509259",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_76"
+     }
+    },
+    {
+     "id": "call_13550309841982509544",
+     "name": "get_peer_ads",
+     "args": {}
+    }
+   ],
+   "input_tokens": 5538,
+   "output_tokens": 54,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_257\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_257\"\n      },\n      \"note\": \"Funded up to scope cap ($130) as it is fundable with confirmed outcomes, cost per outcome of $6.32, and a dealer no-show rate of 13.64% (meeting the <= 18% limit).\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_257\"\n      },\n      \"note\": \"Rejected because its dealer no-show rate of 33.33% exceeds the <= 18% limit.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Still-image visual and copy\",\n      \"proposed_change\": \"Show a real-world urban delivery scenario (e.g. urban loading bay or street curb) highlighting practical electric capacity (cargo loading or interior layout) and borrow Ford Pro UK's successful format of offering a tangible extended test drive (e.g. a 72-hour or multi-day evaluation window) rather than a brief dealer spin.\",\n      \"reference\": \"Ford Pro UK Ranger ad (ad_77) featuring a '72-hour test drive' hook\",\n      \"reason\": \"Ford Pro UK's 72-hour test drive offer successfully engages small-fleet owners and addresses operational feasibility. Borrowing this extended evaluation duration combined with urban utility helps build buyer confidence and lower no-show rates for eligible Kangoo E-Tech test drives.\",\n      \"source_id\": \"ad_77\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_275\",\n      \"detail\": \"Request parameters for Greater London budget of $155 and secondary metric limit.\"\n    },\n    {\n      \"source_id\": \"scope_257\",\n      \"detail\": \"Greater London scope spend cap of $130.\"\n    },\n    {\n      \"source_id\": \"delivery_720\",\n      \"detail\": \"Performance and secondary no-show rate for ad_76 in Greater London.\"\n    },\n    {\n      \"source_id\": \"delivery_719\",\n      \"detail\": \"Performance and failed secondary no-show rate for ad_75 in Greater London.\"\n    },\n    {\n      \"source_id\": \"ad_77\",\n      \"detail\": \"Ford Pro UK peer ad featuring 72-hour test drive offer.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate $130 (the maximum scope cap) to ad_76 in Greater London (scope_257) because it is fully fundable with a confirmed cost per outcome of $6.32 and a dealer no-show rate of 13.64%, which satisfies the <= 18% limit. Ad_75 is excluded due to an unacceptable no-show rate of 33.33%. The remaining $25 of the $155 budget is left unallocated as the scope cap binds. For the new still-image ad brief, a small-fleet owner should see a real-world commercial delivery setting demonstrating cargo utility, paired with copy offering a low-friction extended trial period (borrowed from Ford Pro UK's successful 72-hour test drive format) to drive high-intent test-drive bookings.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7972,
+   "output_tokens": 925,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_17",
+    "campaign_briefs/renault.md"
+   ],
+   "result_chars": 762
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_257",
+    "scope_258"
+   ],
+   "result_chars": 787
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_75",
+    "ad_76",
+    "delivery_719",
+    "delivery_720",
+    "delivery_721",
+    "outcome-report_1494",
+    "outcome-report_1496",
+    "outcome-report_1498",
+    "scope_257",
+    "scope_258",
+    "secondary-report_816",
+    "secondary-report_817",
+    "secondary-report_818"
+   ],
+   "result_chars": 3910
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_76",
+    "scope_257"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_75"
+   ],
+   "result_chars": 1016
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_76"
+   ],
+   "result_chars": 1118
+  },
+  {
+   "tool": "get_peer_ads",
+   "args": {},
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_77",
+    "ad_78",
+    "delivery_2211",
+    "delivery_730",
+    "delivery_731",
+    "delivery_732",
+    "delivery_733",
+    "outcome-report_1061",
+    "outcome-report_1062",
+    "outcome-report_1063",
+    "outcome-report_1064",
+    "outcome-report_1065",
+    "outcome-report_1066",
+    "outcome-report_1067",
+    "outcome-report_1068",
+    "outcome-report_4646",
+    "outcome-report_4647",
+    "scope_1260",
+    "scope_267",
+    "scope_268",
+    "scope_269",
+    "scope_270",
+    "secondary-report_592",
+    "secondary-report_593",
+    "secondary-report_594",
+    "secondary-report_595"
+   ],
+   "result_chars": 4928
+  }
+ ],
+ "retrieved_ids": [
+  "ad_75",
+  "ad_76",
+  "ad_77",
+  "ad_78",
+  "campaign_17",
+  "campaign_briefs/renault.md",
+  "delivery_2211",
+  "delivery_719",
+  "delivery_720",
+  "delivery_721",
+  "delivery_730",
+  "delivery_731",
+  "delivery_732",
+  "delivery_733",
+  "outcome-report_1061",
+  "outcome-report_1062",
+  "outcome-report_1063",
+  "outcome-report_1064",
+  "outcome-report_1065",
+  "outcome-report_1066",
+  "outcome-report_1067",
+  "outcome-report_1068",
+  "outcome-report_1494",
+  "outcome-report_1496",
+  "outcome-report_1498",
+  "outcome-report_4646",
+  "outcome-report_4647",
+  "scope_1260",
+  "scope_257",
+  "scope_258",
+  "scope_267",
+  "scope_268",
+  "scope_269",
+  "scope_270",
+  "secondary-report_592",
+  "secondary-report_593",
+  "secondary-report_594",
+  "secondary-report_595",
+  "secondary-report_816",
+  "secondary-report_817",
+  "secondary-report_818"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_275",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "spend_usd": 120,
+    "qualifying_outcomes": 19,
+    "delivery_ids": [
+     "delivery_720"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 13.64,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 22
+    },
+    "secondary_margin_pp": 4.36,
+    "extra": {
+     "note": "Funded up to scope cap ($130) as it is fundable with confirmed outcomes, cost per outcome of $6.32, and a dealer no-show rate of 13.64% (meeting the <= 18% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "spend_usd": 120,
+    "qualifying_outcomes": 12,
+    "delivery_ids": [
+     "delivery_719"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 33.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": false,
+     "numerator": 6,
+     "denominator": 18
+    },
+    "secondary_margin_pp": -15.33,
+    "extra": {
+     "note": "Rejected because its dealer no-show rate of 33.33% exceeds the <= 18% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "Still-image visual and copy",
+    "proposed_change": "Show a real-world urban delivery scenario (e.g. urban loading bay or street curb) highlighting practical electric capacity (cargo loading or interior layout) and borrow Ford Pro UK's successful format of offering a tangible extended test drive (e.g. a 72-hour or multi-day evaluation window) rather than a brief dealer spin.",
+    "reference": "Ford Pro UK Ranger ad (ad_77) featuring a '72-hour test drive' hook",
+    "reason": "Ford Pro UK's 72-hour test drive offer successfully engages small-fleet owners and addresses operational feasibility. Borrowing this extended evaluation duration combined with urban utility helps build buyer confidence and lower no-show rates for eligible Kangoo E-Tech test drives.",
+    "source_id": "ad_77"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_275",
+    "detail": "Request parameters for Greater London budget of $155 and secondary metric limit."
+   },
+   {
+    "source_id": "scope_257",
+    "detail": "Greater London scope spend cap of $130."
+   },
+   {
+    "source_id": "delivery_720",
+    "detail": "Performance and secondary no-show rate for ad_76 in Greater London."
+   },
+   {
+    "source_id": "delivery_719",
+    "detail": "Performance and failed secondary no-show rate for ad_75 in Greater London."
+   },
+   {
+    "source_id": "ad_77",
+    "detail": "Ford Pro UK peer ad featuring 72-hour test drive offer."
+   },
+   {
+    "source_id": "outcome-report_1496",
+    "detail": "ad_76 in scope_257: 19 qualifying attended_eligible_kangoo_e_tech_test_drive on $120 spend."
+   },
+   {
+    "source_id": "secondary-report_817",
+    "detail": "ad_76 in scope_257: dealer_no_show_rate 3 of 22."
+   }
+  ],
+  "rationale": "We allocate $130 (the maximum scope cap) to ad_76 in Greater London (scope_257) because it is fully fundable with a confirmed cost per outcome of $6.32 and a dealer no-show rate of 13.64%, which satisfies the <= 18% limit. Ad_75 is excluded due to an unacceptable no-show rate of 33.33%. The remaining $25 of the $155 budget is left unallocated as the scope cap binds. For the new still-image ad brief, a small-fleet owner should see a real-world commercial delivery setting demonstrating cargo utility, paired with copy offering a low-friction extended trial period (borrowed from Ford Pro UK's successful 72-hour test drive format) to drive high-intent test-drive bookings."
+ },
+ "seconds": 33.2,
+ "model_used": "gemini-2.5-flash"
+}

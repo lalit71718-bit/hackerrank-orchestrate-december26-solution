@@ -1,0 +1,254 @@
+{
+ "case_id": "case_460",
+ "request": {
+  "case_id": "case_460",
+  "campaign_id": "campaign_26",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained Coastal Collection orders? Explain which breakdown matters. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-20",
+  "decision_deadline": "2026-06-23",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_935\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_935\"\n      },\n      \"note\": \"Most efficient eligible cell by net_value_per_usd (8.5791).\",\n      \"extra\": {\n        \"net_value_per_usd\": 8.5791,\n        \"return_rate_pct\": 5.77\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_935\"\n      },\n      \"note\": \"Eligible but less efficient than ad_123 (net_value_per_usd 5.0958).\",\n      \"extra\": {\n        \"net_value_per_usd\": 5.0958,\n        \"return_rate_pct\": 4.41\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_460\",\n      \"detail\": \"Budget of $155 and objective of maximizing net contribution from retained Coastal Collection orders.\"\n    },\n    {\n      \"source_id\": \"scope_935\",\n      \"detail\": \"Only eligible scope with available spend capacity.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3668\",\n      \"detail\": \"Confirmed performance for ad_123 in scope_935.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3670\",\n      \"detail\": \"Confirmed performance for ad_124 in scope_935.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The entire $155 budget is allocated to ad_123 in scope_935, as it is the most efficient eligible cell with a net_value_per_usd of 8.5791, significantly outperforming ad_124 (5.0958) in the same scope. Both ads meet the secondary return rate limit of <8%. Scope 936 has no spend capacity, and scope 937 is not eligible. The breakdown by net_value_per_usd is the primary driver for this decision, ensuring the highest return on the remaining budget.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7197,
+   "output_tokens": 660,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_26",
+    "campaign_briefs/bose.md"
+   ],
+   "result_chars": 805
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_935",
+    "scope_936",
+    "scope_937"
+   ],
+   "result_chars": 1175
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "ad_124",
+    "delivery_1745",
+    "delivery_1746",
+    "delivery_1747",
+    "delivery_1748",
+    "delivery_1749",
+    "delivery_1750",
+    "outcome-report_3668",
+    "outcome-report_3670",
+    "outcome-report_3672",
+    "outcome-report_3674",
+    "outcome-report_3676",
+    "outcome-report_3678",
+    "scope_935",
+    "scope_936",
+    "scope_937",
+    "secondary-report_1814",
+    "secondary-report_1815",
+    "secondary-report_1816",
+    "secondary-report_1817",
+    "secondary-report_1818",
+    "secondary-report_1819"
+   ],
+   "result_chars": 7540
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "scope_935"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_123",
+  "ad_124",
+  "campaign_26",
+  "campaign_briefs/bose.md",
+  "delivery_1745",
+  "delivery_1746",
+  "delivery_1747",
+  "delivery_1748",
+  "delivery_1749",
+  "delivery_1750",
+  "outcome-report_3668",
+  "outcome-report_3670",
+  "outcome-report_3672",
+  "outcome-report_3674",
+  "outcome-report_3676",
+  "outcome-report_3678",
+  "scope_935",
+  "scope_936",
+  "scope_937",
+  "secondary-report_1814",
+  "secondary-report_1815",
+  "secondary-report_1816",
+  "secondary-report_1817",
+  "secondary-report_1818",
+  "secondary-report_1819"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_460",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_935"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_935"
+    },
+    "spend_usd": 1253.98,
+    "qualifying_outcomes": 286,
+    "delivery_ids": [
+     "delivery_1745"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 8.5791,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 10758.02
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 63,
+     "denominator": 1092
+    },
+    "secondary_margin_pp": 2.23,
+    "extra": {
+     "net_value_per_usd": 8.5791,
+     "return_rate_pct": 5.77,
+     "note": "Most efficient eligible cell by net_value_per_usd (8.5791)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_935"
+    },
+    "spend_usd": 1253.98,
+    "qualifying_outcomes": 182,
+    "delivery_ids": [
+     "delivery_1746"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 5.0958,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 6390.02
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 816
+    },
+    "secondary_margin_pp": 3.59,
+    "extra": {
+     "net_value_per_usd": 5.0958,
+     "return_rate_pct": 4.41,
+     "note": "Eligible but less efficient than ad_123 (net_value_per_usd 5.0958)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_460",
+    "detail": "Budget of $155 and objective of maximizing net contribution from retained Coastal Collection orders."
+   },
+   {
+    "source_id": "scope_935",
+    "detail": "Only eligible scope with available spend capacity."
+   },
+   {
+    "source_id": "outcome-report_3668",
+    "detail": "Confirmed performance for ad_123 in scope_935."
+   },
+   {
+    "source_id": "outcome-report_3670",
+    "detail": "Confirmed performance for ad_124 in scope_935."
+   },
+   {
+    "source_id": "secondary-report_1814",
+    "detail": "ad_123 in scope_935: coastal_collection_return_rate 63 of 1092."
+   }
+  ],
+  "rationale": "The entire $155 budget is allocated to ad_123 in scope_935, as it is the most efficient eligible cell with a net_value_per_usd of 8.5791, significantly outperforming ad_124 (5.0958) in the same scope. Both ads meet the secondary return rate limit of <8%. Scope 936 has no spend capacity, and scope 937 is not eligible. The breakdown by net_value_per_usd is the primary driver for this decision, ensuring the highest return on the remaining budget."
+ },
+ "seconds": 15.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

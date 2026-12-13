@@ -1,0 +1,279 @@
+{
+ "case_id": "case_207",
+ "request": {
+  "case_id": "case_207",
+  "campaign_id": "campaign_28",
+  "question": "The client has $120 left. How many dollars can go into next week’s budget to support verified first sandbox campaigns published, and how would you test the second variant later? The shared cap covers ad_131 and ad_132 together. The shared cap published and effective on 2026-08-18 was $128. The shared cap published and effective on 2026-08-24 is $105. The draft creative question is ‘should the draft-to-publish step appear before the high-level benefit?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-25",
+  "decision_deadline": "2026-08-28",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1394\"\n      },\n      \"allocation_usd\": 105\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_1395\"\n      },\n      \"allocation_usd\": 15\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1394\"\n      },\n      \"note\": \"Most efficient cell (cost per outcome $5.82, failure rate 8.33% <= 10%); scope cap for next week is $105.\",\n      \"extra\": {\n        \"cushion_pp\": 1.67,\n        \"if_one_more_event_pct\": 8.61,\n        \"max_events_within_limit\": 36\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_1395\"\n      },\n      \"note\": \"Second most efficient cell (cost per outcome $8.15, failure rate 6.94% <= 10%); receives remaining $15 of the $120 budget up to the shared/placement limits.\",\n      \"extra\": {\n        \"cushion_pp\": 3.06,\n        \"if_one_more_event_pct\": 7.18,\n        \"max_events_within_limit\": 43\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_131 (Current)\",\n        \"ad_133 (Variant: draft-to-publish step before high-level benefit)\"\n      ],\n      \"varied\": [\n        \"Placement order of the draft-to-publish step relative to the high-level benefit\"\n      ],\n      \"held_fixed\": [\n        \"Targeting\",\n        \"Channel\",\n        \"Platform\",\n        \"Core copy text\"\n      ],\n      \"decision_rule\": \"Switch to the second variant if its cost per verified first sandbox campaign published is lower and its first sandbox publish failure rate remains <= 10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_207\",\n      \"detail\": \"Request parameters: $120 budget, as_of 2026-08-25, shared cap of $105 for scope_1394 starting 2026-08-24/29.\"\n    },\n    {\n      \"source_id\": \"scope_1394\",\n      \"detail\": \"Eligible scope in Texas with max_spend_usd 105.0 and ad_limit ad-limit_516 ($120 cap effective 2026-08-29).\"\n    },\n    {\n      \"source_id\": \"scope_1395\",\n      \"detail\": \"Eligible scope in New York with max_spend_usd 85.0 and ad_limit ad-limit_515 ($50 cap effective 2026-08-24).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5022\",\n      \"detail\": \"Confirmed outcomes and performance for ad_131 in scope_1394 ($5.82 cost per outcome, 8.33% failure rate).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5024\",\n      \"detail\": \"Confirmed outcomes and performance for ad_132 in scope_1395 ($8.15 cost per outcome, 6.94% failure rate).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"To support verified first sandbox campaigns published with the remaining $120 budget, we allocate $105 to ad_131 in scope_1394 (reaching its scope cap) and the remaining $15 to ad_132 in scope_1395, fully exhausting the $120 budget without violating any spend caps or secondary failure rate limits (both cells are well below the 10% ceiling). For testing the second variant (which addresses whether the draft-to-publish step should appear before the high-level benefit), we propose an A/B test between the current ad variant and the draft variant, switching if the variant achieves better efficiency while keeping failure rates under control.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5413,
+   "output_tokens": 1167,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_28",
+    "campaign_briefs/linkedin.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_515",
+    "ad-limit_516",
+    "ad_131",
+    "ad_132",
+    "scope_1394",
+    "scope_1395"
+   ],
+   "result_chars": 1256
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_515",
+    "ad-limit_516",
+    "ad_131",
+    "ad_132",
+    "delivery_2393",
+    "delivery_2394",
+    "outcome-report_5022",
+    "outcome-report_5024",
+    "scope_1394",
+    "scope_1395",
+    "secondary-report_2404",
+    "secondary-report_2405"
+   ],
+   "result_chars": 2812
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_131",
+    "ad_132",
+    "scope_1394",
+    "scope_1395"
+   ],
+   "result_chars": 531
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_515",
+  "ad-limit_516",
+  "ad_131",
+  "ad_132",
+  "campaign_28",
+  "campaign_briefs/linkedin.md",
+  "delivery_2393",
+  "delivery_2394",
+  "outcome-report_5022",
+  "outcome-report_5024",
+  "scope_1394",
+  "scope_1395",
+  "secondary-report_2404",
+  "secondary-report_2405"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_207",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1394"
+    },
+    "allocation_usd": 105
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1395"
+    },
+    "allocation_usd": 15
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1394"
+    },
+    "spend_usd": 733.8,
+    "qualifying_outcomes": 126,
+    "delivery_ids": [
+     "delivery_2393"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 360
+    },
+    "secondary_margin_pp": 1.67,
+    "extra": {
+     "cushion_pp": 1.67,
+     "if_one_more_event_pct": 8.61,
+     "max_events_within_limit": 36,
+     "note": "Most efficient cell (cost per outcome $5.82, failure rate 8.33% <= 10%); scope cap for next week is $105."
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1395"
+    },
+    "spend_usd": 733.8,
+    "qualifying_outcomes": 90,
+    "delivery_ids": [
+     "delivery_2394"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 6.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 432
+    },
+    "secondary_margin_pp": 3.06,
+    "extra": {
+     "cushion_pp": 3.06,
+     "if_one_more_event_pct": 7.18,
+     "max_events_within_limit": 43,
+     "note": "Second most efficient cell (cost per outcome $8.15, failure rate 6.94% <= 10%); receives remaining $15 of the $120 budget up to the shared/placement limits."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_131 (Current)",
+     "ad_133 (Variant: draft-to-publish step before high-level benefit)"
+    ],
+    "varied": [
+     "Placement order of the draft-to-publish step relative to the high-level benefit"
+    ],
+    "held_fixed": [
+     "Targeting",
+     "Channel",
+     "Platform",
+     "Core copy text"
+    ],
+    "decision_rule": "Switch to the second variant if its cost per verified first sandbox campaign published is lower and its first sandbox publish failure rate remains <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_207",
+    "detail": "Request parameters: $120 budget, as_of 2026-08-25, shared cap of $105 for scope_1394 starting 2026-08-24/29."
+   },
+   {
+    "source_id": "scope_1394",
+    "detail": "Eligible scope in Texas with max_spend_usd 105.0 and ad_limit ad-limit_516 ($120 cap effective 2026-08-29)."
+   },
+   {
+    "source_id": "scope_1395",
+    "detail": "Eligible scope in New York with max_spend_usd 85.0 and ad_limit ad-limit_515 ($50 cap effective 2026-08-24)."
+   },
+   {
+    "source_id": "outcome-report_5022",
+    "detail": "Confirmed outcomes and performance for ad_131 in scope_1394 ($5.82 cost per outcome, 8.33% failure rate)."
+   },
+   {
+    "source_id": "outcome-report_5024",
+    "detail": "Confirmed outcomes and performance for ad_132 in scope_1395 ($8.15 cost per outcome, 6.94% failure rate)."
+   },
+   {
+    "source_id": "secondary-report_2404",
+    "detail": "ad_131 in scope_1394: first_sandbox_publish_failure_rate 30 of 360."
+   },
+   {
+    "source_id": "ad-limit_516",
+    "detail": "ad_131 in scope_1394 capped at $120: Next allocation window after the current booking closes."
+   },
+   {
+    "source_id": "secondary-report_2405",
+    "detail": "ad_132 in scope_1395: first_sandbox_publish_failure_rate 30 of 432."
+   },
+   {
+    "source_id": "ad-limit_515",
+    "detail": "ad_132 in scope_1395 capped at $50: Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "To support verified first sandbox campaigns published with the remaining $120 budget, we allocate $105 to ad_131 in scope_1394 (reaching its scope cap) and the remaining $15 to ad_132 in scope_1395, fully exhausting the $120 budget without violating any spend caps or secondary failure rate limits (both cells are well below the 10% ceiling). For testing the second variant (which addresses whether the draft-to-publish step should appear before the high-level benefit), we propose an A/B test between the current ad variant and the draft variant, switching if the variant achieves better efficiency while keeping failure rates under control."
+ },
+ "seconds": 13.8,
+ "model_used": "gemini-2.5-flash"
+}

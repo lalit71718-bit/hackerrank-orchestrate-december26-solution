@@ -1,0 +1,230 @@
+{
+ "case_id": "case_597",
+ "request": {
+  "case_id": "case_597",
+  "campaign_id": "campaign_02",
+  "question": "Can we commit the last $125 today? The client needs net fulfilled featured Apple units and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 10\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_642\"\n      },\n      \"allocation_usd\": 62\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_642\"\n      },\n      \"note\": \"Funded up to the ad-specific limit of $62.00. This ad has 12 confirmed outcomes and a 3.54% late fulfillment rate, meeting the <6% limit.\",\n      \"extra\": {\n        \"confirmed_outcomes\": 12,\n        \"outcomes_per_100_usd\": 13.67,\n        \"late_gift_fulfillment_rate\": 3.54\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_642\"\n      },\n      \"note\": \"Rejected: primary outcomes are pending until 2026-12-20. Does not meet the requirement of 10 confirmed outcomes.\",\n      \"extra\": {\n        \"confirmed_outcomes\": \"pending\",\n        \"late_gift_fulfillment_rate\": 2.96\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_597\",\n      \"detail\": \"Requirement for 10 confirmed outcomes before funding unproven options.\"\n    },\n    {\n      \"source_id\": \"scope_642\",\n      \"detail\": \"Ad-specific limit of $62.00 for ad_11.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2719\",\n      \"detail\": \"Confirmed 12 outcomes for ad_11.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1363\",\n      \"detail\": \"Confirmed 3.54% late fulfillment rate for ad_11, meeting the <6% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We can only commit $62.00 of the requested $125.00 because ad_11 is constrained by a $62.00 ad-specific limit. Ad_09 cannot be funded because its primary outcomes are pending until December 20th, failing the requirement for 10 confirmed outcomes. The remaining $63.00 is unallocated as no other fundable options exist under the current constraints.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5049,
+   "output_tokens": 681,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_02",
+    "campaign_briefs/target.md"
+   ],
+   "result_chars": 1004
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_125",
+    "ad_11",
+    "scope_642"
+   ],
+   "result_chars": 670
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_125",
+    "ad_09",
+    "ad_11",
+    "delivery_1293",
+    "delivery_1294",
+    "outcome-report_2719",
+    "outcome-report_2720",
+    "scope_642",
+    "secondary-report_1362",
+    "secondary-report_1363"
+   ],
+   "result_chars": 2718
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_11",
+    "scope_642"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_125",
+  "ad_09",
+  "ad_11",
+  "campaign_02",
+  "campaign_briefs/target.md",
+  "delivery_1293",
+  "delivery_1294",
+  "outcome-report_2719",
+  "outcome-report_2720",
+  "scope_642",
+  "secondary-report_1362",
+  "secondary-report_1363"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 10
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 10
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_597",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "spend_usd": 87.76,
+    "qualifying_outcomes": 12,
+    "delivery_ids": [
+     "delivery_1294"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 12,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 13.67
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 113
+    },
+    "secondary_margin_pp": 2.46,
+    "extra": {
+     "confirmed_outcomes": 12,
+     "outcomes_per_100_usd": 13.67,
+     "late_gift_fulfillment_rate": 3.54,
+     "note": "Funded up to the ad-specific limit of $62.00. This ad has 12 confirmed outcomes and a 3.54% late fulfillment rate, meeting the <6% limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "spend_usd": 87.76,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_1293"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": null,
+     "unit": "count",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 135
+    },
+    "secondary_margin_pp": 3.04,
+    "extra": {
+     "confirmed_outcomes": "pending",
+     "late_gift_fulfillment_rate": 2.96,
+     "note": "Rejected: primary outcomes are pending until 2026-12-20. Does not meet the requirement of 10 confirmed outcomes."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_597",
+    "detail": "Requirement for 10 confirmed outcomes before funding unproven options."
+   },
+   {
+    "source_id": "scope_642",
+    "detail": "Ad-specific limit of $62.00 for ad_11."
+   },
+   {
+    "source_id": "outcome-report_2719",
+    "detail": "Confirmed 12 outcomes for ad_11."
+   },
+   {
+    "source_id": "secondary-report_1363",
+    "detail": "Confirmed 3.54% late fulfillment rate for ad_11, meeting the <6% limit."
+   },
+   {
+    "source_id": "ad-limit_125",
+    "detail": "ad_11 in scope_642 capped at $62: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "We can only commit $62.00 of the requested $125.00 because ad_11 is constrained by a $62.00 ad-specific limit. Ad_09 cannot be funded because its primary outcomes are pending until December 20th, failing the requirement for 10 confirmed outcomes. The remaining $63.00 is unallocated as no other fundable options exist under the current constraints."
+ },
+ "seconds": 13.6,
+ "model_used": "gemini-3.1-flash-lite"
+}

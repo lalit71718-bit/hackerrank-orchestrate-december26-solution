@@ -1,0 +1,324 @@
+{
+ "case_id": "case_91",
+ "request": {
+  "case_id": "case_91",
+  "campaign_id": "campaign_13",
+  "question": "Fanout wants first-time workspaces to publish to both channels. Recommend a text-only A/B test for the workspace prompt. Use the mature evidence to fund the approved rollout placements in US Eastern and US Pacific up to their applicable caps. Assess a separate test slot in US Eastern using the balance after those rollout allocations. A useful comparison requires at least $24 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-07",
+  "decision_deadline": "2026-04-10",
+  "budget_usd": 174,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"allocation_usd\": 83\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_314\"\n      },\n      \"allocation_usd\": 64\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"note\": \"Funded rollout placement; meets secondary limit (9.43% <= 12%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.19\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_314\"\n      },\n      \"note\": \"Funded rollout placement; meets secondary limit (10.0% <= 12%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.45\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"note\": \"Rejected; secondary failure rate (14.75%) exceeds limit (12%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.3\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"workspace_prompt\",\n      \"proposed_change\": \"Test a more direct call-to-action emphasizing the two-channel requirement.\",\n      \"reference\": null,\n      \"reason\": \"Current prompts show varying success in two-channel publication; a text-only test can isolate messaging effectiveness for this specific goal.\",\n      \"source_id\": \"campaign_13\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Direct Prompt\",\n        \"Benefit-Focused Prompt\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"channel\",\n        \"audience\",\n        \"placement\"\n      ],\n      \"decision_rule\": \"Switch if the new variant achieves a lower cost per first_confirmed_two_channel_cross_post and the two_channel_publication_failure_rate remains <= 12%.\",\n      \"estimated_cost_usd\": 48,\n      \"available_for_test_usd\": 27,\n      \"fits_budget\": false,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_91\",\n      \"detail\": \"Budget and success event definitions.\"\n    },\n    {\n      \"source_id\": \"scope_313\",\n      \"detail\": \"Ad limit ad-limit_49 restricts ad_58 to $83.\"\n    },\n    {\n      \"source_id\": \"scope_314\",\n      \"detail\": \"Scope cap restricts scope_314 to $64.\"\n    },\n    {\n      \"source_id\": \"secondary-report_858\",\n      \"detail\": \"ad_58 in scope_313 meets secondary limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_859\",\n      \"detail\": \"ad_61 in scope_314 meets secondary limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_860\",\n      \"detail\": \"ad_61 in scope_313 fails secondary limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated $83 to ad_58 in US Eastern (hitting its ad limit) and $64 to ad_61 in US Pacific (hitting the scope cap). These were the only fundable options meeting the 12% failure rate limit. The remaining $27 is insufficient for the requested $48 test (2 arms at $24 each), so the test is not currently feasible within the budget. I recommend a text-only A/B test comparing direct vs. benefit-focused prompts to improve cross-post conversion once additional budget is available.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5733,
+   "output_tokens": 1120,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_13",
+    "campaign_briefs/fanout.md"
+   ],
+   "result_chars": 803
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_49",
+    "ad-limit_50",
+    "ad_58",
+    "scope_313",
+    "scope_314"
+   ],
+   "result_chars": 1010
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_49",
+    "ad_58",
+    "ad_61",
+    "delivery_789",
+    "delivery_790",
+    "delivery_791",
+    "outcome-report_1577",
+    "outcome-report_1579",
+    "outcome-report_1581",
+    "scope_313",
+    "scope_314",
+    "secondary-report_858",
+    "secondary-report_859",
+    "secondary-report_860"
+   ],
+   "result_chars": 3760
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_58",
+    "ad_61",
+    "scope_313",
+    "scope_314"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_49",
+  "ad-limit_50",
+  "ad_58",
+  "ad_61",
+  "campaign_13",
+  "campaign_briefs/fanout.md",
+  "delivery_789",
+  "delivery_790",
+  "delivery_791",
+  "outcome-report_1577",
+  "outcome-report_1579",
+  "outcome-report_1581",
+  "scope_313",
+  "scope_314",
+  "secondary-report_858",
+  "secondary-report_859",
+  "secondary-report_860"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_91",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "allocation_usd": 83
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_314"
+    },
+    "allocation_usd": 64
+   }
+  ],
+  "unallocated_budget_usd": 27,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "spend_usd": 109,
+    "qualifying_outcomes": 26,
+    "delivery_ids": [
+     "delivery_789"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.43,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 5,
+     "denominator": 53
+    },
+    "secondary_margin_pp": 2.57,
+    "extra": {
+     "cost_per_outcome": 4.19,
+     "note": "Funded rollout placement; meets secondary limit (9.43% <= 12%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_314"
+    },
+    "spend_usd": 109,
+    "qualifying_outcomes": 20,
+    "delivery_ids": [
+     "delivery_790"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 5,
+     "denominator": 50
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 5.45,
+     "note": "Funded rollout placement; meets secondary limit (10.0% <= 12%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "spend_usd": 109,
+    "qualifying_outcomes": 33,
+    "delivery_ids": [
+     "delivery_791"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 14.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": false,
+     "numerator": 9,
+     "denominator": 61
+    },
+    "secondary_margin_pp": -2.75,
+    "extra": {
+     "cost_per_outcome": 3.3,
+     "note": "Rejected; secondary failure rate (14.75%) exceeds limit (12%)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "workspace_prompt",
+    "proposed_change": "Test a more direct call-to-action emphasizing the two-channel requirement.",
+    "reference": null,
+    "reason": "Current prompts show varying success in two-channel publication; a text-only test can isolate messaging effectiveness for this specific goal.",
+    "source_id": "campaign_13"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Direct Prompt",
+     "Benefit-Focused Prompt"
+    ],
+    "varied": [
+     "copy"
+    ],
+    "held_fixed": [
+     "channel",
+     "audience",
+     "placement"
+    ],
+    "decision_rule": "Switch if the new variant achieves a lower cost per first_confirmed_two_channel_cross_post and the two_channel_publication_failure_rate remains <= 12%.",
+    "estimated_cost_usd": 48,
+    "available_for_test_usd": 27,
+    "fits_budget": false,
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_91",
+    "detail": "Budget and success event definitions."
+   },
+   {
+    "source_id": "scope_313",
+    "detail": "Ad limit ad-limit_49 restricts ad_58 to $83."
+   },
+   {
+    "source_id": "scope_314",
+    "detail": "Scope cap restricts scope_314 to $64."
+   },
+   {
+    "source_id": "secondary-report_858",
+    "detail": "ad_58 in scope_313 meets secondary limit."
+   },
+   {
+    "source_id": "secondary-report_859",
+    "detail": "ad_61 in scope_314 meets secondary limit."
+   },
+   {
+    "source_id": "secondary-report_860",
+    "detail": "ad_61 in scope_313 fails secondary limit."
+   },
+   {
+    "source_id": "outcome-report_1577",
+    "detail": "ad_58 in scope_313: 26 qualifying first_confirmed_two_channel_cross_post on $109 spend."
+   },
+   {
+    "source_id": "ad-limit_49",
+    "detail": "ad_58 in scope_313 capped at $83: Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "outcome-report_1579",
+    "detail": "ad_61 in scope_314: 20 qualifying first_confirmed_two_channel_cross_post on $109 spend."
+   }
+  ],
+  "rationale": "I allocated $83 to ad_58 in US Eastern (hitting its ad limit) and $64 to ad_61 in US Pacific (hitting the scope cap). These were the only fundable options meeting the 12% failure rate limit. The remaining $27 is insufficient for the requested $48 test (2 arms at $24 each), so the test is not currently feasible within the budget. I recommend a text-only A/B test comparing direct vs. benefit-focused prompts to improve cross-post conversion once additional budget is available."
+ },
+ "seconds": 13.7,
+ "model_used": "gemini-3.1-flash-lite"
+}

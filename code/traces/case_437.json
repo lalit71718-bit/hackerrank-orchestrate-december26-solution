@@ -1,0 +1,283 @@
+{
+ "case_id": "case_437",
+ "request": {
+  "case_id": "case_437",
+  "campaign_id": "campaign_27",
+  "question": "Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit in Northeast before the next flight? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-08",
+  "decision_deadline": "2026-05-12",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_237\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_237\"\n      },\n      \"note\": \"Funded control ad (ad_127) in Northeast because its secondary metric is confirmed and meets the <= 10% limit (8.79%).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.83,\n        \"spend_usd\": 652.88,\n        \"qualifying_outcomes\": 112,\n        \"secondary_metric\": \"8.79%\"\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_183\",\n      \"scope\": {\n        \"scope_id\": \"scope_237\"\n      },\n      \"note\": \"Treatment variant (ad_183) cannot be applied/funded yet because its secondary review is pending and settles on 2026-05-13, after the decision deadline of 2026-05-12.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 3.55,\n        \"spend_usd\": 652.88,\n        \"qualifying_outcomes\": 184,\n        \"secondary_metric\": \"pending\"\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_437\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added an opening line to existing ad copy (\\\"Look for the Affogato Creme Bar in your retailer's current stock.\\\")\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"CTA label\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"Arm A (ad_127, control) spent $652.88, achieved 112 outcomes at $5.83 per outcome, and a confirmed secondary substitution rate of 8.79% (64/728), which meets the <=10% limit. Arm B (ad_183, treatment) spent $652.88, achieved 184 outcomes at $3.55 per outcome, but its secondary substitution rate report is pending and settles on 2026-05-13.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_437\",\n      \"detail\": \"Request parameters including decision deadline 2026-05-12, budget $160, success event retained_order_with_featured_creme_bar, and secondary metric threshold <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_237\",\n      \"detail\": \"Northeast scope eligibility and $160 max spend cap.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1436\",\n      \"detail\": \"Confirmed outcome counts and cost per outcome for ad_127.\"\n    },\n    {\n      \"source_id\": \"secondary-report_787\",\n      \"detail\": \"Confirmed secondary substitution rate (8.79%) for ad_127 meeting the limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_788\",\n      \"detail\": \"Pending secondary substitution rate status for ad_183, settling 2026-05-13.\"\n    },\n    {\n      \"source_id\": \"ab-test_437\",\n      \"detail\": \"A/B test comparison details between control ad_127 and treatment ad_183.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The team cannot apply the proposed creative edit in Northeast before the next flight because the treatment ad's secondary review is pending and settles on 2026-05-13, which is after the 2026-05-12 decision deadline. Therefore, the $160 budget is allocated entirely to the confirmed control ad (ad_127) in Northeast, whose secondary substitution rate is confirmed at 8.79% and meets the <= 10% limit. Unallocated budget is $0. The plan would change to fund the treatment ad only if its secondary review settled before the deadline with a confirming rate meeting the limit.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6289,
+   "output_tokens": 1189,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_27",
+    "campaign_briefs/hersheys.md"
+   ],
+   "result_chars": 790
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_237",
+    "scope_238"
+   ],
+   "result_chars": 824
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_127",
+    "ad_128",
+    "ad_183",
+    "delivery_690",
+    "delivery_691",
+    "delivery_692",
+    "outcome-report_1436",
+    "outcome-report_1438",
+    "outcome-report_1440",
+    "scope_237",
+    "scope_238",
+    "secondary-report_787",
+    "secondary-report_788",
+    "secondary-report_790"
+   ],
+   "result_chars": 3635
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_127",
+    "scope_237"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_437",
+    "ad_127",
+    "ad_183",
+    "delivery_690",
+    "delivery_691",
+    "outcome-report_1436",
+    "outcome-report_1438",
+    "scope_237",
+    "secondary-report_787",
+    "secondary-report_788"
+   ],
+   "result_chars": 2600
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_437",
+  "ad_127",
+  "ad_128",
+  "ad_183",
+  "campaign_27",
+  "campaign_briefs/hersheys.md",
+  "delivery_690",
+  "delivery_691",
+  "delivery_692",
+  "outcome-report_1436",
+  "outcome-report_1438",
+  "outcome-report_1440",
+  "scope_237",
+  "scope_238",
+  "secondary-report_787",
+  "secondary-report_788",
+  "secondary-report_790"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_437",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "spend_usd": 652.88,
+    "qualifying_outcomes": 112,
+    "delivery_ids": [
+     "delivery_690"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.79,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 728
+    },
+    "secondary_margin_pp": 1.21,
+    "extra": {
+     "cost_per_outcome_usd": 5.83,
+     "spend_usd": 652.88,
+     "qualifying_outcomes": 112,
+     "secondary_metric": "8.79%",
+     "note": "Funded control ad (ad_127) in Northeast because its secondary metric is confirmed and meets the <= 10% limit (8.79%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_183",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "spend_usd": 652.88,
+    "qualifying_outcomes": 184,
+    "delivery_ids": [
+     "delivery_691"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": null,
+     "numerator": null,
+     "denominator": 798
+    },
+    "extra": {
+     "cost_per_outcome_usd": 3.55,
+     "spend_usd": 652.88,
+     "qualifying_outcomes": 184,
+     "secondary_metric": "pending",
+     "note": "Treatment variant (ad_183) cannot be applied/funded yet because its secondary review is pending and settles on 2026-05-13, after the decision deadline of 2026-05-12."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_437",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to existing ad copy (\"Look for the Affogato Creme Bar in your retailer's current stock.\")"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_127, control) spent $652.88, achieved 112 outcomes at $5.83 per outcome, and a confirmed secondary substitution rate of 8.79% (64/728), which meets the <=10% limit. Arm B (ad_183, treatment) spent $652.88, achieved 184 outcomes at $3.55 per outcome, but its secondary substitution rate report is pending and settles on 2026-05-13."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_437",
+    "detail": "Request parameters including decision deadline 2026-05-12, budget $160, success event retained_order_with_featured_creme_bar, and secondary metric threshold <= 10%."
+   },
+   {
+    "source_id": "scope_237",
+    "detail": "Northeast scope eligibility and $160 max spend cap."
+   },
+   {
+    "source_id": "outcome-report_1436",
+    "detail": "Confirmed outcome counts and cost per outcome for ad_127."
+   },
+   {
+    "source_id": "secondary-report_787",
+    "detail": "Confirmed secondary substitution rate (8.79%) for ad_127 meeting the limit."
+   },
+   {
+    "source_id": "secondary-report_788",
+    "detail": "Pending secondary substitution rate status for ad_183, settling 2026-05-13."
+   },
+   {
+    "source_id": "ab-test_437",
+    "detail": "A/B test comparison details between control ad_127 and treatment ad_183."
+   }
+  ],
+  "rationale": "The team cannot apply the proposed creative edit in Northeast before the next flight because the treatment ad's secondary review is pending and settles on 2026-05-13, which is after the 2026-05-12 decision deadline. Therefore, the $160 budget is allocated entirely to the confirmed control ad (ad_127) in Northeast, whose secondary substitution rate is confirmed at 8.79% and meets the <= 10% limit. Unallocated budget is $0. The plan would change to fund the treatment ad only if its secondary review settled before the deadline with a confirming rate meeting the limit."
+ },
+ "seconds": 14.3,
+ "model_used": "gemini-2.5-flash"
+}

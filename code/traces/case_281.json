@@ -1,0 +1,264 @@
+{
+ "case_id": "case_281",
+ "request": {
+  "case_id": "case_281",
+  "campaign_id": "campaign_29",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for first submitted reviews of passing agent changes. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-06",
+  "decision_deadline": "2026-10-09",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_469\"\n      },\n      \"allocation_usd\": 62\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_469\"\n      },\n      \"note\": \"Funded up to the ad limit of $62.00 in eligible scope_469; confirmed primary cost per outcome is $11.88 and secondary failure rate is 10.47% (<= 12%).\",\n      \"extra\": {\n        \"qualifying_outcomes\": 44,\n        \"spend_usd\": 522.84,\n        \"primary_cost_per_outcome_usd\": 11.88,\n        \"secondary_failure_rate_pct\": 10.47,\n        \"ad_limit_usd\": 62.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_469\"\n      },\n      \"note\": \"Not fundable because primary outcome status is unavailable (0 qualifying outcomes settled at the cutoff).\",\n      \"extra\": {\n        \"qualifying_outcomes\": 0,\n        \"spend_usd\": 440.28,\n        \"secondary_failure_rate_pct\": 10.16\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_570\",\n        \"scope_id_actual\": \"scope_470\"\n      },\n      \"note\": \"Not fundable because scope_470 is ineligible (eligible=0) for this booking.\",\n      \"extra\": {\n        \"qualifying_outcomes\": 8,\n        \"spend_usd\": 220.16,\n        \"eligible\": 0\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"Creative follow-up / test\",\n      \"proposed_change\": \"Since ad_135 has a settled count of zero qualifying outcomes in scope_469, follow the account note instruction to recommend a follow-up creative test for ad_135.\",\n      \"reference\": null,\n      \"reason\": \"Account note specifies recommending a follow-up creative test for ad_135 only if the current cohort has a settled count of zero.\",\n      \"source_id\": \"case_281\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_281\",\n      \"detail\": \"Request case ID and account note regarding ad_135 follow-up creative test.\"\n    },\n    {\n      \"source_id\": \"campaign_29\",\n      \"detail\": \"Campaign brief for Cursor campaign_29.\"\n    },\n    {\n      \"source_id\": \"scope_469\",\n      \"detail\": \"Eligible scope with ad limit ad-limit_100 of $62.00 for ad_136.\"\n    },\n    {\n      \"source_id\": \"scope_470\",\n      \"detail\": \"Ineligible scope (eligible=0).\"\n    },\n    {\n      \"source_id\": \"delivery_1029\",\n      \"detail\": \"Performance data for ad_136 in scope_469 (44 qualifying outcomes, $11.88 cost per outcome, 10.47% secondary failure rate).\"\n    },\n    {\n      \"source_id\": \"delivery_1028\",\n      \"detail\": \"Performance data for ad_135 in scope_469 (0 qualifying outcomes, unavailable primary status).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We commit $62.00 to ad_136 in scope_469, reaching its exact ad limit cap under eligible scope_469. Ad_135 in scope_469 is rejected because its primary outcome count is zero and status is unavailable. Scope_470 is excluded as ineligible (eligible=0). The remaining budget of $63.00 is left unallocated because no other fundable cells are available. Per the account note, since ad_135 has a settled count of zero in the current cohort, a follow-up creative test for ad_135 is recommended.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5651,
+   "output_tokens": 1135,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_29",
+    "campaign_briefs/cursor.md"
+   ],
+   "result_chars": 799
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_100",
+    "ad_136",
+    "scope_469",
+    "scope_470"
+   ],
+   "result_chars": 1047
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_100",
+    "ad_135",
+    "ad_136",
+    "delivery_1028",
+    "delivery_1029",
+    "delivery_1030",
+    "outcome-report_2123",
+    "outcome-report_2125",
+    "outcome-report_2127",
+    "scope_469",
+    "scope_470",
+    "secondary-report_1097",
+    "secondary-report_1098",
+    "secondary-report_1099"
+   ],
+   "result_chars": 3926
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_136",
+    "scope_469"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_100",
+  "ad_135",
+  "ad_136",
+  "campaign_29",
+  "campaign_briefs/cursor.md",
+  "delivery_1028",
+  "delivery_1029",
+  "delivery_1030",
+  "outcome-report_2123",
+  "outcome-report_2125",
+  "outcome-report_2127",
+  "scope_469",
+  "scope_470",
+  "secondary-report_1097",
+  "secondary-report_1098",
+  "secondary-report_1099"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_281",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "spend_usd": 522.84,
+    "qualifying_outcomes": 44,
+    "delivery_ids": [
+     "delivery_1029"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 344
+    },
+    "secondary_margin_pp": 1.53,
+    "extra": {
+     "qualifying_outcomes": 44,
+     "spend_usd": 522.84,
+     "primary_cost_per_outcome_usd": 11.88,
+     "secondary_failure_rate_pct": 10.47,
+     "ad_limit_usd": 62.0,
+     "note": "Funded up to the ad limit of $62.00 in eligible scope_469; confirmed primary cost per outcome is $11.88 and secondary failure rate is 10.47% (<= 12%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "spend_usd": 440.28,
+    "qualifying_outcomes": 0,
+    "delivery_ids": [
+     "delivery_1028"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 52,
+     "denominator": 512
+    },
+    "secondary_margin_pp": 1.84,
+    "extra": {
+     "qualifying_outcomes": 0,
+     "spend_usd": 440.28,
+     "secondary_failure_rate_pct": 10.16,
+     "note": "Not fundable because primary outcome status is unavailable (0 qualifying outcomes settled at the cutoff)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "element": "Creative follow-up / test",
+    "proposed_change": "Since ad_135 has a settled count of zero qualifying outcomes in scope_469, follow the account note instruction to recommend a follow-up creative test for ad_135.",
+    "reference": null,
+    "reason": "Account note specifies recommending a follow-up creative test for ad_135 only if the current cohort has a settled count of zero.",
+    "source_id": "case_281"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_281",
+    "detail": "Request case ID and account note regarding ad_135 follow-up creative test."
+   },
+   {
+    "source_id": "campaign_29",
+    "detail": "Campaign brief for Cursor campaign_29."
+   },
+   {
+    "source_id": "scope_469",
+    "detail": "Eligible scope with ad limit ad-limit_100 of $62.00 for ad_136."
+   },
+   {
+    "source_id": "scope_470",
+    "detail": "Ineligible scope (eligible=0)."
+   },
+   {
+    "source_id": "delivery_1029",
+    "detail": "Performance data for ad_136 in scope_469 (44 qualifying outcomes, $11.88 cost per outcome, 10.47% secondary failure rate)."
+   },
+   {
+    "source_id": "delivery_1028",
+    "detail": "Performance data for ad_135 in scope_469 (0 qualifying outcomes, unavailable primary status)."
+   },
+   {
+    "source_id": "outcome-report_2123",
+    "detail": "ad_136 in scope_469: 44 qualifying first_submitted_review_of_passing_agent_change on $522.84 spend."
+   },
+   {
+    "source_id": "secondary-report_1098",
+    "detail": "ad_136 in scope_469: first_exercise_test_failure_rate 36 of 344."
+   },
+   {
+    "source_id": "ad-limit_100",
+    "detail": "ad_136 in scope_469 capped at $62: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "We commit $62.00 to ad_136 in scope_469, reaching its exact ad limit cap under eligible scope_469. Ad_135 in scope_469 is rejected because its primary outcome count is zero and status is unavailable. Scope_470 is excluded as ineligible (eligible=0). The remaining budget of $63.00 is left unallocated because no other fundable cells are available. Per the account note, since ad_135 has a settled count of zero in the current cohort, a follow-up creative test for ad_135 is recommended."
+ },
+ "seconds": 13.9,
+ "model_used": "gemini-2.5-flash"
+}

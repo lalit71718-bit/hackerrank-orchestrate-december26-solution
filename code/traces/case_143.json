@@ -1,0 +1,332 @@
+{
+ "case_id": "case_143",
+ "request": {
+  "case_id": "case_143",
+  "campaign_id": "campaign_24",
+  "question": "The client has $145 left. How many dollars can go into next week’s budget to support verified first published working projects, and how would you test the second variant later? The shared cap covers ad_113 and ad_114 together. The shared cap published and effective on 2026-01-28 was $153. The shared cap published and effective on 2026-02-03 is $145. The draft creative question is ‘when should the workflow check appear in the ad?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-04",
+  "decision_deadline": "2026-02-07",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_4267040513089220737",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_113"
+     }
+    },
+    {
+     "id": "call_4267040513089222822",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_114"
+     }
+    }
+   ],
+   "input_tokens": 5423,
+   "output_tokens": 44,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_1385\"\n      },\n      \"allocation_usd\": 110\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_1386\"\n      },\n      \"allocation_usd\": 35\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_1385\"\n      },\n      \"note\": \"Primary efficiency leader at $6.08 per verified project, funded up to the scope max spend of $110.00.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.08,\n        \"secondary_metric_pct\": 7.69\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_1386\"\n      },\n      \"note\": \"Receives the remaining $35.00 of the $145.00 shared cap under its $63.00 ad spend clearance limit.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 9.40,\n        \"secondary_metric_pct\": 7.45\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"workflow check timestamp\",\n      \"proposed_change\": \"Test shifting the workflow check prompt earlier in the video sequence (e.g. at 00:01-00:02 instead of later) to evaluate impact on post-publish verification success.\",\n      \"reference\": \"00:02-00:05\",\n      \"reason\": \"Addresses the draft creative question regarding when the workflow check should appear.\",\n      \"source_id\": \"ad_113\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Early Check\",\n        \"Late Check\"\n      ],\n      \"varied\": [\n        \"Timing of the workflow check prompt in video creative\"\n      ],\n      \"held_fixed\": [\n        \"Starter brief\",\n        \"Target audience\",\n        \"Placement\"\n      ],\n      \"decision_rule\": \"Switch to the winning variant if outcomes per dollar improve and post-publish verification failure rate remains <= 10% after both test arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_143\",\n      \"detail\": \"Shared cap of $145.00 effective 2026-02-03 and total budget of $145.\"\n    },\n    {\n      \"source_id\": \"scope_1385\",\n      \"detail\": \"Eligible scope for ad_113 with max spend $110.00.\"\n    },\n    {\n      \"source_id\": \"scope_1386\",\n      \"detail\": \"Eligible scope for ad_114 with max spend $90.00.\"\n    },\n    {\n      \"source_id\": \"ad-limit_499\",\n      \"detail\": \"Ad spend clearance limit of $63.00 for ad_114.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4998\",\n      \"detail\": \"Confirmed outcomes and primary cost metric for ad_113.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5000\",\n      \"detail\": \"Confirmed outcomes and primary cost metric for ad_114.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2392\",\n      \"detail\": \"Confirmed secondary metric for ad_113 meeting limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2393\",\n      \"detail\": \"Confirmed secondary metric for ad_114 meeting limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"All $145.00 of the client's budget is fully allocated across ad_113 ($110.00 up to its scope maximum) and ad_114 ($35.00 using the remaining shared cap room under its $63.00 ad limit). Both ads meet the confirmed secondary metric requirement with post-publish verification failure rates well below the 10% limit. There is $0.00 left unallocated. The proposed comparison tests the timing of the workflow check prompt to answer the draft creative question once approval is granted.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6265,
+   "output_tokens": 1186,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_24",
+    "campaign_briefs/lovable.md"
+   ],
+   "result_chars": 761
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_499",
+    "ad-limit_500",
+    "ad_113",
+    "ad_114",
+    "scope_1385",
+    "scope_1386"
+   ],
+   "result_chars": 1270
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_499",
+    "ad-limit_500",
+    "ad_113",
+    "ad_114",
+    "delivery_2381",
+    "delivery_2382",
+    "outcome-report_4998",
+    "outcome-report_5000",
+    "scope_1385",
+    "scope_1386",
+    "secondary-report_2392",
+    "secondary-report_2393"
+   ],
+   "result_chars": 2798
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_113",
+    "ad_114",
+    "scope_1385",
+    "scope_1386"
+   ],
+   "result_chars": 531
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_113"
+   ],
+   "result_chars": 1233
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_114"
+   ],
+   "result_chars": 1230
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_499",
+  "ad-limit_500",
+  "ad_113",
+  "ad_114",
+  "campaign_24",
+  "campaign_briefs/lovable.md",
+  "delivery_2381",
+  "delivery_2382",
+  "outcome-report_4998",
+  "outcome-report_5000",
+  "scope_1385",
+  "scope_1386",
+  "secondary-report_2392",
+  "secondary-report_2393"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_143",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1385"
+    },
+    "allocation_usd": 110
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1386"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1385"
+    },
+    "spend_usd": 516.95,
+    "qualifying_outcomes": 85,
+    "delivery_ids": [
+     "delivery_2381"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 34,
+     "denominator": 442
+    },
+    "secondary_margin_pp": 2.31,
+    "extra": {
+     "cost_per_outcome_usd": 6.08,
+     "secondary_metric_pct": 7.69,
+     "note": "Primary efficiency leader at $6.08 per verified project, funded up to the scope max spend of $110.00."
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1386"
+    },
+    "spend_usd": 516.95,
+    "qualifying_outcomes": 55,
+    "delivery_ids": [
+     "delivery_2382"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 470
+    },
+    "secondary_margin_pp": 2.55,
+    "extra": {
+     "cost_per_outcome_usd": 9.4,
+     "secondary_metric_pct": 7.45,
+     "note": "Receives the remaining $35.00 of the $145.00 shared cap under its $63.00 ad spend clearance limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "workflow check timestamp",
+    "proposed_change": "Test shifting the workflow check prompt earlier in the video sequence (e.g. at 00:01-00:02 instead of later) to evaluate impact on post-publish verification success.",
+    "reference": "00:02-00:05",
+    "reason": "Addresses the draft creative question regarding when the workflow check should appear.",
+    "source_id": "ad_113"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Early Check",
+     "Late Check"
+    ],
+    "varied": [
+     "Timing of the workflow check prompt in video creative"
+    ],
+    "held_fixed": [
+     "Starter brief",
+     "Target audience",
+     "Placement"
+    ],
+    "decision_rule": "Switch to the winning variant if outcomes per dollar improve and post-publish verification failure rate remains <= 10% after both test arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_143",
+    "detail": "Shared cap of $145.00 effective 2026-02-03 and total budget of $145."
+   },
+   {
+    "source_id": "scope_1385",
+    "detail": "Eligible scope for ad_113 with max spend $110.00."
+   },
+   {
+    "source_id": "scope_1386",
+    "detail": "Eligible scope for ad_114 with max spend $90.00."
+   },
+   {
+    "source_id": "ad-limit_499",
+    "detail": "Ad spend clearance limit of $63.00 for ad_114."
+   },
+   {
+    "source_id": "outcome-report_4998",
+    "detail": "Confirmed outcomes and primary cost metric for ad_113."
+   },
+   {
+    "source_id": "outcome-report_5000",
+    "detail": "Confirmed outcomes and primary cost metric for ad_114."
+   },
+   {
+    "source_id": "secondary-report_2392",
+    "detail": "Confirmed secondary metric for ad_113 meeting limit."
+   },
+   {
+    "source_id": "secondary-report_2393",
+    "detail": "Confirmed secondary metric for ad_114 meeting limit."
+   },
+   {
+    "source_id": "ad-limit_500",
+    "detail": "ad_113 in scope_1385 capped at $145: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "All $145.00 of the client's budget is fully allocated across ad_113 ($110.00 up to its scope maximum) and ad_114 ($35.00 using the remaining shared cap room under its $63.00 ad limit). Both ads meet the confirmed secondary metric requirement with post-publish verification failure rates well below the 10% limit. There is $0.00 left unallocated. The proposed comparison tests the timing of the workflow check prompt to answer the draft creative question once approval is granted."
+ },
+ "seconds": 26.0,
+ "model_used": "gemini-2.5-flash"
+}

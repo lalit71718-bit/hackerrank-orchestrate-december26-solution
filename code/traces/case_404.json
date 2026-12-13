@@ -1,0 +1,299 @@
+{
+ "case_id": "case_404",
+ "request": {
+  "case_id": "case_404",
+  "campaign_id": "campaign_15",
+  "question": "How should we split $145 across the two approved markets for fulfilled featured multipack orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘should retailer availability appear before the festive montage?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1427\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1427\"\n      },\n      \"note\": \"Fundable, lower cost per outcome ($6.77), secondary stock-related cancellation rate 5.33% meets the <=8% limit, bounded by ad limit / scope max spend of $145.\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_1428\"\n      },\n      \"note\": \"Fundable, but budget of $145 is fully absorbed by scope_1427 (ad_67) which has higher efficiency ($6.77 vs $10.16 per outcome). Scope_1428 spend limit is also capped at $83.00.\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_70\",\n      \"scope\": {\n        \"scope_id\": \"scope_1427\"\n      },\n      \"note\": \"Not fundable because secondary stock-related cancellation rate (13.04%) fails the <=8% limit.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Retailer availability first\",\n        \"Festive montage first\"\n      ],\n      \"varied\": [\n        \"Order of retailer availability sequence versus festive montage in video creative\"\n      ],\n      \"held_fixed\": [\n        \"Core offer\",\n        \"Platform\",\n        \"Target audience\"\n      ],\n      \"decision_rule\": \"Switch rollout creative if the test shows lower stock-related cancellation rate and improved or comparable cost per outcome once settled.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_404\",\n      \"detail\": \"Request parameters including $145 budget, objective, and success event.\"\n    },\n    {\n      \"source_id\": \"campaign_15\",\n      \"detail\": \"Campaign brief for Red Bull festive shop campaign.\"\n    },\n    {\n      \"source_id\": \"scope_1427\",\n      \"detail\": \"Eligible Greater London scope with max spend $145.\"\n    },\n    {\n      \"source_id\": \"scope_1428\",\n      \"detail\": \"Eligible West Midlands scope with max spend $145 and ad_68 spend limit $83.\"\n    },\n    {\n      \"source_id\": \"delivery_2433\",\n      \"detail\": \"Performance and secondary metrics for ad_67 in scope_1427.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full $145 budget to ad_67 in scope_1427 (Greater London) because it is fundable with a cost per outcome of $6.77 and a stock-related cancellation rate of 5.33% (meeting the <=8% limit), fully utilizing the $145 spend limit. Ad_68 in scope_1428 is fundable but less efficient ($10.16 per outcome) and restricted by an $83 spend limit, while ad_70 fails the secondary cancellation rate limit (13.04%). The proposed creative comparison ('should retailer availability appear before the festive montage?') is currently awaiting approval and should not affect today's rollout spend. Zero budget remains unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5778,
+   "output_tokens": 941,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_15",
+    "campaign_briefs/red-bull.md"
+   ],
+   "result_chars": 740
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_579",
+    "ad-limit_580",
+    "ad_67",
+    "ad_68",
+    "scope_1427",
+    "scope_1428"
+   ],
+   "result_chars": 1305
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_579",
+    "ad-limit_580",
+    "ad_67",
+    "ad_68",
+    "ad_70",
+    "delivery_2433",
+    "delivery_2434",
+    "delivery_2435",
+    "outcome-report_5102",
+    "outcome-report_5104",
+    "outcome-report_5106",
+    "scope_1427",
+    "scope_1428",
+    "secondary-report_2444",
+    "secondary-report_2445",
+    "secondary-report_2446"
+   ],
+   "result_chars": 3936
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_67",
+    "scope_1427"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_579",
+  "ad-limit_580",
+  "ad_67",
+  "ad_68",
+  "ad_70",
+  "campaign_15",
+  "campaign_briefs/red-bull.md",
+  "delivery_2433",
+  "delivery_2434",
+  "delivery_2435",
+  "outcome-report_5102",
+  "outcome-report_5104",
+  "outcome-report_5106",
+  "scope_1427",
+  "scope_1428",
+  "secondary-report_2444",
+  "secondary-report_2445",
+  "secondary-report_2446"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_404",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1427"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1427"
+    },
+    "spend_usd": 1137.92,
+    "qualifying_outcomes": 168,
+    "delivery_ids": [
+     "delivery_2433"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.77,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 600
+    },
+    "secondary_margin_pp": 2.67,
+    "extra": {
+     "note": "Fundable, lower cost per outcome ($6.77), secondary stock-related cancellation rate 5.33% meets the <=8% limit, bounded by ad limit / scope max spend of $145."
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1428"
+    },
+    "spend_usd": 1137.92,
+    "qualifying_outcomes": 112,
+    "delivery_ids": [
+     "delivery_2434"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 4.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 656
+    },
+    "secondary_margin_pp": 3.12,
+    "extra": {
+     "note": "Fundable, but budget of $145 is fully absorbed by scope_1427 (ad_67) which has higher efficiency ($6.77 vs $10.16 per outcome). Scope_1428 spend limit is also capped at $83.00."
+    }
+   },
+   {
+    "ad_variant_id": "ad_70",
+    "scope": {
+     "scope_id": "scope_1427"
+    },
+    "spend_usd": 1137.92,
+    "qualifying_outcomes": 232,
+    "delivery_ids": [
+     "delivery_2435"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 13.04,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 120,
+     "denominator": 920
+    },
+    "secondary_margin_pp": -5.04,
+    "extra": {
+     "note": "Not fundable because secondary stock-related cancellation rate (13.04%) fails the <=8% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Retailer availability first",
+     "Festive montage first"
+    ],
+    "varied": [
+     "Order of retailer availability sequence versus festive montage in video creative"
+    ],
+    "held_fixed": [
+     "Core offer",
+     "Platform",
+     "Target audience"
+    ],
+    "decision_rule": "Switch rollout creative if the test shows lower stock-related cancellation rate and improved or comparable cost per outcome once settled."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_404",
+    "detail": "Request parameters including $145 budget, objective, and success event."
+   },
+   {
+    "source_id": "campaign_15",
+    "detail": "Campaign brief for Red Bull festive shop campaign."
+   },
+   {
+    "source_id": "scope_1427",
+    "detail": "Eligible Greater London scope with max spend $145."
+   },
+   {
+    "source_id": "scope_1428",
+    "detail": "Eligible West Midlands scope with max spend $145 and ad_68 spend limit $83."
+   },
+   {
+    "source_id": "delivery_2433",
+    "detail": "Performance and secondary metrics for ad_67 in scope_1427."
+   },
+   {
+    "source_id": "outcome-report_5102",
+    "detail": "ad_67 in scope_1427: 168 qualifying fulfilled_featured_multipack_order on $1137.92 spend."
+   },
+   {
+    "source_id": "secondary-report_2444",
+    "detail": "ad_67 in scope_1427: stock_related_cancellation_rate 32 of 600."
+   },
+   {
+    "source_id": "ad-limit_580",
+    "detail": "ad_67 in scope_1427 capped at $145: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "We allocate the full $145 budget to ad_67 in scope_1427 (Greater London) because it is fundable with a cost per outcome of $6.77 and a stock-related cancellation rate of 5.33% (meeting the <=8% limit), fully utilizing the $145 spend limit. Ad_68 in scope_1428 is fundable but less efficient ($10.16 per outcome) and restricted by an $83 spend limit, while ad_70 fails the secondary cancellation rate limit (13.04%). The proposed creative comparison ('should retailer availability appear before the festive montage?') is currently awaiting approval and should not affect today's rollout spend. Zero budget remains unallocated."
+ },
+ "seconds": 13.2,
+ "model_used": "gemini-2.5-flash"
+}

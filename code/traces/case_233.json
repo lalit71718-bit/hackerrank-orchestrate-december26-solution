@@ -1,0 +1,330 @@
+{
+ "case_id": "case_233",
+ "request": {
+  "case_id": "case_233",
+  "campaign_id": "campaign_06",
+  "question": "AT&T is seeing interest from households that may have fewer than four eligible phones. Recommend a test that could qualify them earlier. Use the mature evidence to fund the approved rollout placements in Dallas–Fort Worth and Houston up to their applicable caps. Assess a separate test slot in Dallas–Fort Worth using the balance after those rollout allocations. A useful comparison requires at least $32 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-11",
+  "decision_deadline": "2026-03-15",
+  "budget_usd": 215,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_301\"\n      },\n      \"allocation_usd\": 3.0\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_302\"\n      },\n      \"allocation_usd\": 75.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_301\"\n      },\n      \"note\": \"Funded remaining capacity in scope 301 (96 - 93 = 3).\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.58,\n        \"secondary_rate\": 7.55\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_302\"\n      },\n      \"note\": \"Funded scope 302 up to its cap of 75.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.43,\n        \"secondary_rate\": 7.84\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Offer structure\",\n      \"proposed_change\": \"Test a 'partial household' incentive (e.g., 2 lines) to lower the barrier to entry for smaller households.\",\n      \"reference\": null,\n      \"reason\": \"Current campaign requires 4 lines; testing a lower threshold may capture interest from households with fewer than 4 phones.\",\n      \"source_id\": \"case_233\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"4-line offer\",\n        \"2-line offer\"\n      ],\n      \"varied\": [\n        \"offer_threshold\"\n      ],\n      \"held_fixed\": [\n        \"creative_visuals\",\n        \"targeting\"\n      ],\n      \"decision_rule\": \"Switch to 2-line offer if cost_per_outcome is lower and number_transfer_failure_rate remains <= 10%.\",\n      \"estimated_cost_usd\": 64.0,\n      \"available_for_test_usd\": 137.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_233\",\n      \"detail\": \"Request to test lower line threshold and fund rollout in DFW/Houston.\"\n    },\n    {\n      \"source_id\": \"scope_301\",\n      \"detail\": \"Scope 301 cap 114, ad_28 limit 96.\"\n    },\n    {\n      \"source_id\": \"scope_302\",\n      \"detail\": \"Scope 302 cap 75.\"\n    },\n    {\n      \"source_id\": \"secondary-report_840\",\n      \"detail\": \"ad_28 in scope 301 meets secondary limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_841\",\n      \"detail\": \"ad_29 in scope 302 meets secondary limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the remaining $3 capacity for ad_28 in scope 301 and the full $75 cap for ad_29 in scope 302, as both met the secondary metric limit. The remaining $137 budget is sufficient to fund the proposed 2-line vs 4-line test in Dallas–Fort Worth ($64 total for two $32 arms), which addresses the client's interest in smaller households. The test fits both the budget and the decision deadline.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5814,
+   "output_tokens": 1017,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": "repair",
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_301\"\n      },\n      \"allocation_usd\": 96.0\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_302\"\n      },\n      \"allocation_usd\": 75.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_301\"\n      },\n      \"note\": \"Funded up to the ad-limit of 96.0 in scope 301.\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.58,\n        \"secondary_rate\": 7.55\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_302\"\n      },\n      \"note\": \"Funded up to the scope cap of 75.0 in scope 302.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.43,\n        \"secondary_rate\": 7.84\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Offer structure\",\n      \"proposed_change\": \"Test a 'partial household' incentive (e.g., 2 lines) to lower the barrier to entry for smaller households.\",\n      \"reference\": null,\n      \"reason\": \"Current campaign requires 4 lines; testing a lower threshold may capture interest from households with fewer than 4 phones.\",\n      \"source_id\": \"case_233\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"4-line offer\",\n        \"2-line offer\"\n      ],\n      \"varied\": [\n        \"offer_threshold\"\n      ],\n      \"held_fixed\": [\n        \"creative_visuals\",\n        \"targeting\"\n      ],\n      \"decision_rule\": \"Switch to 2-line offer if cost_per_outcome is lower and number_transfer_failure_rate remains <= 10%.\",\n      \"estimated_cost_usd\": 64.0,\n      \"available_for_test_usd\": 44.0,\n      \"fits_budget\": false,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_233\",\n      \"detail\": \"Request to test lower line threshold and fund rollout in DFW/Houston.\"\n    },\n    {\n      \"source_id\": \"scope_301\",\n      \"detail\": \"Scope 301 cap 114, ad_28 limit 96.\"\n    },\n    {\n      \"source_id\": \"scope_302\",\n      \"detail\": \"Scope 302 cap 75.\"\n    },\n    {\n      \"source_id\": \"secondary-report_840\",\n      \"detail\": \"ad_28 in scope 301 meets secondary limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_841\",\n      \"detail\": \"ad_29 in scope 302 meets secondary limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the full ad-limit of 96.0 for ad_28 in scope 301 and the full scope cap of 75.0 for ad_29 in scope 302, as both met the secondary metric limit. The remaining budget of 44.0 is insufficient to cover the 64.0 required for the proposed test, so the test does not fit the budget.\"\n}",
+   "input_tokens": 7037,
+   "output_tokens": 1003
+  }
+ ],
+ "repair": {
+  "problems": [
+   "Your allocation differs from the verified reference allocation (check ranking order, caps and remaining budget)."
+  ],
+  "first_allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "allocation_usd": 3
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_302"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "second_allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "allocation_usd": 96
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_302"
+    },
+    "allocation_usd": 75
+   }
+  ]
+ },
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_06",
+    "campaign_briefs/att.md"
+   ],
+   "result_chars": 1178
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_31",
+    "ad-limit_32",
+    "ad_28",
+    "scope_301",
+    "scope_302"
+   ],
+   "result_chars": 1003
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_31",
+    "ad_28",
+    "ad_29",
+    "delivery_771",
+    "delivery_772",
+    "delivery_773",
+    "outcome-report_1541",
+    "outcome-report_1543",
+    "outcome-report_1545",
+    "scope_301",
+    "scope_302",
+    "secondary-report_840",
+    "secondary-report_841",
+    "secondary-report_842"
+   ],
+   "result_chars": 3738
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_28",
+    "ad_29",
+    "scope_301",
+    "scope_302"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_31",
+  "ad-limit_32",
+  "ad_28",
+  "ad_29",
+  "campaign_06",
+  "campaign_briefs/att.md",
+  "delivery_771",
+  "delivery_772",
+  "delivery_773",
+  "outcome-report_1541",
+  "outcome-report_1543",
+  "outcome-report_1545",
+  "scope_301",
+  "scope_302",
+  "secondary-report_840",
+  "secondary-report_841",
+  "secondary-report_842"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_233",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "allocation_usd": 96
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_302"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 44,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "spend_usd": 93,
+    "qualifying_outcomes": 26,
+    "delivery_ids": [
+     "delivery_771"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 53
+    },
+    "secondary_margin_pp": 2.45,
+    "extra": {
+     "cost_per_outcome": 3.58,
+     "secondary_rate": 7.55,
+     "note": "Funded up to the ad-limit of 96.0 in scope 301."
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_302"
+    },
+    "spend_usd": 93,
+    "qualifying_outcomes": 21,
+    "delivery_ids": [
+     "delivery_772"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 51
+    },
+    "secondary_margin_pp": 2.16,
+    "extra": {
+     "cost_per_outcome": 4.43,
+     "secondary_rate": 7.84,
+     "note": "Funded up to the scope cap of 75.0 in scope 302."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "Offer structure",
+    "proposed_change": "Test a 'partial household' incentive (e.g., 2 lines) to lower the barrier to entry for smaller households.",
+    "reference": null,
+    "reason": "Current campaign requires 4 lines; testing a lower threshold may capture interest from households with fewer than 4 phones.",
+    "source_id": "case_233"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "4-line offer",
+     "2-line offer"
+    ],
+    "varied": [
+     "offer_threshold"
+    ],
+    "held_fixed": [
+     "creative_visuals",
+     "targeting"
+    ],
+    "decision_rule": "Switch to 2-line offer if cost_per_outcome is lower and number_transfer_failure_rate remains <= 10%.",
+    "estimated_cost_usd": 64.0,
+    "available_for_test_usd": 44.0,
+    "fits_budget": false,
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_233",
+    "detail": "Request to test lower line threshold and fund rollout in DFW/Houston."
+   },
+   {
+    "source_id": "scope_301",
+    "detail": "Scope 301 cap 114, ad_28 limit 96."
+   },
+   {
+    "source_id": "scope_302",
+    "detail": "Scope 302 cap 75."
+   },
+   {
+    "source_id": "secondary-report_840",
+    "detail": "ad_28 in scope 301 meets secondary limit."
+   },
+   {
+    "source_id": "secondary-report_841",
+    "detail": "ad_29 in scope 302 meets secondary limit."
+   },
+   {
+    "source_id": "outcome-report_1541",
+    "detail": "ad_28 in scope_301: 26 qualifying four_distinct_lines_active_and_ports_complete on $93 spend."
+   },
+   {
+    "source_id": "ad-limit_31",
+    "detail": "ad_28 in scope_301 capped at $96: Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "outcome-report_1543",
+    "detail": "ad_29 in scope_302: 21 qualifying four_distinct_lines_active_and_ports_complete on $93 spend."
+   }
+  ],
+  "rationale": "I allocated the full ad-limit of 96.0 for ad_28 in scope 301 and the full scope cap of 75.0 for ad_29 in scope 302, as both met the secondary metric limit. The remaining budget of 44.0 is insufficient to cover the 64.0 required for the proposed test, so the test does not fit the budget."
+ },
+ "seconds": 26.8,
+ "model_used": "gemini-3.1-flash-lite"
+}

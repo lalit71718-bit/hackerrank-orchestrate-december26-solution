@@ -1,0 +1,224 @@
+{
+ "case_id": "case_74",
+ "request": {
+  "case_id": "case_74",
+  "campaign_id": "campaign_27",
+  "question": "Can we commit the last $160 today? The client needs retained orders containing a featured Creme Bar and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-05",
+  "decision_deadline": "2026-05-09",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 11\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_352\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_352\"\n      },\n      \"note\": \"Most efficient performer (CPO $3.53) with 22 confirmed outcomes, well above the 11-outcome requirement for unproven options.\",\n      \"extra\": {\n        \"cpo_usd\": 3.53,\n        \"substitution_rate_pct\": 7.27\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_352\"\n      },\n      \"note\": \"Less efficient (CPO $5.97) and constrained by an $80 ad limit, which is already nearly exhausted.\",\n      \"extra\": {\n        \"cpo_usd\": 5.97,\n        \"substitution_rate_pct\": 8.11\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_74\",\n      \"detail\": \"Request requires 11 confirmed outcomes for unproven options and a substitution rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_127 has 22 confirmed outcomes at $3.53 CPO; ad_128 has 13 confirmed outcomes at $5.97 CPO and a $80 ad limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We can commit the full $160 to ad_127 because it is the most efficient performer with a confirmed CPO of $3.53 and a substitution rate of 7.27%, which meets the <10% requirement. Ad_127 has 22 confirmed outcomes, satisfying the requirement of at least 11 outcomes for unproven options. Ad_128 is less efficient ($5.97 CPO) and is restricted by an $80 ad limit, making it a suboptimal choice for the remaining budget.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5007,
+   "output_tokens": 617,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_27",
+    "campaign_briefs/hersheys.md"
+   ],
+   "result_chars": 790
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_74",
+    "ad_128",
+    "scope_352"
+   ],
+   "result_chars": 666
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_74",
+    "ad_127",
+    "ad_128",
+    "delivery_848",
+    "delivery_849",
+    "outcome-report_1706",
+    "outcome-report_1708",
+    "scope_352",
+    "secondary-report_917",
+    "secondary-report_918"
+   ],
+   "result_chars": 2653
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_127",
+    "scope_352"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_74",
+  "ad_127",
+  "ad_128",
+  "campaign_27",
+  "campaign_briefs/hersheys.md",
+  "delivery_848",
+  "delivery_849",
+  "outcome-report_1706",
+  "outcome-report_1708",
+  "scope_352",
+  "secondary-report_917",
+  "secondary-report_918"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 11
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 11
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_74",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_352"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_352"
+    },
+    "spend_usd": 77.56,
+    "qualifying_outcomes": 22,
+    "delivery_ids": [
+     "delivery_848"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.53,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 55
+    },
+    "secondary_margin_pp": 2.73,
+    "extra": {
+     "cpo_usd": 3.53,
+     "substitution_rate_pct": 7.27,
+     "note": "Most efficient performer (CPO $3.53) with 22 confirmed outcomes, well above the 11-outcome requirement for unproven options."
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_352"
+    },
+    "spend_usd": 77.56,
+    "qualifying_outcomes": 13,
+    "delivery_ids": [
+     "delivery_849"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 74
+    },
+    "secondary_margin_pp": 1.89,
+    "extra": {
+     "cpo_usd": 5.97,
+     "substitution_rate_pct": 8.11,
+     "note": "Less efficient (CPO $5.97) and constrained by an $80 ad limit, which is already nearly exhausted."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_74",
+    "detail": "Request requires 11 confirmed outcomes for unproven options and a substitution rate <= 10%."
+   },
+   {
+    "source_id": "scope_352",
+    "detail": "Eligible Northeast placement for Chocolate shoppers who used the Creme Bars store finder; scope cap $None."
+   },
+   {
+    "source_id": "outcome-report_1708",
+    "detail": "ad_127 in scope_352: 22 qualifying retained_order_with_featured_creme_bar on $77.56 spend."
+   },
+   {
+    "source_id": "secondary-report_917",
+    "detail": "ad_127 in scope_352: featured_bar_substitution_rate 4 of 55."
+   }
+  ],
+  "rationale": "We can commit the full $160 to ad_127 because it is the most efficient performer with a confirmed CPO of $3.53 and a substitution rate of 7.27%, which meets the <10% requirement. Ad_127 has 22 confirmed outcomes, satisfying the requirement of at least 11 outcomes for unproven options. Ad_128 is less efficient ($5.97 CPO) and is restricted by an $80 ad limit, making it a suboptimal choice for the remaining budget."
+ },
+ "seconds": 11.2,
+ "model_used": "gemini-3.1-flash-lite"
+}

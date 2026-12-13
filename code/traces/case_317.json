@@ -1,0 +1,286 @@
+{
+ "case_id": "case_317",
+ "request": {
+  "case_id": "case_317",
+  "campaign_id": "campaign_06",
+  "question": "The account team credits a single creative edit for the improvement in households with four active lines and completed ports. What can we claim and where could we repeat it? Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-14",
+  "decision_deadline": "2026-03-18",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_151\",\n      \"scope\": {\n        \"scope_id\": \"scope_148\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_151\",\n      \"scope\": {\n        \"scope_id\": \"scope_148\"\n      },\n      \"note\": \"Highest efficiency ad (CPO $4.40) in the only eligible scope.\",\n      \"extra\": {\n        \"cpo_usd\": 4.4,\n        \"transfer_failure_rate_pct\": 8.73\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_148\"\n      },\n      \"note\": \"Control ad; less efficient (CPO $9.15).\",\n      \"extra\": {\n        \"cpo_usd\": 9.15,\n        \"transfer_failure_rate_pct\": 8.57\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_151\",\n      \"element\": \"Caption opening line\",\n      \"proposed_change\": \"Use the opening line 'Check all four devices before you start switching your household.'\",\n      \"reference\": null,\n      \"reason\": \"This edit significantly improved performance, doubling the number of qualifying outcomes compared to the control in the A/B test (108 vs 52).\",\n      \"source_id\": \"ab-test_317\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_317\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"body copy\",\n        \"CTA label\",\n        \"spend\"\n      ],\n      \"finding\": \"Arm B (ad_151) achieved 108 outcomes at $4.40 CPO vs Arm A (ad_28) with 52 outcomes at $9.15 CPO. Both met the <10% transfer failure rate limit (8.73% vs 8.57%).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_317\",\n      \"detail\": \"A/B test confirming the caption edit improved outcomes.\"\n    },\n    {\n      \"source_id\": \"scope_148\",\n      \"detail\": \"Only eligible scope for funding.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The creative edit in ad_151 (adding the opening line 'Check all four devices before you start switching your household.') is credited for the performance improvement, as evidenced by the A/B test where it outperformed the control ad_28 in both volume and cost efficiency. Ad_151 is the most efficient eligible ad and is allocated the full $145 budget for scope_148. The secondary metric (transfer failure rate) for ad_151 is 8.73%, which is well within the 10% limit. No other scopes are eligible for funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6370,
+   "output_tokens": 872,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_06",
+    "campaign_briefs/att.md"
+   ],
+   "result_chars": 1178
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_148",
+    "scope_149"
+   ],
+   "result_chars": 838
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_151",
+    "ad_28",
+    "ad_29",
+    "delivery_555",
+    "delivery_556",
+    "delivery_557",
+    "outcome-report_1166",
+    "outcome-report_1168",
+    "outcome-report_1170",
+    "scope_148",
+    "scope_149",
+    "secondary-report_645",
+    "secondary-report_646",
+    "secondary-report_647"
+   ],
+   "result_chars": 3644
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_151",
+    "scope_148"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_317",
+    "ad_151",
+    "ad_28",
+    "delivery_555",
+    "delivery_556",
+    "outcome-report_1166",
+    "outcome-report_1168",
+    "scope_148",
+    "secondary-report_645",
+    "secondary-report_646"
+   ],
+   "result_chars": 2629
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_317",
+  "ad_151",
+  "ad_28",
+  "ad_29",
+  "campaign_06",
+  "campaign_briefs/att.md",
+  "delivery_555",
+  "delivery_556",
+  "delivery_557",
+  "outcome-report_1166",
+  "outcome-report_1168",
+  "outcome-report_1170",
+  "scope_148",
+  "scope_149",
+  "secondary-report_645",
+  "secondary-report_646",
+  "secondary-report_647"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_317",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_151",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_151",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "spend_usd": 475.56,
+    "qualifying_outcomes": 108,
+    "delivery_ids": [
+     "delivery_556"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 504
+    },
+    "secondary_margin_pp": 1.27,
+    "extra": {
+     "cpo_usd": 4.4,
+     "transfer_failure_rate_pct": 8.73,
+     "note": "Highest efficiency ad (CPO $4.40) in the only eligible scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "spend_usd": 475.56,
+    "qualifying_outcomes": 52,
+    "delivery_ids": [
+     "delivery_555"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 280
+    },
+    "secondary_margin_pp": 1.43,
+    "extra": {
+     "cpo_usd": 9.15,
+     "transfer_failure_rate_pct": 8.57,
+     "note": "Control ad; less efficient (CPO $9.15)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_151",
+    "element": "Caption opening line",
+    "proposed_change": "Use the opening line 'Check all four devices before you start switching your household.'",
+    "reference": null,
+    "reason": "This edit significantly improved performance, doubling the number of qualifying outcomes compared to the control in the A/B test (108 vs 52).",
+    "source_id": "ab-test_317"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_317",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption opening line"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "body copy",
+     "CTA label",
+     "spend"
+    ],
+    "finding": "Arm B (ad_151) achieved 108 outcomes at $4.40 CPO vs Arm A (ad_28) with 52 outcomes at $9.15 CPO. Both met the <10% transfer failure rate limit (8.73% vs 8.57%)."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_317",
+    "detail": "Request: $145 budget, objective cost_per_outcome, secondary number_transfer_failure_rate <= 10%, cutoff 2026-03-14."
+   },
+   {
+    "source_id": "ab-test_317",
+    "detail": "A/B test confirming the caption edit improved outcomes."
+   },
+   {
+    "source_id": "scope_148",
+    "detail": "Only eligible scope for funding."
+   },
+   {
+    "source_id": "outcome-report_1168",
+    "detail": "ad_151 in scope_148: 108 qualifying four_distinct_lines_active_and_ports_complete on $475.56 spend."
+   },
+   {
+    "source_id": "secondary-report_646",
+    "detail": "ad_151 in scope_148: number_transfer_failure_rate 44 of 504."
+   }
+  ],
+  "rationale": "The creative edit in ad_151 (adding the opening line 'Check all four devices before you start switching your household.') is credited for the performance improvement, as evidenced by the A/B test where it outperformed the control ad_28 in both volume and cost efficiency. Ad_151 is the most efficient eligible ad and is allocated the full $145 budget for scope_148. The secondary metric (transfer failure rate) for ad_151 is 8.73%, which is well within the 10% limit. No other scopes are eligible for funding."
+ },
+ "seconds": 14.8,
+ "model_used": "gemini-3.1-flash-lite"
+}

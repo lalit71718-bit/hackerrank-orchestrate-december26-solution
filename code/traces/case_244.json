@@ -1,0 +1,281 @@
+{
+ "case_id": "case_244",
+ "request": {
+  "case_id": "case_244",
+  "campaign_id": "campaign_05",
+  "question": "The account team credits a single creative edit for the improvement in unique intended PDF downloads. What can we claim and where could we repeat it? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-21",
+  "decision_deadline": "2026-02-24",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_150\",\n      \"scope\": {\n        \"scope_id\": \"scope_146\"\n      },\n      \"allocation_usd\": 140\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_150\",\n      \"scope\": {\n        \"scope_id\": \"scope_146\"\n      },\n      \"note\": \"Highest efficiency ad in the only eligible scope; meets secondary metric limit.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 3.1\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_146\"\n      },\n      \"note\": \"Control ad, less efficient than ad_150.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.73\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_150\",\n      \"element\": \"Caption and CTA\",\n      \"proposed_change\": \"Use the opening line 'Find out who owns each API before your next platform review.' and the 'Learn More' CTA.\",\n      \"reference\": null,\n      \"reason\": \"This combination significantly improved performance (CPO $3.10 vs $6.73) in the A/B test.\",\n      \"source_id\": \"ab-test_244\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_244\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Caption opening line\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Media asset\",\n        \"Offer\",\n        \"Body copy\"\n      ],\n      \"finding\": \"Arm B (ad_150) achieved a CPO of $3.10 (156 outcomes) compared to Arm A (ad_24) at $6.73 (72 outcomes). Both met the secondary metric limit. The changes in Arm B are credited with the performance improvement.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_244\",\n      \"detail\": \"A/B test confirming the performance lift of the creative changes in ad_150.\"\n    },\n    {\n      \"source_id\": \"scope_146\",\n      \"detail\": \"Only eligible scope for funding.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The A/B test (ab-test_244) confirms that the creative edit in ad_150 (new opening line and 'Learn More' CTA) significantly improved performance, reducing cost per outcome from $6.73 to $3.10. Since ad_150 is the most efficient ad and meets the secondary metric limit, I have allocated the full $140 budget to it in scope_146. No other scopes are eligible. We can claim that the specific combination of the new opening line and 'Learn More' CTA drove the improvement.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6322,
+   "output_tokens": 823,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_05",
+    "campaign_briefs/postman.md"
+   ],
+   "result_chars": 1106
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_146",
+    "scope_147"
+   ],
+   "result_chars": 811
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_150",
+    "ad_24",
+    "ad_25",
+    "delivery_552",
+    "delivery_553",
+    "delivery_554",
+    "outcome-report_1160",
+    "outcome-report_1162",
+    "outcome-report_1164",
+    "scope_146",
+    "scope_147",
+    "secondary-report_642",
+    "secondary-report_643",
+    "secondary-report_644"
+   ],
+   "result_chars": 3601
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_150",
+    "scope_146"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_244",
+    "ad_150",
+    "ad_24",
+    "delivery_552",
+    "delivery_553",
+    "outcome-report_1160",
+    "outcome-report_1162",
+    "scope_146",
+    "secondary-report_642",
+    "secondary-report_643"
+   ],
+   "result_chars": 2679
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_244",
+  "ad_150",
+  "ad_24",
+  "ad_25",
+  "campaign_05",
+  "campaign_briefs/postman.md",
+  "delivery_552",
+  "delivery_553",
+  "delivery_554",
+  "outcome-report_1160",
+  "outcome-report_1162",
+  "outcome-report_1164",
+  "scope_146",
+  "scope_147",
+  "secondary-report_642",
+  "secondary-report_643",
+  "secondary-report_644"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_244",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_150",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_150",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "spend_usd": 484.32,
+    "qualifying_outcomes": 156,
+    "delivery_ids": [
+     "delivery_553"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 585
+    },
+    "secondary_margin_pp": 1.16,
+    "extra": {
+     "cost_per_outcome_usd": 3.1,
+     "note": "Highest efficiency ad in the only eligible scope; meets secondary metric limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "spend_usd": 484.32,
+    "qualifying_outcomes": 72,
+    "delivery_ids": [
+     "delivery_552"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 376
+    },
+    "secondary_margin_pp": 0.55,
+    "extra": {
+     "cost_per_outcome_usd": 6.73,
+     "note": "Control ad, less efficient than ad_150."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_150",
+    "element": "Caption and CTA",
+    "proposed_change": "Use the opening line 'Find out who owns each API before your next platform review.' and the 'Learn More' CTA.",
+    "reference": null,
+    "reason": "This combination significantly improved performance (CPO $3.10 vs $6.73) in the A/B test.",
+    "source_id": "ab-test_244"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_244",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening line",
+     "CTA"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Media asset",
+     "Offer",
+     "Body copy"
+    ],
+    "finding": "Arm B (ad_150) achieved a CPO of $3.10 (156 outcomes) compared to Arm A (ad_24) at $6.73 (72 outcomes). Both met the secondary metric limit. The changes in Arm B are credited with the performance improvement."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_244",
+    "detail": "Request: $140 budget, objective cost_per_outcome, secondary failed_guide_delivery_rate <= 8%, cutoff 2026-02-21."
+   },
+   {
+    "source_id": "ab-test_244",
+    "detail": "A/B test confirming the performance lift of the creative changes in ad_150."
+   },
+   {
+    "source_id": "scope_146",
+    "detail": "Only eligible scope for funding."
+   },
+   {
+    "source_id": "outcome-report_1162",
+    "detail": "ad_150 in scope_146: 156 qualifying unique_confirmed_intended_guide_download on $484.32 spend."
+   },
+   {
+    "source_id": "secondary-report_643",
+    "detail": "ad_150 in scope_146: failed_guide_delivery_rate 40 of 585."
+   }
+  ],
+  "rationale": "The A/B test (ab-test_244) confirms that the creative edit in ad_150 (new opening line and 'Learn More' CTA) significantly improved performance, reducing cost per outcome from $6.73 to $3.10. Since ad_150 is the most efficient ad and meets the secondary metric limit, I have allocated the full $140 budget to it in scope_146. No other scopes are eligible. We can claim that the specific combination of the new opening line and 'Learn More' CTA drove the improvement."
+ },
+ "seconds": 12.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

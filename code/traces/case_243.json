@@ -1,0 +1,313 @@
+{
+ "case_id": "case_243",
+ "request": {
+  "case_id": "case_243",
+  "campaign_id": "campaign_26",
+  "question": "Which creative earns the next $155 when the client is optimizing for net contribution from retained Coastal Collection orders and caps the Coastal Collection return rate at 8%? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-21",
+  "decision_deadline": "2026-06-24",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_12952567632162978759",
+     "name": "get_ab_tests",
+     "args": {}
+    }
+   ],
+   "input_tokens": 5546,
+   "output_tokens": 12,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_9208686946417781434",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_123"
+     }
+    }
+   ],
+   "input_tokens": 5616,
+   "output_tokens": 22,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_5809781057212926456",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_124"
+     }
+    }
+   ],
+   "input_tokens": 5940,
+   "output_tokens": 22,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 3,
+   "text": "{\"request_rules\": {}, \"allocations\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_447\"}, \"allocation_usd\": 155}], \"decision_metrics\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_447\"}, \"note\": \"Highest net value per USD (7.3158) in eligible scope_447, meeting the return rate limit (8.0% <= 8%).\", \"extra\": {\"net_value_per_usd\": 7.3158, \"net_contribution_usd\": 7094.28, \"return_rate_pct\": 8.0}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_447\"}, \"note\": \"Lower net value per USD (4.7171) in scope_447.\", \"extra\": {\"net_value_per_usd\": 4.7171, \"net_contribution_usd\": 4574.28, \"return_rate_pct\": 6.0}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"case_243\", \"detail\": \"Request for $155 budget allocation optimizing net contribution with max 8% return rate.\"}, {\"source_id\": \"campaign_briefs/bose.md\", \"detail\": \"Campaign brief for campaign_26.\"}, {\"source_id\": \"scope_447\", \"detail\": \"Eligible scope for Instagram Feed in New York with $155 spend cap.\"}, {\"source_id\": \"outcome-report_2043\", \"detail\": \"Performance and net value metrics for ad_123 in scope_447.\"}, {\"source_id\": \"secondary-report_1063\", \"detail\": \"Return rate confirmation for ad_123 in scope_447.\"}], \"deviation_reason\": null, \"rationale\": \"Ad ad_123 in scope_447 is selected because it delivers the highest net value per USD (7.3158) while fully satisfying the maximum return rate limit of 8.0%. The entire $155 budget is allocated to ad_123 since scope_447 has a $155 spend cap and Massachusetts (scope_448) is ineligible. Ad ad_124 yields a lower net contribution per USD (4.7171) and is therefore not chosen. Zero budget remains unallocated.\"}",
+   "tool_calls": [],
+   "input_tokens": 6442,
+   "output_tokens": 591,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_26",
+    "campaign_briefs/bose.md"
+   ],
+   "result_chars": 805
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_447",
+    "scope_448"
+   ],
+   "result_chars": 817
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "ad_124",
+    "delivery_994",
+    "delivery_995",
+    "delivery_996",
+    "outcome-report_2043",
+    "outcome-report_2045",
+    "outcome-report_2047",
+    "scope_447",
+    "scope_448",
+    "secondary-report_1063",
+    "secondary-report_1064",
+    "secondary-report_1065"
+   ],
+   "result_chars": 3833
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "scope_447"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 134
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_123"
+   ],
+   "result_chars": 1084
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_124"
+   ],
+   "result_chars": 1455
+  }
+ ],
+ "retrieved_ids": [
+  "ad_123",
+  "ad_124",
+  "campaign_26",
+  "campaign_briefs/bose.md",
+  "delivery_994",
+  "delivery_995",
+  "delivery_996",
+  "outcome-report_2043",
+  "outcome-report_2045",
+  "outcome-report_2047",
+  "scope_447",
+  "scope_448",
+  "secondary-report_1063",
+  "secondary-report_1064",
+  "secondary-report_1065"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_243",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_447"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_447"
+    },
+    "spend_usd": 969.72,
+    "qualifying_outcomes": 192,
+    "delivery_ids": [
+     "delivery_994"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 7.3158,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 7094.28
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 46,
+     "denominator": 575
+    },
+    "secondary_margin_pp": 0.0,
+    "extra": {
+     "net_value_per_usd": 7.3158,
+     "net_contribution_usd": 7094.28,
+     "return_rate_pct": 8.0,
+     "note": "Highest net value per USD (7.3158) in eligible scope_447, meeting the return rate limit (8.0% <= 8%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_447"
+    },
+    "spend_usd": 969.72,
+    "qualifying_outcomes": 132,
+    "delivery_ids": [
+     "delivery_995"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 4.7171,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 4574.28
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 450
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "net_value_per_usd": 4.7171,
+     "net_contribution_usd": 4574.28,
+     "return_rate_pct": 6.0,
+     "note": "Lower net value per USD (4.7171) in scope_447."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_243",
+    "detail": "Request for $155 budget allocation optimizing net contribution with max 8% return rate."
+   },
+   {
+    "source_id": "campaign_briefs/bose.md",
+    "detail": "Campaign brief for campaign_26."
+   },
+   {
+    "source_id": "scope_447",
+    "detail": "Eligible scope for Instagram Feed in New York with $155 spend cap."
+   },
+   {
+    "source_id": "outcome-report_2043",
+    "detail": "Performance and net value metrics for ad_123 in scope_447."
+   },
+   {
+    "source_id": "secondary-report_1063",
+    "detail": "Return rate confirmation for ad_123 in scope_447."
+   }
+  ],
+  "rationale": "Ad ad_123 in scope_447 is selected because it delivers the highest net value per USD (7.3158) while fully satisfying the maximum return rate limit of 8.0%. The entire $155 budget is allocated to ad_123 since scope_447 has a $155 spend cap and Massachusetts (scope_448) is ineligible. Ad ad_124 yields a lower net contribution per USD (4.7171) and is therefore not chosen. Zero budget remains unallocated."
+ },
+ "seconds": 52.9,
+ "model_used": "gemini-2.5-flash"
+}

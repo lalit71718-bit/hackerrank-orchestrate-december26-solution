@@ -1,0 +1,236 @@
+{
+ "case_id": "case_274",
+ "request": {
+  "case_id": "case_274",
+  "campaign_id": "campaign_01",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified eligible kit requests? Use delivery_2132 as the reference extract for this review. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-31",
+  "decision_deadline": "2026-02-03",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_1202\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_1202\"\n      },\n      \"note\": \"Selected for lowest cost_per_outcome ($6.30 vs $8.40 for ad_05 in the same scope).\",\n      \"extra\": {\n        \"cpo_usd\": 6.3,\n        \"rejection_rate_pct\": 9.09\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_1202\"\n      },\n      \"note\": \"Rejected due to higher cost_per_outcome ($8.40) compared to ad_01.\",\n      \"extra\": {\n        \"cpo_usd\": 8.4,\n        \"rejection_rate_pct\": 9.23\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2132\",\n      \"detail\": \"Reference delivery provided in the request; confirmed as ineligible for funding due to scope_1201 status.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data confirms ad_01 and ad_05 in scope_1202 are eligible and meet the secondary metric limit of <= 12%.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Delivery 2132 is not a usable benchmark because it lacks confirmed outcomes and secondary metrics. I have allocated the full $120 budget to ad_01 in scope_1202, as it provides the lowest cost per confirmed eligible kit request ($6.30) while maintaining a rejection rate of 9.09%, well within the 12% limit. Ad_05 in the same scope was rejected due to its higher cost per outcome ($8.40). No other scopes are currently eligible for funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5991,
+   "output_tokens": 579,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_01",
+    "campaign_briefs/ikea.md"
+   ],
+   "result_chars": 742
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1201",
+    "scope_1202",
+    "scope_1203"
+   ],
+   "result_chars": 1164
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_01",
+    "ad_05",
+    "delivery_2129",
+    "delivery_2130",
+    "delivery_2131",
+    "delivery_2132",
+    "outcome-report_4472",
+    "outcome-report_4474",
+    "outcome-report_4476",
+    "scope_1201",
+    "scope_1202",
+    "scope_1203",
+    "secondary-report_2176",
+    "secondary-report_2177",
+    "secondary-report_2178"
+   ],
+   "result_chars": 4815
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_01",
+    "scope_1202"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_01",
+  "ad_05",
+  "campaign_01",
+  "campaign_briefs/ikea.md",
+  "delivery_2129",
+  "delivery_2130",
+  "delivery_2131",
+  "delivery_2132",
+  "outcome-report_4472",
+  "outcome-report_4474",
+  "outcome-report_4476",
+  "scope_1201",
+  "scope_1202",
+  "scope_1203",
+  "secondary-report_2176",
+  "secondary-report_2177",
+  "secondary-report_2178"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_274",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_1202"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_1202"
+    },
+    "spend_usd": 504.15,
+    "qualifying_outcomes": 80,
+    "delivery_ids": [
+     "delivery_2129"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 220
+    },
+    "secondary_margin_pp": 2.91,
+    "extra": {
+     "cpo_usd": 6.3,
+     "rejection_rate_pct": 9.09,
+     "note": "Selected for lowest cost_per_outcome ($6.30 vs $8.40 for ad_05 in the same scope)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_1202"
+    },
+    "spend_usd": 504.15,
+    "qualifying_outcomes": 60,
+    "delivery_ids": [
+     "delivery_2130"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.23,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 325
+    },
+    "secondary_margin_pp": 2.77,
+    "extra": {
+     "cpo_usd": 8.4,
+     "rejection_rate_pct": 9.23,
+     "note": "Rejected due to higher cost_per_outcome ($8.40) compared to ad_01."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_274",
+    "detail": "Request: $120 budget, objective cost_per_outcome, secondary kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-31."
+   },
+   {
+    "source_id": "delivery_2132",
+    "detail": "Reference delivery provided in the request; confirmed as ineligible for funding due to scope_1201 status."
+   },
+   {
+    "source_id": "scope_1202",
+    "detail": "Eligible New York City placement for Households replacing missing IKEA wall anchors; scope cap $120."
+   },
+   {
+    "source_id": "outcome-report_4472",
+    "detail": "ad_01 in scope_1202: 80 qualifying confirmed_eligible_kit_request on $504.15 spend."
+   },
+   {
+    "source_id": "secondary-report_2176",
+    "detail": "ad_01 in scope_1202: kit_eligibility_rejection_rate 20 of 220."
+   }
+  ],
+  "rationale": "Delivery 2132 is not a usable benchmark because it lacks confirmed outcomes and secondary metrics. I have allocated the full $120 budget to ad_01 in scope_1202, as it provides the lowest cost per confirmed eligible kit request ($6.30) while maintaining a rejection rate of 9.09%, well within the 12% limit. Ad_05 in the same scope was rejected due to its higher cost per outcome ($8.40). No other scopes are currently eligible for funding."
+ },
+ "seconds": 13.2,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,283 @@
+{
+ "case_id": "case_250",
+ "request": {
+  "case_id": "case_250",
+  "campaign_id": "campaign_12",
+  "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-16",
+  "decision_deadline": "2026-01-20",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_161\",\n      \"scope\": {\n        \"scope_id\": \"scope_175\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_161\",\n      \"scope\": {\n        \"scope_id\": \"scope_175\"\n      },\n      \"note\": \"Highest efficiency ad in the only eligible scope; meets secondary limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.88,\n        \"qualified_demo_no_show_rate\": 19.09\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_175\"\n      },\n      \"note\": \"Control ad; less efficient than ad_161.\",\n      \"extra\": {\n        \"cost_per_outcome\": 8.82,\n        \"qualified_demo_no_show_rate\": 18.75\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_161\",\n      \"element\": \"Caption opening and CTA\",\n      \"proposed_change\": \"Use the opening line 'See which team owns a charge before your next AI-spend review.' and CTA 'See Details'.\",\n      \"reference\": null,\n      \"reason\": \"This combination significantly improved performance (3.88 vs 8.82 cost per outcome) while maintaining a no-show rate below the 20% limit.\",\n      \"source_id\": \"ab-test_250\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_250\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption opening\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"media asset\",\n        \"offer\",\n        \"body copy\"\n      ],\n      \"finding\": \"Arm B (ad_161) achieved 75 outcomes at $3.88 CPO vs Arm A (ad_54) with 33 outcomes at $8.82 CPO. Both met the <20% no-show rate limit. The treatment (Arm B) is the clear winner.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_250\",\n      \"detail\": \"A/B test confirming the creative edit in ad_161 outperformed the control ad_54.\"\n    },\n    {\n      \"source_id\": \"scope_175\",\n      \"detail\": \"Only eligible scope for funding.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The creative edit in ad_161 (new opening line and 'See Details' CTA) is confirmed to drive significantly better performance than the control, reducing cost per outcome from $8.82 to $3.88 while keeping the no-show rate at 19.09% (within the 20% limit). I have allocated the full $130 budget to ad_161 in scope_175, as it is the most efficient eligible cell. No other scopes are eligible for funding at this time.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6272,
+   "output_tokens": 866,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_12",
+    "campaign_briefs/ramp.md"
+   ],
+   "result_chars": 831
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_175",
+    "scope_176"
+   ],
+   "result_chars": 807
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_161",
+    "ad_54",
+    "ad_55",
+    "delivery_596",
+    "delivery_597",
+    "delivery_598",
+    "outcome-report_1248",
+    "outcome-report_1250",
+    "outcome-report_1252",
+    "scope_175",
+    "scope_176",
+    "secondary-report_688",
+    "secondary-report_689",
+    "secondary-report_690"
+   ],
+   "result_chars": 3551
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_161",
+    "scope_175"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_250",
+    "ad_161",
+    "ad_54",
+    "delivery_596",
+    "delivery_597",
+    "outcome-report_1248",
+    "outcome-report_1250",
+    "scope_175",
+    "secondary-report_688",
+    "secondary-report_689"
+   ],
+   "result_chars": 2641
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_250",
+  "ad_161",
+  "ad_54",
+  "ad_55",
+  "campaign_12",
+  "campaign_briefs/ramp.md",
+  "delivery_596",
+  "delivery_597",
+  "delivery_598",
+  "outcome-report_1248",
+  "outcome-report_1250",
+  "outcome-report_1252",
+  "scope_175",
+  "scope_176",
+  "secondary-report_688",
+  "secondary-report_689",
+  "secondary-report_690"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_250",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "spend_usd": 291.06,
+    "qualifying_outcomes": 75,
+    "delivery_ids": [
+     "delivery_597"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 19.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 110
+    },
+    "secondary_margin_pp": 0.91,
+    "extra": {
+     "cost_per_outcome": 3.88,
+     "qualified_demo_no_show_rate": 19.09,
+     "note": "Highest efficiency ad in the only eligible scope; meets secondary limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "spend_usd": 291.06,
+    "qualifying_outcomes": 33,
+    "delivery_ids": [
+     "delivery_596"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 208
+    },
+    "secondary_margin_pp": 1.25,
+    "extra": {
+     "cost_per_outcome": 8.82,
+     "qualified_demo_no_show_rate": 18.75,
+     "note": "Control ad; less efficient than ad_161."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_161",
+    "element": "Caption opening and CTA",
+    "proposed_change": "Use the opening line 'See which team owns a charge before your next AI-spend review.' and CTA 'See Details'.",
+    "reference": null,
+    "reason": "This combination significantly improved performance (3.88 vs 8.82 cost per outcome) while maintaining a no-show rate below the 20% limit.",
+    "source_id": "ab-test_250"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_250",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption opening",
+     "CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "media asset",
+     "offer",
+     "body copy"
+    ],
+    "finding": "Arm B (ad_161) achieved 75 outcomes at $3.88 CPO vs Arm A (ad_54) with 33 outcomes at $8.82 CPO. Both met the <20% no-show rate limit. The treatment (Arm B) is the clear winner."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_250",
+    "detail": "Request: $130 budget, objective cost_per_outcome, secondary qualified_demo_no_show_rate <= 20%, cutoff 2026-01-16."
+   },
+   {
+    "source_id": "ab-test_250",
+    "detail": "A/B test confirming the creative edit in ad_161 outperformed the control ad_54."
+   },
+   {
+    "source_id": "scope_175",
+    "detail": "Only eligible scope for funding."
+   },
+   {
+    "source_id": "outcome-report_1250",
+    "detail": "ad_161 in scope_175: 75 qualifying attended_qualified_token_spend_demo on $291.06 spend."
+   },
+   {
+    "source_id": "secondary-report_689",
+    "detail": "ad_161 in scope_175: qualified_demo_no_show_rate 21 of 110."
+   }
+  ],
+  "rationale": "The creative edit in ad_161 (new opening line and 'See Details' CTA) is confirmed to drive significantly better performance than the control, reducing cost per outcome from $8.82 to $3.88 while keeping the no-show rate at 19.09% (within the 20% limit). I have allocated the full $130 budget to ad_161 in scope_175, as it is the most efficient eligible cell. No other scopes are eligible for funding at this time."
+ },
+ "seconds": 13.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

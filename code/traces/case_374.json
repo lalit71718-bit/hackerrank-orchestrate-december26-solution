@@ -1,0 +1,319 @@
+{
+ "case_id": "case_374",
+ "request": {
+  "case_id": "case_374",
+  "campaign_id": "campaign_07",
+  "question": "DailyObjects wants buyers to check their phone model before picking a colour. What A/B test would show whether leading with compatibility helps? Use the mature evidence to fund the approved rollout placements in Mumbai and Delhi NCR up to their applicable caps. Assess a separate test slot in Mumbai using the balance after those rollout allocations. A useful comparison requires at least $20 of media per arm plus a one-time $16 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-13",
+  "decision_deadline": "2026-05-15",
+  "budget_usd": 207,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_305\"\n      },\n      \"allocation_usd\": 88\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_306\"\n      },\n      \"allocation_usd\": 82\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_305\"\n      },\n      \"note\": \"Funded up to ad-limit_37 cap of $88. Cost per outcome $5.00, return rate 6.38% (meets limit).\",\n      \"extra\": {\n        \"cushion_pct\": 36.2\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_306\"\n      },\n      \"note\": \"Funded up to scope_306 cap of $82. Cost per outcome $7.14, return rate 6.82% (meets limit).\",\n      \"extra\": {\n        \"cushion_pct\": 31.8\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_305\"\n      },\n      \"note\": \"Rejected: return rate 12.73% fails limit of 10%.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Call to Action / Headline\",\n      \"proposed_change\": \"Add a pre-purchase compatibility check step or prominent 'Check your phone model' banner.\",\n      \"reference\": null,\n      \"reason\": \"To reduce returns by ensuring shoppers select the correct case for their specific iPhone model.\",\n      \"source_id\": \"case_374\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control\",\n        \"Compatibility-First\"\n      ],\n      \"varied\": [\n        \"Headline/Opening\"\n      ],\n      \"held_fixed\": [\n        \"Product imagery\",\n        \"Pricing\",\n        \"Targeting\"\n      ],\n      \"decision_rule\": \"Switch if Compatibility-First arm achieves a lower cost per retained order and maintains an eligible_case_return_rate <= 10%.\",\n      \"estimated_cost_usd\": 56,\n      \"available_for_test_usd\": 37,\n      \"fits_budget\": false,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_374\",\n      \"detail\": \"Request for compatibility check test and return-based outcome definition.\"\n    },\n    {\n      \"source_id\": \"scope_305\",\n      \"detail\": \"Ad-limit_37 restricts ad_33 to $88.\"\n    },\n    {\n      \"source_id\": \"scope_306\",\n      \"detail\": \"Scope cap of $82.\"\n    },\n    {\n      \"source_id\": \"secondary-report_846\",\n      \"detail\": \"ad_33 return rate 6.38%.\"\n    },\n    {\n      \"source_id\": \"secondary-report_847\",\n      \"detail\": \"ad_34 return rate 6.82%.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the budget to the highest-performing eligible ads in Mumbai and Delhi NCR, respecting the $88 ad limit for ad_33 and the $82 scope cap for scope_306. The remaining $37 is insufficient to cover the $56 required for the proposed A/B test ($20 per arm + $16 setup fee), so the test is not currently feasible. I recommend testing a compatibility-first creative to address the return rate issue, as the current return rates are within the 10% limit but could be improved.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5738,
+   "output_tokens": 1081,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_07",
+    "campaign_briefs/dailyobjects.md"
+   ],
+   "result_chars": 787
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_37",
+    "ad-limit_38",
+    "ad_33",
+    "scope_305",
+    "scope_306"
+   ],
+   "result_chars": 996
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_37",
+    "ad_33",
+    "ad_34",
+    "delivery_777",
+    "delivery_778",
+    "delivery_779",
+    "outcome-report_1553",
+    "outcome-report_1555",
+    "outcome-report_1557",
+    "scope_305",
+    "scope_306",
+    "secondary-report_846",
+    "secondary-report_847",
+    "secondary-report_848"
+   ],
+   "result_chars": 3681
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_33",
+    "ad_34",
+    "scope_305",
+    "scope_306"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_37",
+  "ad-limit_38",
+  "ad_33",
+  "ad_34",
+  "campaign_07",
+  "campaign_briefs/dailyobjects.md",
+  "delivery_777",
+  "delivery_778",
+  "delivery_779",
+  "outcome-report_1553",
+  "outcome-report_1555",
+  "outcome-report_1557",
+  "scope_305",
+  "scope_306",
+  "secondary-report_846",
+  "secondary-report_847",
+  "secondary-report_848"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_374",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_305"
+    },
+    "allocation_usd": 88
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_306"
+    },
+    "allocation_usd": 82
+   }
+  ],
+  "unallocated_budget_usd": 37,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_305"
+    },
+    "spend_usd": 100,
+    "qualifying_outcomes": 20,
+    "delivery_ids": [
+     "delivery_777"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 47
+    },
+    "secondary_margin_pp": 3.62,
+    "extra": {
+     "cushion_pct": 36.2,
+     "note": "Funded up to ad-limit_37 cap of $88. Cost per outcome $5.00, return rate 6.38% (meets limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_306"
+    },
+    "spend_usd": 100,
+    "qualifying_outcomes": 14,
+    "delivery_ids": [
+     "delivery_778"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.82,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 44
+    },
+    "secondary_margin_pp": 3.18,
+    "extra": {
+     "cushion_pct": 31.8,
+     "note": "Funded up to scope_306 cap of $82. Cost per outcome $7.14, return rate 6.82% (meets limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_305"
+    },
+    "spend_usd": 100,
+    "qualifying_outcomes": 27,
+    "delivery_ids": [
+     "delivery_779"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 12.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 7,
+     "denominator": 55
+    },
+    "secondary_margin_pp": -2.73,
+    "extra": {
+     "note": "Rejected: return rate 12.73% fails limit of 10%."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "Call to Action / Headline",
+    "proposed_change": "Add a pre-purchase compatibility check step or prominent 'Check your phone model' banner.",
+    "reference": null,
+    "reason": "To reduce returns by ensuring shoppers select the correct case for their specific iPhone model.",
+    "source_id": "case_374"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control",
+     "Compatibility-First"
+    ],
+    "varied": [
+     "Headline/Opening"
+    ],
+    "held_fixed": [
+     "Product imagery",
+     "Pricing",
+     "Targeting"
+    ],
+    "decision_rule": "Switch if Compatibility-First arm achieves a lower cost per retained order and maintains an eligible_case_return_rate <= 10%.",
+    "estimated_cost_usd": 56,
+    "available_for_test_usd": 37,
+    "fits_budget": false,
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_374",
+    "detail": "Request for compatibility check test and return-based outcome definition."
+   },
+   {
+    "source_id": "scope_305",
+    "detail": "Ad-limit_37 restricts ad_33 to $88."
+   },
+   {
+    "source_id": "scope_306",
+    "detail": "Scope cap of $82."
+   },
+   {
+    "source_id": "secondary-report_846",
+    "detail": "ad_33 return rate 6.38%."
+   },
+   {
+    "source_id": "secondary-report_847",
+    "detail": "ad_34 return rate 6.82%."
+   },
+   {
+    "source_id": "outcome-report_1553",
+    "detail": "ad_33 in scope_305: 20 qualifying retained_eligible_stack_case_order on $100 spend."
+   },
+   {
+    "source_id": "ad-limit_37",
+    "detail": "ad_33 in scope_305 capped at $88: Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "outcome-report_1555",
+    "detail": "ad_34 in scope_306: 14 qualifying retained_eligible_stack_case_order on $100 spend."
+   }
+  ],
+  "rationale": "I allocated the budget to the highest-performing eligible ads in Mumbai and Delhi NCR, respecting the $88 ad limit for ad_33 and the $82 scope cap for scope_306. The remaining $37 is insufficient to cover the $56 required for the proposed A/B test ($20 per arm + $16 setup fee), so the test is not currently feasible. I recommend testing a compatibility-first creative to address the return rate issue, as the current return rates are within the 10% limit but could be improved."
+ },
+ "seconds": 54.6,
+ "model_used": "gemini-3.1-flash-lite"
+}

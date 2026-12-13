@@ -1,0 +1,368 @@
+{
+ "case_id": "case_228",
+ "request": {
+  "case_id": "case_228",
+  "campaign_id": "campaign_24",
+  "question": "The Northeast Lovable account must reserve one workspace creative. The edits came from the same master, so check the portion that actually ran and the current handoff. Explain what the readout supports and give a follow-up test for the eligible edit. Credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-02-06",
+  "decision_deadline": "2026-02-09",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_199\",\n      \"scope\": {\n        \"scope_id\": \"scope_1174\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_199\",\n      \"scope\": {\n        \"scope_id\": \"scope_1174\",\n        \"region\": \"Northeast\"\n      },\n      \"note\": \"Lower cost per qualifying outcome ($15.13 vs $20.56) and meets secondary failure rate limit (6.45% <= 10%).\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_198\",\n      \"scope\": {\n        \"scope_id\": \"scope_1174\",\n        \"region\": \"Northeast\"\n      },\n      \"note\": \"Higher cost per outcome ($20.56) and lower efficiency; rejected in favor of ad_199.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_199\",\n      \"element\": \"Opening video segment / hook\",\n      \"proposed_change\": \"Test opening directly with the high-retention and high-CTA click segment (00:10-00:12) instead of the initial chat prompt interface.\",\n      \"reference\": \"video-segment_551 (00:10-00:12, 88.71% retention, 0.84 CTA clicks per 100 playbacks)\",\n      \"reason\": \"Segment engagement metrics show peak retention and CTA click-through in the final schedule interface view, suggesting a stronger initial hook.\",\n      \"source_id\": \"video-segment_551\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_228\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Presentation / ad variant catalog payload (ad_198 vs ad_199)\"\n      ],\n      \"held_fixed\": [\n        \"Eligible randomized audience\",\n        \"Placement (scope_1174)\",\n        \"Delivery dates\",\n        \"Qualifying cohort\",\n        \"Offer and destination\"\n      ],\n      \"finding\": \"Arm 02 (ad_199) achieved 53 outcomes at $15.13 per outcome with a 6.45% secondary failure rate, outperforming Arm 01 (ad_198, which had 39 outcomes at $20.56 per outcome and a 7.35% secondary failure rate). Both arms met the <=10% secondary limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Standard ad_199 start)\",\n        \"Variant (Early schedule interface hook)\"\n      ],\n      \"varied\": [\n        \"Video start timestamp / initial hook (starting at 00:10 instead of 00:00)\"\n      ],\n      \"held_fixed\": [\n        \"Approved cue\",\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch to the early schedule interface hook if cost per qualifying outcome decreases and the post-publish verification failure rate remains at or below 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_228\",\n      \"detail\": \"Campaign request parameters and decision constraints.\"\n    },\n    {\n      \"source_id\": \"scope_1174\",\n      \"detail\": \"Eligible Northeast Facebook mobile feed scope and ad limits for ad_198 and ad_199.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance metrics showing ad_199 cost per outcome ($15.13) and failure rate (6.45%).\"\n    },\n    {\n      \"source_id\": \"ab-test_228\",\n      \"detail\": \"Completed A/B test results comparing delivery_2091 and delivery_2090.\"\n    },\n    {\n      \"source_id\": \"video-segment_551\",\n      \"detail\": \"Segment engagement data showing peak retention and CTA clicks between 00:10-00:12.\"\n    },\n    {\n      \"source_id\": \"inspect_creative\",\n      \"detail\": \"Visual description and copy verification for ad_198 and ad_199.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full $145 budget to ad_199 in scope_1174 because it achieved a superior cost per outcome ($15.13) compared to ad_198 ($20.56) while comfortably satisfying the secondary post-publish verification failure rate limit of 6.45% against a 10% ceiling. The completed A/B test (ab-test_228) confirms ad_199 generated 53 verified qualifying outcomes with valid delivery payloads. Video segment analytics indicate that starting with the schedule interface (seen in segment_551) drives higher engagement, motivating a proposed follow-up test. All campaign constraints, cues, and destinations remain fixed.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 9020,
+   "output_tokens": 1346,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_24",
+    "campaign_briefs/lovable.md"
+   ],
+   "result_chars": 761
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_810",
+    "ad-limit_812",
+    "ad-limit_813",
+    "ad-limit_814",
+    "ad_198",
+    "ad_199",
+    "scope_1174",
+    "scope_1175"
+   ],
+   "result_chars": 1957
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_813",
+    "ad-limit_814",
+    "ad_116",
+    "ad_198",
+    "ad_199",
+    "delivery_2090",
+    "delivery_2091",
+    "delivery_2092",
+    "outcome-report_4395",
+    "outcome-report_5232",
+    "outcome-report_5233",
+    "scope_1174",
+    "scope_1175",
+    "secondary-report_2140",
+    "secondary-report_2141",
+    "secondary-report_2142"
+   ],
+   "result_chars": 4917
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_199",
+    "scope_1174"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_228",
+    "ad_198",
+    "ad_199",
+    "delivery_2090",
+    "delivery_2091",
+    "outcome-report_5232",
+    "outcome-report_5233",
+    "scope_1174",
+    "secondary-report_2140",
+    "secondary-report_2141"
+   ],
+   "result_chars": 2360
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_198",
+    "ad_199",
+    "delivery_2090",
+    "delivery_2091",
+    "scope_1174",
+    "video-segment_549",
+    "video-segment_550",
+    "video-segment_551",
+    "video-segment_552",
+    "video-segment_553",
+    "video-segment_554"
+   ],
+   "result_chars": 2156
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_198"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_198"
+   ],
+   "result_chars": 1210
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_199"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_199"
+   ],
+   "result_chars": 1210
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_228",
+  "ad-limit_810",
+  "ad-limit_812",
+  "ad-limit_813",
+  "ad-limit_814",
+  "ad_116",
+  "ad_198",
+  "ad_199",
+  "campaign_24",
+  "campaign_briefs/lovable.md",
+  "delivery_2090",
+  "delivery_2091",
+  "delivery_2092",
+  "outcome-report_4395",
+  "outcome-report_5232",
+  "outcome-report_5233",
+  "scope_1174",
+  "scope_1175",
+  "secondary-report_2140",
+  "secondary-report_2141",
+  "secondary-report_2142",
+  "video-segment_549",
+  "video-segment_550",
+  "video-segment_551",
+  "video-segment_552",
+  "video-segment_553",
+  "video-segment_554"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_228",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1174"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1174"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 53,
+    "delivery_ids": [
+     "delivery_2090"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 558
+    },
+    "secondary_margin_pp": 3.55,
+    "extra": {
+     "note": "Lower cost per qualifying outcome ($15.13 vs $20.56) and meets secondary failure rate limit (6.45% <= 10%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_198",
+    "scope": {
+     "scope_id": "scope_1174"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 39,
+    "delivery_ids": [
+     "delivery_2091"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 20.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 612
+    },
+    "secondary_margin_pp": 2.65,
+    "extra": {
+     "note": "Higher cost per outcome ($20.56) and lower efficiency; rejected in favor of ad_199."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_199",
+    "element": "Opening video segment / hook",
+    "proposed_change": "Test opening directly with the high-retention and high-CTA click segment (00:10-00:12) instead of the initial chat prompt interface.",
+    "reference": "video-segment_551 (00:10-00:12, 88.71% retention, 0.84 CTA clicks per 100 playbacks)",
+    "reason": "Segment engagement metrics show peak retention and CTA click-through in the final schedule interface view, suggesting a stronger initial hook.",
+    "source_id": "video-segment_551"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_228",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Presentation / ad variant catalog payload (ad_198 vs ad_199)"
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement (scope_1174)",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer and destination"
+    ],
+    "finding": "Arm 02 (ad_199) achieved 53 outcomes at $15.13 per outcome with a 6.45% secondary failure rate, outperforming Arm 01 (ad_198, which had 39 outcomes at $20.56 per outcome and a 7.35% secondary failure rate). Both arms met the <=10% secondary limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control (Standard ad_199 start)",
+     "Variant (Early schedule interface hook)"
+    ],
+    "varied": [
+     "Video start timestamp / initial hook (starting at 00:10 instead of 00:00)"
+    ],
+    "held_fixed": [
+     "Approved cue",
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination",
+     "CTA"
+    ],
+    "decision_rule": "Switch to the early schedule interface hook if cost per qualifying outcome decreases and the post-publish verification failure rate remains at or below 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_228",
+    "detail": "Campaign request parameters and decision constraints."
+   },
+   {
+    "source_id": "scope_1174",
+    "detail": "Eligible Northeast Facebook mobile feed scope and ad limits for ad_198 and ad_199."
+   },
+   {
+    "source_id": "ab-test_228",
+    "detail": "Completed A/B test results comparing delivery_2091 and delivery_2090."
+   },
+   {
+    "source_id": "video-segment_551",
+    "detail": "Segment engagement data showing peak retention and CTA clicks between 00:10-00:12."
+   },
+   {
+    "source_id": "outcome-report_5232",
+    "detail": "ad_199 in scope_1174: 53 qualifying verified_first_published_working_project on $801.9 spend."
+   },
+   {
+    "source_id": "secondary-report_2140",
+    "detail": "ad_199 in scope_1174: post_publish_verification_failure_rate 36 of 558."
+   },
+   {
+    "source_id": "ad-limit_813",
+    "detail": "ad_199 in scope_1174 capped at $145: Signed trafficking handoff for both trial variants in this placement. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   }
+  ],
+  "rationale": "We allocate the full $145 budget to ad_199 in scope_1174 because it achieved a superior cost per outcome ($15.13) compared to ad_198 ($20.56) while comfortably satisfying the secondary post-publish verification failure rate limit of 6.45% against a 10% ceiling. The completed A/B test (ab-test_228) confirms ad_199 generated 53 verified qualifying outcomes with valid delivery payloads. Video segment analytics indicate that starting with the schedule interface (seen in segment_551) drives higher engagement, motivating a proposed follow-up test. All campaign constraints, cues, and destinations remain fixed."
+ },
+ "seconds": 10.4,
+ "model_used": "gemini-2.5-flash"
+}

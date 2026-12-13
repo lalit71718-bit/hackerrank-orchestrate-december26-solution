@@ -1,0 +1,225 @@
+{
+ "case_id": "case_129",
+ "request": {
+  "case_id": "case_129",
+  "campaign_id": "campaign_05",
+  "question": "Can we commit the last $140 today? The client needs unique intended PDF downloads and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-18",
+  "decision_deadline": "2026-02-21",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 9\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_383\"\n      },\n      \"allocation_usd\": 70\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_383\"\n      },\n      \"note\": \"Ad 25 is the only fundable option as it has confirmed outcomes (11) and meets the secondary limit (5.83% <= 8%). It is capped at $70.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 9.84\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_383\"\n      },\n      \"note\": \"Ad 24 is not fundable because the primary outcome is pending (settles 2026-02-22).\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_129\",\n      \"detail\": \"Request to commit $140 budget and apply a 9 confirmed outcome minimum.\"\n    },\n    {\n      \"source_id\": \"scope_383\",\n      \"detail\": \"Scope 383 has a $140 total cap and ad_25 has a $70 ad-specific limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1819\",\n      \"detail\": \"Ad 25 has 11 confirmed outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_966\",\n      \"detail\": \"Ad 25 has a 5.83% failed guide delivery rate, meeting the <= 8% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We can only commit $70 of the requested $140 today. Ad 25 is the only fundable option because it has confirmed outcomes and meets the secondary metric limit; however, it is restricted by a $70 ad-specific ceiling. Ad 24 is excluded because its primary outcomes are pending until 2026-02-22. The remaining $70 cannot be allocated to any currently fundable ad.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5045,
+   "output_tokens": 630,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_05",
+    "campaign_briefs/postman.md"
+   ],
+   "result_chars": 1106
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_84",
+    "ad_25",
+    "scope_383"
+   ],
+   "result_chars": 671
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_84",
+    "ad_24",
+    "ad_25",
+    "delivery_896",
+    "delivery_897",
+    "outcome-report_1819",
+    "outcome-report_1820",
+    "scope_383",
+    "secondary-report_965",
+    "secondary-report_966"
+   ],
+   "result_chars": 2671
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_25",
+    "scope_383"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_84",
+  "ad_24",
+  "ad_25",
+  "campaign_05",
+  "campaign_briefs/postman.md",
+  "delivery_896",
+  "delivery_897",
+  "outcome-report_1819",
+  "outcome-report_1820",
+  "scope_383",
+  "secondary-report_965",
+  "secondary-report_966"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 9
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 9
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_129",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_383"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_383"
+    },
+    "spend_usd": 108.27,
+    "qualifying_outcomes": 11,
+    "delivery_ids": [
+     "delivery_897"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.83,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 103
+    },
+    "secondary_margin_pp": 2.17,
+    "extra": {
+     "cost_per_outcome_usd": 9.84,
+     "note": "Ad 25 is the only fundable option as it has confirmed outcomes (11) and meets the secondary limit (5.83% <= 8%). It is capped at $70."
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_383"
+    },
+    "spend_usd": 108.27,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_896"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.83,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 7,
+     "denominator": 120
+    },
+    "secondary_margin_pp": 2.17,
+    "extra": {
+     "note": "Ad 24 is not fundable because the primary outcome is pending (settles 2026-02-22)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_129",
+    "detail": "Request to commit $140 budget and apply a 9 confirmed outcome minimum."
+   },
+   {
+    "source_id": "scope_383",
+    "detail": "Scope 383 has a $140 total cap and ad_25 has a $70 ad-specific limit."
+   },
+   {
+    "source_id": "outcome-report_1819",
+    "detail": "Ad 25 has 11 confirmed outcomes."
+   },
+   {
+    "source_id": "secondary-report_966",
+    "detail": "Ad 25 has a 5.83% failed guide delivery rate, meeting the <= 8% limit."
+   },
+   {
+    "source_id": "ad-limit_84",
+    "detail": "ad_25 in scope_383 capped at $70: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "We can only commit $70 of the requested $140 today. Ad 25 is the only fundable option because it has confirmed outcomes and meets the secondary metric limit; however, it is restricted by a $70 ad-specific ceiling. Ad 24 is excluded because its primary outcomes are pending until 2026-02-22. The remaining $70 cannot be allocated to any currently fundable ad."
+ },
+ "seconds": 13.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,252 @@
+{
+ "case_id": "case_178",
+ "request": {
+  "case_id": "case_178",
+  "campaign_id": "campaign_10",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for unique confirmed AI factory guide downloads? Explain which breakdown matters. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-22",
+  "decision_deadline": "2026-08-25",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_744\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_744\"\n      },\n      \"note\": \"Most efficient fundable cell (cost_per_outcome: $4.71).\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.71,\n        \"failed_guide_delivery_rate\": 4.76\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_744\"\n      },\n      \"note\": \"Less efficient than ad_46 in this scope (cost_per_outcome: $8.90).\",\n      \"extra\": {\n        \"cost_per_outcome\": 8.9,\n        \"failed_guide_delivery_rate\": 6.25\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_178\",\n      \"detail\": \"Budget and success criteria for AI factory guide downloads.\"\n    },\n    {\n      \"source_id\": \"scope_744\",\n      \"detail\": \"Eligible scope with $120 max spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3055\",\n      \"detail\": \"Performance data for ad_46 in scope_744.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3057\",\n      \"detail\": \"Performance data for ad_47 in scope_744.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The only eligible scope with remaining budget is scope_744. Within this scope, ad_46 is the most efficient option with a cost per outcome of $4.71, compared to $8.90 for ad_47. Both ads meet the secondary metric requirement of a failed guide delivery rate below 8%. Therefore, the full $120 budget is allocated to ad_46 in scope_744.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6888,
+   "output_tokens": 603,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_10",
+    "campaign_briefs/nvidia.md"
+   ],
+   "result_chars": 788
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_744",
+    "scope_745",
+    "scope_746"
+   ],
+   "result_chars": 1189
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_46",
+    "ad_47",
+    "delivery_1452",
+    "delivery_1453",
+    "delivery_1454",
+    "delivery_1455",
+    "delivery_1456",
+    "delivery_1457",
+    "outcome-report_3055",
+    "outcome-report_3057",
+    "outcome-report_3059",
+    "outcome-report_3061",
+    "outcome-report_3063",
+    "outcome-report_3065",
+    "scope_744",
+    "scope_745",
+    "scope_746",
+    "secondary-report_1521",
+    "secondary-report_1522",
+    "secondary-report_1523",
+    "secondary-report_1524",
+    "secondary-report_1525",
+    "secondary-report_1526"
+   ],
+   "result_chars": 7047
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_46",
+    "scope_744"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_46",
+  "ad_47",
+  "campaign_10",
+  "campaign_briefs/nvidia.md",
+  "delivery_1452",
+  "delivery_1453",
+  "delivery_1454",
+  "delivery_1455",
+  "delivery_1456",
+  "delivery_1457",
+  "outcome-report_3055",
+  "outcome-report_3057",
+  "outcome-report_3059",
+  "outcome-report_3061",
+  "outcome-report_3063",
+  "outcome-report_3065",
+  "scope_744",
+  "scope_745",
+  "scope_746",
+  "secondary-report_1521",
+  "secondary-report_1522",
+  "secondary-report_1523",
+  "secondary-report_1524",
+  "secondary-report_1525",
+  "secondary-report_1526"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_178",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_744"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_744"
+    },
+    "spend_usd": 320.44,
+    "qualifying_outcomes": 68,
+    "delivery_ids": [
+     "delivery_1452"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 252
+    },
+    "secondary_margin_pp": 3.24,
+    "extra": {
+     "cost_per_outcome": 4.71,
+     "failed_guide_delivery_rate": 4.76,
+     "note": "Most efficient fundable cell (cost_per_outcome: $4.71)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_744"
+    },
+    "spend_usd": 320.44,
+    "qualifying_outcomes": 36,
+    "delivery_ids": [
+     "delivery_1453"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 192
+    },
+    "secondary_margin_pp": 1.75,
+    "extra": {
+     "cost_per_outcome": 8.9,
+     "failed_guide_delivery_rate": 6.25,
+     "note": "Less efficient than ad_46 in this scope (cost_per_outcome: $8.90)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_178",
+    "detail": "Budget and success criteria for AI factory guide downloads."
+   },
+   {
+    "source_id": "scope_744",
+    "detail": "Eligible scope with $120 max spend."
+   },
+   {
+    "source_id": "outcome-report_3055",
+    "detail": "Performance data for ad_46 in scope_744."
+   },
+   {
+    "source_id": "outcome-report_3057",
+    "detail": "Performance data for ad_47 in scope_744."
+   },
+   {
+    "source_id": "secondary-report_1521",
+    "detail": "ad_46 in scope_744: failed_guide_delivery_rate 12 of 252."
+   }
+  ],
+  "rationale": "The only eligible scope with remaining budget is scope_744. Within this scope, ad_46 is the most efficient option with a cost per outcome of $4.71, compared to $8.90 for ad_47. Both ads meet the secondary metric requirement of a failed guide delivery rate below 8%. Therefore, the full $120 budget is allocated to ad_46 in scope_744."
+ },
+ "seconds": 16.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

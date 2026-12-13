@@ -1,0 +1,292 @@
+{
+ "case_id": "case_505",
+ "request": {
+  "case_id": "case_505",
+  "campaign_id": "campaign_25",
+  "question": "The latest performance deck credits one creative for retained Soundgear Clips orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-15",
+  "decision_deadline": "2026-07-18",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_975\"\n      },\n      \"allocation_usd\": 75\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_976\"\n      },\n      \"allocation_usd\": 35\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_975\"\n      },\n      \"note\": \"Most efficient fundable cell (cost per outcome $3.62, return rate 7.59% <= 10%). Filled up to its ad/scope cap of $75.\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_976\"\n      },\n      \"note\": \"Second most efficient fundable cell (cost per outcome $7.70, return rate 7.28% <= 10%). Filled up to its scope cap of $35.\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_975\"\n      },\n      \"note\": \"Less efficient than ad_117 in scope_975 (cost per outcome $5.44 vs $3.62) and bounded by ad-limit_396 ($75 cap). Not funded because budget was exhausted by more efficient cells.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_505\",\n      \"detail\": \"Request parameters including total budget $150 and success event 'retained_eligible_soundgear_clips_order'\"\n    },\n    {\n      \"source_id\": \"campaign_25\",\n      \"detail\": \"Campaign brief for JBL Soundgear Clips\"\n    },\n    {\n      \"source_id\": \"scope_975\",\n      \"detail\": \"Scope eligibility, max spend $75, and ad limits ad-limit_396 and ad-limit_397\"\n    },\n    {\n      \"source_id\": \"scope_976\",\n      \"detail\": \"Scope eligibility and max spend $35\"\n    },\n    {\n      \"source_id\": \"outcome-report_3783\",\n      \"detail\": \"Confirmed outcomes for ad_117 in scope_975\"\n    },\n    {\n      \"source_id\": \"outcome-report_3785\",\n      \"detail\": \"Confirmed outcomes for ad_118 in scope_976\"\n    },\n    {\n      \"source_id\": \"secondary-report_1870\",\n      \"detail\": \"Confirmed secondary return rate (7.59%) for ad_117 in scope_975\"\n    },\n    {\n      \"source_id\": \"secondary-report_1871\",\n      \"detail\": \"Confirmed secondary return rate (7.28%) for ad_118 in scope_976\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_117 in scope_975 with $75 (reaching its ad limit and scope cap) and ad_118 in scope_976 with $35 (reaching its scope cap) based on cost per outcome efficiency and adherence to the 10% return rate ceiling. Ad_117 in scope_975 is the top-performing cell with a cost per outcome of $3.62 and return rate of 7.59%. Ad_118 in scope_976 is funded next at $7.70 cost per outcome with a 7.28% return rate, utilizing the remaining available scope cap in Florida. A remaining budget of $40 is left unallocated because all eligible higher-ranked capacity and scope caps were fully utilized.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5809,
+   "output_tokens": 1030,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_25",
+    "campaign_briefs/jbl.md"
+   ],
+   "result_chars": 719
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_396",
+    "ad-limit_397",
+    "ad_117",
+    "ad_118",
+    "scope_975",
+    "scope_976"
+   ],
+   "result_chars": 1244
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_396",
+    "ad-limit_397",
+    "ad_117",
+    "ad_118",
+    "delivery_1800",
+    "delivery_1801",
+    "delivery_1802",
+    "outcome-report_3781",
+    "outcome-report_3783",
+    "outcome-report_3785",
+    "scope_975",
+    "scope_976",
+    "secondary-report_1869",
+    "secondary-report_1870",
+    "secondary-report_1871"
+   ],
+   "result_chars": 3999
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_117",
+    "ad_118",
+    "scope_975",
+    "scope_976"
+   ],
+   "result_chars": 529
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_396",
+  "ad-limit_397",
+  "ad_117",
+  "ad_118",
+  "campaign_25",
+  "campaign_briefs/jbl.md",
+  "delivery_1800",
+  "delivery_1801",
+  "delivery_1802",
+  "outcome-report_3781",
+  "outcome-report_3783",
+  "outcome-report_3785",
+  "scope_975",
+  "scope_976",
+  "secondary-report_1869",
+  "secondary-report_1870",
+  "secondary-report_1871"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_505",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_975"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_976"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 40,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_975"
+    },
+    "spend_usd": 587.07,
+    "qualifying_outcomes": 162,
+    "delivery_ids": [
+     "delivery_1801"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.59,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 435
+    },
+    "secondary_margin_pp": 2.41,
+    "extra": {
+     "note": "Most efficient fundable cell (cost per outcome $3.62, return rate 7.59% <= 10%). Filled up to its ad/scope cap of $75."
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_976"
+    },
+    "spend_usd": 623.7,
+    "qualifying_outcomes": 81,
+    "delivery_ids": [
+     "delivery_1802"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.28,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 604
+    },
+    "secondary_margin_pp": 2.72,
+    "extra": {
+     "note": "Second most efficient fundable cell (cost per outcome $7.70, return rate 7.28% <= 10%). Filled up to its scope cap of $35."
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_975"
+    },
+    "spend_usd": 587.07,
+    "qualifying_outcomes": 108,
+    "delivery_ids": [
+     "delivery_1800"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 17,
+     "denominator": 255
+    },
+    "secondary_margin_pp": 3.33,
+    "extra": {
+     "note": "Less efficient than ad_117 in scope_975 (cost per outcome $5.44 vs $3.62) and bounded by ad-limit_396 ($75 cap). Not funded because budget was exhausted by more efficient cells."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_505",
+    "detail": "Request parameters including total budget $150 and success event 'retained_eligible_soundgear_clips_order'"
+   },
+   {
+    "source_id": "campaign_25",
+    "detail": "Campaign brief for JBL Soundgear Clips"
+   },
+   {
+    "source_id": "scope_975",
+    "detail": "Scope eligibility, max spend $75, and ad limits ad-limit_396 and ad-limit_397"
+   },
+   {
+    "source_id": "scope_976",
+    "detail": "Scope eligibility and max spend $35"
+   },
+   {
+    "source_id": "outcome-report_3783",
+    "detail": "Confirmed outcomes for ad_117 in scope_975"
+   },
+   {
+    "source_id": "outcome-report_3785",
+    "detail": "Confirmed outcomes for ad_118 in scope_976"
+   },
+   {
+    "source_id": "secondary-report_1870",
+    "detail": "Confirmed secondary return rate (7.59%) for ad_117 in scope_975"
+   },
+   {
+    "source_id": "secondary-report_1871",
+    "detail": "Confirmed secondary return rate (7.28%) for ad_118 in scope_976"
+   },
+   {
+    "source_id": "ad-limit_397",
+    "detail": "ad_117 in scope_975 capped at $75: Placement approval for this variant and segment."
+   }
+  ],
+  "rationale": "We fund ad_117 in scope_975 with $75 (reaching its ad limit and scope cap) and ad_118 in scope_976 with $35 (reaching its scope cap) based on cost per outcome efficiency and adherence to the 10% return rate ceiling. Ad_117 in scope_975 is the top-performing cell with a cost per outcome of $3.62 and return rate of 7.59%. Ad_118 in scope_976 is funded next at $7.70 cost per outcome with a 7.28% return rate, utilizing the remaining available scope cap in Florida. A remaining budget of $40 is left unallocated because all eligible higher-ranked capacity and scope caps were fully utilized."
+ },
+ "seconds": 12.2,
+ "model_used": "gemini-2.5-flash"
+}

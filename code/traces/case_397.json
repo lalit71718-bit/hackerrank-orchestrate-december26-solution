@@ -1,0 +1,371 @@
+{
+ "case_id": "case_397",
+ "request": {
+  "case_id": "case_397",
+  "campaign_id": "campaign_27",
+  "question": "A Northeast retail partner wants one Hershey’s Creme Bar creative for the next placement. Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next. Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-05-07",
+  "decision_deadline": "2026-05-11",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"excluded_ad_ids\": [\n      \"ad_209\"\n    ]\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"scope\": {\n        \"scope_id\": \"scope_1277\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"scope\": {\n        \"scope_id\": \"scope_1277\"\n      },\n      \"note\": \"Selected for lowest cost_per_outcome ($7.84) and compliance with the flavor-first wrapper requirement.\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.84,\n        \"secondary_rate\": 6.52\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_209\",\n      \"scope\": {\n        \"scope_id\": \"scope_1277\"\n      },\n      \"note\": \"Rejected; failed to meet the flavor-first wrapper requirement in the opening second.\",\n      \"extra\": {\n        \"cost_per_outcome\": 10.55,\n        \"secondary_rate\": 7.41\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"element\": \"Opening sequence\",\n      \"proposed_change\": \"Test a tighter crop on the Salted Caramel Creme wrapper to further increase early-funnel engagement.\",\n      \"reference\": \"00:00-00:01\",\n      \"reason\": \"The current opening meets the flavor-first requirement, but segment analysis shows higher CTA engagement in later seconds (00:01-00:03).\",\n      \"source_id\": \"video-segment_609\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_397\",\n      \"arms\": [\n        \"ad_208\",\n        \"ad_209\"\n      ],\n      \"varied\": [\n        \"presentation\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"ad_208 achieved a lower cost per outcome ($7.84 vs $10.55) and met the secondary substitution limit (6.52% vs 7.41%). ad_208 is the only variant compliant with the flavor-first wrapper requirement.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Original Opening\",\n        \"Tighter Crop Opening\"\n      ],\n      \"varied\": [\n        \"Opening second framing\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch if the tighter crop increases CTA clicks per 100 playbacks in the 00:00-00:01 segment while maintaining a substitution rate <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_873\",\n      \"detail\": \"Requires legible Salted Caramel Creme wrapper in the opening second.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5252\",\n      \"detail\": \"Confirmed 101 outcomes for ad_208 at $7.84 cost per outcome.\"\n    },\n    {\n      \"source_id\": \"video-segment_610\",\n      \"detail\": \"Shows higher CTA engagement (0.66) in the second second compared to the first (0.31).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 208 is selected because it is the only variant that meets the mandatory flavor-first wrapper requirement in the opening second, as specified in the trafficking handoff. It also outperformed ad 209 on cost per outcome ($7.84 vs $10.55) and substitution rate (6.52% vs 7.41%). The full $160 budget is allocated to ad 208 in scope 1277. A follow-up test is proposed to optimize the opening second, where engagement is currently lower than in subsequent segments.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 9145,
+   "output_tokens": 1104,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_27",
+    "campaign_briefs/hersheys.md"
+   ],
+   "result_chars": 790
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_870",
+    "ad-limit_872",
+    "ad-limit_873",
+    "ad-limit_874",
+    "ad_208",
+    "ad_209",
+    "scope_1277",
+    "scope_1278"
+   ],
+   "result_chars": 2004
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_873",
+    "ad-limit_874",
+    "ad_130",
+    "ad_208",
+    "ad_209",
+    "delivery_2232",
+    "delivery_2233",
+    "delivery_2234",
+    "outcome-report_4695",
+    "outcome-report_5252",
+    "outcome-report_5253",
+    "scope_1277",
+    "scope_1278",
+    "secondary-report_2260",
+    "secondary-report_2261",
+    "secondary-report_2262"
+   ],
+   "result_chars": 4968
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_208",
+    "scope_1277"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_397",
+    "ad_208",
+    "ad_209",
+    "delivery_2232",
+    "delivery_2233",
+    "outcome-report_5252",
+    "outcome-report_5253",
+    "scope_1277",
+    "secondary-report_2260",
+    "secondary-report_2261"
+   ],
+   "result_chars": 2362
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_208",
+    "ad_209",
+    "delivery_2232",
+    "delivery_2233",
+    "scope_1277",
+    "video-segment_609",
+    "video-segment_610",
+    "video-segment_611",
+    "video-segment_612",
+    "video-segment_613",
+    "video-segment_614"
+   ],
+   "result_chars": 2144
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_208"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_208"
+   ],
+   "result_chars": 1377
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_209"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_209"
+   ],
+   "result_chars": 1293
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_397",
+  "ad-limit_870",
+  "ad-limit_872",
+  "ad-limit_873",
+  "ad-limit_874",
+  "ad_130",
+  "ad_208",
+  "ad_209",
+  "campaign_27",
+  "campaign_briefs/hersheys.md",
+  "delivery_2232",
+  "delivery_2233",
+  "delivery_2234",
+  "outcome-report_4695",
+  "outcome-report_5252",
+  "outcome-report_5253",
+  "scope_1277",
+  "scope_1278",
+  "secondary-report_2260",
+  "secondary-report_2261",
+  "secondary-report_2262",
+  "video-segment_609",
+  "video-segment_610",
+  "video-segment_611",
+  "video-segment_612",
+  "video-segment_613",
+  "video-segment_614"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [
+    "ad_209"
+   ]
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [
+   "ad_209"
+  ]
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_397",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1277"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1277"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 101,
+    "delivery_ids": [
+     "delivery_2232"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 368
+    },
+    "secondary_margin_pp": 3.48,
+    "extra": {
+     "cost_per_outcome": 7.84,
+     "secondary_rate": 6.52,
+     "note": "Selected for lowest cost_per_outcome ($7.84) and compliance with the flavor-first wrapper requirement."
+    }
+   },
+   {
+    "ad_variant_id": "ad_209",
+    "scope": {
+     "scope_id": "scope_1277"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 75,
+    "delivery_ids": [
+     "delivery_2233"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 432
+    },
+    "secondary_margin_pp": 2.59,
+    "extra": {
+     "cost_per_outcome": 10.55,
+     "secondary_rate": 7.41,
+     "note": "Rejected; failed to meet the flavor-first wrapper requirement in the opening second."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "element": "Opening sequence",
+    "proposed_change": "Test a tighter crop on the Salted Caramel Creme wrapper to further increase early-funnel engagement.",
+    "reference": "00:00-00:01",
+    "reason": "The current opening meets the flavor-first requirement, but segment analysis shows higher CTA engagement in later seconds (00:01-00:03).",
+    "source_id": "video-segment_609"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_397",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery dates",
+     "offer",
+     "destination"
+    ],
+    "finding": "ad_208 achieved a lower cost per outcome ($7.84 vs $10.55) and met the secondary substitution limit (6.52% vs 7.41%). ad_208 is the only variant compliant with the flavor-first wrapper requirement."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Original Opening",
+     "Tighter Crop Opening"
+    ],
+    "varied": [
+     "Opening second framing"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination",
+     "CTA"
+    ],
+    "decision_rule": "Switch if the tighter crop increases CTA clicks per 100 playbacks in the 00:00-00:01 segment while maintaining a substitution rate <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_397",
+    "detail": "Request: $160 budget, objective cost_per_outcome, secondary featured_bar_substitution_rate <= 10%, cutoff 2026-05-07."
+   },
+   {
+    "source_id": "ad-limit_873",
+    "detail": "Requires legible Salted Caramel Creme wrapper in the opening second."
+   },
+   {
+    "source_id": "outcome-report_5252",
+    "detail": "Confirmed 101 outcomes for ad_208 at $7.84 cost per outcome."
+   },
+   {
+    "source_id": "video-segment_610",
+    "detail": "Shows higher CTA engagement (0.66) in the second second compared to the first (0.31)."
+   },
+   {
+    "source_id": "scope_1277",
+    "detail": "Eligible Northeast placement for Adults checking which featured Creme Bars are in stock nearby; scope cap $160."
+   },
+   {
+    "source_id": "secondary-report_2260",
+    "detail": "ad_208 in scope_1277: featured_bar_substitution_rate 24 of 368."
+   }
+  ],
+  "rationale": "Ad 208 is selected because it is the only variant that meets the mandatory flavor-first wrapper requirement in the opening second, as specified in the trafficking handoff. It also outperformed ad 209 on cost per outcome ($7.84 vs $10.55) and substitution rate (6.52% vs 7.41%). The full $160 budget is allocated to ad 208 in scope 1277. A follow-up test is proposed to optimize the opening second, where engagement is currently lower than in subsequent segments."
+ },
+ "seconds": 12.6,
+ "model_used": "gemini-3.1-flash-lite"
+}

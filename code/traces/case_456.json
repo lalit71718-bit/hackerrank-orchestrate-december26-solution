@@ -1,0 +1,370 @@
+{
+ "case_id": "case_456",
+ "request": {
+  "case_id": "case_456",
+  "campaign_id": "campaign_09",
+  "question": "The California Fold8 team wants to renew one of the two edits actually shown to switchers. Check the video playback window and check the current brief for the placement. How much of the observed lift can the team use, and what should a follow-up isolate? Count one paid, fulfilled Fold8 switcher order per eligible household after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-03-26",
+  "decision_deadline": "2026-03-29",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_195\",\n      \"scope\": {\n        \"scope_id\": \"scope_1303\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_195\",\n      \"scope\": {\n        \"scope_id\": \"scope_1303\"\n      },\n      \"note\": \"Selected as the winner of ab-test_456 due to lower cost_per_outcome ($8.34 vs $11.24) and lower return rate (6.56% vs 7.46%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 8.34,\n        \"return_rate_pct\": 6.56\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_194\",\n      \"scope\": {\n        \"scope_id\": \"scope_1303\"\n      },\n      \"note\": \"Rejected due to higher cost_per_outcome.\",\n      \"extra\": {\n        \"cost_per_outcome\": 11.24,\n        \"return_rate_pct\": 7.46\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_195\",\n      \"element\": \"Opening hook\",\n      \"proposed_change\": \"Move the high-performing 'Quick Share' demonstration (currently 00:02-00:04) to the 00:00 start position.\",\n      \"reference\": \"00:02-00:04\",\n      \"reason\": \"Segment 00:02-00:04 in ad_195 showed high engagement (0.83 CTA clicks per 100 playbacks), suggesting that leading with the product feature improves performance.\",\n      \"source_id\": \"video-segment_529\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_456\",\n      \"arms\": [\n        \"ad_194\",\n        \"ad_195\"\n      ],\n      \"varied\": [\n        \"presentation\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery_dates\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"ad_195 outperformed ad_194 with a cost per outcome of $8.34 (vs $11.24) and a return rate of 6.56% (vs 7.46%). Both met the <10% return rate limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current ad_195\",\n        \"New hook ad_195\"\n      ],\n      \"varied\": [\n        \"Opening sequence\"\n      ],\n      \"held_fixed\": [\n        \"Quick Share feature demo\",\n        \"CTA\",\n        \"Destination\",\n        \"Audience\"\n      ],\n      \"decision_rule\": \"Switch to the new hook if the cost_per_outcome decreases and the return rate remains <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_456\",\n      \"detail\": \"Request for renewal of one of the two edits shown to switchers.\"\n    },\n    {\n      \"source_id\": \"ab-test_456\",\n      \"detail\": \"Comparison of ad_194 and ad_195 performance.\"\n    },\n    {\n      \"source_id\": \"video-segment_529\",\n      \"detail\": \"High engagement segment in ad_195 (00:02-00:04).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_195 is the clear winner based on the analyzed A/B test, delivering a lower cost per outcome of $8.34 and a return rate of 6.56%, both of which are superior to ad_194. The full $160 budget is allocated to ad_195 in scope_1303. I recommend testing a new opening hook for ad_195 by moving the high-performing 'Quick Share' demo from the 00:02-00:04 window to the start of the video to further optimize engagement.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 9049,
+   "output_tokens": 1130,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_09",
+    "campaign_briefs/samsung.md"
+   ],
+   "result_chars": 850
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_786",
+    "ad-limit_788",
+    "ad-limit_789",
+    "ad-limit_790",
+    "ad_194",
+    "ad_195",
+    "scope_1303",
+    "scope_1304"
+   ],
+   "result_chars": 1903
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_789",
+    "ad-limit_790",
+    "ad_194",
+    "ad_195",
+    "ad_45",
+    "delivery_2268",
+    "delivery_2269",
+    "delivery_2270",
+    "outcome-report_4769",
+    "outcome-report_5224",
+    "outcome-report_5225",
+    "scope_1303",
+    "scope_1304",
+    "secondary-report_2293",
+    "secondary-report_2294",
+    "secondary-report_2295"
+   ],
+   "result_chars": 4862
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_195",
+    "scope_1303"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_456",
+    "ad_194",
+    "ad_195",
+    "delivery_2268",
+    "delivery_2269",
+    "outcome-report_5224",
+    "outcome-report_5225",
+    "scope_1303",
+    "secondary-report_2293",
+    "secondary-report_2294"
+   ],
+   "result_chars": 2361
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_194",
+    "ad_195",
+    "delivery_2268",
+    "delivery_2269",
+    "scope_1303",
+    "video-segment_525",
+    "video-segment_526",
+    "video-segment_527",
+    "video-segment_528",
+    "video-segment_529",
+    "video-segment_530"
+   ],
+   "result_chars": 2150
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_194"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_194"
+   ],
+   "result_chars": 1255
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_195"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_195"
+   ],
+   "result_chars": 1255
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_456",
+  "ad-limit_786",
+  "ad-limit_788",
+  "ad-limit_789",
+  "ad-limit_790",
+  "ad_194",
+  "ad_195",
+  "ad_45",
+  "campaign_09",
+  "campaign_briefs/samsung.md",
+  "delivery_2268",
+  "delivery_2269",
+  "delivery_2270",
+  "outcome-report_4769",
+  "outcome-report_5224",
+  "outcome-report_5225",
+  "scope_1303",
+  "scope_1304",
+  "secondary-report_2293",
+  "secondary-report_2294",
+  "secondary-report_2295",
+  "video-segment_525",
+  "video-segment_526",
+  "video-segment_527",
+  "video-segment_528",
+  "video-segment_529",
+  "video-segment_530"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_456",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_195",
+    "scope": {
+     "scope_id": "scope_1303"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_195",
+    "scope": {
+     "scope_id": "scope_1303"
+    },
+    "spend_usd": 775.44,
+    "qualifying_outcomes": 93,
+    "delivery_ids": [
+     "delivery_2268"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 427
+    },
+    "secondary_margin_pp": 3.44,
+    "extra": {
+     "cost_per_outcome": 8.34,
+     "return_rate_pct": 6.56,
+     "note": "Selected as the winner of ab-test_456 due to lower cost_per_outcome ($8.34 vs $11.24) and lower return rate (6.56% vs 7.46%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_194",
+    "scope": {
+     "scope_id": "scope_1303"
+    },
+    "spend_usd": 775.44,
+    "qualifying_outcomes": 69,
+    "delivery_ids": [
+     "delivery_2269"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 536
+    },
+    "secondary_margin_pp": 2.54,
+    "extra": {
+     "cost_per_outcome": 11.24,
+     "return_rate_pct": 7.46,
+     "note": "Rejected due to higher cost_per_outcome."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_195",
+    "element": "Opening hook",
+    "proposed_change": "Move the high-performing 'Quick Share' demonstration (currently 00:02-00:04) to the 00:00 start position.",
+    "reference": "00:02-00:04",
+    "reason": "Segment 00:02-00:04 in ad_195 showed high engagement (0.83 CTA clicks per 100 playbacks), suggesting that leading with the product feature improves performance.",
+    "source_id": "video-segment_529"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_456",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery_dates",
+     "offer",
+     "destination"
+    ],
+    "finding": "ad_195 outperformed ad_194 with a cost per outcome of $8.34 (vs $11.24) and a return rate of 6.56% (vs 7.46%). Both met the <10% return rate limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_195",
+     "New hook ad_195"
+    ],
+    "varied": [
+     "Opening sequence"
+    ],
+    "held_fixed": [
+     "Quick Share feature demo",
+     "CTA",
+     "Destination",
+     "Audience"
+    ],
+    "decision_rule": "Switch to the new hook if the cost_per_outcome decreases and the return rate remains <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_456",
+    "detail": "Request for renewal of one of the two edits shown to switchers."
+   },
+   {
+    "source_id": "ab-test_456",
+    "detail": "Comparison of ad_194 and ad_195 performance."
+   },
+   {
+    "source_id": "video-segment_529",
+    "detail": "High engagement segment in ad_195 (00:02-00:04)."
+   },
+   {
+    "source_id": "scope_1303",
+    "detail": "Eligible California placement for Phone switchers comparing the Fold8 with their current model; scope cap $160."
+   },
+   {
+    "source_id": "outcome-report_5224",
+    "detail": "ad_195 in scope_1303: 93 qualifying retained_eligible_fold8_switcher_order on $775.44 spend."
+   },
+   {
+    "source_id": "secondary-report_2293",
+    "detail": "ad_195 in scope_1303: eligible_fold8_return_rate 28 of 427."
+   },
+   {
+    "source_id": "ad-limit_789",
+    "detail": "ad_195 in scope_1303 capped at $160: Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   }
+  ],
+  "rationale": "Ad_195 is the clear winner based on the analyzed A/B test, delivering a lower cost per outcome of $8.34 and a return rate of 6.56%, both of which are superior to ad_194. The full $160 budget is allocated to ad_195 in scope_1303. I recommend testing a new opening hook for ad_195 by moving the high-performing 'Quick Share' demo from the 00:02-00:04 window to the start of the video to further optimize engagement."
+ },
+ "seconds": 13.5,
+ "model_used": "gemini-3.1-flash-lite"
+}

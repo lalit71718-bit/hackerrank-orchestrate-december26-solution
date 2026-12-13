@@ -1,0 +1,297 @@
+{
+ "case_id": "case_529",
+ "request": {
+  "case_id": "case_529",
+  "campaign_id": "campaign_20",
+  "question": "The latest performance deck credits one creative for retained eligible Air Monarch IV orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+  "as_of": "2026-09-24",
+  "decision_deadline": "2026-09-27",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n        \"scope\": {\n        \"scope_id\": \"scope_994\"\n      },\n      \"allocation_usd\": 62.0\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_995\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_994\"\n      },\n      \"note\": \"Best efficiency for cost_per_outcome ($3.19 per outcome) with return rate 7.50% meeting the <=10% limit; capped at ad-limit_413 of $62.00.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 3.19,\n        \"return_rate_pct\": 7.5\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_995\"\n      },\n      \"note\": \"Funded with remaining budget up to the scope max spend cap of $35.00; cost per outcome is $6.15 with return rate 4.76% meeting the limit.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.15,\n        \"return_rate_pct\": 4.76\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_994\"\n      },\n      \"note\": \"Higher cost per outcome ($4.55) compared to ad_93 ($3.19), ranked lower for cost_per_outcome objective.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.55,\n        \"return_rate_pct\": 6.67\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"campaign_briefs/nike.md\",\n      \"detail\": \"Campaign brief defining objectives and success criteria for campaign_20.\"\n    },\n    {\n      \"source_id\": \"scope_994\",\n      \"detail\": \"Eligible California scope with max spend cap $62.00 and ad limits for ad_92 and ad_93.\"\n    },\n    {\n      \"source_id\": \"scope_995\",\n      \"detail\": \"Eligible New York scope with max spend cap $35.00.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance records confirming spend, outcomes, and secondary return rates for ad_92 and ad_93 across scopes.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_93 in scope_994 up to its ad limit of $62.00 and in scope_995 up to its market spend cap of $35.00, maximizing fundable outcomes under the cost_per_outcome objective while strictly respecting return rate limits (<=10%). Ad_93 outperforms ad_92 with a lower cost per outcome ($3.19 vs $4.55) in California. A remaining budget of $28.00 is left unallocated due to binding scope spend caps and ad limits.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5810,
+   "output_tokens": 888,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_20",
+    "campaign_briefs/nike.md"
+   ],
+   "result_chars": 751
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_412",
+    "ad-limit_413",
+    "ad_92",
+    "ad_93",
+    "scope_994",
+    "scope_995"
+   ],
+   "result_chars": 1241
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_412",
+    "ad-limit_413",
+    "ad_92",
+    "ad_93",
+    "delivery_1826",
+    "delivery_1827",
+    "delivery_1828",
+    "outcome-report_3837",
+    "outcome-report_3839",
+    "outcome-report_3841",
+    "scope_994",
+    "scope_995",
+    "secondary-report_1895",
+    "secondary-report_1896",
+    "secondary-report_1897"
+   ],
+   "result_chars": 3992
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_93",
+    "scope_994",
+    "scope_995"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_412",
+  "ad-limit_413",
+  "ad_92",
+  "ad_93",
+  "campaign_20",
+  "campaign_briefs/nike.md",
+  "delivery_1826",
+  "delivery_1827",
+  "delivery_1828",
+  "outcome-report_3837",
+  "outcome-report_3839",
+  "outcome-report_3841",
+  "scope_994",
+  "scope_995",
+  "secondary-report_1895",
+  "secondary-report_1896",
+  "secondary-report_1897"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_529",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_994"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_995"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 28,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_994"
+    },
+    "spend_usd": 637,
+    "qualifying_outcomes": 200,
+    "delivery_ids": [
+     "delivery_1827"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 69,
+     "denominator": 920
+    },
+    "secondary_margin_pp": 2.5,
+    "extra": {
+     "cost_per_outcome_usd": 3.19,
+     "return_rate_pct": 7.5,
+     "note": "Best efficiency for cost_per_outcome ($3.19 per outcome) with return rate 7.50% meeting the <=10% limit; capped at ad-limit_413 of $62.00."
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_995"
+    },
+    "spend_usd": 676.8,
+    "qualifying_outcomes": 110,
+    "delivery_ids": [
+     "delivery_1828"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 10,
+     "denominator": 210
+    },
+    "secondary_margin_pp": 5.24,
+    "extra": {
+     "cost_per_outcome_usd": 6.15,
+     "return_rate_pct": 4.76,
+     "note": "Funded with remaining budget up to the scope max spend cap of $35.00; cost per outcome is $6.15 with return rate 4.76% meeting the limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_994"
+    },
+    "spend_usd": 637,
+    "qualifying_outcomes": 140,
+    "delivery_ids": [
+     "delivery_1826"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 450
+    },
+    "secondary_margin_pp": 3.33,
+    "extra": {
+     "cost_per_outcome_usd": 4.55,
+     "return_rate_pct": 6.67,
+     "note": "Higher cost per outcome ($4.55) compared to ad_93 ($3.19), ranked lower for cost_per_outcome objective."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_529",
+    "detail": "Request: $125 budget, objective cost_per_outcome, secondary eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-24."
+   },
+   {
+    "source_id": "campaign_briefs/nike.md",
+    "detail": "Campaign brief defining objectives and success criteria for campaign_20."
+   },
+   {
+    "source_id": "scope_994",
+    "detail": "Eligible California scope with max spend cap $62.00 and ad limits for ad_92 and ad_93."
+   },
+   {
+    "source_id": "scope_995",
+    "detail": "Eligible New York scope with max spend cap $35.00."
+   },
+   {
+    "source_id": "outcome-report_3839",
+    "detail": "ad_93 in scope_994: 200 qualifying retained_eligible_air_monarch_iv_order on $637 spend."
+   },
+   {
+    "source_id": "secondary-report_1896",
+    "detail": "ad_93 in scope_994: eligible_air_monarch_iv_return_rate 69 of 920."
+   },
+   {
+    "source_id": "ad-limit_413",
+    "detail": "ad_93 in scope_994 capped at $62: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3841",
+    "detail": "ad_93 in scope_995: 110 qualifying retained_eligible_air_monarch_iv_order on $676.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1897",
+    "detail": "ad_93 in scope_995: eligible_air_monarch_iv_return_rate 10 of 210."
+   }
+  ],
+  "rationale": "We fund ad_93 in scope_994 up to its ad limit of $62.00 and in scope_995 up to its market spend cap of $35.00, maximizing fundable outcomes under the cost_per_outcome objective while strictly respecting return rate limits (<=10%). Ad_93 outperforms ad_92 with a lower cost per outcome ($3.19 vs $4.55) in California. A remaining budget of $28.00 is left unallocated due to binding scope spend caps and ad limits."
+ },
+ "seconds": 13.5,
+ "model_used": "gemini-2.5-flash"
+}

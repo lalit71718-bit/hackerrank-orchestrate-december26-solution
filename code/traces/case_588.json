@@ -1,0 +1,361 @@
+{
+ "case_id": "case_588",
+ "request": {
+  "case_id": "case_588",
+  "campaign_id": "campaign_20",
+  "question": "California has one Air Monarch IV placement under a retailer inventory reservation. Match the current handoff to the actual shoe still before choosing a budget plan. Explain the result of the completed test and propose a next edit that preserves the approved SKU presentation. Count one paid and fulfilled eligible Air Monarch IV order once it is retained after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-09-25",
+  "decision_deadline": "2026-09-28",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"excluded_ad_ids\": [\n      \"ad_219\"\n    ]\n  },\n  \"allocations\": [],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_218\",\n      \"scope\": {\n        \"scope_id\": \"scope_1353\"\n      },\n      \"note\": \"This ad is the only one matching the 'all-black shoe' requirement specified in the trafficking handoff for the reserved inventory.\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.51,\n        \"return_rate\": 7.14\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope\": {\n        \"scope_id\": \"scope_1353\"\n      },\n      \"note\": \"Rejected: This ad features a white shoe, which violates the 'all-black shoe' requirement in the trafficking handoff.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.57,\n        \"return_rate\": 7.02\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_218\",\n      \"element\": \"Product Presentation\",\n      \"proposed_change\": \"Add a subtle 'All-Black' text overlay or badge to the corner of the image to reinforce the SKU presentation.\",\n      \"reference\": \"00:00 (entire image)\",\n      \"reason\": \"The current creative is compliant with the all-black SKU requirement, but adding a clear identifier helps prevent user confusion with other colorways.\",\n      \"source_id\": \"inspect_creative_ad_218\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_588\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"shoe colorway\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"dates\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"Arm 01 (ad_218, black shoe) had a cost per outcome of $7.51 and return rate of 7.14%. Arm 02 (ad_219, white shoe) had a cost per outcome of $5.57 and return rate of 7.02%. Both met the 10% return rate limit. While Arm 02 was more efficient, it is excluded due to the SKU requirement.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control\",\n        \"Badge Overlay\"\n      ],\n      \"varied\": [\n        \"image overlay\"\n      ],\n      \"held_fixed\": [\n        \"ad_218 base image\",\n        \"copy\",\n        \"CTA\",\n        \"audience\",\n        \"placement\"\n      ],\n      \"decision_rule\": \"Switch if the 'Badge Overlay' variant maintains a return rate <= 10% and improves the cost per outcome compared to the control.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_934\",\n      \"detail\": \"Trafficking handoff requires the all-black shoe; white SKU is not approved.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2351\",\n      \"detail\": \"Confirmed return rate for ad_218 is 7.14%, meeting the 10% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The trafficking handoff for the reserved California placement explicitly requires the all-black shoe (ad_218). Although ad_219 (white shoe) performed better on cost per outcome, it violates the SKU requirement and is therefore excluded. I have allocated $0 to ad_219 and recommend proceeding with ad_218, which is compliant and meets the secondary return rate limit. I have proposed an A/B test to optimize the presentation of the approved black SKU.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7590,
+   "output_tokens": 1009,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": "repair",
+   "text": "{\n  \"request_rules\": {\n    \"excluded_ad_ids\": [\n      \"ad_219\"\n    ]\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_218\",\n      \"scope\": {\n        \"scope_id\": \"scope_1353\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_218\",\n      \"scope\": {\n        \"scope_id\": \"scope_1353\"\n      },\n      \"note\": \"Funded: This ad is the only one matching the 'all-black shoe' requirement specified in the trafficking handoff for the reserved inventory.\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.51,\n        \"return_rate\": 7.14\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope\": {\n        \"scope_id\": \"scope_1353\"\n      },\n      \"note\": \"Rejected: This ad features a white shoe, which violates the 'all-black shoe' requirement in the trafficking handoff.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.57,\n        \"return_rate\": 7.02\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_218\",\n      \"element\": \"Product Presentation\",\n      \"proposed_change\": \"Add a subtle 'All-Black' text overlay or badge to the corner of the image to reinforce the SKU presentation.\",\n      \"reference\": \"00:00 (entire image)\",\n      \"reason\": \"The current creative is compliant with the all-black SKU requirement, but adding a clear identifier helps prevent user confusion with other colorways.\",\n      \"source_id\": \"inspect_creative_ad_218\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_588\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"shoe colorway\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"dates\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"Arm 01 (ad_218, black shoe) had a cost per outcome of $7.51 and return rate of 7.14%. Arm 02 (ad_219, white shoe) had a cost per outcome of $5.57 and return rate of 7.02%. Both met the 10% return rate limit. While Arm 02 was more efficient, it is excluded due to the SKU requirement.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control\",\n        \"Badge Overlay\"\n      ],\n      \"varied\": [\n        \"image overlay\"\n      ],\n      \"held_fixed\": [\n        \"ad_218 base image\",\n        \"copy\",\n        \"CTA\",\n        \"audience\",\n        \"placement\"\n      ],\n      \"decision_rule\": \"Switch if the 'Badge Overlay' variant maintains a return rate <= 10% and improves the cost per outcome compared to the control.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_934\",\n      \"detail\": \"Trafficking handoff requires the all-black shoe; white SKU is not approved.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2351\",\n      \"detail\": \"Confirmed return rate for ad_218 is 7.14%, meeting the 10% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The trafficking handoff for the reserved California placement explicitly requires the all-black shoe (ad_218). Although ad_219 (white shoe) performed better on cost per outcome, it violates the SKU requirement and is therefore excluded. I have allocated the full $125 budget to ad_218, which is compliant and meets the secondary return rate limit. I have proposed an A/B test to optimize the presentation of the approved black SKU.\"\n}",
+   "input_tokens": 8776,
+   "output_tokens": 1068
+  }
+ ],
+ "repair": {
+  "problems": [
+   "Your allocation differs from the verified reference allocation (check ranking order, caps and remaining budget)."
+  ],
+  "first_allocations": [],
+  "second_allocations": [
+   {
+    "ad_variant_id": "ad_218",
+    "scope": {
+     "scope_id": "scope_1353"
+    },
+    "allocation_usd": 125
+   }
+  ]
+ },
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_20",
+    "campaign_briefs/nike.md"
+   ],
+   "result_chars": 751
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_930",
+    "ad-limit_932",
+    "ad-limit_933",
+    "ad-limit_934",
+    "ad_218",
+    "ad_219",
+    "scope_1353",
+    "scope_1354"
+   ],
+   "result_chars": 1942
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_933",
+    "ad-limit_934",
+    "ad_173",
+    "ad_218",
+    "ad_219",
+    "delivery_2336",
+    "delivery_2337",
+    "delivery_2338",
+    "outcome-report_4910",
+    "outcome-report_5272",
+    "outcome-report_5273",
+    "scope_1353",
+    "scope_1354",
+    "secondary-report_2350",
+    "secondary-report_2351",
+    "secondary-report_2352"
+   ],
+   "result_chars": 4905
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_219",
+    "scope_1353"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_588",
+    "ad_218",
+    "ad_219",
+    "delivery_2336",
+    "delivery_2337",
+    "outcome-report_5272",
+    "outcome-report_5273",
+    "scope_1353",
+    "secondary-report_2350",
+    "secondary-report_2351"
+   ],
+   "result_chars": 2329
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_218"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_218"
+   ],
+   "result_chars": 829
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_219"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_219"
+   ],
+   "result_chars": 752
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_588",
+  "ad-limit_930",
+  "ad-limit_932",
+  "ad-limit_933",
+  "ad-limit_934",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "campaign_20",
+  "campaign_briefs/nike.md",
+  "delivery_2336",
+  "delivery_2337",
+  "delivery_2338",
+  "outcome-report_4910",
+  "outcome-report_5272",
+  "outcome-report_5273",
+  "scope_1353",
+  "scope_1354",
+  "secondary-report_2350",
+  "secondary-report_2351",
+  "secondary-report_2352"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [
+    "ad_219"
+   ]
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [
+   "ad_219"
+  ]
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_588",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_218",
+    "scope": {
+     "scope_id": "scope_1353"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_218",
+    "scope": {
+     "scope_id": "scope_1353"
+    },
+    "spend_usd": 518.14,
+    "qualifying_outcomes": 69,
+    "delivery_ids": [
+     "delivery_2337"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 23,
+     "denominator": 322
+    },
+    "secondary_margin_pp": 2.86,
+    "extra": {
+     "cost_per_outcome": 7.51,
+     "return_rate": 7.14,
+     "note": "Funded: This ad is the only one matching the 'all-black shoe' requirement specified in the trafficking handoff for the reserved inventory."
+    }
+   },
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1353"
+    },
+    "spend_usd": 518.14,
+    "qualifying_outcomes": 93,
+    "delivery_ids": [
+     "delivery_2336"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 399
+    },
+    "secondary_margin_pp": 2.98,
+    "extra": {
+     "cost_per_outcome": 5.57,
+     "return_rate": 7.02,
+     "note": "Rejected: This ad features a white shoe, which violates the 'all-black shoe' requirement in the trafficking handoff."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_218",
+    "element": "Product Presentation",
+    "proposed_change": "Add a subtle 'All-Black' text overlay or badge to the corner of the image to reinforce the SKU presentation.",
+    "reference": "00:00 (entire image)",
+    "reason": "The current creative is compliant with the all-black SKU requirement, but adding a clear identifier helps prevent user confusion with other colorways.",
+    "source_id": "inspect_creative_ad_218"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_588",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "shoe colorway"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "dates",
+     "offer",
+     "destination"
+    ],
+    "finding": "Arm 01 (ad_218, black shoe) had a cost per outcome of $7.51 and return rate of 7.14%. Arm 02 (ad_219, white shoe) had a cost per outcome of $5.57 and return rate of 7.02%. Both met the 10% return rate limit. While Arm 02 was more efficient, it is excluded due to the SKU requirement."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control",
+     "Badge Overlay"
+    ],
+    "varied": [
+     "image overlay"
+    ],
+    "held_fixed": [
+     "ad_218 base image",
+     "copy",
+     "CTA",
+     "audience",
+     "placement"
+    ],
+    "decision_rule": "Switch if the 'Badge Overlay' variant maintains a return rate <= 10% and improves the cost per outcome compared to the control."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_588",
+    "detail": "Request: $125 budget, objective cost_per_outcome, secondary eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-25."
+   },
+   {
+    "source_id": "ad-limit_934",
+    "detail": "Trafficking handoff requires the all-black shoe; white SKU is not approved."
+   },
+   {
+    "source_id": "secondary-report_2351",
+    "detail": "Confirmed return rate for ad_218 is 7.14%, meeting the 10% limit."
+   },
+   {
+    "source_id": "scope_1353",
+    "detail": "Eligible California placement for Shoppers comparing everyday trainers for walking and errands; scope cap $125."
+   },
+   {
+    "source_id": "outcome-report_5273",
+    "detail": "ad_218 in scope_1353: 69 qualifying retained_eligible_air_monarch_iv_order on $518.14 spend."
+   }
+  ],
+  "rationale": "The trafficking handoff for the reserved California placement explicitly requires the all-black shoe (ad_218). Although ad_219 (white shoe) performed better on cost per outcome, it violates the SKU requirement and is therefore excluded. I have allocated the full $125 budget to ad_218, which is compliant and meets the secondary return rate limit. I have proposed an A/B test to optimize the presentation of the approved black SKU."
+ },
+ "seconds": 25.7,
+ "model_used": "gemini-3.1-flash-lite"
+}

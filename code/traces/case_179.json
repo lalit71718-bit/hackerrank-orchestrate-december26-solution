@@ -1,0 +1,233 @@
+{
+ "case_id": "case_179",
+ "request": {
+  "case_id": "case_179",
+  "campaign_id": "campaign_02",
+  "question": "Which creative earns the next $125 when the client is optimizing for net fulfilled featured Apple units and caps the late gift fulfillment rate at 6%? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_409\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_409\"\n      },\n      \"note\": \"Highest efficiency (22.75 outcomes per $100) among eligible, compliant ads.\",\n      \"extra\": {\n        \"outcomes_per_100_usd\": 22.75,\n        \"late_gift_fulfillment_rate_pct\": 6.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_409\"\n      },\n      \"note\": \"Lower efficiency (17.58 outcomes per $100) than ad_09.\",\n      \"extra\": {\n        \"outcomes_per_100_usd\": 17.58,\n        \"late_gift_fulfillment_rate_pct\": 4.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_409\",\n      \"detail\": \"Only eligible scope for this request.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1913\",\n      \"detail\": \"Performance data for ad_09 in scope_409.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1915\",\n      \"detail\": \"Performance data for ad_11 in scope_409.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_09 is the most efficient creative in the only eligible scope (scope_409), delivering 22.75 outcomes per $100 compared to 17.58 for ad_11. Both ads meet the secondary metric constraint of a late gift fulfillment rate <= 6%. Therefore, the full $125 budget is allocated to ad_09 to maximize the number of net fulfilled featured Apple units.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5503,
+   "output_tokens": 577,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_02",
+    "campaign_briefs/target.md"
+   ],
+   "result_chars": 1004
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_409",
+    "scope_410"
+   ],
+   "result_chars": 823
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_09",
+    "ad_11",
+    "delivery_937",
+    "delivery_938",
+    "delivery_939",
+    "outcome-report_1913",
+    "outcome-report_1915",
+    "outcome-report_1917",
+    "scope_409",
+    "scope_410",
+    "secondary-report_1006",
+    "secondary-report_1007",
+    "secondary-report_1008"
+   ],
+   "result_chars": 3718
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_09",
+    "scope_409"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_09",
+  "ad_11",
+  "campaign_02",
+  "campaign_briefs/target.md",
+  "delivery_937",
+  "delivery_938",
+  "delivery_939",
+  "outcome-report_1913",
+  "outcome-report_1915",
+  "outcome-report_1917",
+  "scope_409",
+  "scope_410",
+  "secondary-report_1006",
+  "secondary-report_1007",
+  "secondary-report_1008"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_179",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "spend_usd": 870.39,
+    "qualifying_outcomes": 198,
+    "delivery_ids": [
+     "delivery_937"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 198,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 22.75
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 600
+    },
+    "secondary_margin_pp": 0.0,
+    "extra": {
+     "outcomes_per_100_usd": 22.75,
+     "late_gift_fulfillment_rate_pct": 6.0,
+     "note": "Highest efficiency (22.75 outcomes per $100) among eligible, compliant ads."
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "spend_usd": 870.39,
+    "qualifying_outcomes": 153,
+    "delivery_ids": [
+     "delivery_938"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 153,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 17.58
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 750
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "outcomes_per_100_usd": 17.58,
+     "late_gift_fulfillment_rate_pct": 4.0,
+     "note": "Lower efficiency (17.58 outcomes per $100) than ad_09."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_179",
+    "detail": "Request: $125 budget, objective max_confirmed_outcomes, secondary late_gift_fulfillment_rate <= 6%, cutoff 2026-12-20."
+   },
+   {
+    "source_id": "scope_409",
+    "detail": "Only eligible scope for this request."
+   },
+   {
+    "source_id": "outcome-report_1913",
+    "detail": "Performance data for ad_09 in scope_409."
+   },
+   {
+    "source_id": "outcome-report_1915",
+    "detail": "Performance data for ad_11 in scope_409."
+   },
+   {
+    "source_id": "secondary-report_1006",
+    "detail": "ad_09 in scope_409: late_gift_fulfillment_rate 36 of 600."
+   }
+  ],
+  "rationale": "Ad_09 is the most efficient creative in the only eligible scope (scope_409), delivering 22.75 outcomes per $100 compared to 17.58 for ad_11. Both ads meet the secondary metric constraint of a late gift fulfillment rate <= 6%. Therefore, the full $125 budget is allocated to ad_09 to maximize the number of net fulfilled featured Apple units."
+ },
+ "seconds": 13.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

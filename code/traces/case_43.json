@@ -1,0 +1,224 @@
+{
+ "case_id": "case_43",
+ "request": {
+  "case_id": "case_43",
+  "campaign_id": "campaign_09",
+  "question": "Can we commit the last $160 today? The client needs retained Fold8 switcher orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-24",
+  "decision_deadline": "2026-03-27",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 9\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_333\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_333\"\n      },\n      \"note\": \"Most efficient ad (CPO $4.15) with 20 confirmed outcomes, well above the 9-outcome minimum.\",\n      \"extra\": {\n        \"cpo_usd\": 4.15,\n        \"return_rate_pct\": 7.14\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_333\"\n      },\n      \"note\": \"Less efficient (CPO $7.54) and constrained by an $80 ad limit.\",\n      \"extra\": {\n        \"cpo_usd\": 7.54,\n        \"return_rate_pct\": 7.41\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_43\",\n      \"detail\": \"Request to commit $160 budget with a 9-outcome minimum for unproven options.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_41 has 20 confirmed outcomes and a CPO of $4.15, meeting the secondary return rate limit of 7.14% <= 10%.\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"scope_333 has a $160 max spend cap.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I am allocating the full $160 to ad_41 because it is the most efficient performer with a confirmed CPO of $4.15 and 20 confirmed outcomes, easily satisfying the 9-outcome minimum requirement. Ad_42 is less efficient ($7.54 CPO) and is further restricted by an $80 ad-specific spend limit. Both ads meet the secondary return rate limit of <= 10%. No budget remains unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5007,
+   "output_tokens": 615,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_09",
+    "campaign_briefs/samsung.md"
+   ],
+   "result_chars": 850
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_71",
+    "ad_42",
+    "scope_333"
+   ],
+   "result_chars": 660
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_71",
+    "ad_41",
+    "ad_42",
+    "delivery_820",
+    "delivery_821",
+    "outcome-report_1641",
+    "outcome-report_1643",
+    "scope_333",
+    "secondary-report_889",
+    "secondary-report_890"
+   ],
+   "result_chars": 2645
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_41",
+    "scope_333"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_71",
+  "ad_41",
+  "ad_42",
+  "campaign_09",
+  "campaign_briefs/samsung.md",
+  "delivery_820",
+  "delivery_821",
+  "outcome-report_1641",
+  "outcome-report_1643",
+  "scope_333",
+  "secondary-report_889",
+  "secondary-report_890"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 9
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 9
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_43",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_333"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_333"
+    },
+    "spend_usd": 82.98,
+    "qualifying_outcomes": 20,
+    "delivery_ids": [
+     "delivery_820"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 56
+    },
+    "secondary_margin_pp": 2.86,
+    "extra": {
+     "cpo_usd": 4.15,
+     "return_rate_pct": 7.14,
+     "note": "Most efficient ad (CPO $4.15) with 20 confirmed outcomes, well above the 9-outcome minimum."
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_333"
+    },
+    "spend_usd": 82.98,
+    "qualifying_outcomes": 11,
+    "delivery_ids": [
+     "delivery_821"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 6,
+     "denominator": 81
+    },
+    "secondary_margin_pp": 2.59,
+    "extra": {
+     "cpo_usd": 7.54,
+     "return_rate_pct": 7.41,
+     "note": "Less efficient (CPO $7.54) and constrained by an $80 ad limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_43",
+    "detail": "Request to commit $160 budget with a 9-outcome minimum for unproven options."
+   },
+   {
+    "source_id": "scope_333",
+    "detail": "Eligible California placement for Fold8 shoppers who opened the Smart Switch guide; scope cap $160."
+   },
+   {
+    "source_id": "outcome-report_1643",
+    "detail": "ad_41 in scope_333: 20 qualifying retained_eligible_fold8_switcher_order on $82.98 spend."
+   },
+   {
+    "source_id": "secondary-report_889",
+    "detail": "ad_41 in scope_333: eligible_fold8_return_rate 4 of 56."
+   }
+  ],
+  "rationale": "I am allocating the full $160 to ad_41 because it is the most efficient performer with a confirmed CPO of $4.15 and 20 confirmed outcomes, easily satisfying the 9-outcome minimum requirement. Ad_42 is less efficient ($7.54 CPO) and is further restricted by an $80 ad-specific spend limit. Both ads meet the secondary return rate limit of <= 10%. No budget remains unallocated."
+ },
+ "seconds": 13.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

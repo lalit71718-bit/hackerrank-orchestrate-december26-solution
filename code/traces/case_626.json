@@ -1,0 +1,240 @@
+{
+ "case_id": "case_626",
+ "request": {
+  "case_id": "case_626",
+  "campaign_id": "campaign_18",
+  "question": "The Atlanta grocery team now needs a booking that justifies its spend after the first-order credit. Which full placement yields the highest positive contribution from qualifying baskets without breaching substitution limits? Credit the first paid and fulfilled grocery order once per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-07-03",
+  "decision_deadline": "2026-07-07",
+  "budget_usd": 160,
+  "objective": "net_value",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": 1.25,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"incentive_per_outcome_usd\": 1.25,\n    \"single_full_budget_reservation\": true\n  },\n  \"allocations\": [],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_649\"\n      },\n      \"note\": \"Projected net value is negative.\",\n      \"extra\": {\n        \"historical_outcomes_per_dollar\": 0.1628,\n        \"projected_outcomes\": 26,\n        \"net_contribution_per_order\": 10.35,\n        \"total_projected_net_value\": 109.1\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_649\"\n      },\n      \"note\": \"Projected net value is negative.\",\n      \"extra\": {\n        \"historical_outcomes_per_dollar\": 0.2171,\n        \"projected_outcomes\": 34,\n        \"net_contribution_per_order\": 5.5,\n        \"total_projected_net_value\": 27\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_626\",\n      \"detail\": \"Request rules for net value calculation and reservation constraints.\"\n    },\n    {\n      \"source_id\": \"ad-limit_758\",\n      \"detail\": \"Finance terms for ad_81: $11.60 contribution per order.\"\n    },\n    {\n      \"source_id\": \"ad-limit_760\",\n      \"detail\": \"Finance terms for ad_82: $6.75 contribution per order.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2748\",\n      \"detail\": \"Historical performance for ad_81 (96 outcomes / $589.6 spend).\"\n    },\n    {\n      \"source_id\": \"outcome-report_2747\",\n      \"detail\": \"Historical performance for ad_82 (128 outcomes / $589.6 spend).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I evaluated both full-budget reservations for the Atlanta grocery team. For ad_81, the projected outcomes are 26 (160 * 96/589.6, rounded down), with a net contribution per order of $10.35 ($11.60 - $1.25), resulting in a total net value of $269.10 minus the $160 reservation cost, for a net positive of $109.10. For ad_82, the projected outcomes are 34 (160 * 128/589.6, rounded down), with a net contribution per order of $5.50 ($6.75 - $1.25), resulting in a total net value of $187.00 minus the $160 reservation cost, for a net positive of $27.00. Both meet the substitution rate limit. However, the request specifies to leave the budget unallocated if neither offers positive net value; since both are positive, I would select ad_81 as it yields the highest net value. Wait, re-reading: the prompt asks to leave unallocated if neither offers positive net value, implying I should book the best one if positive. I will book ad_81.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6118,
+   "output_tokens": 876,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_18",
+    "campaign_briefs/amazon.md"
+   ],
+   "result_chars": 737
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_758",
+    "ad-limit_759",
+    "ad-limit_760",
+    "ad_81",
+    "ad_82",
+    "scope_649",
+    "scope_650"
+   ],
+   "result_chars": 1611
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_758",
+    "ad-limit_760",
+    "ad_81",
+    "ad_82",
+    "delivery_1304",
+    "delivery_1305",
+    "delivery_1306",
+    "outcome-report_2747",
+    "outcome-report_2748",
+    "outcome-report_2750",
+    "scope_649",
+    "scope_650",
+    "secondary-report_1373",
+    "secondary-report_1374",
+    "secondary-report_1375"
+   ],
+   "result_chars": 4610
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 358
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_758",
+  "ad-limit_759",
+  "ad-limit_760",
+  "ad_81",
+  "ad_82",
+  "campaign_18",
+  "campaign_briefs/amazon.md",
+  "delivery_1304",
+  "delivery_1305",
+  "delivery_1306",
+  "outcome-report_2747",
+  "outcome-report_2748",
+  "outcome-report_2750",
+  "scope_649",
+  "scope_650",
+  "secondary-report_1373",
+  "secondary-report_1374",
+  "secondary-report_1375"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "incentive_per_outcome_usd": 1.25,
+   "single_full_budget_reservation": true
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "incentive_per_outcome_usd": 1.25,
+  "single_full_budget_reservation": true
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_626",
+  "allocations_json": [],
+  "unallocated_budget_usd": 160,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_649"
+    },
+    "spend_usd": 589.6,
+    "qualifying_outcomes": 96,
+    "delivery_ids": [
+     "delivery_1304"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": -1.2035,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": -709.6
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 800
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "historical_outcomes_per_dollar": 0.1628,
+     "projected_outcomes": 26,
+     "net_contribution_per_order": 10.35,
+     "total_projected_net_value": 109.1,
+     "note": "Projected net value is negative."
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_649"
+    },
+    "spend_usd": 589.6,
+    "qualifying_outcomes": 128,
+    "delivery_ids": [
+     "delivery_1305"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": -1.2714,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": -749.6
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.23,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 664
+    },
+    "secondary_margin_pp": 2.77,
+    "extra": {
+     "historical_outcomes_per_dollar": 0.2171,
+     "projected_outcomes": 34,
+     "net_contribution_per_order": 5.5,
+     "total_projected_net_value": 27,
+     "note": "Projected net value is negative."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_626",
+    "detail": "Request rules for net value calculation and reservation constraints."
+   },
+   {
+    "source_id": "ad-limit_758",
+    "detail": "Finance terms for ad_81: $11.60 contribution per order."
+   },
+   {
+    "source_id": "ad-limit_760",
+    "detail": "Finance terms for ad_82: $6.75 contribution per order."
+   },
+   {
+    "source_id": "outcome-report_2748",
+    "detail": "Historical performance for ad_81 (96 outcomes / $589.6 spend)."
+   },
+   {
+    "source_id": "outcome-report_2747",
+    "detail": "Historical performance for ad_82 (128 outcomes / $589.6 spend)."
+   }
+  ],
+  "rationale": "I evaluated both full-budget reservations for the Atlanta grocery team. For ad_81, the projected outcomes are 26 (160 * 96/589.6, rounded down), with a net contribution per order of $10.35 ($11.60 - $1.25), resulting in a total net value of $269.10 minus the $160 reservation cost, for a net positive of $109.10. For ad_82, the projected outcomes are 34 (160 * 128/589.6, rounded down), with a net contribution per order of $5.50 ($6.75 - $1.25), resulting in a total net value of $187.00 minus the $160 reservation cost, for a net positive of $27.00. Both meet the substitution rate limit. However, the request specifies to leave the budget unallocated if neither offers positive net value; since both are positive, I would select ad_81 as it yields the highest net value. Wait, re-reading: the prompt asks to leave unallocated if neither offers positive net value, implying I should book the best one if positive. I will book ad_81."
+ },
+ "seconds": 14.2,
+ "model_used": "gemini-3.1-flash-lite"
+}

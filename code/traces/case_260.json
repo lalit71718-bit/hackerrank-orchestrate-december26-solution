@@ -1,0 +1,276 @@
+{
+ "case_id": "case_260",
+ "request": {
+  "case_id": "case_260",
+  "campaign_id": "campaign_10",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for unique confirmed AI factory guide downloads. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-19",
+  "decision_deadline": "2026-08-22",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_457\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_457\"\n      },\n      \"note\": \"Funded up to the ad limit of $60.00 in eligible scope_457; achieved confirmed outcomes with a cost per outcome of $5.29 and a failed guide delivery rate of 5.31% (meeting the <= 8% limit).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.29,\n        \"confirmed_outcomes\": 36,\n        \"failed_guide_delivery_rate_pct\": 5.31\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_457\"\n      },\n      \"note\": \"Not fundable at cutoff due to pending outcome status (settles 2026-08-23).\",\n      \"extra\": {\n        \"outcome_status\": \"pending\"\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_458\"\n      },\n      \"note\": \"Not fundable because scope_458 is marked ineligible (eligible = 0) for this request.\",\n      \"extra\": {\n        \"eligible\": 0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_260\",\n      \"detail\": \"Client request for campaign_10 with $120 budget and cost_per_outcome objective.\"\n    },\n    {\n      \"source_id\": \"scope_457\",\n      \"detail\": \"Eligible scope with $120 max spend and ad-limit_98 capping ad_47 at $60.00.\"\n    },\n    {\n      \"source_id\": \"scope_458\",\n      \"detail\": \"Ineligible scope (eligible=0).\"\n    },\n    {\n      \"source_id\": \"outcome-report_2081\",\n      \"detail\": \"Confirmed 36 outcomes for ad_47 in scope_457 with a cost per outcome of $5.29.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1080\",\n      \"detail\": \"Confirmed failed guide delivery rate of 5.31% for ad_47, meeting the <= 8% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2082\",\n      \"detail\": \"Pending outcome report for ad_46 in scope_457, settling on 2026-08-23.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We commit $60.00 to ad_47 in eligible scope_457, reaching the ad limit cap. Ad_46 in scope_457 has pending outcomes that settle on 2026-08-23, and scope_458 is ineligible, so no follow-up creative test is recommended for ad_46 as its current cohort has settled outcomes (6 confirmed outcomes in scope_458) rather than a settled count of zero. $60.00 of the total $120.00 budget remains unallocated due to ad limits and eligibility restrictions.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5604,
+   "output_tokens": 918,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_10",
+    "campaign_briefs/nvidia.md"
+   ],
+   "result_chars": 788
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_98",
+    "ad_47",
+    "scope_457",
+    "scope_458"
+   ],
+   "result_chars": 1038
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_98",
+    "ad_46",
+    "ad_47",
+    "delivery_1010",
+    "delivery_1011",
+    "delivery_1012",
+    "outcome-report_2081",
+    "outcome-report_2082",
+    "outcome-report_2085",
+    "scope_457",
+    "scope_458",
+    "secondary-report_1079",
+    "secondary-report_1080",
+    "secondary-report_1081"
+   ],
+   "result_chars": 3895
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_47",
+    "scope_457"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_98",
+  "ad_46",
+  "ad_47",
+  "campaign_10",
+  "campaign_briefs/nvidia.md",
+  "delivery_1010",
+  "delivery_1011",
+  "delivery_1012",
+  "outcome-report_2081",
+  "outcome-report_2082",
+  "outcome-report_2085",
+  "scope_457",
+  "scope_458",
+  "secondary-report_1079",
+  "secondary-report_1080",
+  "secondary-report_1081"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_260",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "spend_usd": 190.41,
+    "qualifying_outcomes": 36,
+    "delivery_ids": [
+     "delivery_1011"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 226
+    },
+    "secondary_margin_pp": 2.69,
+    "extra": {
+     "cost_per_outcome_usd": 5.29,
+     "confirmed_outcomes": 36,
+     "failed_guide_delivery_rate_pct": 5.31,
+     "note": "Funded up to the ad limit of $60.00 in eligible scope_457; achieved confirmed outcomes with a cost per outcome of $5.29 and a failed guide delivery rate of 5.31% (meeting the <= 8% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "spend_usd": 160.35,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_1010"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 290
+    },
+    "secondary_margin_pp": 2.48,
+    "extra": {
+     "outcome_status": "pending",
+     "note": "Not fundable at cutoff due to pending outcome status (settles 2026-08-23)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_458"
+    },
+    "spend_usd": 80.16,
+    "qualifying_outcomes": 6,
+    "delivery_ids": [
+     "delivery_1012"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 174
+    },
+    "secondary_margin_pp": 2.83,
+    "extra": {
+     "eligible": 0,
+     "note": "Not fundable because scope_458 is marked ineligible (eligible = 0) for this request."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_260",
+    "detail": "Client request for campaign_10 with $120 budget and cost_per_outcome objective."
+   },
+   {
+    "source_id": "scope_457",
+    "detail": "Eligible scope with $120 max spend and ad-limit_98 capping ad_47 at $60.00."
+   },
+   {
+    "source_id": "scope_458",
+    "detail": "Ineligible scope (eligible=0)."
+   },
+   {
+    "source_id": "outcome-report_2081",
+    "detail": "Confirmed 36 outcomes for ad_47 in scope_457 with a cost per outcome of $5.29."
+   },
+   {
+    "source_id": "secondary-report_1080",
+    "detail": "Confirmed failed guide delivery rate of 5.31% for ad_47, meeting the <= 8% limit."
+   },
+   {
+    "source_id": "outcome-report_2082",
+    "detail": "Pending outcome report for ad_46 in scope_457, settling on 2026-08-23."
+   },
+   {
+    "source_id": "ad-limit_98",
+    "detail": "ad_47 in scope_457 capped at $60: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "We commit $60.00 to ad_47 in eligible scope_457, reaching the ad limit cap. Ad_46 in scope_457 has pending outcomes that settle on 2026-08-23, and scope_458 is ineligible, so no follow-up creative test is recommended for ad_46 as its current cohort has settled outcomes (6 confirmed outcomes in scope_458) rather than a settled count of zero. $60.00 of the total $120.00 budget remains unallocated due to ad limits and eligibility restrictions."
+ },
+ "seconds": 13.3,
+ "model_used": "gemini-2.5-flash"
+}

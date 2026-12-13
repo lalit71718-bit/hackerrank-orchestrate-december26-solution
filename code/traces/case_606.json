@@ -1,0 +1,234 @@
+{
+ "case_id": "case_606",
+ "request": {
+  "case_id": "case_606",
+  "campaign_id": "campaign_11",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained eligible playsets? Use delivery_2352 as the reference extract for this review. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_1364\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_1364\"\n      },\n      \"note\": \"Highest net value per USD (2.54) among eligible, fundable cells.\",\n      \"extra\": {\n        \"net_value_per_usd\": 2.5441,\n        \"late_gift_delivery_rate_pct\": 4.44\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1364\"\n      },\n      \"note\": \"Eligible and fundable, but lower net value per USD (1.76) than ad_50.\",\n      \"extra\": {\n        \"net_value_per_usd\": 1.7565,\n        \"late_gift_delivery_rate_pct\": 6.52\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_1364\",\n      \"detail\": \"Only scope eligible for funding with a spend cap of $125.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4933\",\n      \"detail\": \"Confirmed outcomes and net value for ad_50 in scope_1364.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2362\",\n      \"detail\": \"Confirmed late_gift_delivery_rate for ad_50 in scope_1364 (4.44% <= 8%).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Delivery_2352 (ad_50 in scope_1363) is not a usable benchmark because it lacks outcome data and the scope is currently ineligible. For the remaining budget of $125, I allocated the full amount to ad_50 in scope_1364, as it provides a higher net value per USD (2.54) compared to ad_51 (1.76) while remaining well within the 8% late gift delivery limit. No other scopes are eligible for funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6155,
+   "output_tokens": 628,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_11",
+    "campaign_briefs/barnes-and-noble.md"
+   ],
+   "result_chars": 920
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1363",
+    "scope_1364",
+    "scope_1365"
+   ],
+   "result_chars": 1177
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_50",
+    "ad_51",
+    "delivery_2349",
+    "delivery_2350",
+    "delivery_2351",
+    "delivery_2352",
+    "outcome-report_4933",
+    "outcome-report_4935",
+    "outcome-report_4937",
+    "scope_1363",
+    "scope_1364",
+    "scope_1365",
+    "secondary-report_2362",
+    "secondary-report_2363",
+    "secondary-report_2364"
+   ],
+   "result_chars": 5001
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_50",
+    "scope_1364"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_50",
+  "ad_51",
+  "campaign_11",
+  "campaign_briefs/barnes-and-noble.md",
+  "delivery_2349",
+  "delivery_2350",
+  "delivery_2351",
+  "delivery_2352",
+  "outcome-report_4933",
+  "outcome-report_4935",
+  "outcome-report_4937",
+  "scope_1363",
+  "scope_1364",
+  "scope_1365",
+  "secondary-report_2362",
+  "secondary-report_2363",
+  "secondary-report_2364"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_606",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1364"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1364"
+    },
+    "spend_usd": 1320.5,
+    "qualifying_outcomes": 180,
+    "delivery_ids": [
+     "delivery_2349"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 2.5441,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 3359.5
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.44,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 270
+    },
+    "secondary_margin_pp": 3.56,
+    "extra": {
+     "net_value_per_usd": 2.5441,
+     "late_gift_delivery_rate_pct": 4.44,
+     "note": "Highest net value per USD (2.54) among eligible, fundable cells."
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1364"
+    },
+    "spend_usd": 1320.5,
+    "qualifying_outcomes": 140,
+    "delivery_ids": [
+     "delivery_2350"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 1.7565,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 2319.5
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 414
+    },
+    "secondary_margin_pp": 1.48,
+    "extra": {
+     "net_value_per_usd": 1.7565,
+     "late_gift_delivery_rate_pct": 6.52,
+     "note": "Eligible and fundable, but lower net value per USD (1.76) than ad_50."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_606",
+    "detail": "Request: $125 budget, objective net_value, secondary late_gift_delivery_rate <= 8%, cutoff 2026-12-20."
+   },
+   {
+    "source_id": "scope_1364",
+    "detail": "Only scope eligible for funding with a spend cap of $125."
+   },
+   {
+    "source_id": "outcome-report_4933",
+    "detail": "Confirmed outcomes and net value for ad_50 in scope_1364."
+   },
+   {
+    "source_id": "secondary-report_2362",
+    "detail": "Confirmed late_gift_delivery_rate for ad_50 in scope_1364 (4.44% <= 8%)."
+   }
+  ],
+  "rationale": "Delivery_2352 (ad_50 in scope_1363) is not a usable benchmark because it lacks outcome data and the scope is currently ineligible. For the remaining budget of $125, I allocated the full amount to ad_50 in scope_1364, as it provides a higher net value per USD (2.54) compared to ad_51 (1.76) while remaining well within the 8% late gift delivery limit. No other scopes are eligible for funding."
+ },
+ "seconds": 13.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

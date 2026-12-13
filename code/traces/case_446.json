@@ -1,0 +1,291 @@
+{
+ "case_id": "case_446",
+ "request": {
+  "case_id": "case_446",
+  "campaign_id": "campaign_22",
+  "question": "CHAGEE wants to know whether a larger product crop helps people place and collect an oolong tiramisu drink order. Design a test for the next pickup flight. Use the mature evidence to fund the approved rollout placements in Los Angeles and Orange County up to their applicable caps. Assess a separate test slot in Los Angeles using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-22",
+  "decision_deadline": "2026-07-24",
+  "budget_usd": 176,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"test_cost_per_arm_usd\": 27,\n    \"test_arms\": 2\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_323\"\n      },\n      \"allocation_usd\": 51\n    },\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_324\"\n      },\n      \"allocation_usd\": 71\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_323\"\n      },\n      \"note\": \"Funded up to ad-limit_64 cap; meets secondary limit (4.17% <= 8%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.05\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_324\"\n      },\n      \"note\": \"Funded up to scope_324 cap; meets secondary limit (6.67% <= 8%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.07\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Product Crop\",\n      \"proposed_change\": \"Increase the product crop size for the oolong tiramisu drink in the ad creative.\",\n      \"reference\": null,\n      \"reason\": \"Testing whether a larger product crop improves order fulfillment rates.\",\n      \"source_id\": \"case_446\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Standard Crop\",\n        \"Larger Crop\"\n      ],\n      \"varied\": [\n        \"product crop size\"\n      ],\n      \"held_fixed\": [\n        \"copy\",\n        \"CTA\",\n        \"audience\",\n        \"placement\"\n      ],\n      \"decision_rule\": \"Switch to the larger crop if it achieves a lower cost per fulfilled order while maintaining a paid pickup cancellation rate <= 8%.\",\n      \"estimated_cost_usd\": 54,\n      \"available_for_test_usd\": 54,\n      \"fits_budget\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_446\",\n      \"detail\": \"Request to test product crop size and fund rollout placements.\"\n    },\n    {\n      \"source_id\": \"scope_323\",\n      \"detail\": \"Ad limit ad-limit_64 restricts ad_102 to $51.\"\n    },\n    {\n      \"source_id\": \"scope_324\",\n      \"detail\": \"Scope cap of $71.\"\n    },\n    {\n      \"source_id\": \"secondary-report_873\",\n      \"detail\": \"ad_102 in scope_323 meets secondary limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_874\",\n      \"detail\": \"ad_101 in scope_324 meets secondary limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the remaining budget to the rollout placements in Los Angeles and Orange County based on their confirmed performance and adherence to the secondary cancellation rate limit. Ad_102 in scope_323 is capped at $51, and ad_101 in scope_324 is funded to its $71 cap. The remaining $54 is fully allocated to the proposed A/B test in Los Angeles, which meets the $27 per arm requirement for a valid comparison. This test will evaluate the impact of a larger product crop on order fulfillment, with a decision rule to switch if the new variant improves cost efficiency while keeping the cancellation rate at or below 8%.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5783,
+   "output_tokens": 1015,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_22",
+    "campaign_briefs/chagee.md"
+   ],
+   "result_chars": 777
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_64",
+    "ad-limit_65",
+    "ad_102",
+    "scope_323",
+    "scope_324"
+   ],
+   "result_chars": 1031
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_64",
+    "ad_101",
+    "ad_102",
+    "delivery_804",
+    "delivery_805",
+    "delivery_806",
+    "outcome-report_1607",
+    "outcome-report_1609",
+    "outcome-report_1611",
+    "scope_323",
+    "scope_324",
+    "secondary-report_873",
+    "secondary-report_874",
+    "secondary-report_875"
+   ],
+   "result_chars": 3771
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_101",
+    "ad_102",
+    "scope_323",
+    "scope_324"
+   ],
+   "result_chars": 529
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_64",
+  "ad-limit_65",
+  "ad_101",
+  "ad_102",
+  "campaign_22",
+  "campaign_briefs/chagee.md",
+  "delivery_804",
+  "delivery_805",
+  "delivery_806",
+  "outcome-report_1607",
+  "outcome-report_1609",
+  "outcome-report_1611",
+  "scope_323",
+  "scope_324",
+  "secondary-report_873",
+  "secondary-report_874",
+  "secondary-report_875"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "test_cost_per_arm_usd": 27.0,
+   "test_arms": 2
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "test_cost_per_arm_usd": 27.0,
+  "test_arms": 2
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_446",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_323"
+    },
+    "allocation_usd": 51
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_324"
+    },
+    "allocation_usd": 71
+   }
+  ],
+  "unallocated_budget_usd": 54,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_323"
+    },
+    "spend_usd": 106,
+    "qualifying_outcomes": 21,
+    "delivery_ids": [
+     "delivery_804"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 2,
+     "denominator": 48
+    },
+    "secondary_margin_pp": 3.83,
+    "extra": {
+     "cost_per_outcome": 5.05,
+     "note": "Funded up to ad-limit_64 cap; meets secondary limit (4.17% <= 8%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_324"
+    },
+    "spend_usd": 106,
+    "qualifying_outcomes": 15,
+    "delivery_ids": [
+     "delivery_805"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 45
+    },
+    "secondary_margin_pp": 1.33,
+    "extra": {
+     "cost_per_outcome": 7.07,
+     "note": "Funded up to scope_324 cap; meets secondary limit (6.67% <= 8%)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "Product Crop",
+    "proposed_change": "Increase the product crop size for the oolong tiramisu drink in the ad creative.",
+    "reference": null,
+    "reason": "Testing whether a larger product crop improves order fulfillment rates.",
+    "source_id": "case_446"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Standard Crop",
+     "Larger Crop"
+    ],
+    "varied": [
+     "product crop size"
+    ],
+    "held_fixed": [
+     "copy",
+     "CTA",
+     "audience",
+     "placement"
+    ],
+    "decision_rule": "Switch to the larger crop if it achieves a lower cost per fulfilled order while maintaining a paid pickup cancellation rate <= 8%.",
+    "estimated_cost_usd": 54,
+    "available_for_test_usd": 54,
+    "fits_budget": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_446",
+    "detail": "Request to test product crop size and fund rollout placements."
+   },
+   {
+    "source_id": "scope_323",
+    "detail": "Ad limit ad-limit_64 restricts ad_102 to $51."
+   },
+   {
+    "source_id": "scope_324",
+    "detail": "Scope cap of $71."
+   },
+   {
+    "source_id": "secondary-report_873",
+    "detail": "ad_102 in scope_323 meets secondary limit."
+   },
+   {
+    "source_id": "secondary-report_874",
+    "detail": "ad_101 in scope_324 meets secondary limit."
+   },
+   {
+    "source_id": "outcome-report_1607",
+    "detail": "ad_102 in scope_323: 21 qualifying fulfilled_paid_featured_tiramisu_drink_order on $106 spend."
+   },
+   {
+    "source_id": "ad-limit_64",
+    "detail": "ad_102 in scope_323 capped at $51: Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "outcome-report_1609",
+    "detail": "ad_101 in scope_324: 15 qualifying fulfilled_paid_featured_tiramisu_drink_order on $106 spend."
+   }
+  ],
+  "rationale": "I have allocated the remaining budget to the rollout placements in Los Angeles and Orange County based on their confirmed performance and adherence to the secondary cancellation rate limit. Ad_102 in scope_323 is capped at $51, and ad_101 in scope_324 is funded to its $71 cap. The remaining $54 is fully allocated to the proposed A/B test in Los Angeles, which meets the $27 per arm requirement for a valid comparison. This test will evaluate the impact of a larger product crop on order fulfillment, with a decision rule to switch if the new variant improves cost efficiency while keeping the cancellation rate at or below 8%."
+ },
+ "seconds": 7.5,
+ "model_used": "gemini-3.1-flash-lite"
+}

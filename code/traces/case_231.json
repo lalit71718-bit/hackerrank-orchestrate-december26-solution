@@ -1,0 +1,229 @@
+{
+ "case_id": "case_231",
+ "request": {
+  "case_id": "case_231",
+  "campaign_id": "campaign_05",
+  "question": "Which creative earns the next $140 when the client is optimizing for unique intended PDF downloads and caps the failed guide delivery rate at 8%? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-22",
+  "decision_deadline": "2026-02-25",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_438\"\n      },\n      \"allocation_usd\": 140\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_438\"\n      },\n      \"note\": \"Only fundable ad in an eligible scope that meets the secondary metric limit (6.0% <= 8%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.23\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_438\"\n      },\n      \"note\": \"Rejected: failed secondary metric (9.0% > 8%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.99\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_231\",\n      \"detail\": \"Client objective is unique confirmed intended guide downloads with a failed guide delivery rate limit of 8%.\"\n    },\n    {\n      \"source_id\": \"scope_438\",\n      \"detail\": \"Only eligible scope for funding.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1050\",\n      \"detail\": \"ad_25 in scope_438 has a confirmed failed guide delivery rate of 6.0%, meeting the 8% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1049\",\n      \"detail\": \"ad_24 in scope_438 has a confirmed failed guide delivery rate of 9.0%, failing the 8% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The budget of $140 is allocated entirely to ad_25 in scope_438. Ad_25 is the only fundable option in the eligible scope that meets the secondary metric requirement of a failed guide delivery rate <= 8%. Ad_24 was excluded because its failed guide delivery rate of 9.0% exceeds the limit. No other eligible scopes are available for funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5458,
+   "output_tokens": 594,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_05",
+    "campaign_briefs/postman.md"
+   ],
+   "result_chars": 1106
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_438",
+    "scope_439"
+   ],
+   "result_chars": 806
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_24",
+    "ad_25",
+    "delivery_980",
+    "delivery_981",
+    "delivery_982",
+    "outcome-report_2010",
+    "outcome-report_2012",
+    "outcome-report_2014",
+    "scope_438",
+    "scope_439",
+    "secondary-report_1049",
+    "secondary-report_1050",
+    "secondary-report_1051"
+   ],
+   "result_chars": 3609
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_25",
+    "scope_438"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_24",
+  "ad_25",
+  "campaign_05",
+  "campaign_briefs/postman.md",
+  "delivery_980",
+  "delivery_981",
+  "delivery_982",
+  "outcome-report_2010",
+  "outcome-report_2012",
+  "outcome-report_2014",
+  "scope_438",
+  "scope_439",
+  "secondary-report_1049",
+  "secondary-report_1050",
+  "secondary-report_1051"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_231",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_438"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_438"
+    },
+    "spend_usd": 251.19,
+    "qualifying_outcomes": 48,
+    "delivery_ids": [
+     "delivery_981"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 200
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 5.23,
+     "note": "Only fundable ad in an eligible scope that meets the secondary metric limit (6.0% <= 8%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_438"
+    },
+    "spend_usd": 251.19,
+    "qualifying_outcomes": 63,
+    "delivery_ids": [
+     "delivery_980"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.99,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 9.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 18,
+     "denominator": 200
+    },
+    "secondary_margin_pp": -1.0,
+    "extra": {
+     "cost_per_outcome": 3.99,
+     "note": "Rejected: failed secondary metric (9.0% > 8%)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_231",
+    "detail": "Client objective is unique confirmed intended guide downloads with a failed guide delivery rate limit of 8%."
+   },
+   {
+    "source_id": "scope_438",
+    "detail": "Only eligible scope for funding."
+   },
+   {
+    "source_id": "secondary-report_1050",
+    "detail": "ad_25 in scope_438 has a confirmed failed guide delivery rate of 6.0%, meeting the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_1049",
+    "detail": "ad_24 in scope_438 has a confirmed failed guide delivery rate of 9.0%, failing the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_2012",
+    "detail": "ad_25 in scope_438: 48 qualifying unique_confirmed_intended_guide_download on $251.19 spend."
+   }
+  ],
+  "rationale": "The budget of $140 is allocated entirely to ad_25 in scope_438. Ad_25 is the only fundable option in the eligible scope that meets the secondary metric requirement of a failed guide delivery rate <= 8%. Ad_24 was excluded because its failed guide delivery rate of 9.0% exceeds the limit. No other eligible scopes are available for funding."
+ },
+ "seconds": 14.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,284 @@
+{
+ "case_id": "case_347",
+ "request": {
+  "case_id": "case_347",
+  "campaign_id": "campaign_08",
+  "question": "The account team credits a single creative edit for the improvement in first completed eligible trade-in estimates. What can we claim and where could we repeat it? Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-07",
+  "decision_deadline": "2026-11-11",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_155\",\n      \"scope\": {\n        \"scope_id\": \"scope_158\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_155\",\n      \"scope\": {\n        \"scope_id\": \"scope_158\"\n      },\n      \"note\": \"Highest efficiency ad (CPO $3.17) in the only eligible scope.\",\n      \"extra\": {\n        \"cpo\": 3.17,\n        \"invalid_estimate_rate\": 6.8\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"scope\": {\n        \"scope_id\": \"scope_158\"\n      },\n      \"note\": \"Control ad; less efficient (CPO $7.21).\",\n      \"extra\": {\n        \"cpo\": 7.21,\n        \"invalid_estimate_rate\": 7.02\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_155\",\n      \"element\": \"Caption and CTA\",\n      \"proposed_change\": \"Retain the caption 'Check whether your Android model qualifies before starting an estimate.' and the CTA 'Learn More'.\",\n      \"reference\": null,\n      \"reason\": \"This combination significantly improved performance in the A/B test (CPO $3.17 vs $7.21).\",\n      \"source_id\": \"ab-test_347\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_347\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Caption\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Platform\",\n        \"Placement\",\n        \"Media asset\",\n        \"Offer\",\n        \"Body copy\"\n      ],\n      \"finding\": \"Arm B (ad_155) achieved 150 outcomes at $3.17 CPO, while Arm A (ad_37) achieved 66 outcomes at $7.21 CPO. Both met the invalid estimate rate limit. The change to the caption and CTA drove the improvement.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_347\",\n      \"detail\": \"A/B test confirming the performance lift of ad_155 over ad_37.\"\n    },\n    {\n      \"source_id\": \"scope_158\",\n      \"detail\": \"Only eligible scope for funding.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The A/B test (ab-test_347) demonstrates that updating the caption to focus on qualification and changing the CTA to 'Learn More' significantly improved performance, reducing CPO from $7.21 to $3.17. Ad_155 is the most efficient performer in the only eligible scope (scope_158) and meets the secondary metric limit. I have allocated the full $155 budget to ad_155 in scope_158. No other scopes are eligible for funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6285,
+   "output_tokens": 844,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_08",
+    "campaign_briefs/apple.md"
+   ],
+   "result_chars": 800
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_158",
+    "scope_159"
+   ],
+   "result_chars": 816
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_155",
+    "ad_37",
+    "ad_38",
+    "delivery_570",
+    "delivery_571",
+    "delivery_572",
+    "outcome-report_1196",
+    "outcome-report_1198",
+    "outcome-report_1200",
+    "scope_158",
+    "scope_159",
+    "secondary-report_661",
+    "secondary-report_662",
+    "secondary-report_663"
+   ],
+   "result_chars": 3612
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_155",
+    "scope_158"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_347",
+    "ad_155",
+    "ad_37",
+    "delivery_570",
+    "delivery_571",
+    "outcome-report_1196",
+    "outcome-report_1198",
+    "scope_158",
+    "secondary-report_661",
+    "secondary-report_662"
+   ],
+   "result_chars": 2654
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_347",
+  "ad_155",
+  "ad_37",
+  "ad_38",
+  "campaign_08",
+  "campaign_briefs/apple.md",
+  "delivery_570",
+  "delivery_571",
+  "delivery_572",
+  "outcome-report_1196",
+  "outcome-report_1198",
+  "outcome-report_1200",
+  "scope_158",
+  "scope_159",
+  "secondary-report_661",
+  "secondary-report_662",
+  "secondary-report_663"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_347",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_155",
+    "scope": {
+     "scope_id": "scope_158"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_155",
+    "scope": {
+     "scope_id": "scope_158"
+    },
+    "spend_usd": 475.92,
+    "qualifying_outcomes": 150,
+    "delivery_ids": [
+     "delivery_571"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 6.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 515
+    },
+    "secondary_margin_pp": 1.2,
+    "extra": {
+     "cpo": 3.17,
+     "invalid_estimate_rate": 6.8,
+     "note": "Highest efficiency ad (CPO $3.17) in the only eligible scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_158"
+    },
+    "spend_usd": 475.92,
+    "qualifying_outcomes": 66,
+    "delivery_ids": [
+     "delivery_570"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 399
+    },
+    "secondary_margin_pp": 0.98,
+    "extra": {
+     "cpo": 7.21,
+     "invalid_estimate_rate": 7.02,
+     "note": "Control ad; less efficient (CPO $7.21)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_155",
+    "element": "Caption and CTA",
+    "proposed_change": "Retain the caption 'Check whether your Android model qualifies before starting an estimate.' and the CTA 'Learn More'.",
+    "reference": null,
+    "reason": "This combination significantly improved performance in the A/B test (CPO $3.17 vs $7.21).",
+    "source_id": "ab-test_347"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_347",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption",
+     "CTA"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Platform",
+     "Placement",
+     "Media asset",
+     "Offer",
+     "Body copy"
+    ],
+    "finding": "Arm B (ad_155) achieved 150 outcomes at $3.17 CPO, while Arm A (ad_37) achieved 66 outcomes at $7.21 CPO. Both met the invalid estimate rate limit. The change to the caption and CTA drove the improvement."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_347",
+    "detail": "Request: $155 budget, objective cost_per_outcome, secondary invalid_estimate_rate <= 8%, cutoff 2026-11-07."
+   },
+   {
+    "source_id": "ab-test_347",
+    "detail": "A/B test confirming the performance lift of ad_155 over ad_37."
+   },
+   {
+    "source_id": "scope_158",
+    "detail": "Only eligible scope for funding."
+   },
+   {
+    "source_id": "outcome-report_1198",
+    "detail": "ad_155 in scope_158: 150 qualifying first_completed_eligible_trade_in_estimate on $475.92 spend."
+   },
+   {
+    "source_id": "secondary-report_662",
+    "detail": "ad_155 in scope_158: invalid_estimate_rate 35 of 515."
+   }
+  ],
+  "rationale": "The A/B test (ab-test_347) demonstrates that updating the caption to focus on qualification and changing the CTA to 'Learn More' significantly improved performance, reducing CPO from $7.21 to $3.17. Ad_155 is the most efficient performer in the only eligible scope (scope_158) and meets the secondary metric limit. I have allocated the full $155 budget to ad_155 in scope_158. No other scopes are eligible for funding."
+ },
+ "seconds": 13.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

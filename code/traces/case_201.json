@@ -1,0 +1,302 @@
+{
+ "case_id": "case_201",
+ "request": {
+  "case_id": "case_201",
+  "campaign_id": "campaign_09",
+  "question": "The latest performance deck credits one creative for retained Fold8 switcher orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-25",
+  "decision_deadline": "2026-03-28",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_760\"\n      },\n      \"allocation_usd\": 80\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_761\"\n      },\n      \"allocation_usd\": 35\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_760\"\n      },\n      \"note\": \"Most efficient fundable cell (cost per outcome $5.55)\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.55,\n        \"secondary_metric_pct\": 7.06\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_760\"\n      },\n      \"note\": \"Higher cost per outcome ($9.71) and ad limit bounds scope_760 to ad_41's cap\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 9.71,\n        \"secondary_metric_pct\": 6.25\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_761\"\n      },\n      \"note\": \"Funded to exhaust remaining budget within Texas scope cap ($35 cap)\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 16.50,\n        \"secondary_metric_pct\": 7.25\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_201\",\n      \"detail\": \"Request parameters: budget $160, objective cost_per_outcome, success event retained_eligible_fold8_switcher_order.\"\n    },\n    {\n      \"source_id\": \"scope_760\",\n      \"detail\": \"California scope eligible with $80 max spend and ad limits for ad_41 and ad_42.\"\n    },\n    {\n      \"source_id\": \"scope_761\",\n      \"detail\": \"Texas scope eligible with $35 max spend.\"\n    },\n    {\n      \"source_id\": \"delivery_1476\",\n      \"detail\": \"ad_41 performance in scope_760: cost per outcome $5.55, return rate 7.06%.\"\n    },\n    {\n      \"source_id\": \"delivery_1478\",\n      \"detail\": \"ad_42 performance in scope_761: cost per outcome $16.50, return rate 7.25%.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_41 in California (scope_760) up to its $80 cap because it yields the lowest cost per retained Fold8 switcher order ($5.55) with a compliant return rate of 7.06%. We then allocate the remaining $35 budget to ad_42 in Texas (scope_761), which is the only other eligible scope with confirmed outcomes and a passing return rate (7.25%). This leaves $45 unallocated due to strict scope spending caps. Additional budget cannot be deployed without raising scope caps.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5839,
+   "output_tokens": 887,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_09",
+    "campaign_briefs/samsung.md"
+   ],
+   "result_chars": 850
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_208",
+    "ad-limit_209",
+    "ad_41",
+    "ad_42",
+    "scope_760",
+    "scope_761"
+   ],
+   "result_chars": 1240
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_208",
+    "ad-limit_209",
+    "ad_41",
+    "ad_42",
+    "delivery_1476",
+    "delivery_1477",
+    "delivery_1478",
+    "outcome-report_3105",
+    "outcome-report_3107",
+    "outcome-report_3109",
+    "scope_760",
+    "scope_761",
+    "secondary-report_1545",
+    "secondary-report_1546",
+    "secondary-report_1547"
+   ],
+   "result_chars": 4004
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_41",
+    "ad_42",
+    "scope_760",
+    "scope_761"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_208",
+  "ad-limit_209",
+  "ad_41",
+  "ad_42",
+  "campaign_09",
+  "campaign_briefs/samsung.md",
+  "delivery_1476",
+  "delivery_1477",
+  "delivery_1478",
+  "outcome-report_3105",
+  "outcome-report_3107",
+  "outcome-report_3109",
+  "scope_760",
+  "scope_761",
+  "secondary-report_1545",
+  "secondary-report_1546",
+  "secondary-report_1547"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_201",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_761"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 45,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "spend_usd": 1242.56,
+    "qualifying_outcomes": 224,
+    "delivery_ids": [
+     "delivery_1476"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 84,
+     "denominator": 1190
+    },
+    "secondary_margin_pp": 2.94,
+    "extra": {
+     "cost_per_outcome_usd": 5.55,
+     "secondary_metric_pct": 7.06,
+     "note": "Most efficient fundable cell (cost per outcome $5.55)"
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "spend_usd": 1242.56,
+    "qualifying_outcomes": 128,
+    "delivery_ids": [
+     "delivery_1477"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 1024
+    },
+    "secondary_margin_pp": 3.75,
+    "extra": {
+     "cost_per_outcome_usd": 9.71,
+     "secondary_metric_pct": 6.25,
+     "note": "Higher cost per outcome ($9.71) and ad limit bounds scope_760 to ad_41's cap"
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_761"
+    },
+    "spend_usd": 1320.16,
+    "qualifying_outcomes": 80,
+    "delivery_ids": [
+     "delivery_1478"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 16.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 75,
+     "denominator": 1035
+    },
+    "secondary_margin_pp": 2.75,
+    "extra": {
+     "cost_per_outcome_usd": 16.5,
+     "secondary_metric_pct": 7.25,
+     "note": "Funded to exhaust remaining budget within Texas scope cap ($35 cap)"
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_201",
+    "detail": "Request parameters: budget $160, objective cost_per_outcome, success event retained_eligible_fold8_switcher_order."
+   },
+   {
+    "source_id": "scope_760",
+    "detail": "California scope eligible with $80 max spend and ad limits for ad_41 and ad_42."
+   },
+   {
+    "source_id": "scope_761",
+    "detail": "Texas scope eligible with $35 max spend."
+   },
+   {
+    "source_id": "delivery_1476",
+    "detail": "ad_41 performance in scope_760: cost per outcome $5.55, return rate 7.06%."
+   },
+   {
+    "source_id": "delivery_1478",
+    "detail": "ad_42 performance in scope_761: cost per outcome $16.50, return rate 7.25%."
+   },
+   {
+    "source_id": "outcome-report_3105",
+    "detail": "ad_41 in scope_760: 224 qualifying retained_eligible_fold8_switcher_order on $1242.56 spend."
+   },
+   {
+    "source_id": "secondary-report_1545",
+    "detail": "ad_41 in scope_760: eligible_fold8_return_rate 84 of 1190."
+   },
+   {
+    "source_id": "ad-limit_208",
+    "detail": "ad_41 in scope_760 capped at $80: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3109",
+    "detail": "ad_42 in scope_761: 80 qualifying retained_eligible_fold8_switcher_order on $1320.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1547",
+    "detail": "ad_42 in scope_761: eligible_fold8_return_rate 75 of 1035."
+   }
+  ],
+  "rationale": "We fund ad_41 in California (scope_760) up to its $80 cap because it yields the lowest cost per retained Fold8 switcher order ($5.55) with a compliant return rate of 7.06%. We then allocate the remaining $35 budget to ad_42 in Texas (scope_761), which is the only other eligible scope with confirmed outcomes and a passing return rate (7.25%). This leaves $45 unallocated due to strict scope spending caps. Additional budget cannot be deployed without raising scope caps."
+ },
+ "seconds": 12.4,
+ "model_used": "gemini-2.5-flash"
+}

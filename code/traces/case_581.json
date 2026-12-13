@@ -1,0 +1,242 @@
+{
+ "case_id": "case_581",
+ "request": {
+  "case_id": "case_581",
+  "campaign_id": "campaign_15",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should retailer availability appear before the festive montage? Placement approval requires the shipped creative to use festive get-together multipack video. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1344\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1344\"\n      },\n      \"note\": \"Selected as the most efficient fundable ad in the eligible scope (scope_1344).\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.48,\n        \"cancellation_rate\": 5.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_1344\"\n      },\n      \"note\": \"Rejected due to higher cancellation rate (6.0%) compared to ad_67 (5.0%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.48,\n        \"cancellation_rate\": 6.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"Video sequence\",\n      \"proposed_change\": \"Move retailer availability information to appear before the festive montage.\",\n      \"reference\": null,\n      \"reason\": \"Prioritizing retailer availability ensures shoppers confirm stock/delivery options before engaging with the festive content, potentially reducing cancellation rates further.\",\n      \"source_id\": \"case_581\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_581\",\n      \"detail\": \"Requirement to use festive get-together multipack video and order fulfillment tracking.\"\n    },\n    {\n      \"source_id\": \"scope_1344\",\n      \"detail\": \"Only eligible scope with available budget.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2341\",\n      \"detail\": \"ad_67 cancellation rate (5.0%) meets the <= 8% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2342\",\n      \"detail\": \"ad_68 cancellation rate (6.0%) meets the <= 8% limit but is higher than ad_67.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the full $145 budget to ad_67 in scope_1344, as it is the most efficient fundable ad in the only eligible scope. While both ad_67 and ad_68 are fundable, ad_67 has a lower stock-related cancellation rate (5.0% vs 6.0%). I recommend reordering the video creative to place retailer availability before the festive montage to better manage shopper expectations and support the cancellation rate limit.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5449,
+   "output_tokens": 735,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_15",
+    "campaign_briefs/red-bull.md"
+   ],
+   "result_chars": 740
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1344",
+    "scope_1345"
+   ],
+   "result_chars": 813
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_67",
+    "ad_68",
+    "ad_70",
+    "delivery_2325",
+    "delivery_2326",
+    "delivery_2327",
+    "outcome-report_4883",
+    "outcome-report_4885",
+    "outcome-report_4887",
+    "scope_1344",
+    "scope_1345",
+    "secondary-report_2341",
+    "secondary-report_2342",
+    "secondary-report_2343"
+   ],
+   "result_chars": 3643
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_67",
+    "scope_1344"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_67",
+  "ad_68",
+  "ad_70",
+  "campaign_15",
+  "campaign_briefs/red-bull.md",
+  "delivery_2325",
+  "delivery_2326",
+  "delivery_2327",
+  "outcome-report_4883",
+  "outcome-report_4885",
+  "outcome-report_4887",
+  "scope_1344",
+  "scope_1345",
+  "secondary-report_2341",
+  "secondary-report_2342",
+  "secondary-report_2343"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_581",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "spend_usd": 609.76,
+    "qualifying_outcomes": 136,
+    "delivery_ids": [
+     "delivery_2325"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 480
+    },
+    "secondary_margin_pp": 3.0,
+    "extra": {
+     "cost_per_outcome": 4.48,
+     "cancellation_rate": 5.0,
+     "note": "Selected as the most efficient fundable ad in the eligible scope (scope_1344)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "spend_usd": 609.76,
+    "qualifying_outcomes": 136,
+    "delivery_ids": [
+     "delivery_2326"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 400
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 4.48,
+     "cancellation_rate": 6.0,
+     "note": "Rejected due to higher cancellation rate (6.0%) compared to ad_67 (5.0%)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "Video sequence",
+    "proposed_change": "Move retailer availability information to appear before the festive montage.",
+    "reference": null,
+    "reason": "Prioritizing retailer availability ensures shoppers confirm stock/delivery options before engaging with the festive content, potentially reducing cancellation rates further.",
+    "source_id": "case_581"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_581",
+    "detail": "Requirement to use festive get-together multipack video and order fulfillment tracking."
+   },
+   {
+    "source_id": "scope_1344",
+    "detail": "Only eligible scope with available budget."
+   },
+   {
+    "source_id": "secondary-report_2341",
+    "detail": "ad_67 cancellation rate (5.0%) meets the <= 8% limit."
+   },
+   {
+    "source_id": "secondary-report_2342",
+    "detail": "ad_68 cancellation rate (6.0%) meets the <= 8% limit but is higher than ad_67."
+   },
+   {
+    "source_id": "outcome-report_4883",
+    "detail": "ad_67 in scope_1344: 136 qualifying fulfilled_featured_multipack_order on $609.76 spend."
+   }
+  ],
+  "rationale": "I have allocated the full $145 budget to ad_67 in scope_1344, as it is the most efficient fundable ad in the only eligible scope. While both ad_67 and ad_68 are fundable, ad_67 has a lower stock-related cancellation rate (5.0% vs 6.0%). I recommend reordering the video creative to place retailer availability before the festive montage to better manage shopper expectations and support the cancellation rate limit."
+ },
+ "seconds": 12.9,
+ "model_used": "gemini-3.1-flash-lite"
+}

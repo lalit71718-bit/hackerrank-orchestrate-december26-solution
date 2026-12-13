@@ -1,0 +1,285 @@
+{
+ "case_id": "case_294",
+ "request": {
+  "case_id": "case_294",
+  "campaign_id": "campaign_06",
+  "question": "The account team credits a single creative edit for the improvement in households with four active lines and completed ports. What can we claim and where could we repeat it? Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-14",
+  "decision_deadline": "2026-03-18",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_152\",\n      \"scope\": {\n        \"scope_id\": \"scope_150\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_152\",\n      \"scope\": {\n        \"scope_id\": \"scope_150\"\n      },\n      \"note\": \"Highest efficiency ad (CPO $3.84) in the only eligible scope.\",\n      \"extra\": {\n        \"cpo_usd\": 3.84,\n        \"transfer_failure_rate_pct\": 8.66\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_150\"\n      },\n      \"note\": \"Control ad, less efficient (CPO $7.97).\",\n      \"extra\": {\n        \"cpo_usd\": 7.97,\n        \"transfer_failure_rate_pct\": 8.57\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_152\",\n      \"element\": \"Caption opening and CTA\",\n      \"proposed_change\": \"Use the treatment copy: 'Check all four devices before you start switching your household.' and CTA 'Learn More'.\",\n      \"reference\": null,\n      \"reason\": \"The treatment (ad_152) significantly outperformed the control (ad_28) in cost per outcome ($3.84 vs $7.97) while maintaining a transfer failure rate well within the 10% limit.\",\n      \"source_id\": \"ab-test_294\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_294\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption opening\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"body copy\"\n      ],\n      \"finding\": \"Arm B (ad_152) achieved 162 outcomes at $3.84 CPO and 8.66% failure rate, compared to Arm A (ad_28) with 78 outcomes at $7.97 CPO and 8.57% failure rate. Both met the <10% failure rate limit. The treatment's opening line and CTA are credited for the improved performance.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_294\",\n      \"detail\": \"Comparison of ad_152 and ad_28 showing superior performance for the treatment.\"\n    },\n    {\n      \"source_id\": \"scope_150\",\n      \"detail\": \"Only eligible scope for funding.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The analysis of A/B test ab-test_294 confirms that the creative edit in ad_152 (new opening line and 'Learn More' CTA) significantly improved performance, reducing CPO from $7.97 to $3.84. As scope_150 is the only eligible market, I have allocated the full $145 budget to ad_152. This allocation respects the budget, the scope eligibility, and the secondary metric limit of 10%.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6392,
+   "output_tokens": 902,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_06",
+    "campaign_briefs/att.md"
+   ],
+   "result_chars": 1178
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_150",
+    "scope_151"
+   ],
+   "result_chars": 838
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_152",
+    "ad_28",
+    "ad_29",
+    "delivery_558",
+    "delivery_559",
+    "delivery_560",
+    "outcome-report_1172",
+    "outcome-report_1174",
+    "outcome-report_1176",
+    "scope_150",
+    "scope_151",
+    "secondary-report_648",
+    "secondary-report_649",
+    "secondary-report_650"
+   ],
+   "result_chars": 3643
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_152",
+    "scope_150"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_294",
+    "ad_152",
+    "ad_28",
+    "delivery_558",
+    "delivery_559",
+    "outcome-report_1172",
+    "outcome-report_1174",
+    "scope_150",
+    "secondary-report_648",
+    "secondary-report_649"
+   ],
+   "result_chars": 2708
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_294",
+  "ad_152",
+  "ad_28",
+  "ad_29",
+  "campaign_06",
+  "campaign_briefs/att.md",
+  "delivery_558",
+  "delivery_559",
+  "delivery_560",
+  "outcome-report_1172",
+  "outcome-report_1174",
+  "outcome-report_1176",
+  "scope_150",
+  "scope_151",
+  "secondary-report_648",
+  "secondary-report_649",
+  "secondary-report_650"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_294",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_152",
+    "scope": {
+     "scope_id": "scope_150"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_152",
+    "scope": {
+     "scope_id": "scope_150"
+    },
+    "spend_usd": 621.54,
+    "qualifying_outcomes": 162,
+    "delivery_ids": [
+     "delivery_559"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.66,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 381
+    },
+    "secondary_margin_pp": 1.34,
+    "extra": {
+     "cpo_usd": 3.84,
+     "transfer_failure_rate_pct": 8.66,
+     "note": "Highest efficiency ad (CPO $3.84) in the only eligible scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_150"
+    },
+    "spend_usd": 621.54,
+    "qualifying_outcomes": 78,
+    "delivery_ids": [
+     "delivery_558"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 245
+    },
+    "secondary_margin_pp": 1.43,
+    "extra": {
+     "cpo_usd": 7.97,
+     "transfer_failure_rate_pct": 8.57,
+     "note": "Control ad, less efficient (CPO $7.97)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_152",
+    "element": "Caption opening and CTA",
+    "proposed_change": "Use the treatment copy: 'Check all four devices before you start switching your household.' and CTA 'Learn More'.",
+    "reference": null,
+    "reason": "The treatment (ad_152) significantly outperformed the control (ad_28) in cost per outcome ($3.84 vs $7.97) while maintaining a transfer failure rate well within the 10% limit.",
+    "source_id": "ab-test_294"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_294",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption opening",
+     "CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "body copy"
+    ],
+    "finding": "Arm B (ad_152) achieved 162 outcomes at $3.84 CPO and 8.66% failure rate, compared to Arm A (ad_28) with 78 outcomes at $7.97 CPO and 8.57% failure rate. Both met the <10% failure rate limit. The treatment's opening line and CTA are credited for the improved performance."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_294",
+    "detail": "Request: $145 budget, objective cost_per_outcome, secondary number_transfer_failure_rate <= 10%, cutoff 2026-03-14."
+   },
+   {
+    "source_id": "ab-test_294",
+    "detail": "Comparison of ad_152 and ad_28 showing superior performance for the treatment."
+   },
+   {
+    "source_id": "scope_150",
+    "detail": "Only eligible scope for funding."
+   },
+   {
+    "source_id": "outcome-report_1174",
+    "detail": "ad_152 in scope_150: 162 qualifying four_distinct_lines_active_and_ports_complete on $621.54 spend."
+   },
+   {
+    "source_id": "secondary-report_649",
+    "detail": "ad_152 in scope_150: number_transfer_failure_rate 33 of 381."
+   }
+  ],
+  "rationale": "The analysis of A/B test ab-test_294 confirms that the creative edit in ad_152 (new opening line and 'Learn More' CTA) significantly improved performance, reducing CPO from $7.97 to $3.84. As scope_150 is the only eligible market, I have allocated the full $145 budget to ad_152. This allocation respects the budget, the scope eligibility, and the secondary metric limit of 10%."
+ },
+ "seconds": 14.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

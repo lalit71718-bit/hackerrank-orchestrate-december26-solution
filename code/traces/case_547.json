@@ -1,0 +1,250 @@
+{
+ "case_id": "case_547",
+ "request": {
+  "case_id": "case_547",
+  "campaign_id": "campaign_26",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained Coastal Collection orders? Explain which breakdown matters. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-20",
+  "decision_deadline": "2026-06-23",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1011\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1011\"\n      },\n      \"note\": \"Highest net_value_per_usd (11.9753) among eligible, fundable cells in scope_1011.\",\n      \"extra\": {\n        \"net_value_per_usd\": 11.9753,\n        \"return_rate_pct\": 5.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1011\"\n      },\n      \"note\": \"Lower efficiency (5.4876 net_value_per_usd) compared to ad_124.\",\n      \"extra\": {\n        \"net_value_per_usd\": 5.4876,\n        \"return_rate_pct\": 5.76\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"scope_1011 is the only eligible scope with available spend capacity (max_spend_usd: 155).\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_124 in scope_1011 has a net_value_per_usd of 11.9753, outperforming ad_123 (5.4876) while maintaining a return rate of 5.0% (below the 8% limit).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the full $155 budget to ad_124 in scope_1011 because it is the most efficient option among the eligible, fundable cells. Scope_1011 is the only scope with remaining capacity, and ad_124 delivers a significantly higher net value per dollar (11.9753) compared to ad_123 (5.4876), while both remain well within the 8% return rate limit. This breakdown matters as it maximizes the net contribution from retained Coastal Collection orders within the current constraints.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7190,
+   "output_tokens": 637,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_26",
+    "campaign_briefs/bose.md"
+   ],
+   "result_chars": 805
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1010",
+    "scope_1011",
+    "scope_1012"
+   ],
+   "result_chars": 1178
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "ad_124",
+    "delivery_1852",
+    "delivery_1853",
+    "delivery_1854",
+    "delivery_1855",
+    "delivery_1856",
+    "delivery_1857",
+    "outcome-report_3893",
+    "outcome-report_3895",
+    "outcome-report_3897",
+    "outcome-report_3899",
+    "outcome-report_3901",
+    "outcome-report_3903",
+    "scope_1010",
+    "scope_1011",
+    "scope_1012",
+    "secondary-report_1921",
+    "secondary-report_1922",
+    "secondary-report_1923",
+    "secondary-report_1924",
+    "secondary-report_1925",
+    "secondary-report_1926"
+   ],
+   "result_chars": 7529
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_124",
+    "scope_1011"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad_123",
+  "ad_124",
+  "campaign_26",
+  "campaign_briefs/bose.md",
+  "delivery_1852",
+  "delivery_1853",
+  "delivery_1854",
+  "delivery_1855",
+  "delivery_1856",
+  "delivery_1857",
+  "outcome-report_3893",
+  "outcome-report_3895",
+  "outcome-report_3897",
+  "outcome-report_3899",
+  "outcome-report_3901",
+  "outcome-report_3903",
+  "scope_1010",
+  "scope_1011",
+  "scope_1012",
+  "secondary-report_1921",
+  "secondary-report_1922",
+  "secondary-report_1923",
+  "secondary-report_1924",
+  "secondary-report_1925",
+  "secondary-report_1926"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_547",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1011"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1011"
+    },
+    "spend_usd": 673.28,
+    "qualifying_outcomes": 208,
+    "delivery_ids": [
+     "delivery_1855"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 11.9753,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 8062.72
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 320
+    },
+    "secondary_margin_pp": 3.0,
+    "extra": {
+     "net_value_per_usd": 11.9753,
+     "return_rate_pct": 5.0,
+     "note": "Highest net_value_per_usd (11.9753) among eligible, fundable cells in scope_1011."
+    }
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1011"
+    },
+    "spend_usd": 673.28,
+    "qualifying_outcomes": 104,
+    "delivery_ids": [
+     "delivery_1854"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 5.4876,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 3694.72
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 695
+    },
+    "secondary_margin_pp": 2.24,
+    "extra": {
+     "net_value_per_usd": 5.4876,
+     "return_rate_pct": 5.76,
+     "note": "Lower efficiency (5.4876 net_value_per_usd) compared to ad_124."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_547",
+    "detail": "Request: $155 budget, objective net_value, secondary coastal_collection_return_rate <= 8%, cutoff 2026-06-20."
+   },
+   {
+    "source_id": "scope_1011",
+    "detail": "Eligible New York placement for Bose shoppers who saved a Coastal Collection color; scope cap $155."
+   },
+   {
+    "source_id": "outcome-report_3899",
+    "detail": "ad_124 in scope_1011: 208 qualifying retained_eligible_coastal_collection_order on $673.28 spend."
+   },
+   {
+    "source_id": "secondary-report_1924",
+    "detail": "ad_124 in scope_1011: coastal_collection_return_rate 16 of 320."
+   }
+  ],
+  "rationale": "I allocated the full $155 budget to ad_124 in scope_1011 because it is the most efficient option among the eligible, fundable cells. Scope_1011 is the only scope with remaining capacity, and ad_124 delivers a significantly higher net value per dollar (11.9753) compared to ad_123 (5.4876), while both remain well within the 8% return rate limit. This breakdown matters as it maximizes the net contribution from retained Coastal Collection orders within the current constraints."
+ },
+ "seconds": 13.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

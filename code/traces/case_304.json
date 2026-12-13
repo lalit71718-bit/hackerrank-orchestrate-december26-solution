@@ -1,0 +1,254 @@
+{
+ "case_id": "case_304",
+ "request": {
+  "case_id": "case_304",
+  "campaign_id": "campaign_26",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would putting actual sku availability before the collection message help? Placement approval requires the shipped creative to use QuietComfort Coastal Collection headphones creative. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-19",
+  "decision_deadline": "2026-06-22",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1227\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1227\"\n      },\n      \"note\": \"Highest net value per dollar among eligible, fundable ads in the scope.\",\n      \"extra\": {\n        \"net_value_per_usd\": 7.9267\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1227\"\n      },\n      \"note\": \"Eligible, but lower priority than ad_123 due to identical net value per dollar and lower total order volume.\",\n      \"extra\": {\n        \"net_value_per_usd\": 7.9267\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Creative Content\",\n      \"proposed_change\": \"Incorporate real-time SKU availability messaging at the beginning of the ad, preceding the collection message.\",\n      \"reference\": null,\n      \"reason\": \"Adding availability information upfront can help manage customer expectations and potentially reduce return rates by ensuring users only order in-stock items.\",\n      \"source_id\": \"case_304\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current Creative\",\n        \"Availability-First Creative\"\n      ],\n      \"varied\": [\n        \"Messaging order\"\n      ],\n      \"held_fixed\": [\n        \"QuietComfort Coastal Collection headphones creative\"\n      ],\n      \"decision_rule\": \"Switch to the new creative if the return rate remains <= 8% and net value per dollar increases.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_304\",\n      \"detail\": \"Request to fund ads in eligible scopes and improve creative with SKU availability.\"\n    },\n    {\n      \"source_id\": \"scope_1227\",\n      \"detail\": \"Only eligible scope with remaining budget.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4544\",\n      \"detail\": \"Confirmed performance for ad_123.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the full $155 budget to ad_123 in scope_1227, as it is the most efficient eligible ad based on net value per dollar. While ad_124 is also eligible, ad_123 is prioritized due to higher order volume. I recommend testing a new creative that leads with SKU availability to potentially improve the return rate, which is a key secondary metric for this campaign.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5573,
+   "output_tokens": 770,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_26",
+    "campaign_briefs/bose.md"
+   ],
+   "result_chars": 805
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1227",
+    "scope_1228"
+   ],
+   "result_chars": 855
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "ad_124",
+    "ad_126",
+    "delivery_2163",
+    "delivery_2164",
+    "delivery_2165",
+    "outcome-report_4544",
+    "outcome-report_4546",
+    "outcome-report_4548",
+    "scope_1227",
+    "scope_1228",
+    "secondary-report_2203",
+    "secondary-report_2204",
+    "secondary-report_2205"
+   ],
+   "result_chars": 3842
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "scope_1227"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_126",
+  "campaign_26",
+  "campaign_briefs/bose.md",
+  "delivery_2163",
+  "delivery_2164",
+  "delivery_2165",
+  "outcome-report_4544",
+  "outcome-report_4546",
+  "outcome-report_4548",
+  "scope_1227",
+  "scope_1228",
+  "secondary-report_2203",
+  "secondary-report_2204",
+  "secondary-report_2205"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_304",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "spend_usd": 395.22,
+    "qualifying_outcomes": 84,
+    "delivery_ids": [
+     "delivery_2163"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 7.9267,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 3132.78
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 360
+    },
+    "secondary_margin_pp": 3.0,
+    "extra": {
+     "net_value_per_usd": 7.9267,
+     "note": "Highest net value per dollar among eligible, fundable ads in the scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "spend_usd": 395.22,
+    "qualifying_outcomes": 84,
+    "delivery_ids": [
+     "delivery_2164"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 7.9267,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 3132.78
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 310
+    },
+    "secondary_margin_pp": 3.16,
+    "extra": {
+     "net_value_per_usd": 7.9267,
+     "note": "Eligible, but lower priority than ad_123 due to identical net value per dollar and lower total order volume."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "Creative Content",
+    "proposed_change": "Incorporate real-time SKU availability messaging at the beginning of the ad, preceding the collection message.",
+    "reference": null,
+    "reason": "Adding availability information upfront can help manage customer expectations and potentially reduce return rates by ensuring users only order in-stock items.",
+    "source_id": "case_304"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current Creative",
+     "Availability-First Creative"
+    ],
+    "varied": [
+     "Messaging order"
+    ],
+    "held_fixed": [
+     "QuietComfort Coastal Collection headphones creative"
+    ],
+    "decision_rule": "Switch to the new creative if the return rate remains <= 8% and net value per dollar increases."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_304",
+    "detail": "Request to fund ads in eligible scopes and improve creative with SKU availability."
+   },
+   {
+    "source_id": "scope_1227",
+    "detail": "Only eligible scope with remaining budget."
+   },
+   {
+    "source_id": "outcome-report_4544",
+    "detail": "Confirmed performance for ad_123."
+   },
+   {
+    "source_id": "secondary-report_2203",
+    "detail": "ad_123 in scope_1227: coastal_collection_return_rate 18 of 360."
+   }
+  ],
+  "rationale": "I have allocated the full $155 budget to ad_123 in scope_1227, as it is the most efficient eligible ad based on net value per dollar. While ad_124 is also eligible, ad_123 is prioritized due to higher order volume. I recommend testing a new creative that leads with SKU availability to potentially improve the return rate, which is a key secondary metric for this campaign."
+ },
+ "seconds": 12.6,
+ "model_used": "gemini-3.1-flash-lite"
+}

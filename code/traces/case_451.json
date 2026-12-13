@@ -1,0 +1,299 @@
+{
+ "case_id": "case_451",
+ "request": {
+  "case_id": "case_451",
+  "campaign_id": "campaign_11",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would a delivery promise callout help late gift shoppers? Placement approval requires the shipped creative to use Cozy Cottage unboxing or gift-focused copy. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_1220810056572516538",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_50"
+     }
+    },
+    {
+     "id": "call_1220810056572515145",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_51"
+     }
+    }
+   ],
+   "input_tokens": 5599,
+   "output_tokens": 42,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_1294\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_1294\"\n      },\n      \"note\": \"Eligible scope, fundable ad featuring Cozy Cottage unboxing and gift-focused copy\",\n      \"extra\": {\n        \"net_value_per_usd\": 2.1817,\n        \"late_gift_delivery_rate_pct\": 5.77\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1294\"\n      },\n      \"note\": \"Eligible scope, but features Country Home instead of Cozy Cottage\",\n      \"extra\": {\n        \"net_value_per_usd\": 2.1817,\n        \"late_gift_delivery_rate_pct\": 4.92\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"element\": \"Delivery promise / Callout\",\n      \"proposed_change\": \"Add an explicit delivery promise callout or banner regarding holiday arrival dates for late gift shoppers.\",\n      \"reference\": \"ad_copy: 'Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.'\",\n      \"reason\": \"Explicit delivery promises help late gift shoppers confirm arrival dates before checkout, directly supporting conversion confidence without compromising the 8% late-delivery ceiling.\",\n      \"source_id\": \"ad_50\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_451\",\n      \"detail\": \"Request parameters including budget USD 125, objective net_value, success_event retained_eligible_playset_order, and secondary metric threshold <= 8%\"\n    },\n    {\n      \"source_id\": \"scope_1294\",\n      \"detail\": \"Eligible scope for Instagram Feed on iPadOS in the US Northeast with max spend cap USD 125\"\n    },\n    {\n      \"source_id\": \"scope_1295\",\n      \"detail\": \"Ineligible scope for Midwest\"\n    },\n    {\n      \"source_id\": \"ad_50\",\n      \"detail\": \"Campaign ad featuring the Cozy Cottage playset and gift-focused copy\"\n    },\n    {\n      \"source_id\": \"ad_51\",\n      \"detail\": \"Campaign ad featuring the Country Home playset\"\n    },\n    {\n      \"source_id\": \"outcome-report_4741\",\n      \"detail\": \"Confirmed qualifying outcomes and net value performance for ad_50\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_50 in scope_1294 for the full available budget of $125 because it is eligible, fundable, and specifically features the Cozy Cottage unboxing and gift-focused copy required under the placement review. Ad_51 features the Country Home playset rather than the Cozy Cottage and is thus excluded. A delivery promise callout would indeed help late gift shoppers by providing clear arrival assurances before checkout. No budget remains unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6625,
+   "output_tokens": 857,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_11",
+    "campaign_briefs/barnes-and-noble.md"
+   ],
+   "result_chars": 920
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1294",
+    "scope_1295"
+   ],
+   "result_chars": 823
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_50",
+    "ad_51",
+    "ad_53",
+    "delivery_2256",
+    "delivery_2257",
+    "delivery_2258",
+    "outcome-report_4741",
+    "outcome-report_4743",
+    "outcome-report_4745",
+    "scope_1294",
+    "scope_1295",
+    "secondary-report_2281",
+    "secondary-report_2282",
+    "secondary-report_2283"
+   ],
+   "result_chars": 3803
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_50",
+    "scope_1294"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_50"
+   ],
+   "result_chars": 1485
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_51"
+   ],
+   "result_chars": 1444
+  }
+ ],
+ "retrieved_ids": [
+  "ad_50",
+  "ad_51",
+  "ad_53",
+  "campaign_11",
+  "campaign_briefs/barnes-and-noble.md",
+  "delivery_2256",
+  "delivery_2257",
+  "delivery_2258",
+  "outcome-report_4741",
+  "outcome-report_4743",
+  "outcome-report_4745",
+  "scope_1294",
+  "scope_1295",
+  "secondary-report_2281",
+  "secondary-report_2282",
+  "secondary-report_2283"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_451",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "spend_usd": 719.12,
+    "qualifying_outcomes": 88,
+    "delivery_ids": [
+     "delivery_2256"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 2.1817,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 1568.88
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 416
+    },
+    "secondary_margin_pp": 2.23,
+    "extra": {
+     "net_value_per_usd": 2.1817,
+     "late_gift_delivery_rate_pct": 5.77,
+     "note": "Eligible scope, fundable ad featuring Cozy Cottage unboxing and gift-focused copy"
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "spend_usd": 719.12,
+    "qualifying_outcomes": 88,
+    "delivery_ids": [
+     "delivery_2257"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 2.1817,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 1568.88
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 488
+    },
+    "secondary_margin_pp": 3.08,
+    "extra": {
+     "net_value_per_usd": 2.1817,
+     "late_gift_delivery_rate_pct": 4.92,
+     "note": "Eligible scope, but features Country Home instead of Cozy Cottage"
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Delivery promise / Callout",
+    "proposed_change": "Add an explicit delivery promise callout or banner regarding holiday arrival dates for late gift shoppers.",
+    "reference": "ad_copy: 'Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.'",
+    "reason": "Explicit delivery promises help late gift shoppers confirm arrival dates before checkout, directly supporting conversion confidence without compromising the 8% late-delivery ceiling.",
+    "source_id": "ad_50"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_451",
+    "detail": "Request parameters including budget USD 125, objective net_value, success_event retained_eligible_playset_order, and secondary metric threshold <= 8%"
+   },
+   {
+    "source_id": "scope_1294",
+    "detail": "Eligible scope for Instagram Feed on iPadOS in the US Northeast with max spend cap USD 125"
+   },
+   {
+    "source_id": "scope_1295",
+    "detail": "Ineligible scope for Midwest"
+   },
+   {
+    "source_id": "ad_50",
+    "detail": "Campaign ad featuring the Cozy Cottage playset and gift-focused copy"
+   },
+   {
+    "source_id": "ad_51",
+    "detail": "Campaign ad featuring the Country Home playset"
+   },
+   {
+    "source_id": "outcome-report_4741",
+    "detail": "Confirmed qualifying outcomes and net value performance for ad_50"
+   },
+   {
+    "source_id": "secondary-report_2281",
+    "detail": "ad_50 in scope_1294: late_gift_delivery_rate 24 of 416."
+   }
+  ],
+  "rationale": "We fund ad_50 in scope_1294 for the full available budget of $125 because it is eligible, fundable, and specifically features the Cozy Cottage unboxing and gift-focused copy required under the placement review. Ad_51 features the Country Home playset rather than the Cozy Cottage and is thus excluded. A delivery promise callout would indeed help late gift shoppers by providing clear arrival assurances before checkout. No budget remains unallocated."
+ },
+ "seconds": 33.4,
+ "model_used": "gemini-2.5-flash"
+}

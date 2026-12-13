@@ -1,0 +1,293 @@
+{
+ "case_id": "case_585",
+ "request": {
+  "case_id": "case_585",
+  "campaign_id": "campaign_25",
+  "question": "The latest performance deck credits one creative for retained Soundgear Clips orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-15",
+  "decision_deadline": "2026-07-18",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_1035\"\n      },\n      \"allocation_usd\": 75\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_1036\"\n      },\n      \"allocation_usd\": 35\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_1035\"\n      },\n      \"note\": \"Highest efficiency (CPO $3.58) and meets return rate limit (6.67% <= 10%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.58,\n        \"return_rate\": 6.67\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_1036\"\n      },\n      \"note\": \"Efficient performance (CPO $7.61) and meets return rate limit (7.28% <= 10%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.61,\n        \"return_rate\": 7.28\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_1035\"\n      },\n      \"note\": \"Less efficient (CPO $5.37) than ad_118 in this scope.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.37,\n        \"return_rate\": 7.59\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_585\",\n      \"detail\": \"Request to fund retained Soundgear Clips orders.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data confirming ad_118 has lower cost per outcome than ad_117 in scope_1035 and meets secondary return rate limits in all scopes.\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Scope spend caps and ad limits.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I am funding ad_118 in both scope_1035 and scope_1036 because it demonstrates superior efficiency (CPO $3.58 in scope_1035) compared to ad_117 and meets the return rate requirement of <= 10% in all tested scopes. I have allocated the full $75 available for scope_1035 and the full $35 available for scope_1036 to ad_118, totaling $110. The remaining $40 of the $150 budget is left unallocated as no other fundable cells remain within the defined scope caps.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5820,
+   "output_tokens": 794,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_25",
+    "campaign_briefs/jbl.md"
+   ],
+   "result_chars": 719
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_458",
+    "ad-limit_459",
+    "ad_117",
+    "ad_118",
+    "scope_1035",
+    "scope_1036"
+   ],
+   "result_chars": 1246
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_458",
+    "ad-limit_459",
+    "ad_117",
+    "ad_118",
+    "delivery_1885",
+    "delivery_1886",
+    "delivery_1887",
+    "outcome-report_3964",
+    "outcome-report_3966",
+    "outcome-report_3968",
+    "scope_1035",
+    "scope_1036",
+    "secondary-report_1954",
+    "secondary-report_1955",
+    "secondary-report_1956"
+   ],
+   "result_chars": 4006
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_118",
+    "scope_1035",
+    "scope_1036"
+   ],
+   "result_chars": 531
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_458",
+  "ad-limit_459",
+  "ad_117",
+  "ad_118",
+  "campaign_25",
+  "campaign_briefs/jbl.md",
+  "delivery_1885",
+  "delivery_1886",
+  "delivery_1887",
+  "outcome-report_3964",
+  "outcome-report_3966",
+  "outcome-report_3968",
+  "scope_1035",
+  "scope_1036",
+  "secondary-report_1954",
+  "secondary-report_1955",
+  "secondary-report_1956"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_585",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1035"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1036"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 40,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1035"
+    },
+    "spend_usd": 838.11,
+    "qualifying_outcomes": 234,
+    "delivery_ids": [
+     "delivery_1885"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 22,
+     "denominator": 330
+    },
+    "secondary_margin_pp": 3.33,
+    "extra": {
+     "cost_per_outcome": 3.58,
+     "return_rate": 6.67,
+     "note": "Highest efficiency (CPO $3.58) and meets return rate limit (6.67% <= 10%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1036"
+    },
+    "spend_usd": 890.5,
+    "qualifying_outcomes": 117,
+    "delivery_ids": [
+     "delivery_1887"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.28,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 55,
+     "denominator": 755
+    },
+    "secondary_margin_pp": 2.72,
+    "extra": {
+     "cost_per_outcome": 7.61,
+     "return_rate": 7.28,
+     "note": "Efficient performance (CPO $7.61) and meets return rate limit (7.28% <= 10%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1035"
+    },
+    "spend_usd": 838.11,
+    "qualifying_outcomes": 156,
+    "delivery_ids": [
+     "delivery_1886"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.59,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 55,
+     "denominator": 725
+    },
+    "secondary_margin_pp": 2.41,
+    "extra": {
+     "cost_per_outcome": 5.37,
+     "return_rate": 7.59,
+     "note": "Less efficient (CPO $5.37) than ad_118 in this scope."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_585",
+    "detail": "Request to fund retained Soundgear Clips orders."
+   },
+   {
+    "source_id": "scope_1035",
+    "detail": "Eligible California placement for JBL shoppers who opened the clips fit guide; scope cap $75."
+   },
+   {
+    "source_id": "outcome-report_3964",
+    "detail": "ad_118 in scope_1035: 234 qualifying retained_eligible_soundgear_clips_order on $838.11 spend."
+   },
+   {
+    "source_id": "secondary-report_1954",
+    "detail": "ad_118 in scope_1035: eligible_soundgear_clips_return_rate 22 of 330."
+   },
+   {
+    "source_id": "ad-limit_458",
+    "detail": "ad_118 in scope_1035 capped at $75: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "scope_1036",
+    "detail": "Eligible Florida placement for JBL shoppers who opened the clips fit guide; scope cap $35."
+   },
+   {
+    "source_id": "outcome-report_3968",
+    "detail": "ad_118 in scope_1036: 117 qualifying retained_eligible_soundgear_clips_order on $890.5 spend."
+   },
+   {
+    "source_id": "secondary-report_1956",
+    "detail": "ad_118 in scope_1036: eligible_soundgear_clips_return_rate 55 of 755."
+   }
+  ],
+  "rationale": "I am funding ad_118 in both scope_1035 and scope_1036 because it demonstrates superior efficiency (CPO $3.58 in scope_1035) compared to ad_117 and meets the return rate requirement of <= 10% in all tested scopes. I have allocated the full $75 available for scope_1035 and the full $35 available for scope_1036 to ad_118, totaling $110. The remaining $40 of the $150 budget is left unallocated as no other fundable cells remain within the defined scope caps."
+ },
+ "seconds": 15.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

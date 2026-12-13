@@ -1,0 +1,248 @@
+{
+ "case_id": "case_214",
+ "request": {
+  "case_id": "case_214",
+  "campaign_id": "campaign_19",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for first paid delivered eligible app orders? Explain which breakdown matters. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-20",
+  "decision_deadline": "2026-11-23",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_778\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_778\"\n      },\n      \"note\": \"Most efficient eligible cell (CPO $4.16) with confirmed secondary metric (7.73% delivery failure rate) meeting the 10% limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.16,\n        \"delivery_failure_rate\": 7.73\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_778\"\n      },\n      \"note\": \"Eligible but less efficient (CPO $9.56) than ad_86 in the same scope.\",\n      \"extra\": {\n        \"cost_per_outcome\": 9.56,\n        \"delivery_failure_rate\": 6.9\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Only scope_778 is eligible for funding.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_86 in scope_778 has a lower cost_per_outcome ($4.16) compared to ad_85 ($9.56) and both meet the secondary metric limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The entire $120 budget is allocated to ad_86 in scope_778, which is the only eligible scope with confirmed performance data. Ad_86 is significantly more efficient than ad_85 in this scope, with a cost per first app order of $4.16 versus $9.56. Both ads in this scope meet the secondary metric requirement of a delivery failure rate below 10%. No other scopes are eligible for funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6960,
+   "output_tokens": 564,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_19",
+    "campaign_briefs/flipkart.md"
+   ],
+   "result_chars": 755
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_777",
+    "scope_778",
+    "scope_779"
+   ],
+   "result_chars": 1182
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_85",
+    "ad_86",
+    "delivery_1505",
+    "delivery_1506",
+    "delivery_1507",
+    "delivery_1508",
+    "delivery_1509",
+    "delivery_1510",
+    "outcome-report_3166",
+    "outcome-report_3168",
+    "outcome-report_3170",
+    "outcome-report_3172",
+    "outcome-report_3174",
+    "outcome-report_3176",
+    "scope_777",
+    "scope_778",
+    "scope_779",
+    "secondary-report_1574",
+    "secondary-report_1575",
+    "secondary-report_1576",
+    "secondary-report_1577",
+    "secondary-report_1578",
+    "secondary-report_1579"
+   ],
+   "result_chars": 7183
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_86",
+    "scope_778"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_85",
+  "ad_86",
+  "campaign_19",
+  "campaign_briefs/flipkart.md",
+  "delivery_1505",
+  "delivery_1506",
+  "delivery_1507",
+  "delivery_1508",
+  "delivery_1509",
+  "delivery_1510",
+  "outcome-report_3166",
+  "outcome-report_3168",
+  "outcome-report_3170",
+  "outcome-report_3172",
+  "outcome-report_3174",
+  "outcome-report_3176",
+  "scope_777",
+  "scope_778",
+  "scope_779",
+  "secondary-report_1574",
+  "secondary-report_1575",
+  "secondary-report_1576",
+  "secondary-report_1577",
+  "secondary-report_1578",
+  "secondary-report_1579"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_214",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_778"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_778"
+    },
+    "spend_usd": 956.3,
+    "qualifying_outcomes": 230,
+    "delivery_ids": [
+     "delivery_1508"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 150,
+     "denominator": 1940
+    },
+    "secondary_margin_pp": 2.27,
+    "extra": {
+     "cost_per_outcome": 4.16,
+     "delivery_failure_rate": 7.73,
+     "note": "Most efficient eligible cell (CPO $4.16) with confirmed secondary metric (7.73% delivery failure rate) meeting the 10% limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_778"
+    },
+    "spend_usd": 956.3,
+    "qualifying_outcomes": 100,
+    "delivery_ids": [
+     "delivery_1507"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 6.9,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 580
+    },
+    "secondary_margin_pp": 3.1,
+    "extra": {
+     "cost_per_outcome": 9.56,
+     "delivery_failure_rate": 6.9,
+     "note": "Eligible but less efficient (CPO $9.56) than ad_86 in the same scope."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_214",
+    "detail": "Request: $120 budget, objective cost_per_outcome, secondary first_order_delivery_failure_rate <= 10%, cutoff 2026-11-20."
+   },
+   {
+    "source_id": "scope_778",
+    "detail": "Eligible Hyderabad placement for New app shoppers who saved an eligible clothing item; scope cap $120."
+   },
+   {
+    "source_id": "outcome-report_3172",
+    "detail": "ad_86 in scope_778: 230 qualifying first_paid_delivered_eligible_app_order on $956.3 spend."
+   },
+   {
+    "source_id": "secondary-report_1577",
+    "detail": "ad_86 in scope_778: first_order_delivery_failure_rate 150 of 1940."
+   }
+  ],
+  "rationale": "The entire $120 budget is allocated to ad_86 in scope_778, which is the only eligible scope with confirmed performance data. Ad_86 is significantly more efficient than ad_85 in this scope, with a cost per first app order of $4.16 versus $9.56. Both ads in this scope meet the secondary metric requirement of a delivery failure rate below 10%. No other scopes are eligible for funding."
+ },
+ "seconds": 13.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

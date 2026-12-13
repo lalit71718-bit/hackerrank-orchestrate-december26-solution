@@ -1,0 +1,325 @@
+{
+ "case_id": "case_296",
+ "request": {
+  "case_id": "case_296",
+  "campaign_id": "campaign_26",
+  "question": "We can run one more $155 block for Bose. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-06-16 are $18 per qualifying unit for ad_123 and $25 for ad_124. These amounts already reflect returns and offer credits. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-17",
+  "decision_deadline": "2026-06-20",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_3339859603489139747",
+     "name": "calculate",
+     "args": {
+      "expression": "192*25-1090.08"
+     }
+    },
+    {
+     "id": "call_3339859603489138204",
+     "name": "calculate",
+     "args": {
+      "expression": "240*18-1090.08"
+     }
+    }
+   ],
+   "input_tokens": 4971,
+   "output_tokens": 54,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_11469907883819520870",
+     "name": "calculate",
+     "args": {
+      "expression": "3709.92/1090.08"
+     }
+    },
+    {
+     "id": "call_11469907883819520097",
+     "name": "calculate",
+     "args": {
+      "expression": "3229.92/1090.08"
+     }
+    }
+   ],
+   "input_tokens": 5107,
+   "output_tokens": 56,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "{\n  \"request_rules\": {\n    \"unit_value_usd_by_ad\": {\n      \"ad_123\": 18,\n      \"ad_124\": 25\n    }\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1402\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1402\"\n      },\n      \"note\": \"ad_124 yields a net contribution of $3,709.92 on $1,090.08 spend (net value per $ of 3.40) using the $25 per qualifying unit contribution, and meets the <= 8% return rate limit at 4.17%.\",\n      \"extra\": {\n        \"net_contribution_usd\": 3709.92,\n        \"net_value_per_usd\": 3.4033,\n        \"unit_value_usd\": 25\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1402\"\n      },\n      \"note\": \"ad_123 yields a net contribution of $3,229.92 on $1,090.08 spend (net value per $ of 2.96) using the $18 per qualifying unit contribution, and meets the <= 8% return rate limit at 5.13%.\",\n      \"extra\": {\n        \"net_contribution_usd\": 3229.92,\n        \"net_value_per_usd\": 2.963,\n        \"unit_value_usd\": 18\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_296\",\n      \"detail\": \"Request to run one more $155 block for Bose in scope_1402 maximizing contribution using signed values $18 for ad_123 and $25 for ad_124.\"\n    },\n    {\n      \"source_id\": \"campaign_26\",\n      \"detail\": \"Campaign brief for Bose Coastal Collection.\"\n    },\n    {\n      \"source_id\": \"scope_1402\",\n      \"detail\": \"Eligible scope with max spend cap $155.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5040\",\n      \"detail\": \"ad_123 historical delivery outcome count of 240.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5042\",\n      \"detail\": \"ad_124 historical delivery outcome count of 192.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2413\",\n      \"detail\": \"ad_123 return rate 5.13% (meeting <= 8% limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2414\",\n      \"detail\": \"ad_124 return rate 4.17% (meeting <= 8% limit).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_124 should lead, committing the full $155 block to scope_1402. Using the signed contribution per unit ($25 for ad_124 vs $18 for ad_123), ad_124 generates a higher net value per dollar (3.40 vs 2.96) while staying well within the return rate threshold of 8% (4.17% actual). Both ads meet the secondary limit, but ad_124's higher unit value yields superior net contribution. Zero budget remains unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5244,
+   "output_tokens": 988,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_26",
+    "campaign_briefs/bose.md"
+   ],
+   "result_chars": 805
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1402"
+   ],
+   "result_chars": 463
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "ad_124",
+    "delivery_2402",
+    "delivery_2403",
+    "outcome-report_5040",
+    "outcome-report_5042",
+    "scope_1402",
+    "secondary-report_2413",
+    "secondary-report_2414"
+   ],
+   "result_chars": 2652
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 358
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "192*25-1090.08"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 50
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "240*18-1090.08"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 50
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "3709.92/1090.08"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 50
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "3229.92/1090.08"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 49
+  }
+ ],
+ "retrieved_ids": [
+  "ad_123",
+  "ad_124",
+  "campaign_26",
+  "campaign_briefs/bose.md",
+  "delivery_2402",
+  "delivery_2403",
+  "outcome-report_5040",
+  "outcome-report_5042",
+  "scope_1402",
+  "secondary-report_2413",
+  "secondary-report_2414"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "unit_value_usd_by_ad": {
+    "ad_123": 18.0,
+    "ad_124": 25.0
+   }
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "unit_value_usd_by_ad": {
+   "ad_123": 18.0,
+   "ad_124": 25.0
+  }
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_296",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1402"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1402"
+    },
+    "spend_usd": 1090.08,
+    "qualifying_outcomes": 192,
+    "delivery_ids": [
+     "delivery_2403"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 3.4033,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 3709.92
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 672
+    },
+    "secondary_margin_pp": 3.83,
+    "extra": {
+     "net_contribution_usd": 3709.92,
+     "net_value_per_usd": 3.4033,
+     "unit_value_usd": 25,
+     "note": "ad_124 yields a net contribution of $3,709.92 on $1,090.08 spend (net value per $ of 3.40) using the $25 per qualifying unit contribution, and meets the <= 8% return rate limit at 4.17%."
+    }
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1402"
+    },
+    "spend_usd": 1090.08,
+    "qualifying_outcomes": 240,
+    "delivery_ids": [
+     "delivery_2402"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 2.963,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 3229.92
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.13,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 936
+    },
+    "secondary_margin_pp": 2.87,
+    "extra": {
+     "net_contribution_usd": 3229.92,
+     "net_value_per_usd": 2.963,
+     "unit_value_usd": 18,
+     "note": "ad_123 yields a net contribution of $3,229.92 on $1,090.08 spend (net value per $ of 2.96) using the $18 per qualifying unit contribution, and meets the <= 8% return rate limit at 5.13%."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_296",
+    "detail": "Request to run one more $155 block for Bose in scope_1402 maximizing contribution using signed values $18 for ad_123 and $25 for ad_124."
+   },
+   {
+    "source_id": "campaign_26",
+    "detail": "Campaign brief for Bose Coastal Collection."
+   },
+   {
+    "source_id": "scope_1402",
+    "detail": "Eligible scope with max spend cap $155."
+   },
+   {
+    "source_id": "outcome-report_5040",
+    "detail": "ad_123 historical delivery outcome count of 240."
+   },
+   {
+    "source_id": "outcome-report_5042",
+    "detail": "ad_124 historical delivery outcome count of 192."
+   },
+   {
+    "source_id": "secondary-report_2413",
+    "detail": "ad_123 return rate 5.13% (meeting <= 8% limit)."
+   },
+   {
+    "source_id": "secondary-report_2414",
+    "detail": "ad_124 return rate 4.17% (meeting <= 8% limit)."
+   }
+  ],
+  "rationale": "Ad_124 should lead, committing the full $155 block to scope_1402. Using the signed contribution per unit ($25 for ad_124 vs $18 for ad_123), ad_124 generates a higher net value per dollar (3.40 vs 2.96) while staying well within the return rate threshold of 8% (4.17% actual). Both ads meet the secondary limit, but ad_124's higher unit value yields superior net contribution. Zero budget remains unallocated."
+ },
+ "seconds": 40.1,
+ "model_used": "gemini-2.5-flash"
+}

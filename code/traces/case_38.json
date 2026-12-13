@@ -1,0 +1,227 @@
+{
+ "case_id": "case_38",
+ "request": {
+  "case_id": "case_38",
+  "campaign_id": "campaign_15",
+  "question": "Which creative earns the next $145 when the client is optimizing for fulfilled featured multipack orders and caps the stock-related cancellation rate at 8%? Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_329\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_329\"\n      },\n      \"note\": \"Most efficient creative (CPO $2.62) in the only eligible scope.\",\n      \"extra\": {\n        \"cost_per_outcome\": 2.62,\n        \"stock_related_cancellation_rate\": 8.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_329\"\n      },\n      \"note\": \"Less efficient creative (CPO $3.31) compared to ad_67.\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.31,\n        \"stock_related_cancellation_rate\": 6.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_38\",\n      \"detail\": \"Client request for $145 allocation optimizing for fulfilled featured multipack orders with <= 8% cancellation rate.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data shows ad_67 has a lower CPO ($2.62) than ad_68 ($3.31) in scope_329, both meeting the 8% cancellation rate limit.\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"scope_329 is the only eligible scope for this campaign.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the full $145 to ad_67 in scope_329 because it is the most efficient creative, achieving a cost per outcome of $2.62 compared to $3.31 for ad_68. Both creatives meet the required stock-related cancellation rate limit of 8%. No other scopes are eligible for funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5424,
+   "output_tokens": 577,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_15",
+    "campaign_briefs/red-bull.md"
+   ],
+   "result_chars": 740
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_329",
+    "scope_330"
+   ],
+   "result_chars": 817
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_67",
+    "ad_68",
+    "delivery_814",
+    "delivery_815",
+    "delivery_816",
+    "outcome-report_1628",
+    "outcome-report_1630",
+    "outcome-report_1632",
+    "scope_329",
+    "scope_330",
+    "secondary-report_883",
+    "secondary-report_884",
+    "secondary-report_885"
+   ],
+   "result_chars": 3633
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_67",
+    "scope_329"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_67",
+  "ad_68",
+  "campaign_15",
+  "campaign_briefs/red-bull.md",
+  "delivery_814",
+  "delivery_815",
+  "delivery_816",
+  "outcome-report_1628",
+  "outcome-report_1630",
+  "outcome-report_1632",
+  "scope_329",
+  "scope_330",
+  "secondary-report_883",
+  "secondary-report_884",
+  "secondary-report_885"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_38",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_329"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_329"
+    },
+    "spend_usd": 1007.36,
+    "qualifying_outcomes": 384,
+    "delivery_ids": [
+     "delivery_814"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 82,
+     "denominator": 1025
+    },
+    "secondary_margin_pp": 0.0,
+    "extra": {
+     "cost_per_outcome": 2.62,
+     "stock_related_cancellation_rate": 8.0,
+     "note": "Most efficient creative (CPO $2.62) in the only eligible scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_329"
+    },
+    "spend_usd": 1007.36,
+    "qualifying_outcomes": 304,
+    "delivery_ids": [
+     "delivery_815"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.31,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 800
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 3.31,
+     "stock_related_cancellation_rate": 6.0,
+     "note": "Less efficient creative (CPO $3.31) compared to ad_67."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_38",
+    "detail": "Client request for $145 allocation optimizing for fulfilled featured multipack orders with <= 8% cancellation rate."
+   },
+   {
+    "source_id": "scope_329",
+    "detail": "Eligible Greater London placement for Shoppers adding drinks to a festive grocery order; scope cap $None."
+   },
+   {
+    "source_id": "outcome-report_1628",
+    "detail": "ad_67 in scope_329: 384 qualifying fulfilled_featured_multipack_order on $1007.36 spend."
+   },
+   {
+    "source_id": "secondary-report_883",
+    "detail": "ad_67 in scope_329: stock_related_cancellation_rate 82 of 1025."
+   }
+  ],
+  "rationale": "I allocated the full $145 to ad_67 in scope_329 because it is the most efficient creative, achieving a cost per outcome of $2.62 compared to $3.31 for ad_68. Both creatives meet the required stock-related cancellation rate limit of 8%. No other scopes are eligible for funding."
+ },
+ "seconds": 12.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

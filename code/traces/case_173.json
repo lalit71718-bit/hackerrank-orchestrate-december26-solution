@@ -1,0 +1,248 @@
+{
+ "case_id": "case_173",
+ "request": {
+  "case_id": "case_173",
+  "campaign_id": "campaign_15",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled featured multipack orders? Explain which breakdown matters. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_736\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_736\"\n      },\n      \"note\": \"Most efficient eligible cell (cost_per_outcome: $4.43).\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.43,\n        \"stock_related_cancellation_rate\": 5.38\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_736\"\n      },\n      \"note\": \"Less efficient eligible alternative (cost_per_outcome: $11.62).\",\n      \"extra\": {\n        \"cost_per_outcome\": 11.62,\n        \"stock_related_cancellation_rate\": 5.56\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_736\",\n      \"detail\": \"Only eligible scope with remaining budget capacity.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data for ad_68 and ad_67 in scope_736.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The entire $145 budget is allocated to ad_68 in scope_736, as it is the most efficient eligible cell with a cost per outcome of $4.43 and a cancellation rate of 5.38%, well within the 8% limit. Scope 736 is the only eligible scope with available budget capacity. The breakdown by cost per outcome is the primary driver for this decision, ensuring the most efficient delivery for fulfilled featured multipack orders.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6932,
+   "output_tokens": 527,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_15",
+    "campaign_briefs/red-bull.md"
+   ],
+   "result_chars": 740
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_735",
+    "scope_736",
+    "scope_737"
+   ],
+   "result_chars": 1200
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_67",
+    "ad_68",
+    "delivery_1434",
+    "delivery_1435",
+    "delivery_1436",
+    "delivery_1437",
+    "delivery_1438",
+    "delivery_1439",
+    "outcome-report_3019",
+    "outcome-report_3021",
+    "outcome-report_3023",
+    "outcome-report_3025",
+    "outcome-report_3027",
+    "outcome-report_3029",
+    "scope_735",
+    "scope_736",
+    "scope_737",
+    "secondary-report_1503",
+    "secondary-report_1504",
+    "secondary-report_1505",
+    "secondary-report_1506",
+    "secondary-report_1507",
+    "secondary-report_1508"
+   ],
+   "result_chars": 7140
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_68",
+    "scope_736"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_67",
+  "ad_68",
+  "campaign_15",
+  "campaign_briefs/red-bull.md",
+  "delivery_1434",
+  "delivery_1435",
+  "delivery_1436",
+  "delivery_1437",
+  "delivery_1438",
+  "delivery_1439",
+  "outcome-report_3019",
+  "outcome-report_3021",
+  "outcome-report_3023",
+  "outcome-report_3025",
+  "outcome-report_3027",
+  "outcome-report_3029",
+  "scope_735",
+  "scope_736",
+  "scope_737",
+  "secondary-report_1503",
+  "secondary-report_1504",
+  "secondary-report_1505",
+  "secondary-report_1506",
+  "secondary-report_1507",
+  "secondary-report_1508"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_173",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_736"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_736"
+    },
+    "spend_usd": 929.6,
+    "qualifying_outcomes": 210,
+    "delivery_ids": [
+     "delivery_1437"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 744
+    },
+    "secondary_margin_pp": 2.62,
+    "extra": {
+     "cost_per_outcome": 4.43,
+     "stock_related_cancellation_rate": 5.38,
+     "note": "Most efficient eligible cell (cost_per_outcome: $4.43)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_736"
+    },
+    "spend_usd": 929.6,
+    "qualifying_outcomes": 80,
+    "delivery_ids": [
+     "delivery_1436"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 34,
+     "denominator": 612
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "cost_per_outcome": 11.62,
+     "stock_related_cancellation_rate": 5.56,
+     "note": "Less efficient eligible alternative (cost_per_outcome: $11.62)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_173",
+    "detail": "Request: $145 budget, objective cost_per_outcome, secondary stock_related_cancellation_rate <= 8%, cutoff 2026-12-19."
+   },
+   {
+    "source_id": "scope_736",
+    "detail": "Only eligible scope with remaining budget capacity."
+   },
+   {
+    "source_id": "outcome-report_3025",
+    "detail": "ad_68 in scope_736: 210 qualifying fulfilled_featured_multipack_order on $929.6 spend."
+   },
+   {
+    "source_id": "secondary-report_1506",
+    "detail": "ad_68 in scope_736: stock_related_cancellation_rate 40 of 744."
+   }
+  ],
+  "rationale": "The entire $145 budget is allocated to ad_68 in scope_736, as it is the most efficient eligible cell with a cost per outcome of $4.43 and a cancellation rate of 5.38%, well within the 8% limit. Scope 736 is the only eligible scope with available budget capacity. The breakdown by cost per outcome is the primary driver for this decision, ensuring the most efficient delivery for fulfilled featured multipack orders."
+ },
+ "seconds": 15.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

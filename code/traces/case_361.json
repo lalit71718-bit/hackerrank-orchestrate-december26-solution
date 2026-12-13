@@ -1,0 +1,227 @@
+{
+ "case_id": "case_361",
+ "request": {
+  "case_id": "case_361",
+  "campaign_id": "campaign_19",
+  "question": "Which creative earns the next $120 when the client is optimizing for first paid delivered eligible app orders and caps the first-order delivery failure rate at 10%? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-21",
+  "decision_deadline": "2026-11-24",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_513\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_513\"\n      },\n      \"note\": \"Most efficient ad in the eligible scope (Hyderabad) with a cost per outcome of $3.79.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 3.79,\n        \"first_order_delivery_failure_rate_pct\": 10.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_513\"\n      },\n      \"note\": \"Rejected; higher cost per outcome ($5.37) compared to ad_85.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.37,\n        \"first_order_delivery_failure_rate_pct\": 8.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_361\",\n      \"detail\": \"Request for $120 allocation in Hyderabad (scope_513) optimizing for first paid delivered eligible app orders.\"\n    },\n    {\n      \"source_id\": \"scope_513\",\n      \"detail\": \"Only eligible scope for this booking.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2276\",\n      \"detail\": \"Confirmed performance for ad_85 in scope_513.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1164\",\n      \"detail\": \"Confirmed secondary metric for ad_85 in scope_513 (10.0% failure rate, meets <= 10% limit).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_85 is the most efficient performer in the only eligible scope (Hyderabad), with a cost per outcome of $3.79 compared to $5.37 for ad_86. Both ads meet the secondary metric limit of <= 10% failure rate. Therefore, the full $120 budget is allocated to ad_85 in scope_513 to maximize the number of first paid delivered eligible app orders.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5458,
+   "output_tokens": 640,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_19",
+    "campaign_briefs/flipkart.md"
+   ],
+   "result_chars": 755
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_513",
+    "scope_514"
+   ],
+   "result_chars": 843
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_85",
+    "ad_86",
+    "delivery_1095",
+    "delivery_1096",
+    "delivery_1097",
+    "outcome-report_2276",
+    "outcome-report_2278",
+    "outcome-report_2280",
+    "scope_513",
+    "scope_514",
+    "secondary-report_1164",
+    "secondary-report_1165",
+    "secondary-report_1166"
+   ],
+   "result_chars": 3666
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_85",
+    "scope_513"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_85",
+  "ad_86",
+  "campaign_19",
+  "campaign_briefs/flipkart.md",
+  "delivery_1095",
+  "delivery_1096",
+  "delivery_1097",
+  "outcome-report_2276",
+  "outcome-report_2278",
+  "outcome-report_2280",
+  "scope_513",
+  "scope_514",
+  "secondary-report_1164",
+  "secondary-report_1165",
+  "secondary-report_1166"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_361",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_513"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_513"
+    },
+    "spend_usd": 708.62,
+    "qualifying_outcomes": 187,
+    "delivery_ids": [
+     "delivery_1095"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 87,
+     "denominator": 870
+    },
+    "secondary_margin_pp": 0.0,
+    "extra": {
+     "cost_per_outcome_usd": 3.79,
+     "first_order_delivery_failure_rate_pct": 10.0,
+     "note": "Most efficient ad in the eligible scope (Hyderabad) with a cost per outcome of $3.79."
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_513"
+    },
+    "spend_usd": 708.62,
+    "qualifying_outcomes": 132,
+    "delivery_ids": [
+     "delivery_1096"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 88,
+     "denominator": 1100
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome_usd": 5.37,
+     "first_order_delivery_failure_rate_pct": 8.0,
+     "note": "Rejected; higher cost per outcome ($5.37) compared to ad_85."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_361",
+    "detail": "Request for $120 allocation in Hyderabad (scope_513) optimizing for first paid delivered eligible app orders."
+   },
+   {
+    "source_id": "scope_513",
+    "detail": "Only eligible scope for this booking."
+   },
+   {
+    "source_id": "outcome-report_2276",
+    "detail": "Confirmed performance for ad_85 in scope_513."
+   },
+   {
+    "source_id": "secondary-report_1164",
+    "detail": "Confirmed secondary metric for ad_85 in scope_513 (10.0% failure rate, meets <= 10% limit)."
+   }
+  ],
+  "rationale": "Ad_85 is the most efficient performer in the only eligible scope (Hyderabad), with a cost per outcome of $3.79 compared to $5.37 for ad_86. Both ads meet the secondary metric limit of <= 10% failure rate. Therefore, the full $120 budget is allocated to ad_85 in scope_513 to maximize the number of first paid delivered eligible app orders."
+ },
+ "seconds": 13.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

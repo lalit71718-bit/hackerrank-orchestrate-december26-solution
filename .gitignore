@@ -1,0 +1,14 @@
+log.txt
+agent-trace.zip
+chat_transcript.zip
+code.zip
+code/.env
+code/runs/
+code/cache/
+__pycache__/
+pair_bundle.zip
+code.previous.zip
+agent-trace/
+output.csv
+pair_bundle/
+submission-stage/

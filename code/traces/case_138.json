@@ -1,0 +1,366 @@
+{
+ "case_id": "case_138",
+ "request": {
+  "case_id": "case_138",
+  "campaign_id": "campaign_04",
+  "question": "Cadbury’s Secret Santa team wants to try an earlier prompt to find a participating poster. Fund the supported London and West Midlands rollout first. Price the London video experiment from the signed production note and say whether both arms can settle by December 13. Count a gift claim once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-09",
+  "decision_deadline": "2026-12-11",
+  "budget_usd": 181,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_12286556414712903650",
+     "name": "plan_test_feasibility",
+     "args": {
+      "reporting_days": 2,
+      "start_date": "2026-12-10",
+      "delivery_days": 19,
+      "result_needed_by": "2026-12-13",
+      "arms": 2,
+      "cost_per_arm_usd": 23,
+      "one_time_fees_usd": 0,
+      "rollout_allocated_usd": 135
+     }
+    }
+   ],
+   "input_tokens": 5891,
+   "output_tokens": 104,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_295\"\n      },\n      \"allocation_usd\": 58.0\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_296\"\n      },\n      \"allocation_usd\": 77.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_295\"\n      },\n      \"note\": \"Funded up to ad limit ($58) in Greater London. Cost per outcome $4.67, secondary rate 5.88% (<= 8% limit).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.67,\n        \"secondary_rate_pct\": 5.88\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_296\"\n      },\n      \"note\": \"Funded up to scope max spend ($77) in West Midlands. Cost per outcome $6.22, secondary rate 6.25% (<= 8% limit).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.22,\n        \"secondary_rate_pct\": 6.25\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_295\"\n      },\n      \"note\": \"Rejected in Greater London because secondary rate (10.17%) exceeds the <= 8% limit.\",\n      \"extra\": {\n        \"secondary_rate_pct\": 10.17\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"Video prompt timing / overlay\",\n      \"proposed_change\": \"Introduce an earlier prompt to find a participating poster starting 2026-12-10 as per production note.\",\n      \"reference\": \"ad-limit_22\",\n      \"reason\": \"Test earlier prompt in London to improve Secret Santa participation.\",\n      \"source_id\": \"ad-limit_22\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Arm 1 (Existing booth cut)\",\n        \"Arm 2 (New London overlay)\"\n      ],\n      \"varied\": [\n        \"Earlier prompt / new overlay\"\n      ],\n      \"held_fixed\": [\n        \"Greater London audience\",\n        \"Facebook feed placement\",\n        \"Media cost ($23 per arm)\"\n      ],\n      \"decision_rule\": \"Switch to the new overlay if cost per outcome improves and the rejected eligible area_claim_rate stays <= 8% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_138\",\n      \"detail\": \"Request parameters including USD 181 budget and as_of 2026-12-09\"\n    },\n    {\n      \"source_id\": \"scope_295\",\n      \"detail\": \"Greater London scope spend cap ($76) and ad_21 limit ($58)\"\n    },\n    {\n      \"source_id\": \"scope_296\",\n      \"detail\": \"West Midlands scope spend cap ($77)\"\n    },\n    {\n      \"source_id\": \"ad-limit_22\",\n      \"detail\": \"Production note: 2 arms, $23/arm, 19 unique eligible people per arm, 19 delivery days + 2 review days = 21 total days, ready on 2026-12-31\"\n    },\n    {\n      \"outcome-report_1523\",\n      \"detail\": \"ad_21 Greater London confirmed outcomes and primary/secondary metrics\"\n    },\n    {\n      \"outcome-report_1525\",\n      \"detail\": \"ad_23 West Midlands confirmed outcomes and primary/secondary metrics\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund the supported rollout across Greater London (ad_21 up to its $58 ad limit) and West Midlands (ad_23 up to its $77 scope spend cap), totaling $135 in rollout spend. The remaining $46 exactly matches the estimated cost for the 2-arm London video experiment ($23 per arm, total $46). However, based on the signed production note (19 delivery days starting Dec 10 plus 2 days for claims review), results will be ready on December 31, 2026, so both arms cannot settle by December 13. Unallocated rollout budget is $0, leaving $46 dedicated to the test.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6097,
+   "output_tokens": 1242,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_295\"\n      },\n      \"allocation_usd\": 58.0\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_296\"\n      },\n      \"allocation_usd\": 77.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_295\"\n      },\n      \"note\": \"Funded up to ad limit ($58) in Greater London. Cost per outcome $4.67, secondary rate 5.88% (<= 8% limit).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.67,\n        \"secondary_rate_pct\": 5.88\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_296\"\n      },\n      \"note\": \"Funded up to scope max spend ($77) in West Midlands. Cost per outcome $6.22, secondary rate 6.25% (<= 8% limit).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.22,\n        \"secondary_rate_pct\": 6.25\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_295\"\n      },\n      \"note\": \"Rejected in Greater London because secondary rate (10.17%) exceeds the <= 8% limit.\",\n      \"extra\": {\n        \"secondary_rate_pct\": 10.17\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"Video prompt timing / overlay\",\n      \"proposed_change\": \"Introduce an earlier prompt to find a participating poster starting 2026-12-10 as per production note.\",\n      \"reference\": \"ad-limit_22\",\n      \"reason\": \"Test earlier prompt in London to improve Secret Santa participation.\",\n      \"source_id\": \"ad-limit_22\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Arm 1\",\n        \"Arm 2\"\n      ],\n      \"varied\": [\n        \"Earlier prompt / new overlay\"\n      ],\n      \"held_fixed\": [\n        \"Greater London audience\",\n        \"Facebook feed placement\",\n        \"Media cost ($23 per arm)\"\n      ],\n      \"decision_rule\": \"Switch to the new overlay if cost per outcome improves and the rejected eligible area claim rate stays <= 8% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_138\",\n      \"detail\": \"Request parameters including USD 181 budget and as_of 2026-12-09\"\n    },\n    {\n      \"source_id\": \"scope_295\",\n      \"detail\": \"Greater London scope spend cap ($76) and ad_21 limit ($58)\"\n    },\n    {\n      \"source_id\": \"scope_296\",\n      \"detail\": \"West Midlands scope spend cap ($77)\"\n    },\n    {\n      \"source_id\": \"ad-limit_22\",\n      \"detail\": \"Production note: 2 arms, $23/arm, 19 delivery days + 2 review days = 21 total days, ready on 2026-12-31\"\n    },\n    {\n      \"source_id\": \"outcome-report_1523\",\n      \"detail\": \"ad_21 Greater London confirmed outcomes and primary/secondary metrics\"\n    },\n    {\n      \"source_id\": \"outcome-report_1525\",\n      \"detail\": \"ad_23 West Midlands confirmed outcomes and primary/secondary metrics\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund the supported rollout across Greater London (ad_21 up to its $58 ad limit) and West Midlands (ad_23 up to its $77 scope spend cap), totaling $135 in rollout spend. The remaining $46 exactly matches the estimated cost for the 2-arm London video experiment ($23 per arm, total $46). However, based on the signed production note (19 delivery days starting Dec 10 plus 2 days for claims review), results will be ready on December 31, 2026, so both arms cannot settle by December 13. Unallocated rollout budget is $0, leaving $46 dedicated to the test.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7357,
+   "output_tokens": 1233,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_04",
+    "campaign_briefs/cadbury.md"
+   ],
+   "result_chars": 1158
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_22",
+    "ad-limit_23",
+    "ad_21",
+    "scope_295",
+    "scope_296"
+   ],
+   "result_chars": 1469
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_22",
+    "ad_21",
+    "ad_23",
+    "delivery_762",
+    "delivery_763",
+    "delivery_764",
+    "outcome-report_1523",
+    "outcome-report_1525",
+    "outcome-report_1527",
+    "scope_295",
+    "scope_296",
+    "secondary-report_831",
+    "secondary-report_832",
+    "secondary-report_833"
+   ],
+   "result_chars": 4161
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_21",
+    "ad_23",
+    "scope_295",
+    "scope_296"
+   ],
+   "result_chars": 527
+  },
+  {
+   "tool": "plan_test_feasibility",
+   "args": {
+    "reporting_days": 2,
+    "start_date": "2026-12-10",
+    "delivery_days": 19,
+    "result_needed_by": "2026-12-13",
+    "arms": 2,
+    "cost_per_arm_usd": 23,
+    "one_time_fees_usd": 0,
+    "rollout_allocated_usd": 135
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 198
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_22",
+  "ad-limit_23",
+  "ad_21",
+  "ad_23",
+  "campaign_04",
+  "campaign_briefs/cadbury.md",
+  "delivery_762",
+  "delivery_763",
+  "delivery_764",
+  "outcome-report_1523",
+  "outcome-report_1525",
+  "outcome-report_1527",
+  "scope_295",
+  "scope_296",
+  "secondary-report_831",
+  "secondary-report_832",
+  "secondary-report_833"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_138",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "allocation_usd": 58
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_296"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 46,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "spend_usd": 112,
+    "qualifying_outcomes": 24,
+    "delivery_ids": [
+     "delivery_762"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 51
+    },
+    "secondary_margin_pp": 2.12,
+    "extra": {
+     "cost_per_outcome_usd": 4.67,
+     "secondary_rate_pct": 5.88,
+     "note": "Funded up to ad limit ($58) in Greater London. Cost per outcome $4.67, secondary rate 5.88% (<= 8% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_296"
+    },
+    "spend_usd": 112,
+    "qualifying_outcomes": 18,
+    "delivery_ids": [
+     "delivery_763"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 48
+    },
+    "secondary_margin_pp": 1.75,
+    "extra": {
+     "cost_per_outcome_usd": 6.22,
+     "secondary_rate_pct": 6.25,
+     "note": "Funded up to scope max spend ($77) in West Midlands. Cost per outcome $6.22, secondary rate 6.25% (<= 8% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "spend_usd": 112,
+    "qualifying_outcomes": 31,
+    "delivery_ids": [
+     "delivery_764"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 10.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": false,
+     "numerator": 6,
+     "denominator": 59
+    },
+    "secondary_margin_pp": -2.17,
+    "extra": {
+     "secondary_rate_pct": 10.17,
+     "note": "Rejected in Greater London because secondary rate (10.17%) exceeds the <= 8% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "Video prompt timing / overlay",
+    "proposed_change": "Introduce an earlier prompt to find a participating poster starting 2026-12-10 as per production note.",
+    "reference": "ad-limit_22",
+    "reason": "Test earlier prompt in London to improve Secret Santa participation.",
+    "source_id": "ad-limit_22"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Arm 1",
+     "Arm 2"
+    ],
+    "varied": [
+     "Earlier prompt / new overlay"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "Facebook feed placement",
+     "Media cost ($23 per arm)"
+    ],
+    "decision_rule": "Switch to the new overlay if cost per outcome improves and the rejected eligible area claim rate stays <= 8% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_138",
+    "detail": "Request parameters including USD 181 budget and as_of 2026-12-09"
+   },
+   {
+    "source_id": "scope_295",
+    "detail": "Greater London scope spend cap ($76) and ad_21 limit ($58)"
+   },
+   {
+    "source_id": "scope_296",
+    "detail": "West Midlands scope spend cap ($77)"
+   },
+   {
+    "source_id": "ad-limit_22",
+    "detail": "Production note: 2 arms, $23/arm, 19 delivery days + 2 review days = 21 total days, ready on 2026-12-31"
+   },
+   {
+    "source_id": "outcome-report_1523",
+    "detail": "ad_21 Greater London confirmed outcomes and primary/secondary metrics"
+   },
+   {
+    "source_id": "outcome-report_1525",
+    "detail": "ad_23 West Midlands confirmed outcomes and primary/secondary metrics"
+   },
+   {
+    "source_id": "secondary-report_831",
+    "detail": "ad_21 in scope_295: rejected_eligible_area_claim_rate 3 of 51."
+   },
+   {
+    "source_id": "secondary-report_832",
+    "detail": "ad_23 in scope_296: rejected_eligible_area_claim_rate 3 of 48."
+   }
+  ],
+  "rationale": "We fund the supported rollout across Greater London (ad_21 up to its $58 ad limit) and West Midlands (ad_23 up to its $77 scope spend cap), totaling $135 in rollout spend. The remaining $46 exactly matches the estimated cost for the 2-arm London video experiment ($23 per arm, total $46). However, based on the signed production note (19 delivery days starting Dec 10 plus 2 days for claims review), results will be ready on December 31, 2026, so both arms cannot settle by December 13. Unallocated rollout budget is $0, leaving $46 dedicated to the test."
+ },
+ "seconds": 40.1,
+ "model_used": "gemini-2.5-flash"
+}

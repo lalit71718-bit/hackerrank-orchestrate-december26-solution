@@ -1,0 +1,227 @@
+{
+ "case_id": "case_461",
+ "request": {
+  "case_id": "case_461",
+  "campaign_id": "campaign_21",
+  "question": "Which creative earns the next $130 when the client is optimizing for fulfilled first app orders and caps the seven-day uninstall rate at 10%? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-18",
+  "decision_deadline": "2026-10-22",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_560\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_560\"\n      },\n      \"note\": \"Most efficient performer in the eligible scope (scope_560) with a confirmed cost_per_outcome of $3.69 and a seven-day uninstall rate of 10.0%, meeting the <= 10% limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.69,\n        \"seven_day_uninstall_rate\": 10.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_560\"\n      },\n      \"note\": \"Alternative in scope_560; less efficient with a cost_per_outcome of $4.85.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.85,\n        \"seven_day_uninstall_rate\": 8.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_560\",\n      \"detail\": \"Only eligible scope for funding.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2437\",\n      \"detail\": \"Confirmed performance for ad_97 in scope_560.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1235\",\n      \"detail\": \"Confirmed seven-day uninstall rate for ad_97 in scope_560.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 97 is the most efficient performer in the only eligible scope (scope_560), with a cost per fulfilled first app order of $3.69 compared to $4.85 for ad 98. Both ads meet the secondary metric limit of a 10% seven-day uninstall rate. Therefore, the entire $130 budget is allocated to ad 97 in scope 560 to maximize outcomes.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5439,
+   "output_tokens": 599,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_21",
+    "campaign_briefs/puma.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_560",
+    "scope_561"
+   ],
+   "result_chars": 816
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_97",
+    "ad_98",
+    "delivery_1166",
+    "delivery_1167",
+    "delivery_1168",
+    "outcome-report_2437",
+    "outcome-report_2439",
+    "outcome-report_2441",
+    "scope_560",
+    "scope_561",
+    "secondary-report_1235",
+    "secondary-report_1236",
+    "secondary-report_1237"
+   ],
+   "result_chars": 3635
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_97",
+    "scope_560"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_97",
+  "ad_98",
+  "campaign_21",
+  "campaign_briefs/puma.md",
+  "delivery_1166",
+  "delivery_1167",
+  "delivery_1168",
+  "outcome-report_2437",
+  "outcome-report_2439",
+  "outcome-report_2441",
+  "scope_560",
+  "scope_561",
+  "secondary-report_1235",
+  "secondary-report_1236",
+  "secondary-report_1237"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_461",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_560"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_560"
+    },
+    "spend_usd": 775.4,
+    "qualifying_outcomes": 210,
+    "delivery_ids": [
+     "delivery_1166"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 67,
+     "denominator": 670
+    },
+    "secondary_margin_pp": 0.0,
+    "extra": {
+     "cost_per_outcome": 3.69,
+     "seven_day_uninstall_rate": 10.0,
+     "note": "Most efficient performer in the eligible scope (scope_560) with a confirmed cost_per_outcome of $3.69 and a seven-day uninstall rate of 10.0%, meeting the <= 10% limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_560"
+    },
+    "spend_usd": 775.4,
+    "qualifying_outcomes": 160,
+    "delivery_ids": [
+     "delivery_1167"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.85,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 500
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 4.85,
+     "seven_day_uninstall_rate": 8.0,
+     "note": "Alternative in scope_560; less efficient with a cost_per_outcome of $4.85."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_461",
+    "detail": "Request: $130 budget, objective cost_per_outcome, secondary seven_day_uninstall_rate <= 10%, cutoff 2026-10-18."
+   },
+   {
+    "source_id": "scope_560",
+    "detail": "Only eligible scope for funding."
+   },
+   {
+    "source_id": "outcome-report_2437",
+    "detail": "Confirmed performance for ad_97 in scope_560."
+   },
+   {
+    "source_id": "secondary-report_1235",
+    "detail": "Confirmed seven-day uninstall rate for ad_97 in scope_560."
+   }
+  ],
+  "rationale": "Ad 97 is the most efficient performer in the only eligible scope (scope_560), with a cost per fulfilled first app order of $3.69 compared to $4.85 for ad 98. Both ads meet the secondary metric limit of a 10% seven-day uninstall rate. Therefore, the entire $130 budget is allocated to ad 97 in scope 560 to maximize outcomes."
+ },
+ "seconds": 12.9,
+ "model_used": "gemini-3.1-flash-lite"
+}

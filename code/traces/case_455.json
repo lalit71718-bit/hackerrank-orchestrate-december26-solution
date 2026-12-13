@@ -1,0 +1,347 @@
+{
+ "case_id": "case_455",
+ "request": {
+  "case_id": "case_455",
+  "campaign_id": "campaign_19",
+  "question": "The Hyderabad account has two near-identical first-order assets. Check the actual delivered message and the current placement handoff before releasing the budget. State what the comparison supports and a useful next test inside the approved language. Credit one first app order once it is paid, delivered, and eligible for the campaign. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-11-19",
+  "decision_deadline": "2026-11-22",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"excluded_ad_ids\": [\n      \"ad_216\"\n    ]\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"note\": \"Funded as the only variant meeting the language requirement (Telugu body copy) for the Hyderabad inventory.\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.38,\n        \"secondary_metric_pct\": 7.81\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_216\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"note\": \"Rejected because the English body copy does not meet the Hyderabad inventory requirement for Telugu offer explanation.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.47,\n        \"secondary_metric_pct\": 7.46\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"element\": \"Body Copy\",\n      \"proposed_change\": \"Test a variation of the Telugu copy that emphasizes the 'first-order' benefit more prominently in the first sentence.\",\n      \"reference\": \"ad_217 copy line: 'ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.'\",\n      \"reason\": \"The current Telugu copy is compliant, but testing a more benefit-driven opening could improve the conversion rate compared to the current 7.38 USD cost per outcome.\",\n      \"source_id\": \"ad-limit_922\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_455\",\n      \"arms\": [\n        \"ad_216\",\n        \"ad_217\"\n      ],\n      \"varied\": [\n        \"Body copy language (English vs. Telugu)\"\n      ],\n      \"held_fixed\": [\n        \"Image\",\n        \"CTA\",\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\"\n      ],\n      \"finding\": \"ad_216 (English) achieved a lower cost per outcome (5.47 USD vs 7.38 USD) but failed the language requirement for the Hyderabad market. ad_217 (Telugu) met the language requirement and the secondary metric limit (7.81% < 10%).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current Telugu Copy\",\n        \"Benefit-Focused Telugu Copy\"\n      ],\n      \"varied\": [\n        \"Body copy messaging\"\n      ],\n      \"held_fixed\": [\n        \"Image\",\n        \"CTA\",\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\"\n      ],\n      \"decision_rule\": \"Switch to the new copy if the cost per outcome decreases and the first_order_delivery_failure_rate remains <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_921\",\n      \"detail\": \"Requires Telugu body copy for Hyderabad inventory.\"\n    },\n    {\n      \"source_id\": \"ad-limit_922\",\n      \"detail\": \"Requires Telugu body copy for Hyderabad inventory.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5269\",\n      \"detail\": \"Confirmed outcomes for ad_217.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2291\",\n      \"detail\": \"Confirmed secondary metric for ad_217.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The Hyderabad inventory requires Telugu body copy, which only ad_217 provides. Although ad_216 had a lower cost per outcome, it is excluded for failing the language requirement. ad_217 is funded for the full 120 USD as it meets both the language requirement and the secondary metric limit. A follow-up test is proposed to optimize the Telugu copy's performance.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7915,
+   "output_tokens": 1131,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_19",
+    "campaign_briefs/flipkart.md"
+   ],
+   "result_chars": 755
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_918",
+    "ad-limit_920",
+    "ad-limit_921",
+    "ad-limit_922",
+    "ad_216",
+    "ad_217",
+    "scope_1301",
+    "scope_1302"
+   ],
+   "result_chars": 2001
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_921",
+    "ad-limit_922",
+    "ad_216",
+    "ad_217",
+    "ad_90",
+    "delivery_2265",
+    "delivery_2266",
+    "delivery_2267",
+    "outcome-report_4763",
+    "outcome-report_5268",
+    "outcome-report_5269",
+    "scope_1301",
+    "scope_1302",
+    "secondary-report_2290",
+    "secondary-report_2291",
+    "secondary-report_2292"
+   ],
+   "result_chars": 5020
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_216",
+    "scope_1301"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_455",
+    "ad_216",
+    "ad_217",
+    "delivery_2265",
+    "delivery_2266",
+    "outcome-report_5268",
+    "outcome-report_5269",
+    "scope_1301",
+    "secondary-report_2290",
+    "secondary-report_2291"
+   ],
+   "result_chars": 2436
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_216"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_216"
+   ],
+   "result_chars": 1190
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_217"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_217"
+   ],
+   "result_chars": 1191
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_455",
+  "ad-limit_918",
+  "ad-limit_920",
+  "ad-limit_921",
+  "ad-limit_922",
+  "ad_216",
+  "ad_217",
+  "ad_90",
+  "campaign_19",
+  "campaign_briefs/flipkart.md",
+  "delivery_2265",
+  "delivery_2266",
+  "delivery_2267",
+  "outcome-report_4763",
+  "outcome-report_5268",
+  "outcome-report_5269",
+  "scope_1301",
+  "scope_1302",
+  "secondary-report_2290",
+  "secondary-report_2291",
+  "secondary-report_2292"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [
+    "ad_216"
+   ]
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [
+   "ad_216"
+  ]
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_455",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 69,
+    "delivery_ids": [
+     "delivery_2266"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.81,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 448
+    },
+    "secondary_margin_pp": 2.19,
+    "extra": {
+     "cost_per_outcome": 7.38,
+     "secondary_metric_pct": 7.81,
+     "note": "Funded as the only variant meeting the language requirement (Telugu body copy) for the Hyderabad inventory."
+    }
+   },
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 93,
+    "delivery_ids": [
+     "delivery_2265"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 469
+    },
+    "secondary_margin_pp": 2.54,
+    "extra": {
+     "cost_per_outcome": 5.47,
+     "secondary_metric_pct": 7.46,
+     "note": "Rejected because the English body copy does not meet the Hyderabad inventory requirement for Telugu offer explanation."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_217",
+    "element": "Body Copy",
+    "proposed_change": "Test a variation of the Telugu copy that emphasizes the 'first-order' benefit more prominently in the first sentence.",
+    "reference": "ad_217 copy line: 'ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.'",
+    "reason": "The current Telugu copy is compliant, but testing a more benefit-driven opening could improve the conversion rate compared to the current 7.38 USD cost per outcome.",
+    "source_id": "ad-limit_922"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_455",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Body copy language (English vs. Telugu)"
+    ],
+    "held_fixed": [
+     "Image",
+     "CTA",
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "ad_216 (English) achieved a lower cost per outcome (5.47 USD vs 7.38 USD) but failed the language requirement for the Hyderabad market. ad_217 (Telugu) met the language requirement and the secondary metric limit (7.81% < 10%)."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current Telugu Copy",
+     "Benefit-Focused Telugu Copy"
+    ],
+    "varied": [
+     "Body copy messaging"
+    ],
+    "held_fixed": [
+     "Image",
+     "CTA",
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination"
+    ],
+    "decision_rule": "Switch to the new copy if the cost per outcome decreases and the first_order_delivery_failure_rate remains <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_455",
+    "detail": "Request: $120 budget, objective cost_per_outcome, secondary first_order_delivery_failure_rate <= 10%, cutoff 2026-11-19."
+   },
+   {
+    "source_id": "ad-limit_921",
+    "detail": "Requires Telugu body copy for Hyderabad inventory."
+   },
+   {
+    "source_id": "ad-limit_922",
+    "detail": "Requires Telugu body copy for Hyderabad inventory."
+   },
+   {
+    "source_id": "outcome-report_5269",
+    "detail": "Confirmed outcomes for ad_217."
+   },
+   {
+    "source_id": "secondary-report_2291",
+    "detail": "Confirmed secondary metric for ad_217."
+   },
+   {
+    "source_id": "scope_1301",
+    "detail": "Eligible Hyderabad placement for Shoppers comparing styles eligible for their first Flipkart order; scope cap $120."
+   }
+  ],
+  "rationale": "The Hyderabad inventory requires Telugu body copy, which only ad_217 provides. Although ad_216 had a lower cost per outcome, it is excluded for failing the language requirement. ad_217 is funded for the full 120 USD as it meets both the language requirement and the secondary metric limit. A follow-up test is proposed to optimize the Telugu copy's performance."
+ },
+ "seconds": 10.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

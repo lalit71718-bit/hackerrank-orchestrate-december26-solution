@@ -1,0 +1,236 @@
+{
+ "case_id": "case_587",
+ "request": {
+  "case_id": "case_587",
+  "campaign_id": "campaign_13",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified two-channel cross-posts? Use delivery_2335 as the reference extract for this review. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-11",
+  "decision_deadline": "2026-04-14",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1351\"\n      },\n      \"allocation_usd\": 135\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1351\"\n      },\n      \"note\": \"Funded as the most efficient eligible option (CPO $3.77 vs $5.14 for ad_61 in the same scope).\",\n      \"extra\": {\n        \"cpo_usd\": 3.77,\n        \"failure_rate_pct\": 10.42\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_1351\"\n      },\n      \"note\": \"Rejected due to higher CPO ($5.14) compared to ad_58.\",\n      \"extra\": {\n        \"cpo_usd\": 5.14,\n        \"failure_rate_pct\": 9.8\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_587\",\n      \"detail\": \"The request asks for spending on first verified two-channel cross-posts.\"\n    },\n    {\n      \"source_id\": \"scope_1351\",\n      \"detail\": \"The only eligible scope for this campaign.\"\n    },\n    {\n      \"source_id\": \"delivery_2335\",\n      \"detail\": \"Reference extract provided in the request; confirmed as ineligible for funding.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4897\",\n      \"detail\": \"Confirmed outcomes for ad_58 in scope_1351.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The past campaign report (delivery_2335) is not a usable benchmark because it lacks qualifying outcomes and secondary metric reporting. For the current campaign, only scope_1351 is eligible. Within this scope, ad_58 is the most efficient choice with a cost per outcome of $3.77, compared to $5.14 for ad_61. Both ads meet the secondary metric requirement of a publication failure rate <= 12%. The entire $135 budget is allocated to ad_58 in scope_1351.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6039,
+   "output_tokens": 638,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_13",
+    "campaign_briefs/fanout.md"
+   ],
+   "result_chars": 803
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1350",
+    "scope_1351",
+    "scope_1352"
+   ],
+   "result_chars": 1211
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_58",
+    "ad_61",
+    "delivery_2332",
+    "delivery_2333",
+    "delivery_2334",
+    "delivery_2335",
+    "outcome-report_4897",
+    "outcome-report_4899",
+    "outcome-report_4901",
+    "scope_1350",
+    "scope_1351",
+    "scope_1352",
+    "secondary-report_2347",
+    "secondary-report_2348",
+    "secondary-report_2349"
+   ],
+   "result_chars": 4966
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_58",
+    "scope_1351"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_58",
+  "ad_61",
+  "campaign_13",
+  "campaign_briefs/fanout.md",
+  "delivery_2332",
+  "delivery_2333",
+  "delivery_2334",
+  "delivery_2335",
+  "outcome-report_4897",
+  "outcome-report_4899",
+  "outcome-report_4901",
+  "scope_1350",
+  "scope_1351",
+  "scope_1352",
+  "secondary-report_2347",
+  "secondary-report_2348",
+  "secondary-report_2349"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_587",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1351"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1351"
+    },
+    "spend_usd": 338.94,
+    "qualifying_outcomes": 90,
+    "delivery_ids": [
+     "delivery_2332"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.77,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.42,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 288
+    },
+    "secondary_margin_pp": 1.58,
+    "extra": {
+     "cpo_usd": 3.77,
+     "failure_rate_pct": 10.42,
+     "note": "Funded as the most efficient eligible option (CPO $3.77 vs $5.14 for ad_61 in the same scope)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1351"
+    },
+    "spend_usd": 338.94,
+    "qualifying_outcomes": 66,
+    "delivery_ids": [
+     "delivery_2333"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 306
+    },
+    "secondary_margin_pp": 2.2,
+    "extra": {
+     "cpo_usd": 5.14,
+     "failure_rate_pct": 9.8,
+     "note": "Rejected due to higher CPO ($5.14) compared to ad_58."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_587",
+    "detail": "The request asks for spending on first verified two-channel cross-posts."
+   },
+   {
+    "source_id": "scope_1351",
+    "detail": "The only eligible scope for this campaign."
+   },
+   {
+    "source_id": "delivery_2335",
+    "detail": "Reference extract provided in the request; confirmed as ineligible for funding."
+   },
+   {
+    "source_id": "outcome-report_4897",
+    "detail": "Confirmed outcomes for ad_58 in scope_1351."
+   },
+   {
+    "source_id": "secondary-report_2347",
+    "detail": "ad_58 in scope_1351: two_channel_publication_failure_rate 30 of 288."
+   }
+  ],
+  "rationale": "The past campaign report (delivery_2335) is not a usable benchmark because it lacks qualifying outcomes and secondary metric reporting. For the current campaign, only scope_1351 is eligible. Within this scope, ad_58 is the most efficient choice with a cost per outcome of $3.77, compared to $5.14 for ad_61. Both ads meet the secondary metric requirement of a publication failure rate <= 12%. The entire $135 budget is allocated to ad_58 in scope_1351."
+ },
+ "seconds": 13.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

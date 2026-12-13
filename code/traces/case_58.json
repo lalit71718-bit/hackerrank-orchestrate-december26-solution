@@ -1,0 +1,288 @@
+{
+ "case_id": "case_58",
+ "request": {
+  "case_id": "case_58",
+  "campaign_id": "campaign_28",
+  "question": "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check. Say how to revise the comparison or what to wait for if the edit is not ready. Count one first sandbox campaign that passes publication verification per eligible marketer.",
+  "as_of": "2026-08-28",
+  "decision_deadline": "2026-08-31",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 1\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_241\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_241\"\n      },\n      \"note\": \"Incumbent ad is the only fundable option in Texas; outcomes and secondary metric are confirmed and meet the limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 11.2,\n        \"first_sandbox_publish_failure_rate\": 8.89\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_184\",\n      \"scope\": {\n        \"scope_id\": \"scope_241\"\n      },\n      \"note\": \"Newer sandbox ad (treatment) is not fundable because primary outcomes are pending until 2026-09-01.\",\n      \"extra\": {\n        \"first_sandbox_publish_failure_rate\": 8.77\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_58\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption text\"\n      ],\n      \"held_fixed\": [\n        \"offer\",\n        \"CTA\",\n        \"media\",\n        \"body copy\",\n        \"market\",\n        \"channel\",\n        \"delivery dates\"\n      ],\n      \"finding\": \"Incumbent (ad_131) has confirmed outcomes (55) at $11.20 CPO and 8.89% failure rate. Treatment (ad_184) has pending outcomes; secondary failure rate is 8.77%. Both meet the <10% failure limit. Funding for the newer ad must wait for outcome settlement on 2026-09-01.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_58\",\n      \"detail\": \"Request to decide on funding for Texas (scope_241) and reconstruct A/B test readout.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data for ad_131 (confirmed) and ad_184 (pending outcomes).\"\n    },\n    {\n      \"source_id\": \"ab-test_58\",\n      \"detail\": \"A/B test comparison between incumbent ad_131 and treatment ad_184.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the full $120 budget to the incumbent ad (ad_131) in Texas, as it is the only option with confirmed primary outcomes and a secondary failure rate (8.89%) that meets the <10% limit. The newer sandbox ad (ad_184) cannot be funded yet because its primary outcomes are pending until 2026-09-01. Once those outcomes settle, the newer ad should be re-evaluated against the incumbent based on cost-per-outcome. No creative edits are recommended at this time as the A/B test results are still pending final outcome reconciliation.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6798,
+   "output_tokens": 860,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_28",
+    "campaign_briefs/linkedin.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_241",
+    "scope_242",
+    "scope_243"
+   ],
+   "result_chars": 1181
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_131",
+    "ad_132",
+    "ad_184",
+    "delivery_697",
+    "delivery_698",
+    "delivery_699",
+    "delivery_700",
+    "outcome-report_1450",
+    "outcome-report_1456",
+    "outcome-report_5213",
+    "outcome-report_5215",
+    "scope_241",
+    "scope_242",
+    "secondary-report_795",
+    "secondary-report_796",
+    "secondary-report_797",
+    "secondary-report_798"
+   ],
+   "result_chars": 4498
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_131",
+    "scope_241"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_58",
+    "ad_131",
+    "ad_184",
+    "delivery_697",
+    "delivery_698",
+    "delivery_699",
+    "outcome-report_1450",
+    "outcome-report_5213",
+    "outcome-report_5215",
+    "scope_241",
+    "secondary-report_795",
+    "secondary-report_796",
+    "secondary-report_797"
+   ],
+   "result_chars": 3025
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_58",
+  "ad_131",
+  "ad_132",
+  "ad_184",
+  "campaign_28",
+  "campaign_briefs/linkedin.md",
+  "delivery_697",
+  "delivery_698",
+  "delivery_699",
+  "delivery_700",
+  "outcome-report_1450",
+  "outcome-report_1456",
+  "outcome-report_5213",
+  "outcome-report_5215",
+  "scope_241",
+  "scope_242",
+  "scope_243",
+  "secondary-report_795",
+  "secondary-report_796",
+  "secondary-report_797",
+  "secondary-report_798"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 1
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 1
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_58",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": 55,
+    "delivery_ids": [
+     "delivery_697"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 315
+    },
+    "secondary_margin_pp": 1.11,
+    "extra": {
+     "cost_per_outcome": 11.2,
+     "first_sandbox_publish_failure_rate": 8.89,
+     "note": "Incumbent ad is the only fundable option in Texas; outcomes and secondary metric are confirmed and meet the limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_184",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_698",
+     "delivery_699"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 50,
+     "denominator": 570
+    },
+    "secondary_margin_pp": 1.23,
+    "extra": {
+     "first_sandbox_publish_failure_rate": 8.77,
+     "note": "Newer sandbox ad (treatment) is not fundable because primary outcomes are pending until 2026-09-01."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_58",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption text"
+    ],
+    "held_fixed": [
+     "offer",
+     "CTA",
+     "media",
+     "body copy",
+     "market",
+     "channel",
+     "delivery dates"
+    ],
+    "finding": "Incumbent (ad_131) has confirmed outcomes (55) at $11.20 CPO and 8.89% failure rate. Treatment (ad_184) has pending outcomes; secondary failure rate is 8.77%. Both meet the <10% failure limit. Funding for the newer ad must wait for outcome settlement on 2026-09-01."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_58",
+    "detail": "Request to decide on funding for Texas (scope_241) and reconstruct A/B test readout."
+   },
+   {
+    "source_id": "ab-test_58",
+    "detail": "A/B test comparison between incumbent ad_131 and treatment ad_184."
+   },
+   {
+    "source_id": "scope_241",
+    "detail": "Eligible Texas placement for B2B marketers building their first Campaign Manager draft; scope cap $120."
+   },
+   {
+    "source_id": "outcome-report_1450",
+    "detail": "ad_131 in scope_241: 55 qualifying verified_first_sandbox_campaign_published on $615.9 spend."
+   },
+   {
+    "source_id": "secondary-report_795",
+    "detail": "ad_131 in scope_241: first_sandbox_publish_failure_rate 28 of 315."
+   }
+  ],
+  "rationale": "I have allocated the full $120 budget to the incumbent ad (ad_131) in Texas, as it is the only option with confirmed primary outcomes and a secondary failure rate (8.89%) that meets the <10% limit. The newer sandbox ad (ad_184) cannot be funded yet because its primary outcomes are pending until 2026-09-01. Once those outcomes settle, the newer ad should be re-evaluated against the incumbent based on cost-per-outcome. No creative edits are recommended at this time as the A/B test results are still pending final outcome reconciliation."
+ },
+ "seconds": 12.9,
+ "model_used": "gemini-3.1-flash-lite"
+}

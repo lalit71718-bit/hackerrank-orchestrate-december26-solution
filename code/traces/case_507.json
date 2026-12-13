@@ -1,0 +1,231 @@
+{
+ "case_id": "case_507",
+ "request": {
+  "case_id": "case_507",
+  "campaign_id": "campaign_08",
+  "question": "Which creative earns the next $155 when the client is optimizing for first completed eligible trade-in estimates and caps the invalid estimate rate at 8%? Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-08",
+  "decision_deadline": "2026-11-12",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"scope\": {\n        \"scope_id\": \"scope_586\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"scope\": {\n        \"scope_id\": \"scope_586\"\n      },\n      \"note\": \"Lowest cost per outcome ($5.47) among eligible, compliant ads in the scope.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.47,\n        \"invalid_estimate_rate_pct\": 8.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_586\"\n      },\n      \"note\": \"Higher cost per outcome ($7.42) than ad_37.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 7.42,\n        \"invalid_estimate_rate_pct\": 6.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_507\",\n      \"detail\": \"Request for $155 allocation to optimize for first completed eligible trade-in estimates.\"\n    },\n    {\n      \"source_id\": \"scope_586\",\n      \"detail\": \"Eligible scope with $155 max spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2523\",\n      \"detail\": \"ad_37 performance: $5.47 CPO, 8.0% invalid rate (meets limit).\"\n    },\n    {\n      \"source_id\": \"outcome-report_2525\",\n      \"detail\": \"ad_38 performance: $7.42 CPO, 6.0% invalid rate (meets limit).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_37 is the most efficient creative in the only eligible scope (scope_586), with a cost per outcome of $5.47 compared to $7.42 for ad_38. Both ads meet the secondary metric requirement of an invalid estimate rate <= 8%. Therefore, the full $155 budget is allocated to ad_37.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5441,
+   "output_tokens": 614,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_08",
+    "campaign_briefs/apple.md"
+   ],
+   "result_chars": 800
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_586",
+    "scope_587"
+   ],
+   "result_chars": 820
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_37",
+    "ad_38",
+    "delivery_1206",
+    "delivery_1207",
+    "delivery_1208",
+    "outcome-report_2523",
+    "outcome-report_2525",
+    "outcome-report_2527",
+    "scope_586",
+    "scope_587",
+    "secondary-report_1275",
+    "secondary-report_1276",
+    "secondary-report_1277"
+   ],
+   "result_chars": 3628
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_37",
+    "scope_586"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_37",
+  "ad_38",
+  "campaign_08",
+  "campaign_briefs/apple.md",
+  "delivery_1206",
+  "delivery_1207",
+  "delivery_1208",
+  "outcome-report_2523",
+  "outcome-report_2525",
+  "outcome-report_2527",
+  "scope_586",
+  "scope_587",
+  "secondary-report_1275",
+  "secondary-report_1276",
+  "secondary-report_1277"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_507",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_586"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_586"
+    },
+    "spend_usd": 1142.24,
+    "qualifying_outcomes": 209,
+    "delivery_ids": [
+     "delivery_1206"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 88,
+     "denominator": 1100
+    },
+    "secondary_margin_pp": 0.0,
+    "extra": {
+     "cost_per_outcome_usd": 5.47,
+     "invalid_estimate_rate_pct": 8.0,
+     "note": "Lowest cost per outcome ($5.47) among eligible, compliant ads in the scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_586"
+    },
+    "spend_usd": 1142.24,
+    "qualifying_outcomes": 154,
+    "delivery_ids": [
+     "delivery_1207"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 57,
+     "denominator": 950
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome_usd": 7.42,
+     "invalid_estimate_rate_pct": 6.0,
+     "note": "Higher cost per outcome ($7.42) than ad_37."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_507",
+    "detail": "Request for $155 allocation to optimize for first completed eligible trade-in estimates."
+   },
+   {
+    "source_id": "scope_586",
+    "detail": "Eligible scope with $155 max spend."
+   },
+   {
+    "source_id": "outcome-report_2523",
+    "detail": "ad_37 performance: $5.47 CPO, 8.0% invalid rate (meets limit)."
+   },
+   {
+    "source_id": "outcome-report_2525",
+    "detail": "ad_38 performance: $7.42 CPO, 6.0% invalid rate (meets limit)."
+   },
+   {
+    "source_id": "secondary-report_1275",
+    "detail": "ad_37 in scope_586: invalid_estimate_rate 88 of 1100."
+   }
+  ],
+  "rationale": "Ad_37 is the most efficient creative in the only eligible scope (scope_586), with a cost per outcome of $5.47 compared to $7.42 for ad_38. Both ads meet the secondary metric requirement of an invalid estimate rate <= 8%. Therefore, the full $155 budget is allocated to ad_37."
+ },
+ "seconds": 16.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

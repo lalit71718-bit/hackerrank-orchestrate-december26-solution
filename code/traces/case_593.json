@@ -1,0 +1,252 @@
+{
+ "case_id": "case_593",
+ "request": {
+  "case_id": "case_593",
+  "campaign_id": "campaign_30",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for first verified assigned workflows after install? Explain which breakdown matters. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+  "as_of": "2026-11-14",
+  "decision_deadline": "2026-11-17",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1041\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1041\"\n      },\n      \"note\": \"Most efficient eligible cell (cost_per_outcome: $3.76).\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.76,\n        \"workflow_verification_failure_rate\": 10.22\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_1041\"\n      },\n      \"note\": \"Eligible but less efficient (cost_per_outcome: $5.91).\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.91,\n        \"workflow_verification_failure_rate\": 9.7\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_1041\",\n      \"detail\": \"Only eligible scope with remaining budget.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3982\",\n      \"detail\": \"Confirmed performance for ad_139 in scope_1041.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3984\",\n      \"detail\": \"Confirmed performance for ad_140 in scope_1041.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Scope 1041 is the only eligible scope for this campaign. Within this scope, ad_139 is the most efficient performer with a cost per outcome of $3.76 compared to $5.91 for ad_140. Both ads meet the secondary metric requirement of a workflow verification failure rate <= 12%. Therefore, the entire $130 budget is allocated to ad_139 in scope 1041.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7025,
+   "output_tokens": 574,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_30",
+    "campaign_briefs/github.md"
+   ],
+   "result_chars": 852
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1041",
+    "scope_1042",
+    "scope_1043"
+   ],
+   "result_chars": 1185
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_139",
+    "ad_140",
+    "delivery_1893",
+    "delivery_1894",
+    "delivery_1895",
+    "delivery_1896",
+    "delivery_1897",
+    "delivery_1898",
+    "outcome-report_3982",
+    "outcome-report_3984",
+    "outcome-report_3986",
+    "outcome-report_3988",
+    "outcome-report_3990",
+    "outcome-report_3992",
+    "scope_1041",
+    "scope_1042",
+    "scope_1043",
+    "secondary-report_1962",
+    "secondary-report_1963",
+    "secondary-report_1964",
+    "secondary-report_1965",
+    "secondary-report_1966",
+    "secondary-report_1967"
+   ],
+   "result_chars": 7333
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_139",
+    "scope_1041"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad_139",
+  "ad_140",
+  "campaign_30",
+  "campaign_briefs/github.md",
+  "delivery_1893",
+  "delivery_1894",
+  "delivery_1895",
+  "delivery_1896",
+  "delivery_1897",
+  "delivery_1898",
+  "outcome-report_3982",
+  "outcome-report_3984",
+  "outcome-report_3986",
+  "outcome-report_3988",
+  "outcome-report_3990",
+  "outcome-report_3992",
+  "scope_1041",
+  "scope_1042",
+  "scope_1043",
+  "secondary-report_1962",
+  "secondary-report_1963",
+  "secondary-report_1964",
+  "secondary-report_1965",
+  "secondary-report_1966",
+  "secondary-report_1967"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_593",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1041"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1041"
+    },
+    "spend_usd": 248.28,
+    "qualifying_outcomes": 66,
+    "delivery_ids": [
+     "delivery_1893"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.22,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 411
+    },
+    "secondary_margin_pp": 1.78,
+    "extra": {
+     "cost_per_outcome": 3.76,
+     "workflow_verification_failure_rate": 10.22,
+     "note": "Most efficient eligible cell (cost_per_outcome: $3.76)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1041"
+    },
+    "spend_usd": 248.28,
+    "qualifying_outcomes": 42,
+    "delivery_ids": [
+     "delivery_1894"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 9.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 402
+    },
+    "secondary_margin_pp": 2.3,
+    "extra": {
+     "cost_per_outcome": 5.91,
+     "workflow_verification_failure_rate": 9.7,
+     "note": "Eligible but less efficient (cost_per_outcome: $5.91)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_593",
+    "detail": "Request: $130 budget, objective cost_per_outcome, secondary workflow_verification_failure_rate <= 12%, cutoff 2026-11-14."
+   },
+   {
+    "source_id": "scope_1041",
+    "detail": "Only eligible scope with remaining budget."
+   },
+   {
+    "source_id": "outcome-report_3982",
+    "detail": "Confirmed performance for ad_139 in scope_1041."
+   },
+   {
+    "source_id": "outcome-report_3984",
+    "detail": "Confirmed performance for ad_140 in scope_1041."
+   },
+   {
+    "source_id": "secondary-report_1962",
+    "detail": "ad_139 in scope_1041: workflow_verification_failure_rate 42 of 411."
+   }
+  ],
+  "rationale": "Scope 1041 is the only eligible scope for this campaign. Within this scope, ad_139 is the most efficient performer with a cost per outcome of $3.76 compared to $5.91 for ad_140. Both ads meet the secondary metric requirement of a workflow verification failure rate <= 12%. Therefore, the entire $130 budget is allocated to ad_139 in scope 1041."
+ },
+ "seconds": 13.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

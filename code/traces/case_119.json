@@ -1,0 +1,294 @@
+{
+ "case_id": "case_119",
+ "request": {
+  "case_id": "case_119",
+  "campaign_id": "campaign_12",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-13",
+  "decision_deadline": "2026-01-17",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_377\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_377\"\n      },\n      \"note\": \"Funded up to the ad limit of $65.00 in eligible scope scope_377; cost per outcome is $10.63 with a 18.06% no-show rate.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 10.63,\n        \"qualifying_outcomes\": 30,\n        \"secondary_metric_pct\": 18.06\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_377\"\n      },\n      \"note\": \"Unfundable due to primary outcome status being unavailable (0 confirmed outcomes), meeting the condition for recommending a follow-up creative test.\",\n      \"extra\": {\n        \"qualifying_outcomes\": 0,\n        \"spend_usd\": 268.44\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_378\"\n      },\n      \"note\": \"Unfundable because scope_378 is not eligible (eligible = 0).\",\n      \"extra\": {\n        \"spend_usd\": 134.22\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"Creative Variant\",\n      \"proposed_change\": \"Revise the next creative / follow-up creative test for ad_54.\",\n      \"reference\": null,\n      \"reason\": \"Account note specifies to recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero, which matches the 0 confirmed outcomes observed in scope_377.\",\n      \"source_id\": \"case_119\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_119\",\n      \"detail\": \"Request parameters, account note on ad_54 follow-up test, and $130 budget.\"\n    },\n    {\n      \"source_id\": \"campaign_12\",\n      \"detail\": \"Campaign brief specifying success criteria and target audience.\"\n    },\n    {\n      \"source_id\": \"scope_377\",\n      \"detail\": \"Eligible scope with ad_limit_82 capping ad_55 at $65.00.\"\n    },\n    {\n      \"source_id\": \"scope_378\",\n      \"detail\": \"Ineligible scope (eligible = 0).\"\n    },\n    {\n      \"source_id\": \"delivery_888\",\n      \"detail\": \"Performance for ad_55 in scope_377 showing 30 outcomes and $10.63 cost per outcome.\"\n    },\n    {\n      \"source_id\": \"delivery_887\",\n      \"detail\": \"Performance for ad_54 in scope_377 showing 0 confirmed outcomes.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We commit $65.00 to ad_55 in scope_377, which is the maximum allowed by ad-limit_82, achieving a strong cost per outcome of $10.63 and a compliant no-show rate of 18.06%. Ad_54 is unfunded in scope_377 because its confirmed qualifying outcome count is zero, and scope_378 is ineligible for bookings. Per the account note, since ad_54 has a settled count of zero outcomes, we recommend a follow-up creative test for ad_54. The remaining $65.00 of the $130 budget is left unallocated due to the ad spending cap on ad_55 and lack of other eligible fundable cells.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5591,
+   "output_tokens": 1045,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_12",
+    "campaign_briefs/ramp.md"
+   ],
+   "result_chars": 831
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_82",
+    "ad_55",
+    "scope_377",
+    "scope_378"
+   ],
+   "result_chars": 1025
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_82",
+    "ad_54",
+    "ad_55",
+    "delivery_887",
+    "delivery_888",
+    "delivery_889",
+    "outcome-report_1797",
+    "outcome-report_1799",
+    "outcome-report_1801",
+    "scope_377",
+    "scope_378",
+    "secondary-report_956",
+    "secondary-report_957",
+    "secondary-report_958"
+   ],
+   "result_chars": 3818
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_55",
+    "scope_377"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_82",
+  "ad_54",
+  "ad_55",
+  "campaign_12",
+  "campaign_briefs/ramp.md",
+  "delivery_887",
+  "delivery_888",
+  "delivery_889",
+  "outcome-report_1797",
+  "outcome-report_1799",
+  "outcome-report_1801",
+  "scope_377",
+  "scope_378",
+  "secondary-report_956",
+  "secondary-report_957",
+  "secondary-report_958"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_119",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "spend_usd": 318.78,
+    "qualifying_outcomes": 30,
+    "delivery_ids": [
+     "delivery_888"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 39,
+     "denominator": 216
+    },
+    "secondary_margin_pp": 1.94,
+    "extra": {
+     "cost_per_outcome_usd": 10.63,
+     "qualifying_outcomes": 30,
+     "secondary_metric_pct": 18.06,
+     "note": "Funded up to the ad limit of $65.00 in eligible scope scope_377; cost per outcome is $10.63 with a 18.06% no-show rate."
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "spend_usd": 268.44,
+    "qualifying_outcomes": 0,
+    "delivery_ids": [
+     "delivery_887"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 153
+    },
+    "secondary_margin_pp": 2.35,
+    "extra": {
+     "qualifying_outcomes": 0,
+     "spend_usd": 268.44,
+     "note": "Unfundable due to primary outcome status being unavailable (0 confirmed outcomes), meeting the condition for recommending a follow-up creative test."
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_378"
+    },
+    "spend_usd": 134.22,
+    "qualifying_outcomes": 6,
+    "delivery_ids": [
+     "delivery_889"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 22.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 16.98,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 106
+    },
+    "secondary_margin_pp": 3.02,
+    "extra": {
+     "spend_usd": 134.22,
+     "note": "Unfundable because scope_378 is not eligible (eligible = 0)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "Creative Variant",
+    "proposed_change": "Revise the next creative / follow-up creative test for ad_54.",
+    "reference": null,
+    "reason": "Account note specifies to recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero, which matches the 0 confirmed outcomes observed in scope_377.",
+    "source_id": "case_119"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_119",
+    "detail": "Request parameters, account note on ad_54 follow-up test, and $130 budget."
+   },
+   {
+    "source_id": "campaign_12",
+    "detail": "Campaign brief specifying success criteria and target audience."
+   },
+   {
+    "source_id": "scope_377",
+    "detail": "Eligible scope with ad_limit_82 capping ad_55 at $65.00."
+   },
+   {
+    "source_id": "scope_378",
+    "detail": "Ineligible scope (eligible = 0)."
+   },
+   {
+    "source_id": "delivery_888",
+    "detail": "Performance for ad_55 in scope_377 showing 30 outcomes and $10.63 cost per outcome."
+   },
+   {
+    "source_id": "delivery_887",
+    "detail": "Performance for ad_54 in scope_377 showing 0 confirmed outcomes."
+   },
+   {
+    "source_id": "outcome-report_1797",
+    "detail": "ad_55 in scope_377: 30 qualifying attended_qualified_token_spend_demo on $318.78 spend."
+   },
+   {
+    "source_id": "secondary-report_957",
+    "detail": "ad_55 in scope_377: qualified_demo_no_show_rate 39 of 216."
+   },
+   {
+    "source_id": "ad-limit_82",
+    "detail": "ad_55 in scope_377 capped at $65: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "We commit $65.00 to ad_55 in scope_377, which is the maximum allowed by ad-limit_82, achieving a strong cost per outcome of $10.63 and a compliant no-show rate of 18.06%. Ad_54 is unfunded in scope_377 because its confirmed qualifying outcome count is zero, and scope_378 is ineligible for bookings. Per the account note, since ad_54 has a settled count of zero outcomes, we recommend a follow-up creative test for ad_54. The remaining $65.00 of the $130 budget is left unallocated due to the ad spending cap on ad_55 and lack of other eligible fundable cells."
+ },
+ "seconds": 13.9,
+ "model_used": "gemini-2.5-flash"
+}

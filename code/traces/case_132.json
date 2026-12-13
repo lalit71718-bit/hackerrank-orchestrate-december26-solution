@@ -1,0 +1,240 @@
+{
+ "case_id": "case_132",
+ "request": {
+  "case_id": "case_132",
+  "campaign_id": "campaign_02",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should holiday pickup availability lead the ad? Placement approval requires the shipped creative to use Apple Watch close-up. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 6
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1127\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1127\"\n      },\n      \"note\": \"Selected for funding due to equal efficiency (21.5 outcomes/$100) with ad_11 but higher volume of featured units ordered (480 vs 306), indicating stronger potential for net fulfilled units.\",\n      \"extra\": {\n        \"outcomes_per_100_usd\": 21.5,\n        \"late_gift_fulfillment_rate\": 4.17\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_1127\"\n      },\n      \"note\": \"Rejected as the secondary choice; ad_09 is prioritized for higher order volume.\",\n      \"extra\": {\n        \"outcomes_per_100_usd\": 21.5,\n        \"late_gift_fulfillment_rate\": 2.94\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"element\": \"Ad opening / Headline\",\n      \"proposed_change\": \"Lead with holiday pickup availability and ensure Apple Watch close-up is prominent.\",\n      \"reference\": null,\n      \"reason\": \"Placement approval requires Apple Watch close-up; leading with pickup availability addresses the campaign's focus on the December gifting window and delivery promises.\",\n      \"source_id\": \"campaign_02\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_132\",\n      \"detail\": \"Placement approval requirements: Apple Watch close-up.\"\n    },\n    {\n      \"source_id\": \"scope_1127\",\n      \"detail\": \"Eligible scope for funding with $125 budget.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4255\",\n      \"detail\": \"Confirmed performance for ad_09 in scope_1127.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the full $125 budget to ad_09 in scope_1127. While both ad_09 and ad_11 have identical efficiency (21.5 outcomes per $100), ad_09 generated a higher volume of featured units ordered (480 vs 306), making it the better candidate for maximizing net fulfilled units. The creative must be updated to feature an Apple Watch close-up to meet placement requirements, and I recommend leading with holiday pickup availability to align with the campaign's gifting objective.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5520,
+   "output_tokens": 752,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_02",
+    "campaign_briefs/target.md"
+   ],
+   "result_chars": 1004
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1127",
+    "scope_1128"
+   ],
+   "result_chars": 840
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_09",
+    "ad_11",
+    "ad_145",
+    "delivery_2025",
+    "delivery_2026",
+    "delivery_2027",
+    "outcome-report_4255",
+    "outcome-report_4257",
+    "outcome-report_4259",
+    "scope_1127",
+    "scope_1128",
+    "secondary-report_2086",
+    "secondary-report_2087",
+    "secondary-report_2088"
+   ],
+   "result_chars": 3720
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_09",
+    "scope_1127"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_09",
+  "ad_11",
+  "ad_145",
+  "campaign_02",
+  "campaign_briefs/target.md",
+  "delivery_2025",
+  "delivery_2026",
+  "delivery_2027",
+  "outcome-report_4255",
+  "outcome-report_4257",
+  "outcome-report_4259",
+  "scope_1127",
+  "scope_1128",
+  "secondary-report_2086",
+  "secondary-report_2087",
+  "secondary-report_2088"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_132",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1127"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1127"
+    },
+    "spend_usd": 790.8,
+    "qualifying_outcomes": 170,
+    "delivery_ids": [
+     "delivery_2025"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 170,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 21.5
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 480
+    },
+    "secondary_margin_pp": 1.83,
+    "extra": {
+     "outcomes_per_100_usd": 21.5,
+     "late_gift_fulfillment_rate": 4.17,
+     "note": "Selected for funding due to equal efficiency (21.5 outcomes/$100) with ad_11 but higher volume of featured units ordered (480 vs 306), indicating stronger potential for net fulfilled units."
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1127"
+    },
+    "spend_usd": 790.8,
+    "qualifying_outcomes": 170,
+    "delivery_ids": [
+     "delivery_2026"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 170,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 21.5
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 306
+    },
+    "secondary_margin_pp": 3.06,
+    "extra": {
+     "outcomes_per_100_usd": 21.5,
+     "late_gift_fulfillment_rate": 2.94,
+     "note": "Rejected as the secondary choice; ad_09 is prioritized for higher order volume."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "Ad opening / Headline",
+    "proposed_change": "Lead with holiday pickup availability and ensure Apple Watch close-up is prominent.",
+    "reference": null,
+    "reason": "Placement approval requires Apple Watch close-up; leading with pickup availability addresses the campaign's focus on the December gifting window and delivery promises.",
+    "source_id": "campaign_02"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_132",
+    "detail": "Placement approval requirements: Apple Watch close-up."
+   },
+   {
+    "source_id": "scope_1127",
+    "detail": "Eligible scope for funding with $125 budget."
+   },
+   {
+    "source_id": "outcome-report_4255",
+    "detail": "Confirmed performance for ad_09 in scope_1127."
+   },
+   {
+    "source_id": "secondary-report_2086",
+    "detail": "ad_09 in scope_1127: late_gift_fulfillment_rate 20 of 480."
+   }
+  ],
+  "rationale": "I have allocated the full $125 budget to ad_09 in scope_1127. While both ad_09 and ad_11 have identical efficiency (21.5 outcomes per $100), ad_09 generated a higher volume of featured units ordered (480 vs 306), making it the better candidate for maximizing net fulfilled units. The creative must be updated to feature an Apple Watch close-up to meet placement requirements, and I recommend leading with holiday pickup availability to align with the campaign's gifting objective."
+ },
+ "seconds": 13.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,278 @@
+{
+ "case_id": "case_63",
+ "request": {
+  "case_id": "case_63",
+  "campaign_id": "campaign_06",
+  "question": "AT&T can book just one activation block in Dallas–Fort Worth. Which produces more completed four-line households before the cutoff for this offer? Use the signed block quotes and keep the household transfer-failure ceiling. Credit one eligible household when four distinct lines are active and required transfers finish within seven days of the ad click. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-03-13",
+  "decision_deadline": "2026-03-17",
+  "budget_usd": 145,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"single_full_budget_reservation\": true\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"allocation_usd\": 62\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"note\": \"Projected 9 outcomes (62/414.16 * 64 = 9.58, rounded down).\",\n      \"extra\": {\n        \"projected_outcomes\": 9\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"note\": \"Projected 15 outcomes (131/414.16 * 48 = 15.18, rounded down).\",\n      \"extra\": {\n        \"projected_outcomes\": 15\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_63\",\n      \"detail\": \"Constraint to book at most one complete block at its signed amount.\"\n    },\n    {\n      \"source_id\": \"ad-limit_707\",\n      \"detail\": \"Ad 28 block price $131.\"\n    },\n    {\n      \"source_id\": \"ad-limit_709\",\n      \"detail\": \"Ad 29 block price $62.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1682\",\n      \"detail\": \"Ad 28 historical outcomes: 48.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1681\",\n      \"detail\": \"Ad 29 historical outcomes: 64.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The request requires booking exactly one complete block from the available options. Ad 28 projects 15 outcomes (131/414.16 * 48 = 15.18) and Ad 29 projects 9 outcomes (62/414.16 * 64 = 9.58). Since the objective is to maximize confirmed outcomes, Ad 28 is the superior choice. Both ads meet the transfer failure rate limit of <10%.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6207,
+   "output_tokens": 650,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": "repair",
+   "text": "{\n  \"request_rules\": {\n    \"single_full_budget_reservation\": true\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"allocation_usd\": 131\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"note\": \"Selected block: 15 projected outcomes (131/414.16 * 48 = 15.18, rounded down).\",\n      \"extra\": {\n        \"projected_outcomes\": 15\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"note\": \"Rejected block: 9 projected outcomes (62/414.16 * 64 = 9.58, rounded down).\",\n      \"extra\": {\n        \"projected_outcomes\": 9\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_63\",\n      \"detail\": \"Constraint to book at most one complete block at its signed amount.\"\n    },\n    {\n      \"source_id\": \"ad-limit_707\",\n      \"detail\": \"Ad 28 block price $131.\"\n    },\n    {\n      \"source_id\": \"ad-limit_709\",\n      \"detail\": \"Ad 29 block price $62.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1682\",\n      \"detail\": \"Ad 28 historical outcomes: 48.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1681\",\n      \"detail\": \"Ad 29 historical outcomes: 64.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The request requires booking exactly one complete block from the available options. Ad 28 projects 15 outcomes (131/414.16 * 48 = 15.18, rounded down) and Ad 29 projects 9 outcomes (62/414.16 * 64 = 9.58, rounded down). Since the objective is to maximize confirmed outcomes, Ad 28 is the superior choice. Both ads meet the transfer failure rate limit of <10%.\"\n}",
+   "input_tokens": 7144,
+   "output_tokens": 661
+  }
+ ],
+ "repair": {
+  "problems": [
+   "Your allocation differs from the verified reference allocation (check ranking order, caps and remaining budget)."
+  ],
+  "first_allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "second_allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "allocation_usd": 131
+   }
+  ]
+ },
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_06",
+    "campaign_briefs/att.md"
+   ],
+   "result_chars": 1178
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_707",
+    "ad-limit_709",
+    "ad_28",
+    "ad_29",
+    "scope_345",
+    "scope_346"
+   ],
+   "result_chars": 1578
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_707",
+    "ad-limit_709",
+    "ad_28",
+    "ad_29",
+    "delivery_837",
+    "delivery_838",
+    "delivery_839",
+    "outcome-report_1681",
+    "outcome-report_1682",
+    "outcome-report_1684",
+    "scope_345",
+    "scope_346",
+    "secondary-report_906",
+    "secondary-report_907",
+    "secondary-report_908"
+   ],
+   "result_chars": 4463
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_28",
+    "ad_29",
+    "scope_345"
+   ],
+   "result_chars": 526
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_707",
+  "ad-limit_709",
+  "ad_28",
+  "ad_29",
+  "campaign_06",
+  "campaign_briefs/att.md",
+  "delivery_837",
+  "delivery_838",
+  "delivery_839",
+  "outcome-report_1681",
+  "outcome-report_1682",
+  "outcome-report_1684",
+  "scope_345",
+  "scope_346",
+  "secondary-report_906",
+  "secondary-report_907",
+  "secondary-report_908"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "single_full_budget_reservation": true
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "single_full_budget_reservation": true
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_63",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "allocation_usd": 131
+   }
+  ],
+  "unallocated_budget_usd": 14,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "spend_usd": 414.16,
+    "qualifying_outcomes": 48,
+    "delivery_ids": [
+     "delivery_837"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 48,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 11.59
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 468
+    },
+    "secondary_margin_pp": 2.31,
+    "extra": {
+     "projected_outcomes": 15,
+     "note": "Selected block: 15 projected outcomes (131/414.16 * 48 = 15.18, rounded down)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "spend_usd": 414.16,
+    "qualifying_outcomes": 64,
+    "delivery_ids": [
+     "delivery_838"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 64,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 15.45
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 268
+    },
+    "secondary_margin_pp": 2.54,
+    "extra": {
+     "projected_outcomes": 9,
+     "note": "Rejected block: 9 projected outcomes (62/414.16 * 64 = 9.58, rounded down)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_63",
+    "detail": "Constraint to book at most one complete block at its signed amount."
+   },
+   {
+    "source_id": "ad-limit_707",
+    "detail": "Ad 28 block price $131."
+   },
+   {
+    "source_id": "ad-limit_709",
+    "detail": "Ad 29 block price $62."
+   },
+   {
+    "source_id": "outcome-report_1682",
+    "detail": "Ad 28 historical outcomes: 48."
+   },
+   {
+    "source_id": "outcome-report_1681",
+    "detail": "Ad 29 historical outcomes: 64."
+   },
+   {
+    "source_id": "scope_345",
+    "detail": "Eligible Dallas–Fort Worth placement for Shoppers checking whether all four phones can switch together; scope cap $None."
+   },
+   {
+    "source_id": "secondary-report_906",
+    "detail": "ad_28 in scope_345: number_transfer_failure_rate 36 of 468."
+   }
+  ],
+  "rationale": "The request requires booking exactly one complete block from the available options. Ad 28 projects 15 outcomes (131/414.16 * 48 = 15.18, rounded down) and Ad 29 projects 9 outcomes (62/414.16 * 64 = 9.58, rounded down). Since the objective is to maximize confirmed outcomes, Ad 28 is the superior choice. Both ads meet the transfer failure rate limit of <10%."
+ },
+ "seconds": 25.9,
+ "model_used": "gemini-3.1-flash-lite"
+}

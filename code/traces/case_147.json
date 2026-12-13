@@ -1,0 +1,231 @@
+{
+ "case_id": "case_147",
+ "request": {
+  "case_id": "case_147",
+  "campaign_id": "campaign_12",
+  "question": "Which creative earns the next $130 when the client is optimizing for attended qualified demos and caps the qualified demo no-show rate at 20%? Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-17",
+  "decision_deadline": "2026-01-21",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_391\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_391\"\n      },\n      \"note\": \"Only fundable ad in eligible scope meeting the no-show rate limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.49,\n        \"qualified_demo_no_show_rate\": 18.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_391\"\n      },\n      \"note\": \"Rejected: secondary metric (21.0%) exceeds the 20% limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.05,\n        \"qualified_demo_no_show_rate\": 21.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_147\",\n      \"detail\": \"Client objective is cost_per_outcome with a 20% no-show rate cap.\"\n    },\n    {\n      \"source_id\": \"scope_391\",\n      \"detail\": \"Only eligible scope for this request.\"\n    },\n    {\n      \"source_id\": \"secondary-report_979\",\n      \"detail\": \"ad_55 meets the 20% no-show rate limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_978\",\n      \"detail\": \"ad_54 fails the 20% no-show rate limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 55 is the only fundable creative in the eligible scope (scope_391) that meets the required qualified demo no-show rate of <= 20%. Ad 54 was rejected because its no-show rate of 21.0% exceeds the client's limit. The full $130 budget is allocated to ad 55 to maximize attended qualified demos within the established constraints.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5418,
+   "output_tokens": 601,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_12",
+    "campaign_briefs/ramp.md"
+   ],
+   "result_chars": 831
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_391",
+    "scope_392"
+   ],
+   "result_chars": 807
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_54",
+    "ad_55",
+    "delivery_909",
+    "delivery_910",
+    "delivery_911",
+    "outcome-report_1848",
+    "outcome-report_1850",
+    "outcome-report_1852",
+    "scope_391",
+    "scope_392",
+    "secondary-report_978",
+    "secondary-report_979",
+    "secondary-report_980"
+   ],
+   "result_chars": 3563
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_55",
+    "scope_391"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_54",
+  "ad_55",
+  "campaign_12",
+  "campaign_briefs/ramp.md",
+  "delivery_909",
+  "delivery_910",
+  "delivery_911",
+  "outcome-report_1848",
+  "outcome-report_1850",
+  "outcome-report_1852",
+  "scope_391",
+  "scope_392",
+  "secondary-report_978",
+  "secondary-report_979",
+  "secondary-report_980"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_147",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_391"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_391"
+    },
+    "spend_usd": 307.44,
+    "qualifying_outcomes": 56,
+    "delivery_ids": [
+     "delivery_910"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.49,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 100
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 5.49,
+     "qualified_demo_no_show_rate": 18.0,
+     "note": "Only fundable ad in eligible scope meeting the no-show rate limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_391"
+    },
+    "spend_usd": 307.44,
+    "qualifying_outcomes": 76,
+    "delivery_ids": [
+     "delivery_909"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 21.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": false,
+     "numerator": 42,
+     "denominator": 200
+    },
+    "secondary_margin_pp": -1.0,
+    "extra": {
+     "cost_per_outcome": 4.05,
+     "qualified_demo_no_show_rate": 21.0,
+     "note": "Rejected: secondary metric (21.0%) exceeds the 20% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_147",
+    "detail": "Client objective is cost_per_outcome with a 20% no-show rate cap."
+   },
+   {
+    "source_id": "scope_391",
+    "detail": "Only eligible scope for this request."
+   },
+   {
+    "source_id": "secondary-report_979",
+    "detail": "ad_55 meets the 20% no-show rate limit."
+   },
+   {
+    "source_id": "secondary-report_978",
+    "detail": "ad_54 fails the 20% no-show rate limit."
+   },
+   {
+    "source_id": "outcome-report_1850",
+    "detail": "ad_55 in scope_391: 56 qualifying attended_qualified_token_spend_demo on $307.44 spend."
+   }
+  ],
+  "rationale": "Ad 55 is the only fundable creative in the eligible scope (scope_391) that meets the required qualified demo no-show rate of <= 20%. Ad 54 was rejected because its no-show rate of 21.0% exceeds the client's limit. The full $130 budget is allocated to ad 55 to maximize attended qualified demos within the established constraints."
+ },
+ "seconds": 13.6,
+ "model_used": "gemini-3.1-flash-lite"
+}

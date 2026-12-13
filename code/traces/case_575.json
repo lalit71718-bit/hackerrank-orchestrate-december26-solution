@@ -1,0 +1,293 @@
+{
+ "case_id": "case_575",
+ "request": {
+  "case_id": "case_575",
+  "campaign_id": "campaign_07",
+  "question": "The latest performance deck credits one creative for retained eligible case orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-14",
+  "decision_deadline": "2026-05-16",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_1029\"\n      },\n      \"allocation_usd\": 75\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_1030\"\n      },\n      \"allocation_usd\": 35\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_1029\"\n      },\n      \"note\": \"Highest efficiency (CPO $3.26) and meets return rate limit (8.51% <= 10%).\",\n      \"extra\": {\n        \"cpo_usd\": 3.26,\n        \"return_rate_pct\": 8.51\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_1030\"\n      },\n      \"note\": \"Efficient (CPO $6.29) and meets return rate limit (7.76% <= 10%).\",\n      \"extra\": {\n        \"cpo_usd\": 6.29,\n        \"return_rate_pct\": 7.76\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_1029\"\n      },\n      \"note\": \"Rejected: Lower efficiency (CPO $4.66) compared to ad_34.\",\n      \"extra\": {\n        \"cpo_usd\": 4.66,\n        \"return_rate_pct\": 7.55\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_575\",\n      \"detail\": \"Request to fund the best performing creative for retained eligible Stack Leatherette orders.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data confirms ad_34 has a lower cost per retained eligible order ($3.26 in scope_1029) compared to ad_33 ($4.66).\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Scope caps: scope_1029 (Mumbai) is $75, scope_1030 (Delhi NCR) is $35.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_34 is the most efficient creative, achieving a lower cost per retained eligible order in Mumbai ($3.26) compared to ad_33 ($4.66). Both ad_34 and ad_33 meet the return rate limit of 10%. I have allocated the full available room for ad_34 in both Mumbai ($75) and Delhi NCR ($35), totaling $110 of the $150 budget. The remaining $40 is unallocated as there is no further capacity in these scopes.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5798,
+   "output_tokens": 800,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_07",
+    "campaign_briefs/dailyobjects.md"
+   ],
+   "result_chars": 787
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_450",
+    "ad-limit_451",
+    "ad_33",
+    "ad_34",
+    "scope_1029",
+    "scope_1030"
+   ],
+   "result_chars": 1244
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_450",
+    "ad-limit_451",
+    "ad_33",
+    "ad_34",
+    "delivery_1877",
+    "delivery_1878",
+    "delivery_1879",
+    "outcome-report_3946",
+    "outcome-report_3948",
+    "outcome-report_3950",
+    "scope_1029",
+    "scope_1030",
+    "secondary-report_1946",
+    "secondary-report_1947",
+    "secondary-report_1948"
+   ],
+   "result_chars": 3930
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_34",
+    "scope_1029",
+    "scope_1030"
+   ],
+   "result_chars": 529
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_450",
+  "ad-limit_451",
+  "ad_33",
+  "ad_34",
+  "campaign_07",
+  "campaign_briefs/dailyobjects.md",
+  "delivery_1877",
+  "delivery_1878",
+  "delivery_1879",
+  "outcome-report_3946",
+  "outcome-report_3948",
+  "outcome-report_3950",
+  "scope_1029",
+  "scope_1030",
+  "secondary-report_1946",
+  "secondary-report_1947",
+  "secondary-report_1948"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_575",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1029"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1030"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 40,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1029"
+    },
+    "spend_usd": 521.36,
+    "qualifying_outcomes": 160,
+    "delivery_ids": [
+     "delivery_1877"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 376
+    },
+    "secondary_margin_pp": 1.49,
+    "extra": {
+     "cpo_usd": 3.26,
+     "return_rate_pct": 8.51,
+     "note": "Highest efficiency (CPO $3.26) and meets return rate limit (8.51% <= 10%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1030"
+    },
+    "spend_usd": 553.92,
+    "qualifying_outcomes": 88,
+    "delivery_ids": [
+     "delivery_1879"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 108,
+     "denominator": 1392
+    },
+    "secondary_margin_pp": 2.24,
+    "extra": {
+     "cpo_usd": 6.29,
+     "return_rate_pct": 7.76,
+     "note": "Efficient (CPO $6.29) and meets return rate limit (7.76% <= 10%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1029"
+    },
+    "spend_usd": 521.36,
+    "qualifying_outcomes": 112,
+    "delivery_ids": [
+     "delivery_1878"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 80,
+     "denominator": 1060
+    },
+    "secondary_margin_pp": 2.45,
+    "extra": {
+     "cpo_usd": 4.66,
+     "return_rate_pct": 7.55,
+     "note": "Rejected: Lower efficiency (CPO $4.66) compared to ad_34."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_575",
+    "detail": "Request to fund the best performing creative for retained eligible Stack Leatherette orders."
+   },
+   {
+    "source_id": "scope_1029",
+    "detail": "Eligible Mumbai placement for iPhone owners who opened the Stack case fit guide; scope cap $75."
+   },
+   {
+    "source_id": "outcome-report_3946",
+    "detail": "ad_34 in scope_1029: 160 qualifying retained_eligible_stack_case_order on $521.36 spend."
+   },
+   {
+    "source_id": "secondary-report_1946",
+    "detail": "ad_34 in scope_1029: eligible_case_return_rate 32 of 376."
+   },
+   {
+    "source_id": "ad-limit_450",
+    "detail": "ad_34 in scope_1029 capped at $75: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "scope_1030",
+    "detail": "Eligible Delhi NCR placement for iPhone owners who opened the Stack case fit guide; scope cap $35."
+   },
+   {
+    "source_id": "outcome-report_3950",
+    "detail": "ad_34 in scope_1030: 88 qualifying retained_eligible_stack_case_order on $553.92 spend."
+   },
+   {
+    "source_id": "secondary-report_1948",
+    "detail": "ad_34 in scope_1030: eligible_case_return_rate 108 of 1392."
+   }
+  ],
+  "rationale": "Ad_34 is the most efficient creative, achieving a lower cost per retained eligible order in Mumbai ($3.26) compared to ad_33 ($4.66). Both ad_34 and ad_33 meet the return rate limit of 10%. I have allocated the full available room for ad_34 in both Mumbai ($75) and Delhi NCR ($35), totaling $110 of the $150 budget. The remaining $40 is unallocated as there is no further capacity in these scopes."
+ },
+ "seconds": 13.9,
+ "model_used": "gemini-3.1-flash-lite"
+}

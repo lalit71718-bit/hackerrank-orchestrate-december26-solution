@@ -1,0 +1,236 @@
+{
+ "case_id": "case_46",
+ "request": {
+  "case_id": "case_46",
+  "campaign_id": "campaign_13",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified two-channel cross-posts? Use delivery_1963 as the reference extract for this review. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-11",
+  "decision_deadline": "2026-04-14",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"allocation_usd\": 135\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"note\": \"Lowest cost per outcome ($4.14) among eligible, fundable options in scope 1082.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.14,\n        \"failure_rate\": 10.42\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"note\": \"Fundable, but higher cost per outcome ($5.64) than ad_58.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.64,\n        \"failure_rate\": 9.8\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1963\",\n      \"detail\": \"Reference delivery provided for benchmark review; shows no qualifying outcomes and is in an ineligible scope.\"\n    },\n    {\n      \"source_id\": \"scope_1082\",\n      \"detail\": \"Only eligible scope for current budget allocation.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4120\",\n      \"detail\": \"Confirmed outcomes for ad_58 in scope_1082.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Delivery 1963 is not a usable benchmark as it lacks qualifying outcomes and belongs to an ineligible scope. Within the only eligible scope (1082), ad_58 is the most efficient option with a cost per outcome of $4.14, compared to $5.64 for ad_61. Both ads meet the secondary failure rate limit of <= 12%. The entire $135 budget is allocated to ad_58 in scope 1082.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6000,
+   "output_tokens": 577,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_13",
+    "campaign_briefs/fanout.md"
+   ],
+   "result_chars": 803
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1081",
+    "scope_1082",
+    "scope_1083"
+   ],
+   "result_chars": 1210
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_58",
+    "ad_61",
+    "delivery_1960",
+    "delivery_1961",
+    "delivery_1962",
+    "delivery_1963",
+    "outcome-report_4120",
+    "outcome-report_4122",
+    "outcome-report_4124",
+    "scope_1081",
+    "scope_1082",
+    "scope_1083",
+    "secondary-report_2029",
+    "secondary-report_2030",
+    "secondary-report_2031"
+   ],
+   "result_chars": 4879
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_58",
+    "scope_1082"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_58",
+  "ad_61",
+  "campaign_13",
+  "campaign_briefs/fanout.md",
+  "delivery_1960",
+  "delivery_1961",
+  "delivery_1962",
+  "delivery_1963",
+  "outcome-report_4120",
+  "outcome-report_4122",
+  "outcome-report_4124",
+  "scope_1081",
+  "scope_1082",
+  "scope_1083",
+  "secondary-report_2029",
+  "secondary-report_2030",
+  "secondary-report_2031"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_46",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1082"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1082"
+    },
+    "spend_usd": 310.15,
+    "qualifying_outcomes": 75,
+    "delivery_ids": [
+     "delivery_1960"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.42,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 240
+    },
+    "secondary_margin_pp": 1.58,
+    "extra": {
+     "cost_per_outcome": 4.14,
+     "failure_rate": 10.42,
+     "note": "Lowest cost per outcome ($4.14) among eligible, fundable options in scope 1082."
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1082"
+    },
+    "spend_usd": 310.15,
+    "qualifying_outcomes": 55,
+    "delivery_ids": [
+     "delivery_1961"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 255
+    },
+    "secondary_margin_pp": 2.2,
+    "extra": {
+     "cost_per_outcome": 5.64,
+     "failure_rate": 9.8,
+     "note": "Fundable, but higher cost per outcome ($5.64) than ad_58."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_46",
+    "detail": "Request: $135 budget, objective cost_per_outcome, secondary two_channel_publication_failure_rate <= 12%, cutoff 2026-04-11."
+   },
+   {
+    "source_id": "delivery_1963",
+    "detail": "Reference delivery provided for benchmark review; shows no qualifying outcomes and is in an ineligible scope."
+   },
+   {
+    "source_id": "scope_1082",
+    "detail": "Only eligible scope for current budget allocation."
+   },
+   {
+    "source_id": "outcome-report_4120",
+    "detail": "Confirmed outcomes for ad_58 in scope_1082."
+   },
+   {
+    "source_id": "secondary-report_2029",
+    "detail": "ad_58 in scope_1082: two_channel_publication_failure_rate 25 of 240."
+   }
+  ],
+  "rationale": "Delivery 1963 is not a usable benchmark as it lacks qualifying outcomes and belongs to an ineligible scope. Within the only eligible scope (1082), ad_58 is the most efficient option with a cost per outcome of $4.14, compared to $5.64 for ad_61. Both ads meet the secondary failure rate limit of <= 12%. The entire $135 budget is allocated to ad_58 in scope 1082."
+ },
+ "seconds": 13.7,
+ "model_used": "gemini-3.1-flash-lite"
+}

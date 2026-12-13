@@ -12,6 +12,32 @@ Read [`problem_statement.md`](./problem_statement.md) for the complete challenge
 
 ---
 
+## This submission: campaign budget agent
+
+The solution lives in [`code/`](./code/) and is documented in **[`code/README.md`](./code/README.md)** (architecture, setup, run commands, how comparisons are used, evaluator, costs and reproducibility).
+
+- **What it does:** an LLM agent with read-only tools over the campaign data (all filtered by each request's `as_of` cutoff) plans the allocation, inspects creatives, reads completed A/B tests and proposes new ones. A deterministic verifier recomputes every metric and dollar before a row is written.
+- **Result:** 500/500 requests answered by a model; evaluator verdicts **498 pass / 2 minor / 0 fail**. The whole run used free API tiers (Gemini, Groq, OpenRouter).
+- **Reproduce:**
+
+  ```bash
+  pip install -r code/requirements.txt
+  cp code/.env.example code/.env   # add one provider key
+  python code/main.py              # -> output.csv (resumable; --no-llm rebuilds it from code/traces)
+  python code/evaluation/main.py   # -> code/evaluation/evaluation.md
+  ```
+
+| Path | Contents |
+|---|---|
+| `code/agent/` | agent, tools, evidence layer (`metrics.py`), verifier (`validate.py`), prompts, LLM providers |
+| `code/evaluation/` | evaluator, per-case verdicts, token and cost report |
+| `code/traces/` | one trace per scored case + `usage.jsonl` (every model call) |
+| `code/package.py` | builds `code.zip` for submission |
+
+Submission files (`output.csv`, `code.zip`, `chat_transcript.zip`, `log.txt`) are generated locally and kept out of version control, as the challenge rules require.
+
+---
+
 ## Quick Start
 
 Clone the repository and open it at the root.

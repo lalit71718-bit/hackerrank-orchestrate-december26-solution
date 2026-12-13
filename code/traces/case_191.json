@@ -1,0 +1,258 @@
+{
+ "case_id": "case_191",
+ "request": {
+  "case_id": "case_191",
+  "campaign_id": "campaign_25",
+  "question": "Which additional spend can we actually use for retained Soundgear Clips orders before the next operating cutoff? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-15",
+  "decision_deadline": "2026-07-18",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_756\"\n      },\n      \"allocation_usd\": 35\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_757\"\n      },\n      \"allocation_usd\": 75\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_756\"\n      },\n      \"note\": \"Funded up to scope cap of $35.00; primary cost_per_outcome is $4.20, secondary return rate is 7.41% (meets < 10% limit).\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.2,\n        \"return_rate\": 7.41\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_757\"\n      },\n      \"note\": \"Funded up to ad limit of $75.00; primary cost_per_outcome is $5.89, secondary return rate is 4.76% (meets < 10% limit).\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.89,\n        \"return_rate\": 4.76\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_191\",\n      \"detail\": \"Request for additional spend on retained Soundgear Clips orders.\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Scope caps and ad limits for scope_756 ($35 cap) and scope_757 ($75 ad limit).\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data confirming both ads meet the < 10% return rate secondary metric.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the full $110 available across the two eligible scopes based on their respective caps and limits. Ad 117 in scope 756 is funded to its $35 scope cap, and Ad 118 in scope 757 is funded to its $75 ad limit. Both ads meet the secondary return rate requirement of < 10%. $40 of the $150 budget remains unallocated because the eligible scopes have reached their respective spending constraints.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5291,
+   "output_tokens": 686,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_25",
+    "campaign_briefs/jbl.md"
+   ],
+   "result_chars": 719
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_202",
+    "ad-limit_203",
+    "ad_117",
+    "ad_118",
+    "scope_756",
+    "scope_757"
+   ],
+   "result_chars": 1257
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_202",
+    "ad-limit_203",
+    "ad_117",
+    "ad_118",
+    "delivery_1472",
+    "delivery_1473",
+    "outcome-report_3097",
+    "outcome-report_3099",
+    "scope_756",
+    "scope_757",
+    "secondary-report_1541",
+    "secondary-report_1542"
+   ],
+   "result_chars": 2775
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_117",
+    "ad_118",
+    "scope_756",
+    "scope_757"
+   ],
+   "result_chars": 529
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_202",
+  "ad-limit_203",
+  "ad_117",
+  "ad_118",
+  "campaign_25",
+  "campaign_briefs/jbl.md",
+  "delivery_1472",
+  "delivery_1473",
+  "outcome-report_3097",
+  "outcome-report_3099",
+  "scope_756",
+  "scope_757",
+  "secondary-report_1541",
+  "secondary-report_1542"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_191",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_756"
+    },
+    "allocation_usd": 35
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_757"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 40,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_756"
+    },
+    "spend_usd": 971.3,
+    "qualifying_outcomes": 231,
+    "delivery_ids": [
+     "delivery_1472"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 864
+    },
+    "secondary_margin_pp": 2.59,
+    "extra": {
+     "cost_per_outcome": 4.2,
+     "return_rate": 7.41,
+     "note": "Funded up to scope cap of $35.00; primary cost_per_outcome is $4.20, secondary return rate is 7.41% (meets < 10% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_757"
+    },
+    "spend_usd": 971.3,
+    "qualifying_outcomes": 165,
+    "delivery_ids": [
+     "delivery_1473"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.89,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 441
+    },
+    "secondary_margin_pp": 5.24,
+    "extra": {
+     "cost_per_outcome": 5.89,
+     "return_rate": 4.76,
+     "note": "Funded up to ad limit of $75.00; primary cost_per_outcome is $5.89, secondary return rate is 4.76% (meets < 10% limit)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_191",
+    "detail": "Request for additional spend on retained Soundgear Clips orders."
+   },
+   {
+    "source_id": "scope_756",
+    "detail": "Eligible California placement for Open-ear shoppers comparing earbuds for work calls; scope cap $35."
+   },
+   {
+    "source_id": "outcome-report_3097",
+    "detail": "ad_117 in scope_756: 231 qualifying retained_eligible_soundgear_clips_order on $971.3 spend."
+   },
+   {
+    "source_id": "secondary-report_1541",
+    "detail": "ad_117 in scope_756: eligible_soundgear_clips_return_rate 64 of 864."
+   },
+   {
+    "source_id": "ad-limit_202",
+    "detail": "ad_117 in scope_756 capped at $150: Next release for Soundgear Clips stock in the eligible delivery zone."
+   },
+   {
+    "source_id": "scope_757",
+    "detail": "Eligible Florida placement for Open-ear shoppers comparing earbuds for work calls; scope cap $None."
+   },
+   {
+    "source_id": "outcome-report_3099",
+    "detail": "ad_118 in scope_757: 165 qualifying retained_eligible_soundgear_clips_order on $971.3 spend."
+   },
+   {
+    "source_id": "secondary-report_1542",
+    "detail": "ad_118 in scope_757: eligible_soundgear_clips_return_rate 21 of 441."
+   },
+   {
+    "source_id": "ad-limit_203",
+    "detail": "ad_118 in scope_757 capped at $75: Approved local backup capacity."
+   }
+  ],
+  "rationale": "I have allocated the full $110 available across the two eligible scopes based on their respective caps and limits. Ad 117 in scope 756 is funded to its $35 scope cap, and Ad 118 in scope 757 is funded to its $75 ad limit. Both ads meet the secondary return rate requirement of < 10%. $40 of the $150 budget remains unallocated because the eligible scopes have reached their respective spending constraints."
+ },
+ "seconds": 13.5,
+ "model_used": "gemini-3.1-flash-lite"
+}

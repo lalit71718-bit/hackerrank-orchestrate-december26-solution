@@ -1,0 +1,330 @@
+{
+ "case_id": "case_307",
+ "request": {
+  "case_id": "case_307",
+  "campaign_id": "campaign_09",
+  "question": "The California Fold8 client is measured on retained switcher households this time. Choose one of the two current fixed media bookings and estimate the number of kept orders it can deliver. Credit the first paid and fulfilled eligible Fold8 switcher order per household after its return window closes. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-03-26",
+  "decision_deadline": "2026-03-29",
+  "budget_usd": 160,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "openrouter",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-2037d091-df30-4048-997a-1e14d82f0328",
+     "name": "calculate",
+     "args": {
+      "expression": "(75 / 1041.5) * 190"
+     }
+    }
+   ],
+   "input_tokens": 6591,
+   "output_tokens": 373,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-0564fade-d712-44c4-9d24-8ca6066d4f82",
+     "name": "calculate",
+     "args": {
+      "expression": "(151 / 1041.5) * 130"
+     }
+    }
+   ],
+   "input_tokens": 6680,
+   "output_tokens": 70,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 2,
+   "text": "{\n  \"request_rules\": {\n    \"single_full_budget_reservation\": true,\n    \"excluded_scope_ids\": [\"scope_481\"]\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_480\"\n      },\n      \"allocation_usd\": 151\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_480\"\n      },\n      \"note\": \"Historical: $1,041.50 spend, 190 retained orders, 7.63% return rate (≤10% limit). Projected at $75 block: floor(75/1041.5 * 190) = 13 kept orders.\",\n      \"extra\": {\n        \"historical_spend_usd\": 1041.5,\n        \"historical_outcomes\": 190,\n        \"block_quote_usd\": 75,\n        \"projected_outcomes\": 13,\n        \"secondary_rate_pct\": 7.63,\n        \"secondary_limit_pct\": 10,\n        \"meets_secondary\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_480\"\n      },\n      \"note\": \"Historical: $1,041.50 spend, 130 retained orders, 7.41% return rate (≤10% limit). Projected at $151 block: floor(151/1041.5 * 130) = 18 kept orders. Selected for max confirmed outcomes.\",\n      \"extra\": {\n        \"historical_spend_usd\": 1041.5,\n        \"historical_outcomes\": 130,\n        \"block_quote_usd\": 151,\n        \"projected_outcomes\": 18,\n        \"secondary_rate_pct\": 7.41,\n        \"secondary_limit_pct\": 10,\n        \"meets_secondary\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_307\",\n      \"detail\": \"Request parameters: budget $160, objective max_confirmed_outcomes, success_event retained_eligible_fold8_switcher_order, secondary eligible_fold8_return_rate ≤10%, single full-block booking, no partials, California only\"\n    },\n    {\n      \"source_id\": \"scope_480\",\n      \"detail\": \"Eligible California scope, cap $160, contains both ad_41 ($75 block) and ad_42 ($151 block) signed indivisible bookings\"\n    },\n    {\n      \"source_id\": \"ad-limit_716\",\n      \"detail\": \"ad_41 signed block $75, no partial placement\"\n    },\n    {\n      \"source_id\": \"ad-limit_718\",\n      \"detail\": \"ad_42 signed block $151, no partial placement\"\n    },\n    {\n      \"source_id\": \"delivery_1045\",\n      \"detail\": \"ad_41 historical: spend $1,041.50, 190 retained orders, 1,062 orders placed, 81 returns (7.63% rate)\"\n    },\n    {\n      \"source_id\": \"delivery_1046\",\n      \"detail\": \"ad_42 historical: spend $1,041.50, 130 retained orders, 810 orders placed, 60 returns (7.41% rate)\"\n    },\n    {\n      \"source_id\": \"outcome-report_2161\",\n      \"detail\": \"Confirmed 190 retained eligible Fold8 switcher orders for ad_41\"\n    },\n    {\n      \"source_id\": \"outcome-report_2163\",\n      \"detail\": \"Confirmed 130 retained eligible Fold8 switcher orders for ad_42\"\n    },\n    {\n      \"source_id\": \"secondary-report_1114\",\n      \"detail\": \"Confirmed 7.63% return rate for ad_41 (n=81, d=1062), meets ≤10% limit\"\n    },\n    {\n      \"source_id\": \"secondary-report_1115\",\n      \"detail\": \"Confirmed 7.41% return rate for ad_42 (n=60, d=810), meets ≤10% limit\"\n    }\n  ],\n  \"deviation_reason\": \"The verifier split budget across both blocks (ad_41 $75 + ad_42 $85) to maximize outcomes per dollar under standard ranking. The request explicitly requires booking at most one complete indivisible block at its signed quote with no partial blocks (single_full_budget_reservation=true). Under that rule, ad_42's $151 block projects 18 retained orders vs ad_41's $75 block projecting 13, so ad_42 is chosen.\",\n  \"rationale\": \"Both California blocks (ad_41 $75, ad_42 $151) have confirmed retained orders and confirmed return rates under the 10% limit. Projecting each block's kept orders by scaling its quote against historical spend: ad_41 yields floor(75/1041.5*190)=13 orders; ad_42 yields floor(151/1041.5*130)=18 orders. The objective is max confirmed outcomes, so the $151 ad_42 block is selected. It fits within the $160 budget. The Seoul scope is ineligible. No creative changes or tests are requested.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6771,
+   "output_tokens": 1682,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_09",
+    "campaign_briefs/samsung.md"
+   ],
+   "result_chars": 850
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_716",
+    "ad-limit_718",
+    "ad_41",
+    "ad_42",
+    "scope_480",
+    "scope_481"
+   ],
+   "result_chars": 1583
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_716",
+    "ad-limit_718",
+    "ad_41",
+    "ad_42",
+    "delivery_1045",
+    "delivery_1046",
+    "delivery_1047",
+    "outcome-report_2161",
+    "outcome-report_2163",
+    "outcome-report_2166",
+    "scope_480",
+    "scope_481",
+    "secondary-report_1114",
+    "secondary-report_1115",
+    "secondary-report_1116"
+   ],
+   "result_chars": 4342
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_41",
+    "ad_42",
+    "scope_480"
+   ],
+   "result_chars": 526
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "(75 / 1041.5) * 190"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 55
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "(151 / 1041.5) * 130"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 56
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_716",
+  "ad-limit_718",
+  "ad_41",
+  "ad_42",
+  "campaign_09",
+  "campaign_briefs/samsung.md",
+  "delivery_1045",
+  "delivery_1046",
+  "delivery_1047",
+  "outcome-report_2161",
+  "outcome-report_2163",
+  "outcome-report_2166",
+  "scope_480",
+  "scope_481",
+  "secondary-report_1114",
+  "secondary-report_1115",
+  "secondary-report_1116"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [
+    "scope_481"
+   ],
+   "excluded_ad_ids": [],
+   "single_full_budget_reservation": true
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [
+   "scope_481"
+  ],
+  "excluded_ad_ids": [],
+  "single_full_budget_reservation": true
+ },
+ "deviation_reason": "The verifier split budget across both blocks (ad_41 $75 + ad_42 $85) to maximize outcomes per dollar under standard ranking. The request explicitly requires booking at most one complete indivisible block at its signed quote with no partial blocks (single_full_budget_reservation=true). Under that rule, ad_42's $151 block projects 18 retained orders vs ad_41's $75 block projecting 13, so ad_42 is chosen.",
+ "final": {
+  "case_id": "case_307",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "allocation_usd": 151
+   }
+  ],
+  "unallocated_budget_usd": 9,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "spend_usd": 1041.5,
+    "qualifying_outcomes": 190,
+    "delivery_ids": [
+     "delivery_1045"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 190,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 18.24
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 81,
+     "denominator": 1062
+    },
+    "secondary_margin_pp": 2.37,
+    "extra": {
+     "historical_spend_usd": 1041.5,
+     "historical_outcomes": 190,
+     "block_quote_usd": 75,
+     "projected_outcomes": 13,
+     "secondary_rate_pct": 7.63,
+     "secondary_limit_pct": 10,
+     "meets_secondary": true,
+     "note": "Historical: $1,041.50 spend, 190 retained orders, 7.63% return rate (≤10% limit). Projected at $75 block: floor(75/1041.5 * 190) = 13 kept orders."
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "spend_usd": 1041.5,
+    "qualifying_outcomes": 130,
+    "delivery_ids": [
+     "delivery_1046"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 130,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 12.48
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 810
+    },
+    "secondary_margin_pp": 2.59,
+    "extra": {
+     "historical_spend_usd": 1041.5,
+     "historical_outcomes": 130,
+     "block_quote_usd": 151,
+     "projected_outcomes": 18,
+     "secondary_rate_pct": 7.41,
+     "secondary_limit_pct": 10,
+     "meets_secondary": true,
+     "note": "Historical: $1,041.50 spend, 130 retained orders, 7.41% return rate (≤10% limit). Projected at $151 block: floor(151/1041.5 * 130) = 18 kept orders. Selected for max confirmed outcomes."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_307",
+    "detail": "Request parameters: budget $160, objective max_confirmed_outcomes, success_event retained_eligible_fold8_switcher_order, secondary eligible_fold8_return_rate ≤10%, single full-block booking, no partials, California only"
+   },
+   {
+    "source_id": "scope_480",
+    "detail": "Eligible California scope, cap $160, contains both ad_41 ($75 block) and ad_42 ($151 block) signed indivisible bookings"
+   },
+   {
+    "source_id": "ad-limit_716",
+    "detail": "ad_41 signed block $75, no partial placement"
+   },
+   {
+    "source_id": "ad-limit_718",
+    "detail": "ad_42 signed block $151, no partial placement"
+   },
+   {
+    "source_id": "delivery_1045",
+    "detail": "ad_41 historical: spend $1,041.50, 190 retained orders, 1,062 orders placed, 81 returns (7.63% rate)"
+   },
+   {
+    "source_id": "delivery_1046",
+    "detail": "ad_42 historical: spend $1,041.50, 130 retained orders, 810 orders placed, 60 returns (7.41% rate)"
+   },
+   {
+    "source_id": "outcome-report_2161",
+    "detail": "Confirmed 190 retained eligible Fold8 switcher orders for ad_41"
+   },
+   {
+    "source_id": "outcome-report_2163",
+    "detail": "Confirmed 130 retained eligible Fold8 switcher orders for ad_42"
+   },
+   {
+    "source_id": "secondary-report_1114",
+    "detail": "Confirmed 7.63% return rate for ad_41 (n=81, d=1062), meets ≤10% limit"
+   },
+   {
+    "source_id": "secondary-report_1115",
+    "detail": "Confirmed 7.41% return rate for ad_42 (n=60, d=810), meets ≤10% limit"
+   }
+  ],
+  "rationale": "Both California blocks (ad_41 $75, ad_42 $151) have confirmed retained orders and confirmed return rates under the 10% limit. Projecting each block's kept orders by scaling its quote against historical spend: ad_41 yields floor(75/1041.5*190)=13 orders; ad_42 yields floor(151/1041.5*130)=18 orders. The objective is max confirmed outcomes, so the $151 ad_42 block is selected. It fits within the $160 budget. The Seoul scope is ineligible. No creative changes or tests are requested."
+ },
+ "seconds": 45.2,
+ "model_used": "nvidia/nemotron-3-ultra-550b-a55b:free"
+}

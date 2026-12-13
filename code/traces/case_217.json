@@ -1,0 +1,232 @@
+{
+ "case_id": "case_217",
+ "request": {
+  "case_id": "case_217",
+  "campaign_id": "campaign_28",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first sandbox campaigns published? Use delivery_2089 as the reference extract for this review. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-29",
+  "decision_deadline": "2026-09-01",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1172\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1172\"\n      },\n      \"note\": \"Most efficient fundable ad in the only eligible scope (scope_1172).\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.18,\n        \"failure_rate\": 8.33\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_1172\"\n      },\n      \"note\": \"Fundable, but less efficient than ad_131.\",\n      \"extra\": {\n        \"cost_per_outcome\": 9.23,\n        \"failure_rate\": 7.69\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_217\",\n      \"detail\": \"Request for verified first sandbox campaign published.\"\n    },\n    {\n      \"source_id\": \"scope_1172\",\n      \"detail\": \"Only eligible scope for the current campaign.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4383\",\n      \"detail\": \"Confirmed outcomes for ad_131 in scope_1172.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2137\",\n      \"detail\": \"Confirmed failure rate for ad_131 in scope_1172 (8.33% <= 10%).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The past campaign (delivery_2089) is not a usable benchmark because it lacks confirmed outcomes and secondary metrics. Within the current eligible scope (scope_1172), ad_131 is the most efficient option with a cost per outcome of $7.18 and a failure rate of 8.33%, which meets the secondary limit. I have allocated the full $120 budget to ad_131 in scope_1172, as it provides the best performance among fundable options.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6012,
+   "output_tokens": 622,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_28",
+    "campaign_briefs/linkedin.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1171",
+    "scope_1172",
+    "scope_1173"
+   ],
+   "result_chars": 1175
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_131",
+    "ad_132",
+    "delivery_2086",
+    "delivery_2087",
+    "delivery_2088",
+    "delivery_2089",
+    "outcome-report_4383",
+    "outcome-report_4385",
+    "outcome-report_4387",
+    "scope_1171",
+    "scope_1172",
+    "scope_1173",
+    "secondary-report_2137",
+    "secondary-report_2138",
+    "secondary-report_2139"
+   ],
+   "result_chars": 4934
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_131",
+    "scope_1172"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad_131",
+  "ad_132",
+  "campaign_28",
+  "campaign_briefs/linkedin.md",
+  "delivery_2086",
+  "delivery_2087",
+  "delivery_2088",
+  "delivery_2089",
+  "outcome-report_4383",
+  "outcome-report_4385",
+  "outcome-report_4387",
+  "scope_1171",
+  "scope_1172",
+  "scope_1173",
+  "secondary-report_2137",
+  "secondary-report_2138",
+  "secondary-report_2139"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_217",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1172"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1172"
+    },
+    "spend_usd": 516.88,
+    "qualifying_outcomes": 72,
+    "delivery_ids": [
+     "delivery_2086"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 192
+    },
+    "secondary_margin_pp": 1.67,
+    "extra": {
+     "cost_per_outcome": 7.18,
+     "failure_rate": 8.33,
+     "note": "Most efficient fundable ad in the only eligible scope (scope_1172)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1172"
+    },
+    "spend_usd": 516.88,
+    "qualifying_outcomes": 56,
+    "delivery_ids": [
+     "delivery_2087"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 208
+    },
+    "secondary_margin_pp": 2.31,
+    "extra": {
+     "cost_per_outcome": 9.23,
+     "failure_rate": 7.69,
+     "note": "Fundable, but less efficient than ad_131."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_217",
+    "detail": "Request for verified first sandbox campaign published."
+   },
+   {
+    "source_id": "scope_1172",
+    "detail": "Only eligible scope for the current campaign."
+   },
+   {
+    "source_id": "outcome-report_4383",
+    "detail": "Confirmed outcomes for ad_131 in scope_1172."
+   },
+   {
+    "source_id": "secondary-report_2137",
+    "detail": "Confirmed failure rate for ad_131 in scope_1172 (8.33% <= 10%)."
+   }
+  ],
+  "rationale": "The past campaign (delivery_2089) is not a usable benchmark because it lacks confirmed outcomes and secondary metrics. Within the current eligible scope (scope_1172), ad_131 is the most efficient option with a cost per outcome of $7.18 and a failure rate of 8.33%, which meets the secondary limit. I have allocated the full $120 budget to ad_131 in scope_1172, as it provides the best performance among fundable options."
+ },
+ "seconds": 15.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

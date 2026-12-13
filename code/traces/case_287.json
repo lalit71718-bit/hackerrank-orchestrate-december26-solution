@@ -1,0 +1,243 @@
+{
+ "case_id": "case_287",
+ "request": {
+  "case_id": "case_287",
+  "campaign_id": "campaign_16",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for receipt-verified eligible in-store purchases? Use delivery_2151 as the reference extract for this review. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-23",
+  "decision_deadline": "2026-05-25",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1216\"\n      },\n      \"allocation_usd\": 150\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1216\"\n      },\n      \"note\": \"Funded as the most efficient eligible cell (cost_per_outcome $5.52) within budget.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.52,\n        \"invalid_campaign_code_rate\": 7.5\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_1217\"\n      },\n      \"note\": \"Rejected due to lower efficiency (cost_per_outcome $7.53) compared to ad_72 in scope_1216.\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.53,\n        \"invalid_campaign_code_rate\": 7.69\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2151\",\n      \"detail\": \"Reference delivery provided in request; shows no qualifying outcomes or secondary metric data, making it unsuitable as a benchmark.\"\n    },\n    {\n      \"source_id\": \"scope_1216\",\n      \"detail\": \"Eligible scope with confirmed performance and sufficient budget room.\"\n    },\n    {\n      \"source_id\": \"scope_1217\",\n      \"detail\": \"Eligible scope with confirmed performance but lower efficiency than scope_1216.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The past campaign delivery (delivery_2151) is not a usable benchmark because it lacks both qualifying outcomes and secondary metric data. Among current eligible scopes, scope_1216 (ad_72) is the most efficient with a cost per outcome of $5.52 and an invalid campaign code rate of 7.5%, which is well within the 10% limit. Scope_1217 (ad_71) is also eligible but less efficient at $7.53 per outcome. Therefore, the entire $150 budget is allocated to ad_72 in scope_1216.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6147,
+   "output_tokens": 631,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_16",
+    "campaign_briefs/amul.md"
+   ],
+   "result_chars": 736
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1215",
+    "scope_1216",
+    "scope_1217",
+    "scope_1218"
+   ],
+   "result_chars": 1537
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_71",
+    "ad_72",
+    "delivery_2148",
+    "delivery_2149",
+    "delivery_2150",
+    "delivery_2151",
+    "outcome-report_4511",
+    "outcome-report_4513",
+    "outcome-report_4515",
+    "scope_1215",
+    "scope_1216",
+    "scope_1217",
+    "scope_1218",
+    "secondary-report_2191",
+    "secondary-report_2192",
+    "secondary-report_2193"
+   ],
+   "result_chars": 4890
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_72",
+    "scope_1216"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_71",
+  "ad_72",
+  "campaign_16",
+  "campaign_briefs/amul.md",
+  "delivery_2148",
+  "delivery_2149",
+  "delivery_2150",
+  "delivery_2151",
+  "outcome-report_4511",
+  "outcome-report_4513",
+  "outcome-report_4515",
+  "scope_1215",
+  "scope_1216",
+  "scope_1217",
+  "scope_1218",
+  "secondary-report_2191",
+  "secondary-report_2192",
+  "secondary-report_2193"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_287",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1216"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1216"
+    },
+    "spend_usd": 331.12,
+    "qualifying_outcomes": 60,
+    "delivery_ids": [
+     "delivery_2148"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 160
+    },
+    "secondary_margin_pp": 2.5,
+    "extra": {
+     "cost_per_outcome": 5.52,
+     "invalid_campaign_code_rate": 7.5,
+     "note": "Funded as the most efficient eligible cell (cost_per_outcome $5.52) within budget."
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1217"
+    },
+    "spend_usd": 331.12,
+    "qualifying_outcomes": 44,
+    "delivery_ids": [
+     "delivery_2149"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.53,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 19,
+     "denominator": 247
+    },
+    "secondary_margin_pp": 2.31,
+    "extra": {
+     "cost_per_outcome": 7.53,
+     "invalid_campaign_code_rate": 7.69,
+     "note": "Rejected due to lower efficiency (cost_per_outcome $7.53) compared to ad_72 in scope_1216."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_287",
+    "detail": "Request: $150 budget, objective cost_per_outcome, secondary invalid_campaign_code_rate <= 10%, cutoff 2026-05-23."
+   },
+   {
+    "source_id": "delivery_2151",
+    "detail": "Reference delivery provided in request; shows no qualifying outcomes or secondary metric data, making it unsuitable as a benchmark."
+   },
+   {
+    "source_id": "scope_1216",
+    "detail": "Eligible scope with confirmed performance and sufficient budget room."
+   },
+   {
+    "source_id": "scope_1217",
+    "detail": "Eligible scope with confirmed performance but lower efficiency than scope_1216."
+   },
+   {
+    "source_id": "outcome-report_4511",
+    "detail": "ad_72 in scope_1216: 60 qualifying verified_eligible_in_store_purchase on $331.12 spend."
+   },
+   {
+    "source_id": "secondary-report_2191",
+    "detail": "ad_72 in scope_1216: invalid_campaign_code_rate 12 of 160."
+   }
+  ],
+  "rationale": "The past campaign delivery (delivery_2151) is not a usable benchmark because it lacks both qualifying outcomes and secondary metric data. Among current eligible scopes, scope_1216 (ad_72) is the most efficient with a cost per outcome of $5.52 and an invalid campaign code rate of 7.5%, which is well within the 10% limit. Scope_1217 (ad_71) is also eligible but less efficient at $7.53 per outcome. Therefore, the entire $150 budget is allocated to ad_72 in scope_1216."
+ },
+ "seconds": 13.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

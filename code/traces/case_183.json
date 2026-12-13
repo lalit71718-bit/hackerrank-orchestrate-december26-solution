@@ -1,0 +1,254 @@
+{
+ "case_id": "case_183",
+ "request": {
+  "case_id": "case_183",
+  "campaign_id": "campaign_11",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained eligible playsets? Explain which breakdown matters. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_749\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_749\"\n      },\n      \"note\": \"Most efficient ad in the only eligible, fundable scope.\",\n      \"extra\": {\n        \"net_value_per_usd\": 4.6594,\n        \"late_gift_delivery_rate_pct\": 3.57\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_749\"\n      },\n      \"note\": \"Less efficient than ad_50 in this scope.\",\n      \"extra\": {\n        \"net_value_per_usd\": 2.6015,\n        \"late_gift_delivery_rate_pct\": 5.88\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_749\",\n      \"detail\": \"Only eligible scope with available spend cap.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3074\",\n      \"detail\": \"Confirmed performance for ad_50 in scope_749.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3076\",\n      \"detail\": \"Confirmed performance for ad_51 in scope_749.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The only eligible scope with a positive spend cap is scope_749. Within this scope, ad_50 is more efficient than ad_51, delivering a net value of 4.6594 USD per USD compared to 2.6015 USD per USD. Both ads meet the secondary metric requirement of a late gift delivery rate <= 8%. Therefore, the entire $125 budget is allocated to ad_50 in scope_749.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7183,
+   "output_tokens": 566,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_11",
+    "campaign_briefs/barnes-and-noble.md"
+   ],
+   "result_chars": 920
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_749",
+    "scope_750",
+    "scope_751"
+   ],
+   "result_chars": 1156
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_50",
+    "ad_51",
+    "delivery_1461",
+    "delivery_1462",
+    "delivery_1463",
+    "delivery_1464",
+    "delivery_1465",
+    "delivery_1466",
+    "outcome-report_3074",
+    "outcome-report_3076",
+    "outcome-report_3078",
+    "outcome-report_3080",
+    "outcome-report_3082",
+    "outcome-report_3084",
+    "scope_749",
+    "scope_750",
+    "scope_751",
+    "secondary-report_1530",
+    "secondary-report_1531",
+    "secondary-report_1532",
+    "secondary-report_1533",
+    "secondary-report_1534",
+    "secondary-report_1535"
+   ],
+   "result_chars": 7440
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_50",
+    "scope_749"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_50",
+  "ad_51",
+  "campaign_11",
+  "campaign_briefs/barnes-and-noble.md",
+  "delivery_1461",
+  "delivery_1462",
+  "delivery_1463",
+  "delivery_1464",
+  "delivery_1465",
+  "delivery_1466",
+  "outcome-report_3074",
+  "outcome-report_3076",
+  "outcome-report_3078",
+  "outcome-report_3080",
+  "outcome-report_3082",
+  "outcome-report_3084",
+  "scope_749",
+  "scope_750",
+  "scope_751",
+  "secondary-report_1530",
+  "secondary-report_1531",
+  "secondary-report_1532",
+  "secondary-report_1533",
+  "secondary-report_1534",
+  "secondary-report_1535"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_183",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_749"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_749"
+    },
+    "spend_usd": 606.42,
+    "qualifying_outcomes": 132,
+    "delivery_ids": [
+     "delivery_1461"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 4.6594,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 2825.58
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 3.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 336
+    },
+    "secondary_margin_pp": 4.43,
+    "extra": {
+     "net_value_per_usd": 4.6594,
+     "late_gift_delivery_rate_pct": 3.57,
+     "note": "Most efficient ad in the only eligible, fundable scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_749"
+    },
+    "spend_usd": 606.42,
+    "qualifying_outcomes": 84,
+    "delivery_ids": [
+     "delivery_1462"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 2.6015,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 1577.58
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 18,
+     "denominator": 306
+    },
+    "secondary_margin_pp": 2.12,
+    "extra": {
+     "net_value_per_usd": 2.6015,
+     "late_gift_delivery_rate_pct": 5.88,
+     "note": "Less efficient than ad_50 in this scope."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_183",
+    "detail": "Request: $125 budget, objective net_value, secondary late_gift_delivery_rate <= 8%, cutoff 2026-12-19."
+   },
+   {
+    "source_id": "scope_749",
+    "detail": "Only eligible scope with available spend cap."
+   },
+   {
+    "source_id": "outcome-report_3074",
+    "detail": "Confirmed performance for ad_50 in scope_749."
+   },
+   {
+    "source_id": "outcome-report_3076",
+    "detail": "Confirmed performance for ad_51 in scope_749."
+   },
+   {
+    "source_id": "secondary-report_1530",
+    "detail": "ad_50 in scope_749: late_gift_delivery_rate 12 of 336."
+   }
+  ],
+  "rationale": "The only eligible scope with a positive spend cap is scope_749. Within this scope, ad_50 is more efficient than ad_51, delivering a net value of 4.6594 USD per USD compared to 2.6015 USD per USD. Both ads meet the secondary metric requirement of a late gift delivery rate <= 8%. Therefore, the entire $125 budget is allocated to ad_50 in scope_749."
+ },
+ "seconds": 10.5,
+ "model_used": "gemini-3.1-flash-lite"
+}

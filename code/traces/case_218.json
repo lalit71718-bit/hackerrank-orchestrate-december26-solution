@@ -1,0 +1,227 @@
+{
+ "case_id": "case_218",
+ "request": {
+  "case_id": "case_218",
+  "campaign_id": "campaign_18",
+  "question": "Which creative earns the next $160 when the client is optimizing for fulfilled first grocery orders and caps the substitution rate at 10%? Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-05",
+  "decision_deadline": "2026-07-09",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_429\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_429\"\n      },\n      \"note\": \"Lowest cost per outcome ($5.08) among eligible and fundable ads in scope 429.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.08,\n        \"substitution_rate\": 10.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_429\"\n      },\n      \"note\": \"Higher cost per outcome ($7.20) than ad_81.\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.2,\n        \"substitution_rate\": 8.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"scope_429 is the only eligible scope for this request.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_81 has a lower cost per outcome ($5.08) compared to ad_82 ($7.20) in scope_429, and both meet the substitution rate limit of <= 10%.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 81 is selected for the full $160 allocation in scope 429 because it offers the most efficient cost per fulfilled first grocery order ($5.08) while maintaining a substitution rate of 10%, which meets the client's limit of <= 10%. Ad 82 was considered but rejected due to its higher cost per outcome ($7.20). No other scopes are eligible for this booking.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5397,
+   "output_tokens": 541,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_18",
+    "campaign_briefs/amazon.md"
+   ],
+   "result_chars": 737
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_429",
+    "scope_430"
+   ],
+   "result_chars": 818
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_81",
+    "ad_82",
+    "delivery_967",
+    "delivery_968",
+    "delivery_969",
+    "outcome-report_1981",
+    "outcome-report_1983",
+    "outcome-report_1985",
+    "scope_429",
+    "scope_430",
+    "secondary-report_1036",
+    "secondary-report_1037",
+    "secondary-report_1038"
+   ],
+   "result_chars": 3602
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_81",
+    "scope_429"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_81",
+  "ad_82",
+  "campaign_18",
+  "campaign_briefs/amazon.md",
+  "delivery_967",
+  "delivery_968",
+  "delivery_969",
+  "outcome-report_1981",
+  "outcome-report_1983",
+  "outcome-report_1985",
+  "scope_429",
+  "scope_430",
+  "secondary-report_1036",
+  "secondary-report_1037",
+  "secondary-report_1038"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_218",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "spend_usd": 691.2,
+    "qualifying_outcomes": 136,
+    "delivery_ids": [
+     "delivery_967"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 73,
+     "denominator": 730
+    },
+    "secondary_margin_pp": 0.0,
+    "extra": {
+     "cost_per_outcome": 5.08,
+     "substitution_rate": 10.0,
+     "note": "Lowest cost per outcome ($5.08) among eligible and fundable ads in scope 429."
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "spend_usd": 691.2,
+    "qualifying_outcomes": 96,
+    "delivery_ids": [
+     "delivery_968"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 800
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 7.2,
+     "substitution_rate": 8.0,
+     "note": "Higher cost per outcome ($7.20) than ad_81."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_218",
+    "detail": "Request: $160 budget, objective cost_per_outcome, secondary substitution_rate <= 10%, cutoff 2026-07-05."
+   },
+   {
+    "source_id": "scope_429",
+    "detail": "Eligible Atlanta placement for First-order shoppers comparing evening delivery slots; scope cap $160."
+   },
+   {
+    "source_id": "outcome-report_1981",
+    "detail": "ad_81 in scope_429: 136 qualifying fulfilled_eligible_first_grocery_order on $691.2 spend."
+   },
+   {
+    "source_id": "secondary-report_1036",
+    "detail": "ad_81 in scope_429: substitution_rate 73 of 730."
+   }
+  ],
+  "rationale": "Ad 81 is selected for the full $160 allocation in scope 429 because it offers the most efficient cost per fulfilled first grocery order ($5.08) while maintaining a substitution rate of 10%, which meets the client's limit of <= 10%. Ad 82 was considered but rejected due to its higher cost per outcome ($7.20). No other scopes are eligible for this booking."
+ },
+ "seconds": 11.8,
+ "model_used": "gemini-3.1-flash-lite"
+}

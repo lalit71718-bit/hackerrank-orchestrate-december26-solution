@@ -1,0 +1,292 @@
+{
+ "case_id": "case_399",
+ "request": {
+  "case_id": "case_399",
+  "campaign_id": "campaign_26",
+  "question": "Review the A/B report for net contribution from retained Coastal Collection orders. Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-20",
+  "decision_deadline": "2026-06-23",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_233\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_233\"\n      },\n      \"note\": \"Funded control variant ad_123 in New York because its secondary return rate is confirmed (6.61% <= 8%), whereas the treatment ad_182 has a pending secondary metric settling on 2026-06-24 (after the decision deadline of 2026-06-23).\",\n      \"extra\": {\n        \"net_value_per_usd\": 6.3112,\n        \"coastal_collection_return_rate_pct\": 6.61,\n        \"max_events_within_limit\": 19\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"scope\": {\n        \"scope_id\": \"scope_233\"\n      },\n      \"note\": \"Treatment variant ad_182 cannot be applied before the next flight because its secondary return rate review is pending and settles on 2026-06-24, past the decision deadline of 2026-06-23.\",\n      \"extra\": {\n        \"net_value_per_usd\": 11.3728,\n        \"secondary_status\": \"pending\",\n        \"settles_on\": \"2026-06-24\"\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"element\": \"Caption opening line\",\n      \"proposed_change\": \"Update the caption to open with \\u201cCheck availability for the Coastal Collection open earbuds first.\\u201d\",\n      \"reference\": null,\n      \"reason\": \"Shows higher preliminary conversion and net value per USD, but cannot be deployed yet due to pending return rate confirmation.\",\n      \"source_id\": \"ab-test_399\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_399\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added an opening line to the caption ('Check availability for the Coastal Collection open earbuds first.')\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"CTA label\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"Arm A (ad_123) spent $373.40, generated 65 outcomes ($5.74 cost per outcome) with a confirmed secondary return rate of 6.61% (16/242), meeting the <=8% limit. Arm B (ad_182) spent $373.40, generated 110 outcomes ($3.39 cost per outcome) with a net value per USD of 11.3728, but its secondary return rate is pending and settles on 2026-06-24, which is past the decision deadline of 2026-06-23.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_399\",\n      \"detail\": \"Request parameters including decision deadline 2026-06-23 and budget $155.\"\n    },\n    {\n      \"source_id\": \"scope_233\",\n      \"detail\": \"New York Instagram feed scope eligible with max spend $155.\"\n    },\n    {\n      \"source_id\": \"secondary-report_780\",\n      \"detail\": \"Confirmed return rate of 6.61% for ad_123 meeting the <=8% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_781\",\n      \"detail\": \"Pending return rate for ad_182 settling on 2026-06-24.\"\n    },\n    {\n      \"source_id\": \"ab-test_399\",\n      \"detail\": \"A/B test comparison between control ad_123 and treatment ad_182 in New York.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The team cannot apply the proposed creative edit (ad_182) in New York before the next flight because its secondary return rate review is pending and does not settle until June 24, 2026, which is after the mandatory decision deadline of June 23, 2026. Therefore, the entire budget of $155 is allocated to the confirmed control variant ad_123 in New York (scope_233), which satisfies the secondary return rate limit of 8% (actual 6.61%). No budget is left unallocated within the eligible scope cap, and treatment rollout must wait until the secondary verification completes.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6339,
+   "output_tokens": 1294,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_26",
+    "campaign_briefs/bose.md"
+   ],
+   "result_chars": 805
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_233",
+    "scope_234"
+   ],
+   "result_chars": 817
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "ad_124",
+    "ad_182",
+    "delivery_684",
+    "delivery_685",
+    "delivery_686",
+    "outcome-report_1424",
+    "outcome-report_1426",
+    "outcome-report_1428",
+    "scope_233",
+    "scope_234",
+    "secondary-report_780",
+    "secondary-report_781",
+    "secondary-report_783"
+   ],
+   "result_chars": 3805
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "scope_233"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_399",
+    "ad_123",
+    "ad_182",
+    "delivery_684",
+    "delivery_685",
+    "outcome-report_1424",
+    "outcome-report_1426",
+    "scope_233",
+    "secondary-report_780",
+    "secondary-report_781"
+   ],
+   "result_chars": 2550
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_399",
+  "ad_123",
+  "ad_124",
+  "ad_182",
+  "campaign_26",
+  "campaign_briefs/bose.md",
+  "delivery_684",
+  "delivery_685",
+  "delivery_686",
+  "outcome-report_1424",
+  "outcome-report_1426",
+  "outcome-report_1428",
+  "scope_233",
+  "scope_234",
+  "secondary-report_780",
+  "secondary-report_781",
+  "secondary-report_783"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_399",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_233"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_233"
+    },
+    "spend_usd": 373.4,
+    "qualifying_outcomes": 65,
+    "delivery_ids": [
+     "delivery_684"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 6.3112,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 2356.6
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 242
+    },
+    "secondary_margin_pp": 1.39,
+    "extra": {
+     "net_value_per_usd": 6.3112,
+     "coastal_collection_return_rate_pct": 6.61,
+     "max_events_within_limit": 19,
+     "note": "Funded control variant ad_123 in New York because its secondary return rate is confirmed (6.61% <= 8%), whereas the treatment ad_182 has a pending secondary metric settling on 2026-06-24 (after the decision deadline of 2026-06-23)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_182",
+    "scope": {
+     "scope_id": "scope_233"
+    },
+    "spend_usd": 373.4,
+    "qualifying_outcomes": 110,
+    "delivery_ids": [
+     "delivery_685"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 11.3728,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 4246.6
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": null,
+     "numerator": null,
+     "denominator": 279
+    },
+    "extra": {
+     "net_value_per_usd": 11.3728,
+     "secondary_status": "pending",
+     "settles_on": "2026-06-24",
+     "note": "Treatment variant ad_182 cannot be applied before the next flight because its secondary return rate review is pending and settles on 2026-06-24, past the decision deadline of 2026-06-23."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_182",
+    "element": "Caption opening line",
+    "proposed_change": "Update the caption to open with “Check availability for the Coastal Collection open earbuds first.”",
+    "reference": null,
+    "reason": "Shows higher preliminary conversion and net value per USD, but cannot be deployed yet due to pending return rate confirmation.",
+    "source_id": "ab-test_399"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_399",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the caption ('Check availability for the Coastal Collection open earbuds first.')"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_123) spent $373.40, generated 65 outcomes ($5.74 cost per outcome) with a confirmed secondary return rate of 6.61% (16/242), meeting the <=8% limit. Arm B (ad_182) spent $373.40, generated 110 outcomes ($3.39 cost per outcome) with a net value per USD of 11.3728, but its secondary return rate is pending and settles on 2026-06-24, which is past the decision deadline of 2026-06-23."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_399",
+    "detail": "Request parameters including decision deadline 2026-06-23 and budget $155."
+   },
+   {
+    "source_id": "scope_233",
+    "detail": "New York Instagram feed scope eligible with max spend $155."
+   },
+   {
+    "source_id": "secondary-report_780",
+    "detail": "Confirmed return rate of 6.61% for ad_123 meeting the <=8% limit."
+   },
+   {
+    "source_id": "secondary-report_781",
+    "detail": "Pending return rate for ad_182 settling on 2026-06-24."
+   },
+   {
+    "source_id": "ab-test_399",
+    "detail": "A/B test comparison between control ad_123 and treatment ad_182 in New York."
+   },
+   {
+    "source_id": "outcome-report_1424",
+    "detail": "ad_123 in scope_233: 65 qualifying retained_eligible_coastal_collection_order on $373.4 spend."
+   }
+  ],
+  "rationale": "The team cannot apply the proposed creative edit (ad_182) in New York before the next flight because its secondary return rate review is pending and does not settle until June 24, 2026, which is after the mandatory decision deadline of June 23, 2026. Therefore, the entire budget of $155 is allocated to the confirmed control variant ad_123 in New York (scope_233), which satisfies the secondary return rate limit of 8% (actual 6.61%). No budget is left unallocated within the eligible scope cap, and treatment rollout must wait until the secondary verification completes."
+ },
+ "seconds": 13.2,
+ "model_used": "gemini-2.5-flash"
+}

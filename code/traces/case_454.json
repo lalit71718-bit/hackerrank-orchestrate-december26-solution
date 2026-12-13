@@ -1,0 +1,345 @@
+{
+ "case_id": "case_454",
+ "request": {
+  "case_id": "case_454",
+  "campaign_id": "campaign_08",
+  "question": "The California trade-in placement needs one existing iPhone render. Check the actual product image against the active inventory requirement, summarize the past readout, and suggest a controlled next test. Count one verified trade-in estimate for an eligible model and condition according to the request. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-11-06",
+  "decision_deadline": "2026-11-10",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"excluded_ad_ids\": [\n      \"ad_214\"\n    ]\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"scope\": {\n        \"scope_id\": \"scope_1299\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"scope\": {\n        \"scope_id\": \"scope_1299\"\n      },\n      \"note\": \"Highest performing ad variant (CPO $7.04) that meets the light silver device hero requirement.\",\n      \"extra\": {\n        \"cpo_usd\": 7.04,\n        \"invalid_estimate_rate_pct\": 5.97\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_214\",\n      \"scope\": {\n        \"scope_id\": \"scope_1299\"\n      },\n      \"note\": \"Rejected: Creative shows a black finish, failing the light silver device hero requirement.\",\n      \"extra\": {\n        \"cpo_usd\": 9.51,\n        \"invalid_estimate_rate_pct\": 4.76\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"element\": \"Product Finish\",\n      \"proposed_change\": \"Test a 'Space Black' finish variant against the current 'Silver' finish to determine if color preference impacts conversion rates.\",\n      \"reference\": \"media/apple/iphone-trade-in-1446205074020714.jpg\",\n      \"reason\": \"The current creative uses a silver finish; testing a darker finish variant will isolate the impact of product color on trade-in estimate completion.\",\n      \"source_id\": \"ad-limit_910\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_454\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"product_finish\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"destination\",\n        \"CTA\"\n      ],\n      \"finding\": \"ad_215 (Silver) achieved 100 outcomes at $7.04 CPO, while ad_214 (Black) achieved 74 outcomes at $9.51 CPO. Both met the invalid estimate rate limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Silver Finish\",\n        \"Space Black Finish\"\n      ],\n      \"varied\": [\n        \"product_finish\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"destination\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch to Space Black if CPO is lower and invalid_estimate_rate remains <= 8%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_909\",\n      \"detail\": \"Requirement for light silver device hero.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5265\",\n      \"detail\": \"Confirmed 100 outcomes for ad_215.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2288\",\n      \"detail\": \"Confirmed 5.97% invalid estimate rate for ad_215.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_215 is the only variant that meets the 'light silver device hero' requirement specified in the trafficking handoff (ad_214 shows a black finish). Ad_215 also outperformed ad_214 in cost-per-outcome ($7.04 vs $9.51) while remaining well within the 8% invalid estimate rate limit. I have allocated the full $155 budget to ad_215 in scope_1299. A follow-up test comparing the current silver finish to a space black finish is proposed to further optimize performance.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7662,
+   "output_tokens": 1074,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_08",
+    "campaign_briefs/apple.md"
+   ],
+   "result_chars": 800
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_906",
+    "ad-limit_908",
+    "ad-limit_909",
+    "ad-limit_910",
+    "ad_214",
+    "ad_215",
+    "scope_1299",
+    "scope_1300"
+   ],
+   "result_chars": 1930
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_909",
+    "ad-limit_910",
+    "ad_214",
+    "ad_215",
+    "ad_40",
+    "delivery_2262",
+    "delivery_2263",
+    "delivery_2264",
+    "outcome-report_4757",
+    "outcome-report_5264",
+    "outcome-report_5265",
+    "scope_1299",
+    "scope_1300",
+    "secondary-report_2287",
+    "secondary-report_2288",
+    "secondary-report_2289"
+   ],
+   "result_chars": 4853
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_215",
+    "scope_1299"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_454",
+    "ad_214",
+    "ad_215",
+    "delivery_2262",
+    "delivery_2263",
+    "outcome-report_5264",
+    "outcome-report_5265",
+    "scope_1299",
+    "secondary-report_2287",
+    "secondary-report_2288"
+   ],
+   "result_chars": 2331
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_214"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_214"
+   ],
+   "result_chars": 878
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_215"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_215"
+   ],
+   "result_chars": 1220
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_454",
+  "ad-limit_906",
+  "ad-limit_908",
+  "ad-limit_909",
+  "ad-limit_910",
+  "ad_214",
+  "ad_215",
+  "ad_40",
+  "campaign_08",
+  "campaign_briefs/apple.md",
+  "delivery_2262",
+  "delivery_2263",
+  "delivery_2264",
+  "outcome-report_4757",
+  "outcome-report_5264",
+  "outcome-report_5265",
+  "scope_1299",
+  "scope_1300",
+  "secondary-report_2287",
+  "secondary-report_2288",
+  "secondary-report_2289"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [
+    "ad_214"
+   ]
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [
+   "ad_214"
+  ]
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_454",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_215",
+    "scope": {
+     "scope_id": "scope_1299"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_215",
+    "scope": {
+     "scope_id": "scope_1299"
+    },
+    "spend_usd": 703.52,
+    "qualifying_outcomes": 100,
+    "delivery_ids": [
+     "delivery_2263"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 536
+    },
+    "secondary_margin_pp": 2.03,
+    "extra": {
+     "cpo_usd": 7.04,
+     "invalid_estimate_rate_pct": 5.97,
+     "note": "Highest performing ad variant (CPO $7.04) that meets the light silver device hero requirement."
+    }
+   },
+   {
+    "ad_variant_id": "ad_214",
+    "scope": {
+     "scope_id": "scope_1299"
+    },
+    "spend_usd": 703.52,
+    "qualifying_outcomes": 74,
+    "delivery_ids": [
+     "delivery_2262"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 504
+    },
+    "secondary_margin_pp": 3.24,
+    "extra": {
+     "cpo_usd": 9.51,
+     "invalid_estimate_rate_pct": 4.76,
+     "note": "Rejected: Creative shows a black finish, failing the light silver device hero requirement."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_215",
+    "element": "Product Finish",
+    "proposed_change": "Test a 'Space Black' finish variant against the current 'Silver' finish to determine if color preference impacts conversion rates.",
+    "reference": "media/apple/iphone-trade-in-1446205074020714.jpg",
+    "reason": "The current creative uses a silver finish; testing a darker finish variant will isolate the impact of product color on trade-in estimate completion.",
+    "source_id": "ad-limit_910"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_454",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "product_finish"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA"
+    ],
+    "finding": "ad_215 (Silver) achieved 100 outcomes at $7.04 CPO, while ad_214 (Black) achieved 74 outcomes at $9.51 CPO. Both met the invalid estimate rate limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Silver Finish",
+     "Space Black Finish"
+    ],
+    "varied": [
+     "product_finish"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "offer",
+     "destination",
+     "CTA"
+    ],
+    "decision_rule": "Switch to Space Black if CPO is lower and invalid_estimate_rate remains <= 8%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_454",
+    "detail": "Request: $155 budget, objective cost_per_outcome, secondary invalid_estimate_rate <= 8%, cutoff 2026-11-06."
+   },
+   {
+    "source_id": "ad-limit_909",
+    "detail": "Requirement for light silver device hero."
+   },
+   {
+    "source_id": "outcome-report_5265",
+    "detail": "Confirmed 100 outcomes for ad_215."
+   },
+   {
+    "source_id": "secondary-report_2288",
+    "detail": "Confirmed 5.97% invalid estimate rate for ad_215."
+   },
+   {
+    "source_id": "scope_1299",
+    "detail": "Eligible California placement for Android owners looking up which phones qualify for trade-in; scope cap $155."
+   },
+   {
+    "source_id": "ad-limit_910",
+    "detail": "ad_215 in scope_1299 capped at $155: Signed trafficking handoff for both trial variants in this placement. The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   }
+  ],
+  "rationale": "Ad_215 is the only variant that meets the 'light silver device hero' requirement specified in the trafficking handoff (ad_214 shows a black finish). Ad_215 also outperformed ad_214 in cost-per-outcome ($7.04 vs $9.51) while remaining well within the 8% invalid estimate rate limit. I have allocated the full $155 budget to ad_215 in scope_1299. A follow-up test comparing the current silver finish to a space black finish is proposed to further optimize performance."
+ },
+ "seconds": 13.9,
+ "model_used": "gemini-3.1-flash-lite"
+}

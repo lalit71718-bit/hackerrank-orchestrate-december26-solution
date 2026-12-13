@@ -1,0 +1,236 @@
+{
+ "case_id": "case_354",
+ "request": {
+  "case_id": "case_354",
+  "campaign_id": "campaign_12",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for attended qualified demos? Use delivery_2199 as the reference extract for this review. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-17",
+  "decision_deadline": "2026-01-21",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_1252\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_1252\"\n      },\n      \"note\": \"Lowest cost_per_outcome ($4.93) among eligible, fundable cells in scope_1252.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.93,\n        \"qualified_demo_no_show_rate\": 18.42\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_1252\"\n      },\n      \"note\": \"Eligible and fundable, but higher cost_per_outcome ($6.16) than ad_54.\",\n      \"extra\": {\n        \"cost_per_outcome\": 6.16,\n        \"qualified_demo_no_show_rate\": 15.69\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_354\",\n      \"detail\": \"Request to allocate $130 budget for attended qualified demos.\"\n    },\n    {\n      \"source_id\": \"scope_1252\",\n      \"detail\": \"Only eligible scope with remaining budget capacity.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4614\",\n      \"detail\": \"Confirmed outcomes and secondary metric for ad_54 in scope_1252.\"\n    },\n    {\n      \"source_id\": \"delivery_2199\",\n      \"detail\": \"Reference delivery provided for benchmark review; shows no qualifying outcomes.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Delivery_2199 is not a usable benchmark as it yielded no qualifying outcomes. I allocated the full $130 budget to ad_54 in scope_1252, as it provides the most efficient cost_per_outcome ($4.93) among eligible, fundable options that meet the secondary no-show rate limit of <=20%. Ad_55 in the same scope is also fundable but less efficient ($6.16). No other scopes are currently eligible for funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5985,
+   "output_tokens": 637,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_12",
+    "campaign_briefs/ramp.md"
+   ],
+   "result_chars": 831
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1251",
+    "scope_1252",
+    "scope_1253"
+   ],
+   "result_chars": 1200
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_54",
+    "ad_55",
+    "delivery_2196",
+    "delivery_2197",
+    "delivery_2198",
+    "delivery_2199",
+    "outcome-report_4614",
+    "outcome-report_4616",
+    "outcome-report_4618",
+    "scope_1251",
+    "scope_1252",
+    "scope_1253",
+    "secondary-report_2230",
+    "secondary-report_2231",
+    "secondary-report_2232"
+   ],
+   "result_chars": 4756
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_54",
+    "scope_1252"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_54",
+  "ad_55",
+  "campaign_12",
+  "campaign_briefs/ramp.md",
+  "delivery_2196",
+  "delivery_2197",
+  "delivery_2198",
+  "delivery_2199",
+  "outcome-report_4614",
+  "outcome-report_4616",
+  "outcome-report_4618",
+  "scope_1251",
+  "scope_1252",
+  "scope_1253",
+  "secondary-report_2230",
+  "secondary-report_2231",
+  "secondary-report_2232"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_354",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1252"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1252"
+    },
+    "spend_usd": 394.4,
+    "qualifying_outcomes": 80,
+    "delivery_ids": [
+     "delivery_2196"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.42,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 152
+    },
+    "secondary_margin_pp": 1.58,
+    "extra": {
+     "cost_per_outcome": 4.93,
+     "qualified_demo_no_show_rate": 18.42,
+     "note": "Lowest cost_per_outcome ($4.93) among eligible, fundable cells in scope_1252."
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1252"
+    },
+    "spend_usd": 394.4,
+    "qualifying_outcomes": 64,
+    "delivery_ids": [
+     "delivery_2197"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 15.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 204
+    },
+    "secondary_margin_pp": 4.31,
+    "extra": {
+     "cost_per_outcome": 6.16,
+     "qualified_demo_no_show_rate": 15.69,
+     "note": "Eligible and fundable, but higher cost_per_outcome ($6.16) than ad_54."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_354",
+    "detail": "Request to allocate $130 budget for attended qualified demos."
+   },
+   {
+    "source_id": "scope_1252",
+    "detail": "Only eligible scope with remaining budget capacity."
+   },
+   {
+    "source_id": "outcome-report_4614",
+    "detail": "Confirmed outcomes and secondary metric for ad_54 in scope_1252."
+   },
+   {
+    "source_id": "delivery_2199",
+    "detail": "Reference delivery provided for benchmark review; shows no qualifying outcomes."
+   },
+   {
+    "source_id": "secondary-report_2230",
+    "detail": "ad_54 in scope_1252: qualified_demo_no_show_rate 28 of 152."
+   }
+  ],
+  "rationale": "Delivery_2199 is not a usable benchmark as it yielded no qualifying outcomes. I allocated the full $130 budget to ad_54 in scope_1252, as it provides the most efficient cost_per_outcome ($4.93) among eligible, fundable options that meet the secondary no-show rate limit of <=20%. Ad_55 in the same scope is also fundable but less efficient ($6.16). No other scopes are currently eligible for funding."
+ },
+ "seconds": 12.6,
+ "model_used": "gemini-3.1-flash-lite"
+}

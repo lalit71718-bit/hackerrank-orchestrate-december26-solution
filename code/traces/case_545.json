@@ -1,0 +1,226 @@
+{
+ "case_id": "case_545",
+ "request": {
+  "case_id": "case_545",
+  "campaign_id": "campaign_21",
+  "question": "Can we commit the last $130 today? The client needs fulfilled first app orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-14",
+  "decision_deadline": "2026-10-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 9\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_608\"\n      },\n      \"allocation_usd\": 65\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_608\"\n      },\n      \"note\": \"Funded up to the ad-specific limit of $65.00. Confirmed 11 outcomes with a 7.95% uninstall rate, meeting the <10% limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 10.79\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_608\"\n      },\n      \"note\": \"Rejected: primary outcomes are pending until 2026-10-19, failing the requirement for confirmed outcomes.\",\n      \"extra\": {\n        \"status\": \"pending\"\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_545\",\n      \"detail\": \"The request requires confirmed outcomes before funding.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_98 has 11 confirmed outcomes and meets the secondary limit; ad_97 has pending outcomes.\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"ad_98 is capped at $65.00.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We can commit $65.00 today to ad_98, which is the only fundable option as it has 11 confirmed outcomes and meets the secondary uninstall rate limit. The remaining $65.00 of the requested $130.00 cannot be allocated because ad_98 is capped at $65.00 and ad_97 has pending outcomes that do not meet the requirement for confirmed results. No further funds can be committed until ad_97's outcomes settle on 2026-10-19.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5017,
+   "output_tokens": 593,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_21",
+    "campaign_briefs/puma.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_119",
+    "ad_98",
+    "scope_608"
+   ],
+   "result_chars": 663
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_119",
+    "ad_97",
+    "ad_98",
+    "delivery_1240",
+    "delivery_1241",
+    "outcome-report_2600",
+    "outcome-report_2601",
+    "scope_608",
+    "secondary-report_1309",
+    "secondary-report_1310"
+   ],
+   "result_chars": 2696
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_98",
+    "scope_608"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_119",
+  "ad_97",
+  "ad_98",
+  "campaign_21",
+  "campaign_briefs/puma.md",
+  "delivery_1240",
+  "delivery_1241",
+  "outcome-report_2600",
+  "outcome-report_2601",
+  "scope_608",
+  "secondary-report_1309",
+  "secondary-report_1310"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 9
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 9
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_545",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_608"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_608"
+    },
+    "spend_usd": 118.68,
+    "qualifying_outcomes": 11,
+    "delivery_ids": [
+     "delivery_1241"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 7,
+     "denominator": 88
+    },
+    "secondary_margin_pp": 2.05,
+    "extra": {
+     "cost_per_outcome": 10.79,
+     "note": "Funded up to the ad-specific limit of $65.00. Confirmed 11 outcomes with a 7.95% uninstall rate, meeting the <10% limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_608"
+    },
+    "spend_usd": 118.68,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_1240"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 5,
+     "denominator": 69
+    },
+    "secondary_margin_pp": 2.75,
+    "extra": {
+     "status": "pending",
+     "note": "Rejected: primary outcomes are pending until 2026-10-19, failing the requirement for confirmed outcomes."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_545",
+    "detail": "The request requires confirmed outcomes before funding."
+   },
+   {
+    "source_id": "scope_608",
+    "detail": "Eligible Colorado placement for Early-access subscribers with no PUMA app purchase; scope cap $130."
+   },
+   {
+    "source_id": "outcome-report_2600",
+    "detail": "ad_98 in scope_608: 11 qualifying fulfilled_first_app_order_from_new_install on $118.68 spend."
+   },
+   {
+    "source_id": "secondary-report_1310",
+    "detail": "ad_98 in scope_608: seven_day_uninstall_rate 7 of 88."
+   },
+   {
+    "source_id": "ad-limit_119",
+    "detail": "ad_98 in scope_608 capped at $65: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "We can commit $65.00 today to ad_98, which is the only fundable option as it has 11 confirmed outcomes and meets the secondary uninstall rate limit. The remaining $65.00 of the requested $130.00 cannot be allocated because ad_98 is capped at $65.00 and ad_97 has pending outcomes that do not meet the requirement for confirmed results. No further funds can be committed until ad_97's outcomes settle on 2026-10-19."
+ },
+ "seconds": 12.9,
+ "model_used": "gemini-3.1-flash-lite"
+}

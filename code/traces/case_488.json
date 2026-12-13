@@ -1,0 +1,233 @@
+{
+ "case_id": "case_488",
+ "request": {
+  "case_id": "case_488",
+  "campaign_id": "campaign_17",
+  "question": "Which additional spend can we actually use for attended eligible Kangoo E-Tech test drives before the next operating cutoff? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-23",
+  "decision_deadline": "2026-04-27",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_961\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_961\"\n      },\n      \"note\": \"Highest efficiency (cost_per_outcome: 3.23 USD) and meets secondary limit (15.62% < 18%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.23,\n        \"dealer_no_show_rate\": 15.62\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_962\"\n      },\n      \"note\": \"Lower efficiency (cost_per_outcome: 4.44 USD) than ad_75; budget exhausted by higher-performing ad_75.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.44,\n        \"dealer_no_show_rate\": 15.07\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_488\",\n      \"detail\": \"Request budget of 155 USD.\"\n    },\n    {\n      \"source_id\": \"scope_961\",\n      \"detail\": \"Eligible scope with 155 USD max spend.\"\n    },\n    {\n      \"source_id\": \"ad-limit_384\",\n      \"detail\": \"Ad limit for ad_75 of 155 USD.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3738\",\n      \"detail\": \"Confirmed primary performance for ad_75.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1848\",\n      \"detail\": \"Confirmed secondary performance for ad_75.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The entire 155 USD budget is allocated to ad_75 in scope_961 because it is the most efficient performer (3.23 USD cost per outcome) and meets the secondary dealer no-show rate limit of 18%. Ad_76 in scope_962 is also eligible and meets the secondary limit, but its higher cost per outcome (4.44 USD) ranks it behind ad_75, and the budget is fully exhausted by the first allocation. No further spend can be utilized for this campaign before the next cutoff.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5243,
+   "output_tokens": 687,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_17",
+    "campaign_briefs/renault.md"
+   ],
+   "result_chars": 762
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_384",
+    "ad-limit_385",
+    "ad_75",
+    "ad_76",
+    "scope_961",
+    "scope_962"
+   ],
+   "result_chars": 1277
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_384",
+    "ad-limit_385",
+    "ad_75",
+    "ad_76",
+    "delivery_1779",
+    "delivery_1780",
+    "outcome-report_3738",
+    "outcome-report_3740",
+    "scope_961",
+    "scope_962",
+    "secondary-report_1848",
+    "secondary-report_1849"
+   ],
+   "result_chars": 2704
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_75",
+    "scope_961"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_384",
+  "ad-limit_385",
+  "ad_75",
+  "ad_76",
+  "campaign_17",
+  "campaign_briefs/renault.md",
+  "delivery_1779",
+  "delivery_1780",
+  "outcome-report_3738",
+  "outcome-report_3740",
+  "scope_961",
+  "scope_962",
+  "secondary-report_1848",
+  "secondary-report_1849"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_488",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_961"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_961"
+    },
+    "spend_usd": 283.92,
+    "qualifying_outcomes": 88,
+    "delivery_ids": [
+     "delivery_1779"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 55,
+     "denominator": 352
+    },
+    "secondary_margin_pp": 2.38,
+    "extra": {
+     "cost_per_outcome": 3.23,
+     "dealer_no_show_rate": 15.62,
+     "note": "Highest efficiency (cost_per_outcome: 3.23 USD) and meets secondary limit (15.62% < 18%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_962"
+    },
+    "spend_usd": 283.92,
+    "qualifying_outcomes": 64,
+    "delivery_ids": [
+     "delivery_1780"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.07,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 292
+    },
+    "secondary_margin_pp": 2.93,
+    "extra": {
+     "cost_per_outcome": 4.44,
+     "dealer_no_show_rate": 15.07,
+     "note": "Lower efficiency (cost_per_outcome: 4.44 USD) than ad_75; budget exhausted by higher-performing ad_75."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_488",
+    "detail": "Request budget of 155 USD."
+   },
+   {
+    "source_id": "scope_961",
+    "detail": "Eligible scope with 155 USD max spend."
+   },
+   {
+    "source_id": "ad-limit_384",
+    "detail": "Ad limit for ad_75 of 155 USD."
+   },
+   {
+    "source_id": "outcome-report_3738",
+    "detail": "Confirmed primary performance for ad_75."
+   },
+   {
+    "source_id": "secondary-report_1848",
+    "detail": "Confirmed secondary performance for ad_75."
+   }
+  ],
+  "rationale": "The entire 155 USD budget is allocated to ad_75 in scope_961 because it is the most efficient performer (3.23 USD cost per outcome) and meets the secondary dealer no-show rate limit of 18%. Ad_76 in scope_962 is also eligible and meets the secondary limit, but its higher cost per outcome (4.44 USD) ranks it behind ad_75, and the budget is fully exhausted by the first allocation. No further spend can be utilized for this campaign before the next cutoff."
+ },
+ "seconds": 13.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

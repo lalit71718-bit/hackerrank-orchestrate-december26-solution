@@ -1,0 +1,231 @@
+{
+ "case_id": "case_65",
+ "request": {
+  "case_id": "case_65",
+  "campaign_id": "campaign_13",
+  "question": "The client asks why announcements scheduled and the final result disagree. Where should the next $135 go? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-09",
+  "decision_deadline": "2026-04-12",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_347\"\n      },\n      \"allocation_usd\": 135\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_347\"\n      },\n      \"note\": \"Most efficient fundable ad in the eligible scope (scope_347) based on cost_per_outcome ($4.36 vs $5.90 for ad_61).\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.36,\n        \"two_channel_publication_failure_rate\": 9.38\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_347\"\n      },\n      \"note\": \"Fundable but less efficient than ad_58.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.9,\n        \"two_channel_publication_failure_rate\": 9.3\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_65\",\n      \"detail\": \"Budget of $135 and success event definition.\"\n    },\n    {\n      \"source_id\": \"scope_347\",\n      \"detail\": \"Only eligible scope for this request.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1686\",\n      \"detail\": \"Performance data for ad_58 in scope_347.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1688\",\n      \"detail\": \"Performance data for ad_61 in scope_347.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The discrepancy between scheduled announcements and confirmed outcomes is due to the two-channel publication failure rate, which measures the gap between scheduling and successful cross-posting. I have allocated the full $135 to ad_58 in scope_347 because it is the most efficient performer ($4.36 cost per outcome) and meets the secondary metric limit of 12% (currently 9.38%). Ad_61 is also fundable but less efficient, so it receives no additional budget.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5411,
+   "output_tokens": 624,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_13",
+    "campaign_briefs/fanout.md"
+   ],
+   "result_chars": 803
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_347",
+    "scope_348"
+   ],
+   "result_chars": 845
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_58",
+    "ad_61",
+    "delivery_840",
+    "delivery_841",
+    "delivery_842",
+    "outcome-report_1686",
+    "outcome-report_1688",
+    "outcome-report_1691",
+    "scope_347",
+    "scope_348",
+    "secondary-report_909",
+    "secondary-report_910",
+    "secondary-report_911"
+   ],
+   "result_chars": 3648
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_58",
+    "scope_347"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_58",
+  "ad_61",
+  "campaign_13",
+  "campaign_briefs/fanout.md",
+  "delivery_840",
+  "delivery_841",
+  "delivery_842",
+  "outcome-report_1686",
+  "outcome-report_1688",
+  "outcome-report_1691",
+  "scope_347",
+  "scope_348",
+  "secondary-report_909",
+  "secondary-report_910",
+  "secondary-report_911"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_65",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_347"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_347"
+    },
+    "spend_usd": 300.72,
+    "qualifying_outcomes": 69,
+    "delivery_ids": [
+     "delivery_840"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 288
+    },
+    "secondary_margin_pp": 2.62,
+    "extra": {
+     "cost_per_outcome": 4.36,
+     "two_channel_publication_failure_rate": 9.38,
+     "note": "Most efficient fundable ad in the eligible scope (scope_347) based on cost_per_outcome ($4.36 vs $5.90 for ad_61)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_347"
+    },
+    "spend_usd": 300.72,
+    "qualifying_outcomes": 51,
+    "delivery_ids": [
+     "delivery_841"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.3,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 258
+    },
+    "secondary_margin_pp": 2.7,
+    "extra": {
+     "cost_per_outcome": 5.9,
+     "two_channel_publication_failure_rate": 9.3,
+     "note": "Fundable but less efficient than ad_58."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_65",
+    "detail": "Budget of $135 and success event definition."
+   },
+   {
+    "source_id": "scope_347",
+    "detail": "Only eligible scope for this request."
+   },
+   {
+    "source_id": "outcome-report_1686",
+    "detail": "Performance data for ad_58 in scope_347."
+   },
+   {
+    "source_id": "outcome-report_1688",
+    "detail": "Performance data for ad_61 in scope_347."
+   },
+   {
+    "source_id": "secondary-report_909",
+    "detail": "ad_58 in scope_347: two_channel_publication_failure_rate 27 of 288."
+   }
+  ],
+  "rationale": "The discrepancy between scheduled announcements and confirmed outcomes is due to the two-channel publication failure rate, which measures the gap between scheduling and successful cross-posting. I have allocated the full $135 to ad_58 in scope_347 because it is the most efficient performer ($4.36 cost per outcome) and meets the secondary metric limit of 12% (currently 9.38%). Ad_61 is also fundable but less efficient, so it receives no additional budget."
+ },
+ "seconds": 14.8,
+ "model_used": "gemini-3.1-flash-lite"
+}

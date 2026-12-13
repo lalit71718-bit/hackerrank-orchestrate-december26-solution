@@ -1,0 +1,266 @@
+{
+ "case_id": "case_333",
+ "request": {
+  "case_id": "case_333",
+  "campaign_id": "campaign_16",
+  "question": "The client has $150 left. How many dollars can go into next week’s budget to support receipt-verified eligible in-store purchases, and how would you test the second variant later? The shared cap covers ad_72 and ad_71 together. The shared cap published and effective on 2026-05-12 was $158. The shared cap published and effective on 2026-05-18 is $135. The draft creative question is ‘would showing the correct parlour name first reduce location errors?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-19",
+  "decision_deadline": "2026-05-21",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1413\"\n      },\n      \"allocation_usd\": 150\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1413\",\n        \"region\": \"Parbhani\"\n      },\n      \"note\": \"Most efficient fundable cell with confirmed outcomes and a passing invalid campaign code rate of 8.0%.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.21,\n        \"invalid_campaign_code_rate_pct\": 8.0,\n        \"secondary_limit_pct\": 10\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_1414\",\n        \"region\": \"Nashik\"\n      },\n      \"note\": \"Less efficient than ad_72 ($6.78 vs $5.21 per outcome) and restricted by the lower $65 spend clearance.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.78,\n        \"invalid_campaign_code_rate_pct\": 9.09,\n        \"secondary_limit_pct\": 10\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"element\": \"Headline / Parlour Name Ordering\",\n      \"proposed_change\": \"Show the correct parlour name first in the creative to test if location errors are reduced.\",\n      \"reference\": null,\n      \"reason\": \"Addresses the draft creative question to see whether showing the correct parlour name first reduces location errors.\",\n      \"source_id\": \"case_333\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (ad_72 standard layout)\",\n        \"Variant (correct parlour name first)\"\n      ],\n      \"varied\": [\n        \"Parlour name position\"\n      ],\n      \"held_fixed\": [\n        \"Targeting\",\n        \"Offer\",\n        \"Creative style\"\n      ],\n      \"decision_rule\": \"Switch to the variant if it reduces location errors and the invalid campaign code rate stays <= 10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_333\",\n      \"detail\": \"Request details regarding budget, shared cap, and draft creative question.\"\n    },\n    {\n      \"source_id\": \"scope_1413\",\n      \"detail\": \"Eligible scope in Parbhani for ad_72 with effective limit of $150.\"\n    },\n    {\n      \"source_id\": \"scope_1414\",\n      \"detail\": \"Eligible scope in Nashik for ad_71 with spend limit of $65.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5072\",\n      \"detail\": \"Confirmed outcomes and performance for ad_72 in scope_1413.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The client has $150 remaining to allocate towards receipt-verified eligible in-store purchases. Ranking fundable cells by cost per outcome makes ad_72 in Parbhani (scope_1413) the best choice at $5.21 per outcome with an 8.0% invalid campaign code rate, which meets the <= 10% secondary limit. Committing the full $150 to ad_72 exhausts the budget and aligns with the next allocation window cap. Ad_71 in Nashik is less efficient ($6.78 per outcome) and restricted by a lower spend limit. The second variant answering the draft creative question about showing the correct parlour name first can be tested via a proposed A/B comparison once approved.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5360,
+   "output_tokens": 1000,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_16",
+    "campaign_briefs/amul.md"
+   ],
+   "result_chars": 736
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_551",
+    "ad-limit_552",
+    "ad_71",
+    "ad_72",
+    "scope_1413",
+    "scope_1414"
+   ],
+   "result_chars": 1273
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_551",
+    "ad-limit_552",
+    "ad_71",
+    "ad_72",
+    "delivery_2418",
+    "delivery_2419",
+    "outcome-report_5072",
+    "outcome-report_5074",
+    "scope_1413",
+    "scope_1414",
+    "secondary-report_2429",
+    "secondary-report_2430"
+   ],
+   "result_chars": 2749
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_72",
+    "scope_1413"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_551",
+  "ad-limit_552",
+  "ad_71",
+  "ad_72",
+  "campaign_16",
+  "campaign_briefs/amul.md",
+  "delivery_2418",
+  "delivery_2419",
+  "outcome-report_5072",
+  "outcome-report_5074",
+  "scope_1413",
+  "scope_1414",
+  "secondary-report_2429",
+  "secondary-report_2430"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_333",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1413"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1413"
+    },
+    "spend_usd": 677.65,
+    "qualifying_outcomes": 130,
+    "delivery_ids": [
+     "delivery_2418"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 375
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome_usd": 5.21,
+     "invalid_campaign_code_rate_pct": 8.0,
+     "secondary_limit_pct": 10,
+     "note": "Most efficient fundable cell with confirmed outcomes and a passing invalid campaign code rate of 8.0%."
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1414"
+    },
+    "spend_usd": 677.65,
+    "qualifying_outcomes": 100,
+    "delivery_ids": [
+     "delivery_2419"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 165
+    },
+    "secondary_margin_pp": 0.91,
+    "extra": {
+     "cost_per_outcome_usd": 6.78,
+     "invalid_campaign_code_rate_pct": 9.09,
+     "secondary_limit_pct": 10,
+     "note": "Less efficient than ad_72 ($6.78 vs $5.21 per outcome) and restricted by the lower $65 spend clearance."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "element": "Headline / Parlour Name Ordering",
+    "proposed_change": "Show the correct parlour name first in the creative to test if location errors are reduced.",
+    "reference": null,
+    "reason": "Addresses the draft creative question to see whether showing the correct parlour name first reduces location errors.",
+    "source_id": "case_333"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control (ad_72 standard layout)",
+     "Variant (correct parlour name first)"
+    ],
+    "varied": [
+     "Parlour name position"
+    ],
+    "held_fixed": [
+     "Targeting",
+     "Offer",
+     "Creative style"
+    ],
+    "decision_rule": "Switch to the variant if it reduces location errors and the invalid campaign code rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_333",
+    "detail": "Request details regarding budget, shared cap, and draft creative question."
+   },
+   {
+    "source_id": "scope_1413",
+    "detail": "Eligible scope in Parbhani for ad_72 with effective limit of $150."
+   },
+   {
+    "source_id": "scope_1414",
+    "detail": "Eligible scope in Nashik for ad_71 with spend limit of $65."
+   },
+   {
+    "source_id": "outcome-report_5072",
+    "detail": "Confirmed outcomes and performance for ad_72 in scope_1413."
+   },
+   {
+    "source_id": "secondary-report_2429",
+    "detail": "ad_72 in scope_1413: invalid_campaign_code_rate 30 of 375."
+   },
+   {
+    "source_id": "ad-limit_552",
+    "detail": "ad_72 in scope_1413 capped at $150: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "The client has $150 remaining to allocate towards receipt-verified eligible in-store purchases. Ranking fundable cells by cost per outcome makes ad_72 in Parbhani (scope_1413) the best choice at $5.21 per outcome with an 8.0% invalid campaign code rate, which meets the <= 10% secondary limit. Committing the full $150 to ad_72 exhausts the budget and aligns with the next allocation window cap. Ad_71 in Nashik is less efficient ($6.78 per outcome) and restricted by a lower spend limit. The second variant answering the draft creative question about showing the correct parlour name first can be tested via a proposed A/B comparison once approved."
+ },
+ "seconds": 13.3,
+ "model_used": "gemini-2.5-flash"
+}

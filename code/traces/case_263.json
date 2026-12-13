@@ -1,0 +1,245 @@
+{
+ "case_id": "case_263",
+ "request": {
+  "case_id": "case_263",
+  "campaign_id": "campaign_13",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for first verified two-channel cross-posts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-07",
+  "decision_deadline": "2026-04-10",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_459\"\n      },\n      \"allocation_usd\": 67\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_459\"\n      },\n      \"note\": \"Funded up to ad-limit_99 cap ($67.00); confirmed primary cost per outcome is $7.16 with a confirmed 10.11% failure rate.\",\n      \"extra\": {\n        \"spend_usd\": 314.84,\n        \"qualifying_outcomes\": 44,\n        \"primary_cost_per_outcome\": 7.16,\n        \"secondary_failure_rate_pct\": 10.11\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_459\"\n      },\n      \"note\": \"Not fundable because primary outcome status is pending (settles 2026-04-11).\",\n      \"extra\": {\n        \"spend_usd\": 265.16,\n        \"outcome_status\": \"pending\"\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_263\",\n      \"detail\": \"Request context and account note regarding ad_58 follow-up test condition.\"\n    },\n    {\n      \"source_id\": \"scope_459\",\n      \"detail\": \"Eligible scope with ad_61 ad limit of $67.00.\"\n    },\n    {\n      \"source_id\": \"delivery_1013\",\n      \"detail\": \"ad_58 delivery performance showing pending outcome status settling 2026-04-11.\"\n    },\n    {\n      \"source_id\": \"delivery_1014\",\n      \"detail\": \"ad_61 delivery performance showing 44 confirmed outcomes and $7.16 cost per outcome.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We commit $67.00 to ad_61 in scope_459, reaching its approved ad limit ceiling, leaving $68.00 unallocated. Ad_58 cannot be funded or tested for a creative follow-up at this cutoff because its current cohort outcome count is pending (settling 2026-04-11) rather than settled at zero. The client should wait for ad_58's cohort settlement before deciding on creative revisions.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5629,
+   "output_tokens": 689,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_13",
+    "campaign_briefs/fanout.md"
+   ],
+   "result_chars": 803
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_99",
+    "ad_61",
+    "scope_459",
+    "scope_460"
+   ],
+   "result_chars": 1042
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_99",
+    "ad_58",
+    "ad_61",
+    "delivery_1013",
+    "delivery_1014",
+    "delivery_1015",
+    "outcome-report_2089",
+    "outcome-report_2090",
+    "outcome-report_2093",
+    "scope_459",
+    "scope_460",
+    "secondary-report_1082",
+    "secondary-report_1083",
+    "secondary-report_1084"
+   ],
+   "result_chars": 3959
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_61",
+    "scope_459"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_99",
+  "ad_58",
+  "ad_61",
+  "campaign_13",
+  "campaign_briefs/fanout.md",
+  "delivery_1013",
+  "delivery_1014",
+  "delivery_1015",
+  "outcome-report_2089",
+  "outcome-report_2090",
+  "outcome-report_2093",
+  "scope_459",
+  "scope_460",
+  "secondary-report_1082",
+  "secondary-report_1083",
+  "secondary-report_1084"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_263",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_459"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_459"
+    },
+    "spend_usd": 314.84,
+    "qualifying_outcomes": 44,
+    "delivery_ids": [
+     "delivery_1014"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 356
+    },
+    "secondary_margin_pp": 1.89,
+    "extra": {
+     "spend_usd": 314.84,
+     "qualifying_outcomes": 44,
+     "primary_cost_per_outcome": 7.16,
+     "secondary_failure_rate_pct": 10.11,
+     "note": "Funded up to ad-limit_99 cap ($67.00); confirmed primary cost per outcome is $7.16 with a confirmed 10.11% failure rate."
+    }
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_459"
+    },
+    "spend_usd": 265.16,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_1013"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 26,
+     "denominator": 252
+    },
+    "secondary_margin_pp": 1.68,
+    "extra": {
+     "spend_usd": 265.16,
+     "outcome_status": "pending",
+     "note": "Not fundable because primary outcome status is pending (settles 2026-04-11)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_263",
+    "detail": "Request context and account note regarding ad_58 follow-up test condition."
+   },
+   {
+    "source_id": "scope_459",
+    "detail": "Eligible scope with ad_61 ad limit of $67.00."
+   },
+   {
+    "source_id": "delivery_1013",
+    "detail": "ad_58 delivery performance showing pending outcome status settling 2026-04-11."
+   },
+   {
+    "source_id": "delivery_1014",
+    "detail": "ad_61 delivery performance showing 44 confirmed outcomes and $7.16 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_2089",
+    "detail": "ad_61 in scope_459: 44 qualifying first_confirmed_two_channel_cross_post on $314.84 spend."
+   },
+   {
+    "source_id": "secondary-report_1083",
+    "detail": "ad_61 in scope_459: two_channel_publication_failure_rate 36 of 356."
+   },
+   {
+    "source_id": "ad-limit_99",
+    "detail": "ad_61 in scope_459 capped at $67: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "We commit $67.00 to ad_61 in scope_459, reaching its approved ad limit ceiling, leaving $68.00 unallocated. Ad_58 cannot be funded or tested for a creative follow-up at this cutoff because its current cohort outcome count is pending (settling 2026-04-11) rather than settled at zero. The client should wait for ad_58's cohort settlement before deciding on creative revisions."
+ },
+ "seconds": 12.6,
+ "model_used": "gemini-2.5-flash"
+}

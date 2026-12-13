@@ -1,0 +1,366 @@
+{
+ "case_id": "case_379",
+ "request": {
+  "case_id": "case_379",
+  "campaign_id": "campaign_29",
+  "question": "The Northeast Cursor account is choosing which starter exercise promo can be booked. Check the portion viewers saw and the current production clearance. Interpret the existing experiment and propose one change the client could actually test. Count one first submitted review of the assigned agent change after it passes the starter tests. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-10-08",
+  "decision_deadline": "2026-10-11",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 1\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_207\",\n      \"scope\": {\n        \"scope_id\": \"scope_1268\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_207\",\n      \"scope\": {\n        \"scope_id\": \"scope_1268\"\n      },\n      \"note\": \"Selected as the winner of the pilot; lowest cost_per_outcome ($11.27) and meets secondary failure rate limit (8.7% <= 12%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 11.27,\n        \"secondary_rate\": 8.7\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_206\",\n      \"scope\": {\n        \"scope_id\": \"scope_1268\"\n      },\n      \"note\": \"Rejected; higher cost_per_outcome ($15.26) compared to ad_207.\",\n      \"extra\": {\n        \"cost_per_outcome\": 15.26,\n        \"secondary_rate\": 8.96\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_207\",\n      \"element\": \"Opening shot\",\n      \"proposed_change\": \"Ensure the presenter is visibly interacting with an open laptop screen showing the Cursor interface.\",\n      \"reference\": \"00:00-00:05\",\n      \"reason\": \"The trafficking handoff requires the presenter to be visibly at an open laptop; current creative shows the man at a desk but lacks clear interface visibility.\",\n      \"source_id\": \"ad-limit_862\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_379\",\n      \"arms\": [\n        \"ad_206\",\n        \"ad_207\"\n      ],\n      \"varied\": [\n        \"CTA\",\n        \"presentation\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"ad_207 (CTA: 'Sign Up') achieved 42 outcomes at $11.27/outcome, outperforming ad_206 (CTA: 'Open the starter exercise') which had 31 outcomes at $15.26/outcome. Both met the <12% failure rate limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Current)\",\n        \"Interface-Focused\"\n      ],\n      \"varied\": [\n        \"Opening shot content\"\n      ],\n      \"held_fixed\": [\n        \"CTA\",\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\"\n      ],\n      \"decision_rule\": \"Switch if the Interface-Focused arm achieves a lower cost_per_outcome while maintaining a first_exercise_test_failure_rate <= 12%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_379\",\n      \"detail\": \"Request for starter exercise promo selection and testing.\"\n    },\n    {\n      \"source_id\": \"ad-limit_862\",\n      \"detail\": \"Clearance requirement for presenter at open laptop.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2249\",\n      \"detail\": \"Confirmed secondary metric for ad_207.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad_207 is the clear winner based on the pilot, delivering outcomes at $11.27 compared to $15.26 for ad_206, while both remained well within the 12% failure rate limit. The full $125 budget is allocated to ad_207 in the Northeast scope. The proposed A/B test focuses on the opening shot to align with trafficking clearance requirements for laptop interface visibility, which was identified as a potential improvement area. No other scopes are eligible for funding today.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 8908,
+   "output_tokens": 1070,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_29",
+    "campaign_briefs/cursor.md"
+   ],
+   "result_chars": 799
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_858",
+    "ad-limit_860",
+    "ad-limit_861",
+    "ad-limit_862",
+    "ad_206",
+    "ad_207",
+    "scope_1268",
+    "scope_1269"
+   ],
+   "result_chars": 1965
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_861",
+    "ad-limit_862",
+    "ad_137",
+    "ad_206",
+    "ad_207",
+    "delivery_2219",
+    "delivery_2220",
+    "delivery_2221",
+    "outcome-report_4668",
+    "outcome-report_5248",
+    "outcome-report_5249",
+    "scope_1268",
+    "scope_1269",
+    "secondary-report_2248",
+    "secondary-report_2249",
+    "secondary-report_2250"
+   ],
+   "result_chars": 4898
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_207",
+    "scope_1268"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_379",
+    "ad_206",
+    "ad_207",
+    "delivery_2219",
+    "delivery_2220",
+    "outcome-report_5248",
+    "outcome-report_5249",
+    "scope_1268",
+    "secondary-report_2248",
+    "secondary-report_2249"
+   ],
+   "result_chars": 2461
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_206",
+    "ad_207",
+    "delivery_2219",
+    "delivery_2220",
+    "scope_1268",
+    "video-segment_597",
+    "video-segment_598",
+    "video-segment_599",
+    "video-segment_600",
+    "video-segment_601",
+    "video-segment_602"
+   ],
+   "result_chars": 2142
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_206"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_206"
+   ],
+   "result_chars": 1233
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_207"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_207"
+   ],
+   "result_chars": 1049
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_379",
+  "ad-limit_858",
+  "ad-limit_860",
+  "ad-limit_861",
+  "ad-limit_862",
+  "ad_137",
+  "ad_206",
+  "ad_207",
+  "campaign_29",
+  "campaign_briefs/cursor.md",
+  "delivery_2219",
+  "delivery_2220",
+  "delivery_2221",
+  "outcome-report_4668",
+  "outcome-report_5248",
+  "outcome-report_5249",
+  "scope_1268",
+  "scope_1269",
+  "secondary-report_2248",
+  "secondary-report_2249",
+  "secondary-report_2250",
+  "video-segment_597",
+  "video-segment_598",
+  "video-segment_599",
+  "video-segment_600",
+  "video-segment_601",
+  "video-segment_602"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 1
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 1
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_379",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_207",
+    "scope": {
+     "scope_id": "scope_1268"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_207",
+    "scope": {
+     "scope_id": "scope_1268"
+    },
+    "spend_usd": 473.16,
+    "qualifying_outcomes": 42,
+    "delivery_ids": [
+     "delivery_2220"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 8.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 414
+    },
+    "secondary_margin_pp": 3.3,
+    "extra": {
+     "cost_per_outcome": 11.27,
+     "secondary_rate": 8.7,
+     "note": "Selected as the winner of the pilot; lowest cost_per_outcome ($11.27) and meets secondary failure rate limit (8.7% <= 12%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_206",
+    "scope": {
+     "scope_id": "scope_1268"
+    },
+    "spend_usd": 473.16,
+    "qualifying_outcomes": 31,
+    "delivery_ids": [
+     "delivery_2219"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 8.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 402
+    },
+    "secondary_margin_pp": 3.04,
+    "extra": {
+     "cost_per_outcome": 15.26,
+     "secondary_rate": 8.96,
+     "note": "Rejected; higher cost_per_outcome ($15.26) compared to ad_207."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_207",
+    "element": "Opening shot",
+    "proposed_change": "Ensure the presenter is visibly interacting with an open laptop screen showing the Cursor interface.",
+    "reference": "00:00-00:05",
+    "reason": "The trafficking handoff requires the presenter to be visibly at an open laptop; current creative shows the man at a desk but lacks clear interface visibility.",
+    "source_id": "ad-limit_862"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_379",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "CTA",
+     "presentation"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "delivery dates",
+     "offer",
+     "destination"
+    ],
+    "finding": "ad_207 (CTA: 'Sign Up') achieved 42 outcomes at $11.27/outcome, outperforming ad_206 (CTA: 'Open the starter exercise') which had 31 outcomes at $15.26/outcome. Both met the <12% failure rate limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control (Current)",
+     "Interface-Focused"
+    ],
+    "varied": [
+     "Opening shot content"
+    ],
+    "held_fixed": [
+     "CTA",
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination"
+    ],
+    "decision_rule": "Switch if the Interface-Focused arm achieves a lower cost_per_outcome while maintaining a first_exercise_test_failure_rate <= 12%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_379",
+    "detail": "Request for starter exercise promo selection and testing."
+   },
+   {
+    "source_id": "ad-limit_862",
+    "detail": "Clearance requirement for presenter at open laptop."
+   },
+   {
+    "source_id": "secondary-report_2249",
+    "detail": "Confirmed secondary metric for ad_207."
+   },
+   {
+    "source_id": "scope_1268",
+    "detail": "Eligible Northeast placement for Developers reviewing their first passing change in the starter repo; scope cap $125."
+   },
+   {
+    "source_id": "outcome-report_5249",
+    "detail": "ad_207 in scope_1268: 42 qualifying first_submitted_review_of_passing_agent_change on $473.16 spend."
+   }
+  ],
+  "rationale": "Ad_207 is the clear winner based on the pilot, delivering outcomes at $11.27 compared to $15.26 for ad_206, while both remained well within the 12% failure rate limit. The full $125 budget is allocated to ad_207 in the Northeast scope. The proposed A/B test focuses on the opening shot to align with trafficking clearance requirements for laptop interface visibility, which was identified as a potential improvement area. No other scopes are eligible for funding today."
+ },
+ "seconds": 14.5,
+ "model_used": "gemini-3.1-flash-lite"
+}

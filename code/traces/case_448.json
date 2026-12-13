@@ -1,0 +1,236 @@
+{
+ "case_id": "case_448",
+ "request": {
+  "case_id": "case_448",
+  "campaign_id": "campaign_21",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first app orders? Use delivery_2255 as the reference extract for this review. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-18",
+  "decision_deadline": "2026-10-22",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1292\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1292\"\n      },\n      \"note\": \"Most efficient fundable ad in the only eligible scope (scope_1292).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.88,\n        \"seven_day_uninstall_rate_pct\": 8.51\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1292\"\n      },\n      \"note\": \"Fundable but less efficient than ad_97 (8.23 USD/outcome vs 5.88 USD/outcome).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 8.23,\n        \"seven_day_uninstall_rate_pct\": 7.84\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2255\",\n      \"detail\": \"Reference delivery provided in request; shows no qualifying outcomes or secondary metrics, making it an unusable benchmark.\"\n    },\n    {\n      \"source_id\": \"scope_1292\",\n      \"detail\": \"Only eligible scope for current budget allocation.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4733\",\n      \"detail\": \"Confirmed 140 outcomes for ad_97 in scope_1292 at 5.88 USD/outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2278\",\n      \"detail\": \"Confirmed 8.51% uninstall rate for ad_97 in scope_1292, meeting the <= 10% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The past campaign delivery (delivery_2255) is not a usable benchmark because it lacks both qualifying outcomes and secondary metric data. For the current campaign, only scope_1292 is eligible for funding. Between the two fundable ads in this scope, ad_97 is more efficient (5.88 USD/outcome) than ad_98 (8.23 USD/outcome). Therefore, the entire 130 USD budget is allocated to ad_97 in scope_1292.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6021,
+   "output_tokens": 678,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_21",
+    "campaign_briefs/puma.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1291",
+    "scope_1292",
+    "scope_1293"
+   ],
+   "result_chars": 1176
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_97",
+    "ad_98",
+    "delivery_2252",
+    "delivery_2253",
+    "delivery_2254",
+    "delivery_2255",
+    "outcome-report_4733",
+    "outcome-report_4735",
+    "outcome-report_4737",
+    "scope_1291",
+    "scope_1292",
+    "scope_1293",
+    "secondary-report_2278",
+    "secondary-report_2279",
+    "secondary-report_2280"
+   ],
+   "result_chars": 4843
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_97",
+    "scope_1292"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_97",
+  "ad_98",
+  "campaign_21",
+  "campaign_briefs/puma.md",
+  "delivery_2252",
+  "delivery_2253",
+  "delivery_2254",
+  "delivery_2255",
+  "outcome-report_4733",
+  "outcome-report_4735",
+  "outcome-report_4737",
+  "scope_1291",
+  "scope_1292",
+  "scope_1293",
+  "secondary-report_2278",
+  "secondary-report_2279",
+  "secondary-report_2280"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_448",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1292"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1292"
+    },
+    "spend_usd": 822.9,
+    "qualifying_outcomes": 140,
+    "delivery_ids": [
+     "delivery_2252"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 470
+    },
+    "secondary_margin_pp": 1.49,
+    "extra": {
+     "cost_per_outcome_usd": 5.88,
+     "seven_day_uninstall_rate_pct": 8.51,
+     "note": "Most efficient fundable ad in the only eligible scope (scope_1292)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1292"
+    },
+    "spend_usd": 822.9,
+    "qualifying_outcomes": 100,
+    "delivery_ids": [
+     "delivery_2253"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 357
+    },
+    "secondary_margin_pp": 2.16,
+    "extra": {
+     "cost_per_outcome_usd": 8.23,
+     "seven_day_uninstall_rate_pct": 7.84,
+     "note": "Fundable but less efficient than ad_97 (8.23 USD/outcome vs 5.88 USD/outcome)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_448",
+    "detail": "Request: $130 budget, objective cost_per_outcome, secondary seven_day_uninstall_rate <= 10%, cutoff 2026-10-18."
+   },
+   {
+    "source_id": "delivery_2255",
+    "detail": "Reference delivery provided in request; shows no qualifying outcomes or secondary metrics, making it an unusable benchmark."
+   },
+   {
+    "source_id": "scope_1292",
+    "detail": "Only eligible scope for current budget allocation."
+   },
+   {
+    "source_id": "outcome-report_4733",
+    "detail": "Confirmed 140 outcomes for ad_97 in scope_1292 at 5.88 USD/outcome."
+   },
+   {
+    "source_id": "secondary-report_2278",
+    "detail": "Confirmed 8.51% uninstall rate for ad_97 in scope_1292, meeting the <= 10% limit."
+   }
+  ],
+  "rationale": "The past campaign delivery (delivery_2255) is not a usable benchmark because it lacks both qualifying outcomes and secondary metric data. For the current campaign, only scope_1292 is eligible for funding. Between the two fundable ads in this scope, ad_97 is more efficient (5.88 USD/outcome) than ad_98 (8.23 USD/outcome). Therefore, the entire 130 USD budget is allocated to ad_97 in scope_1292."
+ },
+ "seconds": 13.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

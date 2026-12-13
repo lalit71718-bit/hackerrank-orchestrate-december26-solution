@@ -1,0 +1,345 @@
+{
+ "case_id": "case_371",
+ "request": {
+  "case_id": "case_371",
+  "campaign_id": "campaign_17",
+  "question": "Can we use Ford Pro UK to set an engagement target for the next creative test? Which client spend still makes sense for attended eligible Kangoo E-Tech test drives? Use delivery_2211 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-26",
+  "decision_deadline": "2026-04-30",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_3601209422812280752",
+     "name": "get_peer_ads",
+     "args": {}
+    }
+   ],
+   "input_tokens": 5494,
+   "output_tokens": 12,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_6120489265373668834",
+     "name": "calculate",
+     "args": {
+      "expression": "270 / 9000"
+     }
+    }
+   ],
+   "input_tokens": 7284,
+   "output_tokens": 22,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_1261\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_1261\"\n      },\n      \"note\": \"Lowest cost per outcome ($5.01) among eligible funded cells in Greater London with confirmed outcomes and meeting the dealer no-show rate limit.\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_1261\"\n      },\n      \"note\": \"Higher cost per outcome ($6.83) compared to ad_75; not funded as budget ($155) is fully utilized by ad_75.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"Ad copy and hook\",\n      \"proposed_change\": \"Introduce a specific trial duration or extended test drive offer similar to Ford Pro UK's Ranger 72-hour test drive angle.\",\n      \"reference\": \"Ford Pro UK ad_77 copy: 'Take the road less paved. Experience a 72-hour test drive in the Ranger Plug-In Hybrid.'\",\n      \"reason\": \"Ford Pro UK delivery_730/delivery_731 successfully engaged commercial fleets using an extended trial hook, which can be adapted as an engagement target for future Renault Kangoo E-Tech creative tests.\",\n      \"source_id\": \"ad_77\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_371\",\n      \"detail\": \"Request parameters including budget $155, objective cost_per_outcome, success_event attended_eligible_kangoo_e_tech_test_drive, secondary metric dealer_no_show_rate <= 18%, and delivery_2211 reference.\"\n    },\n    {\n      \"source_id\": \"scope_1261\",\n      \"detail\": \"Eligible scope in Greater London with max spend cap $155.\"\n    },\n    {\n      \"source_id\": \"ad_75\",\n      \"detail\": \"Performance for ad_75 in scope_1261: spend $600.88, 120 outcomes, cost per outcome $5.01, dealer no-show rate 14.29% (meets limit <= 18%).\"\n    },\n    {\n      \"source_id\": \"ad_77\",\n      \"detail\": \"Ford Pro UK peer ad benchmark offering a 72-hour test drive engagement target.\"\n    },\n    {\n      \"source_id\": \"delivery_2211\",\n      \"detail\": \"Ford Pro UK reference delivery in Greater London showing 3.0% CTR (270 clicks on 9,000 impressions) to establish an engagement target.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the entire $155 budget to ad_75 in scope_1261 (Greater London), which achieved the lowest cost per outcome at $5.01 while comfortably meeting the dealer no-show rate limit of 14.29% (<=18%). Ad_76 in scope_1261 is left unallocated due to higher cost per outcome ($6.83) and budget exhaustion, while West Midlands (scope_1262) remains ineligible. Based on Ford Pro UK delivery_2211 (9,000 impressions, 270 clicks, 3.0% CTR), we can set a 3.0% CTR engagement target for the next creative test, and adopt an extended trial messaging angle inspired by peer ad_77.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7340,
+   "output_tokens": 967,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_17",
+    "campaign_briefs/renault.md"
+   ],
+   "result_chars": 762
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1261",
+    "scope_1262"
+   ],
+   "result_chars": 831
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_75",
+    "ad_76",
+    "delivery_2208",
+    "delivery_2209",
+    "delivery_2210",
+    "outcome-report_4640",
+    "outcome-report_4642",
+    "outcome-report_4644",
+    "scope_1261",
+    "scope_1262",
+    "secondary-report_2239",
+    "secondary-report_2240",
+    "secondary-report_2241"
+   ],
+   "result_chars": 3626
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_75",
+    "scope_1261"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_peer_ads",
+   "args": {},
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_77",
+    "ad_78",
+    "delivery_2211",
+    "delivery_730",
+    "delivery_731",
+    "delivery_732",
+    "delivery_733",
+    "outcome-report_1061",
+    "outcome-report_1062",
+    "outcome-report_1063",
+    "outcome-report_1064",
+    "outcome-report_1065",
+    "outcome-report_1066",
+    "outcome-report_1067",
+    "outcome-report_1068",
+    "outcome-report_4646",
+    "outcome-report_4647",
+    "scope_1260",
+    "scope_267",
+    "scope_268",
+    "scope_269",
+    "scope_270",
+    "secondary-report_592",
+    "secondary-report_593",
+    "secondary-report_594",
+    "secondary-report_595"
+   ],
+   "result_chars": 4928
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "270 / 9000"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 43
+  }
+ ],
+ "retrieved_ids": [
+  "ad_75",
+  "ad_76",
+  "ad_77",
+  "ad_78",
+  "campaign_17",
+  "campaign_briefs/renault.md",
+  "delivery_2208",
+  "delivery_2209",
+  "delivery_2210",
+  "delivery_2211",
+  "delivery_730",
+  "delivery_731",
+  "delivery_732",
+  "delivery_733",
+  "outcome-report_1061",
+  "outcome-report_1062",
+  "outcome-report_1063",
+  "outcome-report_1064",
+  "outcome-report_1065",
+  "outcome-report_1066",
+  "outcome-report_1067",
+  "outcome-report_1068",
+  "outcome-report_4640",
+  "outcome-report_4642",
+  "outcome-report_4644",
+  "outcome-report_4646",
+  "outcome-report_4647",
+  "scope_1260",
+  "scope_1261",
+  "scope_1262",
+  "scope_267",
+  "scope_268",
+  "scope_269",
+  "scope_270",
+  "secondary-report_2239",
+  "secondary-report_2240",
+  "secondary-report_2241",
+  "secondary-report_592",
+  "secondary-report_593",
+  "secondary-report_594",
+  "secondary-report_595"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_371",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "spend_usd": 600.88,
+    "qualifying_outcomes": 120,
+    "delivery_ids": [
+     "delivery_2208"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 175
+    },
+    "secondary_margin_pp": 3.71,
+    "extra": {
+     "note": "Lowest cost per outcome ($5.01) among eligible funded cells in Greater London with confirmed outcomes and meeting the dealer no-show rate limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "spend_usd": 600.88,
+    "qualifying_outcomes": 88,
+    "delivery_ids": [
+     "delivery_2209"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 192
+    },
+    "secondary_margin_pp": 3.94,
+    "extra": {
+     "note": "Higher cost per outcome ($6.83) compared to ad_75; not funded as budget ($155) is fully utilized by ad_75."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "Ad copy and hook",
+    "proposed_change": "Introduce a specific trial duration or extended test drive offer similar to Ford Pro UK's Ranger 72-hour test drive angle.",
+    "reference": "Ford Pro UK ad_77 copy: 'Take the road less paved. Experience a 72-hour test drive in the Ranger Plug-In Hybrid.'",
+    "reason": "Ford Pro UK delivery_730/delivery_731 successfully engaged commercial fleets using an extended trial hook, which can be adapted as an engagement target for future Renault Kangoo E-Tech creative tests.",
+    "source_id": "ad_77"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_371",
+    "detail": "Request parameters including budget $155, objective cost_per_outcome, success_event attended_eligible_kangoo_e_tech_test_drive, secondary metric dealer_no_show_rate <= 18%, and delivery_2211 reference."
+   },
+   {
+    "source_id": "scope_1261",
+    "detail": "Eligible scope in Greater London with max spend cap $155."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Performance for ad_75 in scope_1261: spend $600.88, 120 outcomes, cost per outcome $5.01, dealer no-show rate 14.29% (meets limit <= 18%)."
+   },
+   {
+    "source_id": "ad_77",
+    "detail": "Ford Pro UK peer ad benchmark offering a 72-hour test drive engagement target."
+   },
+   {
+    "source_id": "delivery_2211",
+    "detail": "Ford Pro UK reference delivery in Greater London showing 3.0% CTR (270 clicks on 9,000 impressions) to establish an engagement target."
+   },
+   {
+    "source_id": "outcome-report_4640",
+    "detail": "ad_75 in scope_1261: 120 qualifying attended_eligible_kangoo_e_tech_test_drive on $600.88 spend."
+   },
+   {
+    "source_id": "secondary-report_2239",
+    "detail": "ad_75 in scope_1261: dealer_no_show_rate 25 of 175."
+   }
+  ],
+  "rationale": "We allocate the entire $155 budget to ad_75 in scope_1261 (Greater London), which achieved the lowest cost per outcome at $5.01 while comfortably meeting the dealer no-show rate limit of 14.29% (<=18%). Ad_76 in scope_1261 is left unallocated due to higher cost per outcome ($6.83) and budget exhaustion, while West Midlands (scope_1262) remains ineligible. Based on Ford Pro UK delivery_2211 (9,000 impressions, 270 clicks, 3.0% CTR), we can set a 3.0% CTR engagement target for the next creative test, and adopt an extended trial messaging angle inspired by peer ad_77."
+ },
+ "seconds": 40.3,
+ "model_used": "gemini-2.5-flash"
+}

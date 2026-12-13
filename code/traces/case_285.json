@@ -1,0 +1,238 @@
+{
+ "case_id": "case_285",
+ "request": {
+  "case_id": "case_285",
+  "campaign_id": "campaign_26",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained Coastal Collection orders? Use delivery_2147 as the reference extract for this review. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-21",
+  "decision_deadline": "2026-06-24",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1213\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1213\"\n      },\n      \"note\": \"Highest net value per USD (8.7579) among eligible, fundable options.\",\n      \"extra\": {\n        \"net_value_per_usd\": 8.7579,\n        \"return_rate_pct\": 4.55\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1213\"\n      },\n      \"note\": \"Lower net value per USD (6.7036) than ad_123; rejected in favor of higher efficiency.\",\n      \"extra\": {\n        \"net_value_per_usd\": 6.7036,\n        \"return_rate_pct\": 6.35\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2147\",\n      \"detail\": \"Reference delivery provided for benchmark review; shows no qualifying outcomes and unavailable secondary metrics, making it an unsuitable benchmark for current performance.\"\n    },\n    {\n      \"source_id\": \"scope_1213\",\n      \"detail\": \"Only eligible scope with remaining budget capacity.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4503\",\n      \"detail\": \"Confirms performance for ad_123 in scope_1213.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Delivery 2147 is not a usable benchmark as it lacks qualifying outcomes and secondary metric data. Among eligible and fundable options in scope 1213, ad_123 provides the highest net value per USD (8.7579) compared to ad_124 (6.7036). Therefore, the entire $155 budget is allocated to ad_123 in scope 1213 to maximize net contribution.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6127,
+   "output_tokens": 614,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_26",
+    "campaign_briefs/bose.md"
+   ],
+   "result_chars": 805
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1212",
+    "scope_1213",
+    "scope_1214"
+   ],
+   "result_chars": 1202
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "ad_124",
+    "delivery_2144",
+    "delivery_2145",
+    "delivery_2146",
+    "delivery_2147",
+    "outcome-report_4503",
+    "outcome-report_4505",
+    "outcome-report_4507",
+    "scope_1212",
+    "scope_1213",
+    "scope_1214",
+    "secondary-report_2188",
+    "secondary-report_2189",
+    "secondary-report_2190"
+   ],
+   "result_chars": 5064
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "scope_1213"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad_123",
+  "ad_124",
+  "campaign_26",
+  "campaign_briefs/bose.md",
+  "delivery_2144",
+  "delivery_2145",
+  "delivery_2146",
+  "delivery_2147",
+  "outcome-report_4503",
+  "outcome-report_4505",
+  "outcome-report_4507",
+  "scope_1212",
+  "scope_1213",
+  "scope_1214",
+  "secondary-report_2188",
+  "secondary-report_2189",
+  "secondary-report_2190"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_285",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1213"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1213"
+    },
+    "spend_usd": 817.8,
+    "qualifying_outcomes": 190,
+    "delivery_ids": [
+     "delivery_2144"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 8.7579,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 7162.2
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 17,
+     "denominator": 374
+    },
+    "secondary_margin_pp": 3.45,
+    "extra": {
+     "net_value_per_usd": 8.7579,
+     "return_rate_pct": 4.55,
+     "note": "Highest net value per USD (8.7579) among eligible, fundable options."
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1213"
+    },
+    "spend_usd": 817.8,
+    "qualifying_outcomes": 150,
+    "delivery_ids": [
+     "delivery_2145"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 6.7036,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 5482.2
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 441
+    },
+    "secondary_margin_pp": 1.65,
+    "extra": {
+     "net_value_per_usd": 6.7036,
+     "return_rate_pct": 6.35,
+     "note": "Lower net value per USD (6.7036) than ad_123; rejected in favor of higher efficiency."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_285",
+    "detail": "Request: $155 budget, objective net_value, secondary coastal_collection_return_rate <= 8%, cutoff 2026-06-21."
+   },
+   {
+    "source_id": "delivery_2147",
+    "detail": "Reference delivery provided for benchmark review; shows no qualifying outcomes and unavailable secondary metrics, making it an unsuitable benchmark for current performance."
+   },
+   {
+    "source_id": "scope_1213",
+    "detail": "Only eligible scope with remaining budget capacity."
+   },
+   {
+    "source_id": "outcome-report_4503",
+    "detail": "Confirms performance for ad_123 in scope_1213."
+   },
+   {
+    "source_id": "secondary-report_2188",
+    "detail": "ad_123 in scope_1213: coastal_collection_return_rate 17 of 374."
+   }
+  ],
+  "rationale": "Delivery 2147 is not a usable benchmark as it lacks qualifying outcomes and secondary metric data. Among eligible and fundable options in scope 1213, ad_123 provides the highest net value per USD (8.7579) compared to ad_124 (6.7036). Therefore, the entire $155 budget is allocated to ad_123 in scope 1213 to maximize net contribution."
+ },
+ "seconds": 13.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

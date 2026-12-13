@@ -1,0 +1,300 @@
+{
+ "case_id": "case_412",
+ "request": {
+  "case_id": "case_412",
+  "campaign_id": "campaign_03",
+  "question": "Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment? Count the first paid app order from an attributed new install only when a participating store fulfills it.",
+  "as_of": "2026-06-05",
+  "decision_deadline": "2026-06-07",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_146\",\n      \"scope\": {\n        \"scope_id\": \"scope_135\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_146\",\n      \"scope\": {\n        \"scope_id\": \"scope_135\",\n        \"scope_spend_cap_usd\": 130.0\n      },\n      \"note\": \"Chosen variant: lower cost per outcome ($4.58 vs $8.46) and seven-day uninstall rate (8.89%) satisfies the <= 10% limit.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.58,\n        \"seven_day_uninstall_rate_pct\": 8.89\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_135\",\n        \"scope_spend_cap_usd\": 130.0\n      },\n      \"note\": \"Incumbent control variant: higher cost per outcome ($8.46).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 8.46,\n        \"seven_day_uninstall_rate_pct\": 8.73\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_146\",\n      \"element\": \"caption\",\n      \"proposed_change\": \"Retain the new opening ('Choose a pickup time in the Starbucks app before you leave.') as it successfully lifted performance in pooled delivery.\",\n      \"reference\": \"ab-test_412\",\n      \"reason\": \"The independent post-flight roster reconciliation confirmed disjoint delivery batches under ad_146, and the second batch delivered significantly better efficiency ($2.44 per outcome).\",\n      \"source_id\": \"ab-test_412\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_412\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The caption adds 'Choose a pickup time in the Starbucks app before you leave.' before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"\n      ],\n      \"finding\": \"Arm 01 (ad_13) spent $880.16 for 104 outcomes ($8.46 per outcome) with an 8.73% seven-day uninstall rate. Arm 02 (ad_146) pooled $880.16 for 192 outcomes ($4.58 per outcome) with an 8.89% seven-day uninstall rate. Both met the <= 10% secondary limit. The second delivery batch within Arm 02 achieved $2.44 per outcome, confirming strong performance for the new opening.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_412\",\n      \"detail\": \"Seattle booking request for Starbucks campaign with $130 budget and success event 'first_fulfilled_attributed_app_order'.\"\n    },\n    {\n      \"source_id\": \"campaign_03\",\n      \"detail\": \"Campaign brief defining attribution windows and success criteria.\"\n    },\n    {\n      \"source_id\": \"scope_135\",\n      \"detail\": \"Eligible Seattle scope with $130 max spend.\"\n    },\n    {\n      \"source_id\": \"ab-test_412\",\n      \"detail\": \"Completed A/B test comparing control ad_13 (arm_01) and test variant ad_146 (arm_02).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full $130 budget to ad_146 in scope_135 because it achieves a superior cost per outcome ($4.58) compared to incumbent control ad_13 ($8.46) while safely meeting the 10% secondary uninstall rate limit at 8.89%. The two delivery blocks behind ad_146 demonstrate robust performance across disjoint subjects, with the second batch delivering $2.44 per outcome. Therefore, we credit the new opening and promote it for the next booking. No budget is left unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6707,
+   "output_tokens": 1132,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_03",
+    "campaign_briefs/starbucks.md"
+   ],
+   "result_chars": 1183
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_135",
+    "scope_136"
+   ],
+   "result_chars": 811
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_12",
+    "ad_13",
+    "ad_146",
+    "delivery_535",
+    "delivery_536",
+    "delivery_537",
+    "delivery_538",
+    "outcome-report_1126",
+    "outcome-report_1128",
+    "outcome-report_1130",
+    "outcome-report_1132",
+    "scope_135",
+    "scope_136",
+    "secondary-report_625",
+    "secondary-report_626",
+    "secondary-report_627",
+    "secondary-report_628"
+   ],
+   "result_chars": 4010
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_146",
+    "scope_135"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_412",
+    "ad_13",
+    "ad_146",
+    "delivery_535",
+    "delivery_536",
+    "delivery_537",
+    "outcome-report_1126",
+    "outcome-report_1128",
+    "outcome-report_1130",
+    "scope_135",
+    "secondary-report_625",
+    "secondary-report_626",
+    "secondary-report_627"
+   ],
+   "result_chars": 3078
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_412",
+  "ad_12",
+  "ad_13",
+  "ad_146",
+  "campaign_03",
+  "campaign_briefs/starbucks.md",
+  "delivery_535",
+  "delivery_536",
+  "delivery_537",
+  "delivery_538",
+  "outcome-report_1126",
+  "outcome-report_1128",
+  "outcome-report_1130",
+  "outcome-report_1132",
+  "scope_135",
+  "scope_136",
+  "secondary-report_625",
+  "secondary-report_626",
+  "secondary-report_627",
+  "secondary-report_628"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_412",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "spend_usd": 880.16,
+    "qualifying_outcomes": 192,
+    "delivery_ids": [
+     "delivery_536",
+     "delivery_537"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 64,
+     "denominator": 720
+    },
+    "secondary_margin_pp": 1.11,
+    "extra": {
+     "cost_per_outcome_usd": 4.58,
+     "seven_day_uninstall_rate_pct": 8.89,
+     "note": "Chosen variant: lower cost per outcome ($4.58 vs $8.46) and seven-day uninstall rate (8.89%) satisfies the <= 10% limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "spend_usd": 880.16,
+    "qualifying_outcomes": 104,
+    "delivery_ids": [
+     "delivery_535"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 88,
+     "denominator": 1008
+    },
+    "secondary_margin_pp": 1.27,
+    "extra": {
+     "cost_per_outcome_usd": 8.46,
+     "seven_day_uninstall_rate_pct": 8.73,
+     "note": "Incumbent control variant: higher cost per outcome ($8.46)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_146",
+    "element": "caption",
+    "proposed_change": "Retain the new opening ('Choose a pickup time in the Starbucks app before you leave.') as it successfully lifted performance in pooled delivery.",
+    "reference": "ab-test_412",
+    "reason": "The independent post-flight roster reconciliation confirmed disjoint delivery batches under ad_146, and the second batch delivered significantly better efficiency ($2.44 per outcome).",
+    "source_id": "ab-test_412"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_412",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The caption adds 'Choose a pickup time in the Starbucks app before you leave.' before the original first sentence."
+    ],
+    "held_fixed": [
+     "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+    ],
+    "finding": "Arm 01 (ad_13) spent $880.16 for 104 outcomes ($8.46 per outcome) with an 8.73% seven-day uninstall rate. Arm 02 (ad_146) pooled $880.16 for 192 outcomes ($4.58 per outcome) with an 8.89% seven-day uninstall rate. Both met the <= 10% secondary limit. The second delivery batch within Arm 02 achieved $2.44 per outcome, confirming strong performance for the new opening."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_412",
+    "detail": "Seattle booking request for Starbucks campaign with $130 budget and success event 'first_fulfilled_attributed_app_order'."
+   },
+   {
+    "source_id": "campaign_03",
+    "detail": "Campaign brief defining attribution windows and success criteria."
+   },
+   {
+    "source_id": "scope_135",
+    "detail": "Eligible Seattle scope with $130 max spend."
+   },
+   {
+    "source_id": "ab-test_412",
+    "detail": "Completed A/B test comparing control ad_13 (arm_01) and test variant ad_146 (arm_02)."
+   },
+   {
+    "source_id": "outcome-report_1128",
+    "detail": "ad_146 in scope_135: 192 qualifying first_fulfilled_attributed_app_order on $880.16 spend."
+   },
+   {
+    "source_id": "outcome-report_1130",
+    "detail": "ad_146 in scope_135: 192 qualifying first_fulfilled_attributed_app_order on $880.16 spend."
+   },
+   {
+    "source_id": "secondary-report_626",
+    "detail": "ad_146 in scope_135: seven_day_uninstall_rate 64 of 720."
+   },
+   {
+    "source_id": "secondary-report_627",
+    "detail": "ad_146 in scope_135: seven_day_uninstall_rate 64 of 720."
+   }
+  ],
+  "rationale": "We allocate the full $130 budget to ad_146 in scope_135 because it achieves a superior cost per outcome ($4.58) compared to incumbent control ad_13 ($8.46) while safely meeting the 10% secondary uninstall rate limit at 8.89%. The two delivery blocks behind ad_146 demonstrate robust performance across disjoint subjects, with the second batch delivering $2.44 per outcome. Therefore, we credit the new opening and promote it for the next booking. No budget is left unallocated."
+ },
+ "seconds": 13.5,
+ "model_used": "gemini-2.5-flash"
+}

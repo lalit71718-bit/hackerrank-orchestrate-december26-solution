@@ -1,0 +1,227 @@
+{
+ "case_id": "case_418",
+ "request": {
+  "case_id": "case_418",
+  "campaign_id": "campaign_16",
+  "question": "Can we commit the last $150 today? The client needs receipt-verified eligible in-store purchases and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-19",
+  "decision_deadline": "2026-05-21",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 8\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_542\"\n      },\n      \"allocation_usd\": 150\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_542\"\n      },\n      \"note\": \"Highest efficiency (lowest cost per outcome of $3.78) and meets secondary metric limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.78,\n        \"invalid_campaign_code_rate\": 7.56\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_543\"\n      },\n      \"note\": \"Lower efficiency ($7.18 cost per outcome) compared to ad_72; excluded from allocation due to budget exhaustion.\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.18,\n        \"invalid_campaign_code_rate\": 7.96\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_418\",\n      \"detail\": \"Request to commit remaining $150 budget.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_72 in scope_542 has a cost per outcome of $3.78 and invalid_campaign_code_rate of 7.56% (<= 10% limit).\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_71 in scope_543 has a cost per outcome of $7.18 and invalid_campaign_code_rate of 7.96% (<= 10% limit).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the full $150 to ad_72 in scope_542 because it is the most efficient performer with a cost per outcome of $3.78, well below the $7.18 cost per outcome of ad_71. Both ads meet the secondary metric requirement of an invalid campaign code rate <= 10%. Since ad_72 has confirmed 19 outcomes, it satisfies the requirement of at least 8 confirmed outcomes. No budget remains for ad_71.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5125,
+   "output_tokens": 650,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_16",
+    "campaign_briefs/amul.md"
+   ],
+   "result_chars": 736
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_109",
+    "ad_71",
+    "scope_542",
+    "scope_543"
+   ],
+   "result_chars": 1029
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_109",
+    "ad_71",
+    "ad_72",
+    "delivery_1139",
+    "delivery_1140",
+    "outcome-report_2375",
+    "outcome-report_2377",
+    "scope_542",
+    "scope_543",
+    "secondary-report_1208",
+    "secondary-report_1209"
+   ],
+   "result_chars": 2638
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_72",
+    "scope_542"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_109",
+  "ad_71",
+  "ad_72",
+  "campaign_16",
+  "campaign_briefs/amul.md",
+  "delivery_1139",
+  "delivery_1140",
+  "outcome-report_2375",
+  "outcome-report_2377",
+  "scope_542",
+  "scope_543",
+  "secondary-report_1208",
+  "secondary-report_1209"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 8
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 8
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_418",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_542"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_542"
+    },
+    "spend_usd": 71.84,
+    "qualifying_outcomes": 19,
+    "delivery_ids": [
+     "delivery_1139"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 119
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "cost_per_outcome": 3.78,
+     "invalid_campaign_code_rate": 7.56,
+     "note": "Highest efficiency (lowest cost per outcome of $3.78) and meets secondary metric limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_543"
+    },
+    "spend_usd": 71.84,
+    "qualifying_outcomes": 10,
+    "delivery_ids": [
+     "delivery_1140"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 113
+    },
+    "secondary_margin_pp": 2.04,
+    "extra": {
+     "cost_per_outcome": 7.18,
+     "invalid_campaign_code_rate": 7.96,
+     "note": "Lower efficiency ($7.18 cost per outcome) compared to ad_72; excluded from allocation due to budget exhaustion."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_418",
+    "detail": "Request to commit remaining $150 budget."
+   },
+   {
+    "source_id": "scope_542",
+    "detail": "Eligible Parbhani placement for Nearby customers who opened the Amul parlour menu; scope cap $150."
+   },
+   {
+    "source_id": "outcome-report_2377",
+    "detail": "ad_72 in scope_542: 19 qualifying verified_eligible_in_store_purchase on $71.84 spend."
+   },
+   {
+    "source_id": "secondary-report_1208",
+    "detail": "ad_72 in scope_542: invalid_campaign_code_rate 9 of 119."
+   }
+  ],
+  "rationale": "I have allocated the full $150 to ad_72 in scope_542 because it is the most efficient performer with a cost per outcome of $3.78, well below the $7.18 cost per outcome of ad_71. Both ads meet the secondary metric requirement of an invalid campaign code rate <= 10%. Since ad_72 has confirmed 19 outcomes, it satisfies the requirement of at least 8 confirmed outcomes. No budget remains for ad_71."
+ },
+ "seconds": 12.2,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,306 @@
+{
+ "case_id": "case_526",
+ "request": {
+  "case_id": "case_526",
+  "campaign_id": "campaign_21",
+  "question": "The latest performance deck credits one creative for fulfilled first app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-15",
+  "decision_deadline": "2026-10-19",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n<span>      \"scope\": {\n        \"scope_id\": \"scope_990\"\n      },\n      \"allocation_usd\": 65.0\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_991\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_990\"\n      },\n      \"note\": \"Most efficient fundable cell (CPO $5.87, uninstall rate 5.88%), fully funds its $65 ad/scope cap.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.87,\n        \"seven_day_uninstall_rate\": 5.88\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_990\"\n      },\n      \"note\": \"Less efficient in scope_990 (CPO $10.27) and lower ranked; bypassed while ad_97 consumes the $65 cap.\",\n      \"extra\": {\n        \"cost_per_outcome\": 10.27,\n        \"seven_day_uninstall_rate\": 7.91\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_991\"\n      },\n      \"note\": \"Only fundable cell in Texas (scope_991); allocated its entire $35 remaining budget cap (CPO $17.46, uninstall rate 6.25%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 17.46,\n        \"seven_day_uninstall_rate\": 6.25\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_526\",\n      \"detail\": \"Request parameters including total budget USD 130 and success event.\"\n    },\n    {\n      \"source_id\": \"campaign_21\",\n      \"detail\": \"Campaign brief defining the objective and qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"scope_990\",\n      \"detail\": \"Colorado scope max spend USD 65 and ad limits for ad_97 and ad_98.\"\n    },\n    {\n      \"source_id\": \"scope_991\",\n      \"detail\": \"Texas scope max spend USD 35.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3828\",\n      \"detail\": \"Confirmed outcomes and performance for ad_97 in scope_990.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3830\",\n      \"detail\": \"Confirmed outcomes and performance for ad_98 in scope_991.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_97 in Colorado (scope_990) up to its $65 limit because it achieves the best cost per outcome ($5.87) with a safe uninstall rate of 5.88%. We allocate the remaining $35 of the budget to ad_98 in Texas (scope_991), which is the only fundable cell in that market and meets the secondary limit at 6.25% uninstall rate. Ad_98 in scope_990 is bypassed due to lower efficiency and budget exhaustion. Exactly $30 remains unallocated because scope caps prevent further funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5795,
+   "output_tokens": 947,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_990\"\n      },\n      \"allocation_usd\": 65.0\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_991\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_990\"\n      },\n      \"note\": \"Most efficient fundable cell (CPO $5.87, uninstall rate 5.88%), fully funds its $65 ad/scope cap.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.87,\n        \"seven_day_uninstall_rate\": 5.88\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_990\"\n      },\n      \"note\": \"Less efficient in scope_990 (CPO $10.27) and lower ranked; bypassed while ad_97 consumes the $65 cap.\",\n      \"extra\": {\n        \"cost_per_outcome\": 10.27,\n        \"seven_day_uninstall_rate\": 7.91\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_991\"\n      },\n      \"note\": \"Only fundable cell in Texas (scope_991); allocated its entire $35 remaining budget cap (CPO $17.46, uninstall rate 6.25%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 17.46,\n        \"seven_day_uninstall_rate\": 6.25\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_526\",\n      \"detail\": \"Request parameters including total budget USD 130 and success event.\"\n    },\n    {\n      \"source_id\": \"campaign_21\",\n      \"detail\": \"Campaign brief defining the objective and qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"scope_990\",\n      \"detail\": \"Colorado scope max spend USD 65 and ad limits for ad_97 and ad_98.\"\n    },\n    {\n      \"source_id\": \"scope_991\",\n      \"detail\": \"Texas scope max spend USD 35.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3828\",\n      \"detail\": \"Confirmed outcomes and performance for ad_97 in scope_990.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3830\",\n      \"detail\": \"Confirmed outcomes and performance for ad_98 in scope_991.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_97 in Colorado (scope_990) up to its $65 limit because it achieves the best cost per outcome ($5.87) with a safe uninstall rate of 5.88%. We allocate the remaining $35 of the budget to ad_98 in Texas (scope_991), which is the only fundable cell in that market and meets the secondary limit at 6.25% uninstall rate. Ad_98 in scope_990 is bypassed due to lower efficiency and budget exhaustion. Exactly $30 remains unallocated because scope caps prevent further funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6760,
+   "output_tokens": 946,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_21",
+    "campaign_briefs/puma.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_406",
+    "ad-limit_407",
+    "ad_97",
+    "ad_98",
+    "scope_990",
+    "scope_991"
+   ],
+   "result_chars": 1238
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_406",
+    "ad-limit_407",
+    "ad_97",
+    "ad_98",
+    "delivery_1821",
+    "delivery_1822",
+    "delivery_1823",
+    "outcome-report_3826",
+    "outcome-report_3828",
+    "outcome-report_3830",
+    "scope_990",
+    "scope_991",
+    "secondary-report_1890",
+    "secondary-report_1891",
+    "secondary-report_1892"
+   ],
+   "result_chars": 3973
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_97",
+    "ad_98",
+    "scope_990",
+    "scope_991"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_406",
+  "ad-limit_407",
+  "ad_97",
+  "ad_98",
+  "campaign_21",
+  "campaign_briefs/puma.md",
+  "delivery_1821",
+  "delivery_1822",
+  "delivery_1823",
+  "outcome-report_3826",
+  "outcome-report_3828",
+  "outcome-report_3830",
+  "scope_990",
+  "scope_991",
+  "secondary-report_1890",
+  "secondary-report_1891",
+  "secondary-report_1892"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_526",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_990"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_991"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 30,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_990"
+    },
+    "spend_usd": 903.87,
+    "qualifying_outcomes": 154,
+    "delivery_ids": [
+     "delivery_1822"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.87,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 561
+    },
+    "secondary_margin_pp": 4.12,
+    "extra": {
+     "cost_per_outcome": 5.87,
+     "seven_day_uninstall_rate": 5.88,
+     "note": "Most efficient fundable cell (CPO $5.87, uninstall rate 5.88%), fully funds its $65 ad/scope cap."
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_990"
+    },
+    "spend_usd": 903.87,
+    "qualifying_outcomes": 88,
+    "delivery_ids": [
+     "delivery_1821"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.91,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 66,
+     "denominator": 834
+    },
+    "secondary_margin_pp": 2.09,
+    "extra": {
+     "cost_per_outcome": 10.27,
+     "seven_day_uninstall_rate": 7.91,
+     "note": "Less efficient in scope_990 (CPO $10.27) and lower ranked; bypassed while ad_97 consumes the $65 cap."
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_991"
+    },
+    "spend_usd": 960.41,
+    "qualifying_outcomes": 55,
+    "delivery_ids": [
+     "delivery_1823"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 17.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 22,
+     "denominator": 352
+    },
+    "secondary_margin_pp": 3.75,
+    "extra": {
+     "cost_per_outcome": 17.46,
+     "seven_day_uninstall_rate": 6.25,
+     "note": "Only fundable cell in Texas (scope_991); allocated its entire $35 remaining budget cap (CPO $17.46, uninstall rate 6.25%)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_526",
+    "detail": "Request parameters including total budget USD 130 and success event."
+   },
+   {
+    "source_id": "campaign_21",
+    "detail": "Campaign brief defining the objective and qualifying outcomes."
+   },
+   {
+    "source_id": "scope_990",
+    "detail": "Colorado scope max spend USD 65 and ad limits for ad_97 and ad_98."
+   },
+   {
+    "source_id": "scope_991",
+    "detail": "Texas scope max spend USD 35."
+   },
+   {
+    "source_id": "outcome-report_3828",
+    "detail": "Confirmed outcomes and performance for ad_97 in scope_990."
+   },
+   {
+    "source_id": "outcome-report_3830",
+    "detail": "Confirmed outcomes and performance for ad_98 in scope_991."
+   },
+   {
+    "source_id": "secondary-report_1891",
+    "detail": "ad_97 in scope_990: seven_day_uninstall_rate 33 of 561."
+   },
+   {
+    "source_id": "ad-limit_407",
+    "detail": "ad_97 in scope_990 capped at $65: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "secondary-report_1892",
+    "detail": "ad_98 in scope_991: seven_day_uninstall_rate 22 of 352."
+   }
+  ],
+  "rationale": "We fund ad_97 in Colorado (scope_990) up to its $65 limit because it achieves the best cost per outcome ($5.87) with a safe uninstall rate of 5.88%. We allocate the remaining $35 of the budget to ad_98 in Texas (scope_991), which is the only fundable cell in that market and meets the secondary limit at 6.25% uninstall rate. Ad_98 in scope_990 is bypassed due to lower efficiency and budget exhaustion. Exactly $30 remains unallocated because scope caps prevent further funding."
+ },
+ "seconds": 26.3,
+ "model_used": "gemini-2.5-flash"
+}

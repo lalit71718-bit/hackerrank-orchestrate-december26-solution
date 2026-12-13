@@ -1,0 +1,222 @@
+{
+ "case_id": "case_538",
+ "request": {
+  "case_id": "case_538",
+  "campaign_id": "campaign_04",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for confirmed free-gift claims? Explain which breakdown matters. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-12",
+  "decision_deadline": "2026-12-14",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "organizer",
+ "model": "openai/gpt-oss-20b",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\"request_rules\":{},\"allocations\":[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_999\"},\"allocation_usd\":135}],\"decision_metrics\":[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_999\"},\"note\":\"Funded because it has the lowest cost per confirmed free‑gift claim (USD 3.18) while meeting the rejected‑eligible‑area‑claim rate limit (3.51% ≤ 8%). It also fits within the scope spend cap of USD 135.\",\"extra\":{\"cost_per_outcome_usd\":3.18,\"qualifying_outcomes\":168,\"spend_usd\":533.84,\"expected_outcomes_for_allocation\":42.5,\"expected_cost_per_outcome_for_allocation\":3.18,\"outcomes_per_100_usd\":31.4}}],\"creative_recommendations\":[],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"campaign_briefs/cadbury.md\",\"detail\":\"Campaign brief defines success criteria and objective\"},{\"source_id\":\"list_scopes\",\"detail\":\"Scope eligibility and spend caps\"},{\"source_id\":\"query_performance\",\"detail\":\"Performance of ad variants in scope_999\"},{\"source_id\":\"get_reference_allocation\",\"detail\":\"Deterministic allocation of the remaining budget\"}],\"deviation_reason\":null,\"rationale\":\"The only eligible scope with a spend cap is scope_999 (West London). Within that scope ad_23 delivers confirmed free‑gift claims at USD 3.18 per outcome, far cheaper than ad_21 (USD 8.34). Both meet the secondary rejection rate limit, so the objective of minimizing cost per outcome drives the allocation. All USD 135 is allocated to ad_23; the remaining budget is fully used. No other scope or ad can be funded due to eligibility or cap constraints, so the plan leaves no unallocated money.\"}",
+   "tool_calls": [],
+   "input_tokens": 5753,
+   "output_tokens": 5232,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_04",
+    "campaign_briefs/cadbury.md"
+   ],
+   "result_chars": 1158
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1000",
+    "scope_998",
+    "scope_999"
+   ],
+   "result_chars": 1188
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_21",
+    "ad_23",
+    "delivery_1832",
+    "delivery_1833",
+    "delivery_1834",
+    "delivery_1835",
+    "delivery_1836",
+    "delivery_1837",
+    "outcome-report_3851",
+    "outcome-report_3853",
+    "outcome-report_3855",
+    "outcome-report_3857",
+    "outcome-report_3859",
+    "outcome-report_3861",
+    "scope_1000",
+    "scope_998",
+    "scope_999",
+    "secondary-report_1901",
+    "secondary-report_1902",
+    "secondary-report_1903",
+    "secondary-report_1904",
+    "secondary-report_1905",
+    "secondary-report_1906"
+   ],
+   "result_chars": 7067
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_23",
+    "scope_999"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_21",
+  "ad_23",
+  "campaign_04",
+  "campaign_briefs/cadbury.md",
+  "delivery_1832",
+  "delivery_1833",
+  "delivery_1834",
+  "delivery_1835",
+  "delivery_1836",
+  "delivery_1837",
+  "outcome-report_3851",
+  "outcome-report_3853",
+  "outcome-report_3855",
+  "outcome-report_3857",
+  "outcome-report_3859",
+  "outcome-report_3861",
+  "scope_1000",
+  "scope_998",
+  "scope_999",
+  "secondary-report_1901",
+  "secondary-report_1902",
+  "secondary-report_1903",
+  "secondary-report_1904",
+  "secondary-report_1905",
+  "secondary-report_1906"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_538",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_999"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_999"
+    },
+    "spend_usd": 533.84,
+    "qualifying_outcomes": 168,
+    "delivery_ids": [
+     "delivery_1835"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 3.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 456
+    },
+    "secondary_margin_pp": 4.49,
+    "extra": {
+     "cost_per_outcome_usd": 3.18,
+     "qualifying_outcomes": 168,
+     "spend_usd": 533.84,
+     "expected_outcomes_for_allocation": 42.5,
+     "expected_cost_per_outcome_for_allocation": 3.18,
+     "outcomes_per_100_usd": 31.4,
+     "note": "Funded because it has the lowest cost per confirmed free‑gift claim (USD 3.18) while meeting the rejected‑eligible‑area‑claim rate limit (3.51% ≤ 8%). It also fits within the scope spend cap of USD 135."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_538",
+    "detail": "Request: $135 budget, objective cost_per_outcome, secondary rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-12."
+   },
+   {
+    "source_id": "campaign_briefs/cadbury.md",
+    "detail": "Campaign brief defines success criteria and objective"
+   },
+   {
+    "source_id": "scope_999",
+    "detail": "Eligible Greater London placement for Gift shoppers who opened the Secret Santa poster map; scope cap $135."
+   },
+   {
+    "source_id": "outcome-report_3857",
+    "detail": "ad_23 in scope_999: 168 qualifying confirmed_eligible_gift_claim on $533.84 spend."
+   },
+   {
+    "source_id": "secondary-report_1904",
+    "detail": "ad_23 in scope_999: rejected_eligible_area_claim_rate 16 of 456."
+   }
+  ],
+  "rationale": "The only eligible scope with a spend cap is scope_999 (West London). Within that scope ad_23 delivers confirmed free‑gift claims at USD 3.18 per outcome, far cheaper than ad_21 (USD 8.34). Both meet the secondary rejection rate limit, so the objective of minimizing cost per outcome drives the allocation. All USD 135 is allocated to ad_23; the remaining budget is fully used. No other scope or ad can be funded due to eligibility or cap constraints, so the plan leaves no unallocated money."
+ },
+ "seconds": 63.9,
+ "model_used": "openai/gpt-oss-20b"
+}

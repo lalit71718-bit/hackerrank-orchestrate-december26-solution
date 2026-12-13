@@ -1,0 +1,232 @@
+{
+ "case_id": "case_73",
+ "request": {
+  "case_id": "case_73",
+  "campaign_id": "campaign_29",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first submitted reviews of passing agent changes? Use delivery_1988 as the reference extract for this review. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-10",
+  "decision_deadline": "2026-10-13",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1100\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1100\"\n      },\n      \"note\": \"Most efficient fundable ad in the only eligible scope.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.91,\n        \"secondary_rate\": 10.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_1100\"\n      },\n      \"note\": \"Rejected: higher cost per outcome ($6.22) than ad_135 ($4.91).\",\n      \"extra\": {\n        \"cost_per_outcome\": 6.22,\n        \"secondary_rate\": 9.8\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_73\",\n      \"detail\": \"Budget of $125 and success event 'first_submitted_review_of_passing_agent_change'.\"\n    },\n    {\n      \"source_id\": \"scope_1100\",\n      \"detail\": \"Only eligible scope with a $125 spend cap.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4172\",\n      \"detail\": \"Confirmed primary metric for ad_135 in scope_1100.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2050\",\n      \"detail\": \"Confirmed secondary metric for ad_135 in scope_1100 (10% <= 12%).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Delivery_1988 is not a usable benchmark because it lacks confirmed outcomes and secondary metrics. Only scope_1100 is eligible for funding. Within this scope, ad_135 is the most efficient option with a cost per outcome of $4.91, compared to $6.22 for ad_136. The entire $125 budget is allocated to ad_135 in scope_1100.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6033,
+   "output_tokens": 627,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_29",
+    "campaign_briefs/cursor.md"
+   ],
+   "result_chars": 799
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1099",
+    "scope_1100",
+    "scope_1101"
+   ],
+   "result_chars": 1175
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_135",
+    "ad_136",
+    "delivery_1985",
+    "delivery_1986",
+    "delivery_1987",
+    "delivery_1988",
+    "outcome-report_4172",
+    "outcome-report_4174",
+    "outcome-report_4176",
+    "scope_1099",
+    "scope_1100",
+    "scope_1101",
+    "secondary-report_2050",
+    "secondary-report_2051",
+    "secondary-report_2052"
+   ],
+   "result_chars": 4879
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_135",
+    "scope_1100"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad_135",
+  "ad_136",
+  "campaign_29",
+  "campaign_briefs/cursor.md",
+  "delivery_1985",
+  "delivery_1986",
+  "delivery_1987",
+  "delivery_1988",
+  "outcome-report_4172",
+  "outcome-report_4174",
+  "outcome-report_4176",
+  "scope_1099",
+  "scope_1100",
+  "scope_1101",
+  "secondary-report_2050",
+  "secondary-report_2051",
+  "secondary-report_2052"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_73",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "spend_usd": 373.04,
+    "qualifying_outcomes": 76,
+    "delivery_ids": [
+     "delivery_1985"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 160
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 4.91,
+     "secondary_rate": 10.0,
+     "note": "Most efficient fundable ad in the only eligible scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "spend_usd": 373.04,
+    "qualifying_outcomes": 60,
+    "delivery_ids": [
+     "delivery_1986"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 204
+    },
+    "secondary_margin_pp": 2.2,
+    "extra": {
+     "cost_per_outcome": 6.22,
+     "secondary_rate": 9.8,
+     "note": "Rejected: higher cost per outcome ($6.22) than ad_135 ($4.91)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_73",
+    "detail": "Budget of $125 and success event 'first_submitted_review_of_passing_agent_change'."
+   },
+   {
+    "source_id": "scope_1100",
+    "detail": "Only eligible scope with a $125 spend cap."
+   },
+   {
+    "source_id": "outcome-report_4172",
+    "detail": "Confirmed primary metric for ad_135 in scope_1100."
+   },
+   {
+    "source_id": "secondary-report_2050",
+    "detail": "Confirmed secondary metric for ad_135 in scope_1100 (10% <= 12%)."
+   }
+  ],
+  "rationale": "Delivery_1988 is not a usable benchmark because it lacks confirmed outcomes and secondary metrics. Only scope_1100 is eligible for funding. Within this scope, ad_135 is the most efficient option with a cost per outcome of $4.91, compared to $6.22 for ad_136. The entire $125 budget is allocated to ad_135 in scope_1100."
+ },
+ "seconds": 13.7,
+ "model_used": "gemini-3.1-flash-lite"
+}

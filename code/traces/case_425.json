@@ -1,0 +1,236 @@
+{
+ "case_id": "case_425",
+ "request": {
+  "case_id": "case_425",
+  "campaign_id": "campaign_21",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first app orders? Use delivery_2248 as the reference extract for this review. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-18",
+  "decision_deadline": "2026-10-22",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1287\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1287\"\n      },\n      \"note\": \"Selected as the most efficient fundable option (lowest cost_per_outcome of $5.66 vs $7.93 for ad_98 in the same scope).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.66,\n        \"seven_day_uninstall_rate_pct\": 8.51\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1287\"\n      },\n      \"note\": \"Rejected; higher cost_per_outcome ($7.93) than ad_97.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 7.93,\n        \"seven_day_uninstall_rate_pct\": 7.84\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2248\",\n      \"detail\": \"Reference delivery provided for review; it is not a usable benchmark as it lacks qualifying outcomes and secondary metric reports.\"\n    },\n    {\n      \"source_id\": \"scope_1287\",\n      \"detail\": \"Only eligible scope with available budget and confirmed performance data.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4718\",\n      \"detail\": \"Confirmed performance for ad_97 in scope_1287.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Delivery 2248 is not a usable benchmark because it lacks qualifying outcomes and secondary metric reports. I have allocated the full $130 budget to ad_97 in scope_1287, as it is the most efficient fundable option with a cost per outcome of $5.66 and a secondary uninstall rate of 8.51%, which is within the 10% limit. Ad_98 in the same scope was rejected due to its higher cost per outcome of $7.93. No other scopes are eligible for funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6063,
+   "output_tokens": 628,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_21",
+    "campaign_briefs/puma.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1286",
+    "scope_1287",
+    "scope_1288"
+   ],
+   "result_chars": 1176
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_97",
+    "ad_98",
+    "delivery_2245",
+    "delivery_2246",
+    "delivery_2247",
+    "delivery_2248",
+    "outcome-report_4718",
+    "outcome-report_4720",
+    "outcome-report_4722",
+    "scope_1286",
+    "scope_1287",
+    "scope_1288",
+    "secondary-report_2272",
+    "secondary-report_2273",
+    "secondary-report_2274"
+   ],
+   "result_chars": 4935
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_97",
+    "scope_1287"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_97",
+  "ad_98",
+  "campaign_21",
+  "campaign_briefs/puma.md",
+  "delivery_2245",
+  "delivery_2246",
+  "delivery_2247",
+  "delivery_2248",
+  "outcome-report_4718",
+  "outcome-report_4720",
+  "outcome-report_4722",
+  "scope_1286",
+  "scope_1287",
+  "scope_1288",
+  "secondary-report_2272",
+  "secondary-report_2273",
+  "secondary-report_2274"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_425",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1287"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1287"
+    },
+    "spend_usd": 951.36,
+    "qualifying_outcomes": 168,
+    "delivery_ids": [
+     "delivery_2245"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 564
+    },
+    "secondary_margin_pp": 1.49,
+    "extra": {
+     "cost_per_outcome_usd": 5.66,
+     "seven_day_uninstall_rate_pct": 8.51,
+     "note": "Selected as the most efficient fundable option (lowest cost_per_outcome of $5.66 vs $7.93 for ad_98 in the same scope)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1287"
+    },
+    "spend_usd": 951.36,
+    "qualifying_outcomes": 120,
+    "delivery_ids": [
+     "delivery_2246"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 612
+    },
+    "secondary_margin_pp": 2.16,
+    "extra": {
+     "cost_per_outcome_usd": 7.93,
+     "seven_day_uninstall_rate_pct": 7.84,
+     "note": "Rejected; higher cost_per_outcome ($7.93) than ad_97."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_425",
+    "detail": "Request: $130 budget, objective cost_per_outcome, secondary seven_day_uninstall_rate <= 10%, cutoff 2026-10-18."
+   },
+   {
+    "source_id": "delivery_2248",
+    "detail": "Reference delivery provided for review; it is not a usable benchmark as it lacks qualifying outcomes and secondary metric reports."
+   },
+   {
+    "source_id": "scope_1287",
+    "detail": "Only eligible scope with available budget and confirmed performance data."
+   },
+   {
+    "source_id": "outcome-report_4718",
+    "detail": "Confirmed performance for ad_97 in scope_1287."
+   },
+   {
+    "source_id": "secondary-report_2272",
+    "detail": "ad_97 in scope_1287: seven_day_uninstall_rate 48 of 564."
+   }
+  ],
+  "rationale": "Delivery 2248 is not a usable benchmark because it lacks qualifying outcomes and secondary metric reports. I have allocated the full $130 budget to ad_97 in scope_1287, as it is the most efficient fundable option with a cost per outcome of $5.66 and a secondary uninstall rate of 8.51%, which is within the 10% limit. Ad_98 in the same scope was rejected due to its higher cost per outcome of $7.93. No other scopes are eligible for funding."
+ },
+ "seconds": 8.6,
+ "model_used": "gemini-3.1-flash-lite"
+}

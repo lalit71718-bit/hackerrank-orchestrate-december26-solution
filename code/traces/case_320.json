@@ -1,0 +1,326 @@
+{
+ "case_id": "case_320",
+ "request": {
+  "case_id": "case_320",
+  "campaign_id": "campaign_25",
+  "question": "How should we split $150 across the two approved markets for retained Soundgear Clips orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘can the first shot show the ear fit while holding the use case fixed?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-14",
+  "decision_deadline": "2026-07-17",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "```json\n{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_1407\"\n      },\n      \"allocation_usd\": 150\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_1407\"\n      },\n      \"note\": \"Most efficient fundable cell; cost per outcome is $3.18 with a 6.45% return rate (meeting the <= 10% limit). Maxed out at the $150 ad limit.\",\n      \"extra\": {\n        \"spend_usd\": 150,\n        \"cost_per_outcome_usd\": 3.18,\n        \"return_rate_pct\": 6.45\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_1408\"\n      },\n      \"note\": \"Fundable cell with $4.66 cost per outcome and 6.67% return rate, but skipped because budget ($150) was entirely exhausted by ad_117.\",\n      \"extra\": {\n        \"spend_usd\": 0,\n        \"cost_per_outcome_usd\": 4.66,\n        \"return_rate_pct\": 6.67\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_121\",\n      \"scope\": {\n        \"scope_id\": \"scope_1407\"\n      },\n      \"note\": \"Not fundable because its return rate of 14.94% fails the <= 10% limit.\",\n      \"extra\": {\n        \"spend_usd\": 0,\n        \"cost_per_outcome_usd\": 2.33,\n        \"return_rate_pct\": 14.94\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"element\": \"opening shot / ear fit demonstration\",\n      \"proposed_change\": \"Show the ear fit in the first shot while holding the use case fixed.\",\n      \"reference\": null,\n      \"reason\": \"Addresses the draft creative question to test whether highlighting ear fit earlier improves conversion or retention.\",\n      \"source_id\": \"case_320\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Standard opening)\",\n        \"Variant (Ear fit in first shot)\"\n      ],\n      \"varied\": [\n        \"First-shot visual featuring the ear fit\"\n      ],\n      \"held_fixed\": [\n        \"Use case\",\n        \"Target audience\",\n        \"Call to action\",\n        \"Audio voiceover\"\n      ],\n      \"decision_rule\": \"Switch rollout to the variant if cost per retained Soundgear Clips order improves and the return rate stays <= 10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_320\",\n      \"detail\": \"Request parameters including $150 budget, objective, success event, and secondary metric limits.\"\n    },\n    {\n      \"source_id\": \"campaign_25\",\n      \"detail\": \"Campaign brief defining the product, goals, and success criteria.\"\n    },\n    {\n      \"source_id\": \"scope_1407\",\n      \"detail\": \"Scope definition and ad limit ad-limit_540 capping ad_117 at $150.00.\"\n    },\n    {\n      \"source_id\": \"scope_1408\",\n      \"detail\": \"Scope definition and ad limit ad-limit_539 capping ad_118 at $85.00.\"\n    },\n    {\n      \"source_id\": \"delivery_2410\",\n      \"detail\": \"Performance and delivery metrics for ad_117 in scope_1407.\"\n    },\n    {\n      \"source_id\": \"delivery_2411\",\n      \"detail\": \"Performance and delivery metrics for ad_118 in scope_1408.\"\n    },\n    {\n      \"source_id\": \"delivery_2412\",\n      \"detail\": \"Performance and delivery metrics for ad_121 in scope_1407.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full $150 budget to ad_117 in California (scope_1407) as it is the most efficient fundable cell with a $3.18 cost per outcome and a passing return rate of 6.45%. Ad_118 is skipped because the budget is fully exhausted by ad_117, while ad_121 is excluded due to failing the secondary return rate limit (14.94%). The proposed creative comparison regarding the ear fit opening shot is awaiting approval and should not affect today's live spend; rollout continues on ad_117 until the test settles.\"\n}\n```",
+   "tool_calls": [],
+   "input_tokens": 5791,
+   "output_tokens": 1272,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_25",
+    "campaign_briefs/jbl.md"
+   ],
+   "result_chars": 719
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_539",
+    "ad-limit_540",
+    "ad_117",
+    "ad_118",
+    "scope_1407",
+    "scope_1408"
+   ],
+   "result_chars": 1264
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_539",
+    "ad-limit_540",
+    "ad_117",
+    "ad_118",
+    "ad_121",
+    "delivery_2410",
+    "delivery_2411",
+    "delivery_2412",
+    "outcome-report_5056",
+    "outcome-report_5058",
+    "outcome-report_5060",
+    "scope_1407",
+    "scope_1408",
+    "secondary-report_2421",
+    "secondary-report_2422",
+    "secondary-report_2423"
+   ],
+   "result_chars": 3959
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_117",
+    "scope_1407"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_539",
+  "ad-limit_540",
+  "ad_117",
+  "ad_118",
+  "ad_121",
+  "campaign_25",
+  "campaign_briefs/jbl.md",
+  "delivery_2410",
+  "delivery_2411",
+  "delivery_2412",
+  "outcome-report_5056",
+  "outcome-report_5058",
+  "outcome-report_5060",
+  "scope_1407",
+  "scope_1408",
+  "secondary-report_2421",
+  "secondary-report_2422",
+  "secondary-report_2423"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_320",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1407"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1407"
+    },
+    "spend_usd": 349.35,
+    "qualifying_outcomes": 110,
+    "delivery_ids": [
+     "delivery_2410"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 10,
+     "denominator": 155
+    },
+    "secondary_margin_pp": 3.55,
+    "extra": {
+     "spend_usd": 150,
+     "cost_per_outcome_usd": 3.18,
+     "return_rate_pct": 6.45,
+     "note": "Most efficient fundable cell; cost per outcome is $3.18 with a 6.45% return rate (meeting the <= 10% limit). Maxed out at the $150 ad limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1408"
+    },
+    "spend_usd": 349.35,
+    "qualifying_outcomes": 75,
+    "delivery_ids": [
+     "delivery_2411"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 15,
+     "denominator": 225
+    },
+    "secondary_margin_pp": 3.33,
+    "extra": {
+     "spend_usd": 0,
+     "cost_per_outcome_usd": 4.66,
+     "return_rate_pct": 6.67,
+     "note": "Fundable cell with $4.66 cost per outcome and 6.67% return rate, but skipped because budget ($150) was entirely exhausted by ad_117."
+    }
+   },
+   {
+    "ad_variant_id": "ad_121",
+    "scope": {
+     "scope_id": "scope_1407"
+    },
+    "spend_usd": 349.35,
+    "qualifying_outcomes": 150,
+    "delivery_ids": [
+     "delivery_2412"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 14.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 65,
+     "denominator": 435
+    },
+    "secondary_margin_pp": -4.94,
+    "extra": {
+     "spend_usd": 0,
+     "cost_per_outcome_usd": 2.33,
+     "return_rate_pct": 14.94,
+     "note": "Not fundable because its return rate of 14.94% fails the <= 10% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "element": "opening shot / ear fit demonstration",
+    "proposed_change": "Show the ear fit in the first shot while holding the use case fixed.",
+    "reference": null,
+    "reason": "Addresses the draft creative question to test whether highlighting ear fit earlier improves conversion or retention.",
+    "source_id": "case_320"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control (Standard opening)",
+     "Variant (Ear fit in first shot)"
+    ],
+    "varied": [
+     "First-shot visual featuring the ear fit"
+    ],
+    "held_fixed": [
+     "Use case",
+     "Target audience",
+     "Call to action",
+     "Audio voiceover"
+    ],
+    "decision_rule": "Switch rollout to the variant if cost per retained Soundgear Clips order improves and the return rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_320",
+    "detail": "Request parameters including $150 budget, objective, success event, and secondary metric limits."
+   },
+   {
+    "source_id": "campaign_25",
+    "detail": "Campaign brief defining the product, goals, and success criteria."
+   },
+   {
+    "source_id": "scope_1407",
+    "detail": "Scope definition and ad limit ad-limit_540 capping ad_117 at $150.00."
+   },
+   {
+    "source_id": "scope_1408",
+    "detail": "Scope definition and ad limit ad-limit_539 capping ad_118 at $85.00."
+   },
+   {
+    "source_id": "delivery_2410",
+    "detail": "Performance and delivery metrics for ad_117 in scope_1407."
+   },
+   {
+    "source_id": "delivery_2411",
+    "detail": "Performance and delivery metrics for ad_118 in scope_1408."
+   },
+   {
+    "source_id": "delivery_2412",
+    "detail": "Performance and delivery metrics for ad_121 in scope_1407."
+   },
+   {
+    "source_id": "outcome-report_5056",
+    "detail": "ad_117 in scope_1407: 110 qualifying retained_eligible_soundgear_clips_order on $349.35 spend."
+   },
+   {
+    "source_id": "secondary-report_2421",
+    "detail": "ad_117 in scope_1407: eligible_soundgear_clips_return_rate 10 of 155."
+   },
+   {
+    "source_id": "ad-limit_540",
+    "detail": "ad_117 in scope_1407 capped at $150: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "We allocate the full $150 budget to ad_117 in California (scope_1407) as it is the most efficient fundable cell with a $3.18 cost per outcome and a passing return rate of 6.45%. Ad_118 is skipped because the budget is fully exhausted by ad_117, while ad_121 is excluded due to failing the secondary return rate limit (14.94%). The proposed creative comparison regarding the ear fit opening shot is awaiting approval and should not affect today's live spend; rollout continues on ad_117 until the test settles."
+ },
+ "seconds": 13.8,
+ "model_used": "gemini-2.5-flash"
+}

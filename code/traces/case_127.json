@@ -1,0 +1,504 @@
+{
+ "case_id": "case_127",
+ "request": {
+  "case_id": "case_127",
+  "campaign_id": "campaign_06",
+  "question": "AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff. Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve. Explain the historical result and design a useful next test. Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-03-13",
+  "decision_deadline": "2026-03-17",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "openrouter",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-aadfd038-da7c-44eb-a8c2-66920ff18829",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_196"
+     }
+    },
+    {
+     "id": "call-82543be9-77b2-4cea-bc1f-13435d682c65",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_197"
+     }
+    }
+   ],
+   "input_tokens": 8668,
+   "output_tokens": 263,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-600ad67e-473e-4940-a8cf-b34db54e354a",
+     "name": "calculate",
+     "args": {
+      "expression": "145 * 26 / 599.76"
+     }
+    }
+   ],
+   "input_tokens": 9450,
+   "output_tokens": 1274,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 2,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-dee58852-c0cc-4f42-8d95-d2087dd48e5c",
+     "name": "calculate",
+     "args": {
+      "expression": "145 * 19 / 599.76"
+     }
+    }
+   ],
+   "input_tokens": 9535,
+   "output_tokens": 1121,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 3,
+   "text": "{\n  \"request_rules\": {\n    \"excluded_scope_ids\": [\"scope_1123\"],\n    \"excluded_ad_ids\": []\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"scope\": {\n        \"scope_id\": \"scope_1122\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"scope\": {\n        \"scope_id\": \"scope_1122\"\n      },\n      \"note\": \"Rollout winner: lowest cost per qualifying household ($23.07) with 26 confirmed outcomes and transfer failure rate 6.45% (well under 10% limit). Projected 6.3 outcomes at $145 spend.\",\n      \"extra\": {\n        \"projected_outcomes_at_allocation\": 6.29,\n        \"cost_per_outcome\": 23.07,\n        \"transfer_failure_rate_pct\": 6.45,\n        \"transfer_failure_margin_pp\": 3.55,\n        \"max_additional_failures_within_limit\": 37\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_196\",\n      \"scope\": {\n        \"scope_id\": \"scope_1122\"\n      },\n      \"note\": \"Test arm beaten: higher cost per outcome ($31.57), fewer outcomes (19), transfer failure rate 7.35%. Projected 4.6 outcomes at $145.\",\n      \"extra\": {\n        \"projected_outcomes_at_allocation\": 4.59,\n        \"cost_per_outcome\": 31.57,\n        \"transfer_failure_rate_pct\": 7.35,\n        \"transfer_failure_margin_pp\": 2.65,\n        \"max_additional_failures_within_limit\": 34\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_151\",\n      \"scope\": {\n        \"scope_id\": \"scope_1123\"\n      },\n      \"note\": \"Houston scope ineligible for this booking (eligible=0, no cap). Not considered.\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"element\": \"CTA button\",\n      \"proposed_change\": \"Keep 'Shop Now' CTA (winning variant). Do not revert to 'Learn More'.\",\n      \"reference\": \"ad_197 CTA label 'Shop Now' vs ad_196 'Learn More'; identical video creative confirmed at 00:01-00:04 'Same phones. New plan.' and 00:08 offer '$25 mo per line for 4 lines'\",\n      \"reason\": \"A/B test ab-test_127 isolated CTA as the only difference; 'Shop Now' delivered 37% lower cost per outcome and 37% more qualifying households with a better transfer failure rate.\",\n      \"source_id\": \"ab-test_127\"\n    },\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"element\": \"Opening hook timing\",\n      \"proposed_change\": \"Test moving the 'Same phones. New plan.' proposition earlier (e.g., 00:00-00:02) vs current 00:01-00:04 to capture attention faster.\",\n      \"reference\": \"Video segments show CTA clicks per 100 playbacks peak at 00:03-00:05 (0.65-0.68) after the hook; earlier hook may lift early retention and clicks.\",\n      \"reason\": \"Segment engagement suggests the proposition drives response; earlier exposure could improve efficiency further.\",\n      \"source_id\": \"video-segment_534,video-segment_535,video-segment_536\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_127\",\n      \"arms\": [\n        \"ad_196_LearnMore\",\n        \"ad_197_ShopNow\"\n      ],\n      \"varied\": [\n        \"CTA label: 'Learn More' vs 'Shop Now'\"\n      ],\n      \"held_fixed\": [\n        \"Video creative (identical media file)\",\n        \"Ad copy\",\n        \"Audience (Dallas-Fort Worth households, iOS, Instagram feed)\",\n        \"Placement and delivery dates (2025-07-13)\",\n        \"Offer ($25/mo per line for 4 lines)\",\n        \"Destination and qualifying outcome definition\"\n      ],\n      \"finding\": \"ad_197 ('Shop Now') spent $599.76 for 26 qualifying households (cost per outcome $23.07) with transfer failure rate 6.45% (24/372). ad_196 ('Learn More') spent $599.76 for 19 households (cost per outcome $31.57) with transfer failure rate 7.35% (25/340). Both met the ≤10% transfer failure limit. 'Shop Now' CTA produced 37% more outcomes per dollar and a 0.9 pp better transfer failure rate. The test isolates CTA as the sole creative difference.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current_00:01_hook\",\n        \"Earlier_00:00_hook\"\n      ],\n      \"varied\": [\n        \"Timing of 'Same phones. New plan.' on-screen text: current 00:01-00:04 vs proposed 00:00-00:02\"\n      ],\n      \"held_fixed\": [\n        \"CTA 'Shop Now'\",\n        \"Video creative (same phones visual, offer at 00:08, disclaimer)\",\n        \"Ad copy\",\n        \"Audience, placement, offer, destination, qualifying outcome\"\n      ],\n      \"decision_rule\": \"Switch to earlier hook if it lowers cost per qualifying household and transfer failure rate stays ≤10% after both arms settle.\",\n      \"estimated_cost_usd\": null,\n      \"available_for_test_usd\": null,\n      \"fits_budget\": null,\n      \"fits_deadline\": null\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_127\",\n      \"detail\": \"Request parameters: Dallas-Fort Worth scope, success_event four_distinct_lines_active_and_ports_complete, secondary metric number_transfer_failure_rate ≤10%, budget $145, objective cost_per_outcome\"\n    },\n    {\n      \"source_id\": \"scope_1122\",\n      \"detail\": \"Eligible Dallas-Fort Worth scope, Instagram feed iOS, cap $145, ad limits for ad_196 and ad_197 at $145 each requiring 'Same phones' proposition visible\"\n    },\n    {\n      \"source_id\": \"ad-limit_795\",\n      \"detail\": \"Signed handoff for ad_196: reserve only unpriced BYOP creative with 'Same phones' proposition visible; apply to footage that actually played\"\n    },\n    {\n      \"source_id\": \"ad-limit_796\",\n      \"detail\": \"Signed handoff for ad_197: same creative requirement as ad_196\"\n    },\n    {\n      \"source_id\": \"outcome-report_5226\",\n      \"detail\": \"ad_196 confirmed 19 qualifying households, cost per outcome $31.57\"\n    },\n    {\n      \"source_id\": \"outcome-report_5227\",\n      \"detail\": \"ad_197 confirmed 26 qualifying households, cost per outcome $23.07\"\n    },\n    {\n      \"source_id\": \"secondary-report_2080\",\n      \"detail\": \"ad_196 transfer failure rate 7.35% (25/340), meets ≤10% limit\"\n    },\n    {\n      \"source_id\": \"secondary-report_2081\",\n      \"detail\": \"ad_197 transfer failure rate 6.45% (24/372), meets ≤10% limit\"\n    },\n    {\n      \"source_id\": \"ab-test_127\",\n      \"detail\": \"Completed A/B test comparing ad_196 vs ad_197; isolated CTA difference; both arms confirmed outcomes and secondary metrics\"\n    },\n    {\n      \"source_id\": \"ad_196 creative\",\n      \"detail\": \"CTA 'Learn More'; video shows 'Same phones. New plan.' at 00:01-00:04, offer at 00:08\"\n    },\n    {\n      \"source_id\": \"ad_197 creative\",\n      \"detail\": \"CTA 'Shop Now'; identical video creative to ad_196\"\n    },\n    {\n      \"source_id\": \"video-segment_534,video-segment_535,video-segment_536\",\n      \"detail\": \"ad_197 segment engagement: CTA clicks per 100 playbacks peak 0.67-0.68 at 00:09-00:12 after proposition and offer\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The Dallas-Fort Worth scope (scope_1122) is the only eligible placement with a $145 cap. Both ad_196 and ad_197 have confirmed qualifying outcomes and meet the ≤10% transfer failure limit. The completed A/B test (ab-test_127) isolated CTA as the only difference: ad_197's 'Shop Now' delivered 26 outcomes at $23.07 each vs ad_196's 19 at $31.57, with a better transfer failure rate (6.45% vs 7.35%). The reference allocation correctly puts the full $145 on ad_197, projecting ~6.3 qualifying households. Both creatives satisfy the handoff requirement showing 'Same phones. New plan.' at 00:01-00:04. The proposed follow-up test moves the proposition earlier (00:00-00:02) to capture attention faster, holding the winning 'Shop Now' CTA and all other elements fixed.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 9620,
+   "output_tokens": 2725,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_06",
+    "campaign_briefs/att.md"
+   ],
+   "result_chars": 1178
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_792",
+    "ad-limit_794",
+    "ad-limit_795",
+    "ad-limit_796",
+    "ad_196",
+    "ad_197",
+    "scope_1122",
+    "scope_1123"
+   ],
+   "result_chars": 1942
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_795",
+    "ad-limit_796",
+    "ad_151",
+    "ad_196",
+    "ad_197",
+    "delivery_2018",
+    "delivery_2019",
+    "delivery_2020",
+    "outcome-report_4244",
+    "outcome-report_5226",
+    "outcome-report_5227",
+    "scope_1122",
+    "scope_1123",
+    "secondary-report_2080",
+    "secondary-report_2081",
+    "secondary-report_2082"
+   ],
+   "result_chars": 4887
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_197",
+    "scope_1122"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_127",
+    "ad_196",
+    "ad_197",
+    "delivery_2018",
+    "delivery_2019",
+    "outcome-report_5226",
+    "outcome-report_5227",
+    "scope_1122",
+    "secondary-report_2080",
+    "secondary-report_2081"
+   ],
+   "result_chars": 2464
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_196",
+    "ad_197",
+    "delivery_2018",
+    "delivery_2019",
+    "scope_1122",
+    "video-segment_531",
+    "video-segment_532",
+    "video-segment_533",
+    "video-segment_534",
+    "video-segment_535",
+    "video-segment_536"
+   ],
+   "result_chars": 2154
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_196"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_196"
+   ],
+   "result_chars": 1109
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_197"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_197"
+   ],
+   "result_chars": 1107
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "145 * 26 / 599.76"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 52
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "145 * 19 / 599.76"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 52
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_127",
+  "ad-limit_792",
+  "ad-limit_794",
+  "ad-limit_795",
+  "ad-limit_796",
+  "ad_151",
+  "ad_196",
+  "ad_197",
+  "campaign_06",
+  "campaign_briefs/att.md",
+  "delivery_2018",
+  "delivery_2019",
+  "delivery_2020",
+  "outcome-report_4244",
+  "outcome-report_5226",
+  "outcome-report_5227",
+  "scope_1122",
+  "scope_1123",
+  "secondary-report_2080",
+  "secondary-report_2081",
+  "secondary-report_2082",
+  "video-segment_531",
+  "video-segment_532",
+  "video-segment_533",
+  "video-segment_534",
+  "video-segment_535",
+  "video-segment_536"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [
+    "scope_1123"
+   ],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [
+   "scope_1123"
+  ],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_127",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 26,
+    "delivery_ids": [
+     "delivery_2019"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 23.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 372
+    },
+    "secondary_margin_pp": 3.55,
+    "extra": {
+     "projected_outcomes_at_allocation": 6.29,
+     "cost_per_outcome": 23.07,
+     "transfer_failure_rate_pct": 6.45,
+     "transfer_failure_margin_pp": 3.55,
+     "max_additional_failures_within_limit": 37,
+     "note": "Rollout winner: lowest cost per qualifying household ($23.07) with 26 confirmed outcomes and transfer failure rate 6.45% (well under 10% limit). Projected 6.3 outcomes at $145 spend."
+    }
+   },
+   {
+    "ad_variant_id": "ad_196",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 19,
+    "delivery_ids": [
+     "delivery_2018"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 31.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 340
+    },
+    "secondary_margin_pp": 2.65,
+    "extra": {
+     "projected_outcomes_at_allocation": 4.59,
+     "cost_per_outcome": 31.57,
+     "transfer_failure_rate_pct": 7.35,
+     "transfer_failure_margin_pp": 2.65,
+     "max_additional_failures_within_limit": 34,
+     "note": "Test arm beaten: higher cost per outcome ($31.57), fewer outcomes (19), transfer failure rate 7.35%. Projected 4.6 outcomes at $145."
+    }
+   },
+   {
+    "ad_variant_id": "ad_151",
+    "scope": {
+     "scope_id": "scope_1123"
+    },
+    "spend_usd": 633.06,
+    "qualifying_outcomes": 90,
+    "delivery_ids": [
+     "delivery_2020"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 574
+    },
+    "secondary_margin_pp": 2.68,
+    "extra": {
+     "note": "Houston scope ineligible for this booking (eligible=0, no cap). Not considered."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_197",
+    "element": "CTA button",
+    "proposed_change": "Keep 'Shop Now' CTA (winning variant). Do not revert to 'Learn More'.",
+    "reference": "ad_197 CTA label 'Shop Now' vs ad_196 'Learn More'; identical video creative confirmed at 00:01-00:04 'Same phones. New plan.' and 00:08 offer '$25 mo per line for 4 lines'",
+    "reason": "A/B test ab-test_127 isolated CTA as the only difference; 'Shop Now' delivered 37% lower cost per outcome and 37% more qualifying households with a better transfer failure rate.",
+    "source_id": "ab-test_127"
+   },
+   {
+    "ad_variant_id": "ad_197",
+    "element": "Opening hook timing",
+    "proposed_change": "Test moving the 'Same phones. New plan.' proposition earlier (e.g., 00:00-00:02) vs current 00:01-00:04 to capture attention faster.",
+    "reference": "Video segments show CTA clicks per 100 playbacks peak at 00:03-00:05 (0.65-0.68) after the hook; earlier hook may lift early retention and clicks.",
+    "reason": "Segment engagement suggests the proposition drives response; earlier exposure could improve efficiency further.",
+    "source_id": "video-segment_534,video-segment_535,video-segment_536"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_127",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "CTA label: 'Learn More' vs 'Shop Now'"
+    ],
+    "held_fixed": [
+     "Video creative (identical media file)",
+     "Ad copy",
+     "Audience (Dallas-Fort Worth households, iOS, Instagram feed)",
+     "Placement and delivery dates (2025-07-13)",
+     "Offer ($25/mo per line for 4 lines)",
+     "Destination and qualifying outcome definition"
+    ],
+    "finding": "ad_197 ('Shop Now') spent $599.76 for 26 qualifying households (cost per outcome $23.07) with transfer failure rate 6.45% (24/372). ad_196 ('Learn More') spent $599.76 for 19 households (cost per outcome $31.57) with transfer failure rate 7.35% (25/340). Both met the ≤10% transfer failure limit. 'Shop Now' CTA produced 37% more outcomes per dollar and a 0.9 pp better transfer failure rate. The test isolates CTA as the sole creative difference."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current_00:01_hook",
+     "Earlier_00:00_hook"
+    ],
+    "varied": [
+     "Timing of 'Same phones. New plan.' on-screen text: current 00:01-00:04 vs proposed 00:00-00:02"
+    ],
+    "held_fixed": [
+     "CTA 'Shop Now'",
+     "Video creative (same phones visual, offer at 00:08, disclaimer)",
+     "Ad copy",
+     "Audience, placement, offer, destination, qualifying outcome"
+    ],
+    "decision_rule": "Switch to earlier hook if it lowers cost per qualifying household and transfer failure rate stays ≤10% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_127",
+    "detail": "Request parameters: Dallas-Fort Worth scope, success_event four_distinct_lines_active_and_ports_complete, secondary metric number_transfer_failure_rate ≤10%, budget $145, objective cost_per_outcome"
+   },
+   {
+    "source_id": "scope_1122",
+    "detail": "Eligible Dallas-Fort Worth scope, Instagram feed iOS, cap $145, ad limits for ad_196 and ad_197 at $145 each requiring 'Same phones' proposition visible"
+   },
+   {
+    "source_id": "ad-limit_795",
+    "detail": "Signed handoff for ad_196: reserve only unpriced BYOP creative with 'Same phones' proposition visible; apply to footage that actually played"
+   },
+   {
+    "source_id": "ad-limit_796",
+    "detail": "Signed handoff for ad_197: same creative requirement as ad_196"
+   },
+   {
+    "source_id": "outcome-report_5226",
+    "detail": "ad_196 confirmed 19 qualifying households, cost per outcome $31.57"
+   },
+   {
+    "source_id": "outcome-report_5227",
+    "detail": "ad_197 confirmed 26 qualifying households, cost per outcome $23.07"
+   },
+   {
+    "source_id": "secondary-report_2080",
+    "detail": "ad_196 transfer failure rate 7.35% (25/340), meets ≤10% limit"
+   },
+   {
+    "source_id": "secondary-report_2081",
+    "detail": "ad_197 transfer failure rate 6.45% (24/372), meets ≤10% limit"
+   },
+   {
+    "source_id": "ab-test_127",
+    "detail": "Completed A/B test comparing ad_196 vs ad_197; isolated CTA difference; both arms confirmed outcomes and secondary metrics"
+   }
+  ],
+  "rationale": "The Dallas-Fort Worth scope (scope_1122) is the only eligible placement with a $145 cap. Both ad_196 and ad_197 have confirmed qualifying outcomes and meet the ≤10% transfer failure limit. The completed A/B test (ab-test_127) isolated CTA as the only difference: ad_197's 'Shop Now' delivered 26 outcomes at $23.07 each vs ad_196's 19 at $31.57, with a better transfer failure rate (6.45% vs 7.35%). The reference allocation correctly puts the full $145 on ad_197, projecting ~6.3 qualifying households. Both creatives satisfy the handoff requirement showing 'Same phones. New plan.' at 00:01-00:04. The proposed follow-up test moves the proposition earlier (00:00-00:02) to capture attention faster, holding the winning 'Shop Now' CTA and all other elements fixed."
+ },
+ "seconds": 100.8,
+ "model_used": "nvidia/nemotron-3-ultra-550b-a55b:free"
+}

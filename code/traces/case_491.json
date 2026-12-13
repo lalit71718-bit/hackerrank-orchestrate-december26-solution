@@ -1,0 +1,248 @@
+{
+ "case_id": "case_491",
+ "request": {
+  "case_id": "case_491",
+  "campaign_id": "campaign_28",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for verified first sandbox campaigns published? Explain which breakdown matters. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-28",
+  "decision_deadline": "2026-08-31",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_964\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_964\"\n      },\n      \"note\": \"Most efficient eligible cell: $3.56 cost per outcome, 7.14% failure rate (meets <10% limit).\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.56,\n        \"failure_rate_pct\": 7.14\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_964\"\n      },\n      \"note\": \"Less efficient alternative: $7.13 cost per outcome, 7.85% failure rate.\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.13,\n        \"failure_rate_pct\": 7.85\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Only scope_964 is eligible for funding in the sandbox campaign.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_132 in scope_964 has a lower cost per outcome ($3.56) compared to ad_131 ($7.13).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The budget is allocated to ad_132 in scope_964 because it is the most efficient eligible cell, with a cost per outcome of $3.56 and a failure rate of 7.14%, which is well within the 10% limit. Only scope_964 is eligible for funding among the available scopes. This allocation fully utilizes the $120 budget, leaving no remaining funds.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6975,
+   "output_tokens": 550,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_28",
+    "campaign_briefs/linkedin.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_963",
+    "scope_964",
+    "scope_965"
+   ],
+   "result_chars": 1198
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_131",
+    "ad_132",
+    "delivery_1781",
+    "delivery_1782",
+    "delivery_1783",
+    "delivery_1784",
+    "delivery_1785",
+    "delivery_1786",
+    "outcome-report_3742",
+    "outcome-report_3744",
+    "outcome-report_3746",
+    "outcome-report_3748",
+    "outcome-report_3750",
+    "outcome-report_3752",
+    "scope_963",
+    "scope_964",
+    "scope_965",
+    "secondary-report_1850",
+    "secondary-report_1851",
+    "secondary-report_1852",
+    "secondary-report_1853",
+    "secondary-report_1854",
+    "secondary-report_1855"
+   ],
+   "result_chars": 7294
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_132",
+    "scope_964"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_131",
+  "ad_132",
+  "campaign_28",
+  "campaign_briefs/linkedin.md",
+  "delivery_1781",
+  "delivery_1782",
+  "delivery_1783",
+  "delivery_1784",
+  "delivery_1785",
+  "delivery_1786",
+  "outcome-report_3742",
+  "outcome-report_3744",
+  "outcome-report_3746",
+  "outcome-report_3748",
+  "outcome-report_3750",
+  "outcome-report_3752",
+  "scope_963",
+  "scope_964",
+  "scope_965",
+  "secondary-report_1850",
+  "secondary-report_1851",
+  "secondary-report_1852",
+  "secondary-report_1853",
+  "secondary-report_1854",
+  "secondary-report_1855"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_491",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_964"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_964"
+    },
+    "spend_usd": 648.76,
+    "qualifying_outcomes": 182,
+    "delivery_ids": [
+     "delivery_1784"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 14,
+     "denominator": 196
+    },
+    "secondary_margin_pp": 2.86,
+    "extra": {
+     "cost_per_outcome": 3.56,
+     "failure_rate_pct": 7.14,
+     "note": "Most efficient eligible cell: $3.56 cost per outcome, 7.14% failure rate (meets <10% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_964"
+    },
+    "spend_usd": 648.76,
+    "qualifying_outcomes": 91,
+    "delivery_ids": [
+     "delivery_1783"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 105,
+     "denominator": 1337
+    },
+    "secondary_margin_pp": 2.15,
+    "extra": {
+     "cost_per_outcome": 7.13,
+     "failure_rate_pct": 7.85,
+     "note": "Less efficient alternative: $7.13 cost per outcome, 7.85% failure rate."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_491",
+    "detail": "Request: $120 budget, objective cost_per_outcome, secondary first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-28."
+   },
+   {
+    "source_id": "scope_964",
+    "detail": "Eligible Texas placement for Marketing leads who have yet to publish their first sandbox ad; scope cap $120."
+   },
+   {
+    "source_id": "outcome-report_3748",
+    "detail": "ad_132 in scope_964: 182 qualifying verified_first_sandbox_campaign_published on $648.76 spend."
+   },
+   {
+    "source_id": "secondary-report_1853",
+    "detail": "ad_132 in scope_964: first_sandbox_publish_failure_rate 14 of 196."
+   }
+  ],
+  "rationale": "The budget is allocated to ad_132 in scope_964 because it is the most efficient eligible cell, with a cost per outcome of $3.56 and a failure rate of 7.14%, which is well within the 10% limit. Only scope_964 is eligible for funding among the available scopes. This allocation fully utilizes the $120 budget, leaving no remaining funds."
+ },
+ "seconds": 13.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

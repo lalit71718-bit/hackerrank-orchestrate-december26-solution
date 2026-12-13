@@ -1,0 +1,248 @@
+{
+ "case_id": "case_208",
+ "request": {
+  "case_id": "case_208",
+  "campaign_id": "campaign_06",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for households with four active lines and completed ports? Explain which breakdown matters. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-14",
+  "decision_deadline": "2026-03-18",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_766\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_766\"\n      },\n      \"note\": \"Most efficient eligible cell (cost_per_outcome: $5.58) within the only eligible and fundable scope (scope_766).\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.58,\n        \"number_transfer_failure_rate\": 5.71\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_766\"\n      },\n      \"note\": \"Rejected: higher cost_per_outcome ($8.78) compared to ad_28.\",\n      \"extra\": {\n        \"cost_per_outcome\": 8.78,\n        \"number_transfer_failure_rate\": 7.25\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_766\",\n      \"detail\": \"Only scope with eligible=1 and max_spend_usd > 0.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_28 in scope_766 has the lowest cost_per_outcome ($5.58) among fundable cells.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The entire $145 budget is allocated to ad_28 in scope_766, which is the most efficient eligible cell with a confirmed cost per outcome of $5.58 and a transfer failure rate of 5.71%, well within the 10% limit. Scope_767 has a $0 spend cap, and scope_768 is ineligible. The breakdown by cost per outcome is the primary driver for this allocation, as it directly aligns with the campaign objective.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 7014,
+   "output_tokens": 564,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_06",
+    "campaign_briefs/att.md"
+   ],
+   "result_chars": 1178
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_766",
+    "scope_767",
+    "scope_768"
+   ],
+   "result_chars": 1214
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_28",
+    "ad_29",
+    "delivery_1484",
+    "delivery_1485",
+    "delivery_1486",
+    "delivery_1487",
+    "delivery_1488",
+    "delivery_1489",
+    "outcome-report_3123",
+    "outcome-report_3125",
+    "outcome-report_3127",
+    "outcome-report_3129",
+    "outcome-report_3131",
+    "outcome-report_3133",
+    "scope_766",
+    "scope_767",
+    "scope_768",
+    "secondary-report_1553",
+    "secondary-report_1554",
+    "secondary-report_1555",
+    "secondary-report_1556",
+    "secondary-report_1557",
+    "secondary-report_1558"
+   ],
+   "result_chars": 7126
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_28",
+    "scope_766"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_28",
+  "ad_29",
+  "campaign_06",
+  "campaign_briefs/att.md",
+  "delivery_1484",
+  "delivery_1485",
+  "delivery_1486",
+  "delivery_1487",
+  "delivery_1488",
+  "delivery_1489",
+  "outcome-report_3123",
+  "outcome-report_3125",
+  "outcome-report_3127",
+  "outcome-report_3129",
+  "outcome-report_3131",
+  "outcome-report_3133",
+  "scope_766",
+  "scope_767",
+  "scope_768",
+  "secondary-report_1553",
+  "secondary-report_1554",
+  "secondary-report_1555",
+  "secondary-report_1556",
+  "secondary-report_1557",
+  "secondary-report_1558"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_208",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_766"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_766"
+    },
+    "spend_usd": 737.16,
+    "qualifying_outcomes": 132,
+    "delivery_ids": [
+     "delivery_1484"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 5.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 10,
+     "denominator": 175
+    },
+    "secondary_margin_pp": 4.29,
+    "extra": {
+     "cost_per_outcome": 5.58,
+     "number_transfer_failure_rate": 5.71,
+     "note": "Most efficient eligible cell (cost_per_outcome: $5.58) within the only eligible and fundable scope (scope_766)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_766"
+    },
+    "spend_usd": 737.16,
+    "qualifying_outcomes": 84,
+    "delivery_ids": [
+     "delivery_1485"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 345
+    },
+    "secondary_margin_pp": 2.75,
+    "extra": {
+     "cost_per_outcome": 8.78,
+     "number_transfer_failure_rate": 7.25,
+     "note": "Rejected: higher cost_per_outcome ($8.78) compared to ad_28."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_208",
+    "detail": "Request: $145 budget, objective cost_per_outcome, secondary number_transfer_failure_rate <= 10%, cutoff 2026-03-14."
+   },
+   {
+    "source_id": "scope_766",
+    "detail": "Only scope with eligible=1 and max_spend_usd > 0."
+   },
+   {
+    "source_id": "outcome-report_3123",
+    "detail": "ad_28 in scope_766: 132 qualifying four_distinct_lines_active_and_ports_complete on $737.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1553",
+    "detail": "ad_28 in scope_766: number_transfer_failure_rate 10 of 175."
+   }
+  ],
+  "rationale": "The entire $145 budget is allocated to ad_28 in scope_766, which is the most efficient eligible cell with a confirmed cost per outcome of $5.58 and a transfer failure rate of 5.71%, well within the 10% limit. Scope_767 has a $0 spend cap, and scope_768 is ineligible. The breakdown by cost per outcome is the primary driver for this allocation, as it directly aligns with the campaign objective."
+ },
+ "seconds": 13.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

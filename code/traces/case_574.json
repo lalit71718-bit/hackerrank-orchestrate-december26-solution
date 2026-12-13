@@ -1,0 +1,205 @@
+{
+ "case_id": "case_574",
+ "request": {
+  "case_id": "case_574",
+  "campaign_id": "campaign_07",
+  "question": "Which additional spend can we actually use for retained eligible case orders before the next operating cutoff? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-14",
+  "decision_deadline": "2026-05-16",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "organizer",
+ "model": "openai/gpt-oss-20b",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\"request_rules\":{},\"allocations\":[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1027\"},\"allocation_usd\":150}],\"decision_metrics\":[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1027\"},\"note\":\"Fundable cell with cost per outcome $4.55, 136 confirmed retained orders, return rate 5.71% <10% limit. 150 USD yields ~33 additional outcomes.\",\"extra\":{\"cost_per_outcome_usd\":4.55,\"confirmed_outcomes\":136,\"secondary_rate_pct\":5.71,\"additional_outcomes_estimate\":33}}],\"creative_recommendations\":[],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"campaign_briefs/dailyobjects.md\",\"detail\":\"campaign brief defines success_event and objective\"},{\"source_id\":\"case_574\",\"detail\":\"scopes and ad limits\"},{\"source_id\":\"case_574\",\"detail\":\"performance cell for ad_33 shows confirmed outcomes and secondary rate\"},{\"source_id\":\"case_574\",\"detail\":\"reference allocation confirms 150 USD to ad_33\"}],\"deviation_reason\":null,\"rationale\":\"The only fundable ad within the 150‑USD budget is ad_33 in Mumbai. It meets the secondary return‑rate limit and the scope cap of 150. Allocating the full 150 USD to this ad yields roughly 33 more retained orders at $4.55 per outcome. No other ad can be funded because the remaining budget is exhausted and ad_34’s ad limit is 75 but would exceed the scope cap if combined with ad_33. Thus the additional spend available before the next cutoff is 150 USD to ad_33.\"}",
+   "tool_calls": [],
+   "input_tokens": 4240,
+   "output_tokens": 1693,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_07",
+    "campaign_briefs/dailyobjects.md"
+   ],
+   "result_chars": 787
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_448",
+    "ad-limit_449",
+    "ad_33",
+    "ad_34",
+    "scope_1027",
+    "scope_1028"
+   ],
+   "result_chars": 1251
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_448",
+    "ad-limit_449",
+    "ad_33",
+    "ad_34",
+    "delivery_1875",
+    "delivery_1876",
+    "outcome-report_3942",
+    "outcome-report_3944",
+    "scope_1027",
+    "scope_1028",
+    "secondary-report_1944",
+    "secondary-report_1945"
+   ],
+   "result_chars": 2718
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_33",
+    "scope_1027"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_448",
+  "ad-limit_449",
+  "ad_33",
+  "ad_34",
+  "campaign_07",
+  "campaign_briefs/dailyobjects.md",
+  "delivery_1875",
+  "delivery_1876",
+  "outcome-report_3942",
+  "outcome-report_3944",
+  "scope_1027",
+  "scope_1028",
+  "secondary-report_1944",
+  "secondary-report_1945"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_574",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1027"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1027"
+    },
+    "spend_usd": 618.48,
+    "qualifying_outcomes": 136,
+    "delivery_ids": [
+     "delivery_1875"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 5.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 280
+    },
+    "secondary_margin_pp": 4.29,
+    "extra": {
+     "cost_per_outcome_usd": 4.55,
+     "confirmed_outcomes": 136,
+     "secondary_rate_pct": 5.71,
+     "additional_outcomes_estimate": 33,
+     "note": "Fundable cell with cost per outcome $4.55, 136 confirmed retained orders, return rate 5.71% <10% limit. 150 USD yields ~33 additional outcomes."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "campaign_briefs/dailyobjects.md",
+    "detail": "campaign brief defines success_event and objective"
+   },
+   {
+    "source_id": "case_574",
+    "detail": "scopes and ad limits"
+   },
+   {
+    "source_id": "scope_1027",
+    "detail": "Eligible Mumbai placement for Compatible iPhone owners checking delivery by PIN code; scope cap $150."
+   },
+   {
+    "source_id": "outcome-report_3942",
+    "detail": "ad_33 in scope_1027: 136 qualifying retained_eligible_stack_case_order on $618.48 spend."
+   },
+   {
+    "source_id": "secondary-report_1944",
+    "detail": "ad_33 in scope_1027: eligible_case_return_rate 16 of 280."
+   },
+   {
+    "source_id": "ad-limit_448",
+    "detail": "ad_33 in scope_1027 capped at $150: Next release for compatible case models in serviceable pin codes."
+   }
+  ],
+  "rationale": "The only fundable ad within the 150‑USD budget is ad_33 in Mumbai. It meets the secondary return‑rate limit and the scope cap of 150. Allocating the full 150 USD to this ad yields roughly 33 more retained orders at $4.55 per outcome. No other ad can be funded because the remaining budget is exhausted and ad_34’s ad limit is 75 but would exceed the scope cap if combined with ad_33. Thus the additional spend available before the next cutoff is 150 USD to ad_33."
+ },
+ "seconds": 60.5,
+ "model_used": "openai/gpt-oss-20b"
+}

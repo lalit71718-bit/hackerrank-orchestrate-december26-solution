@@ -1,0 +1,295 @@
+{
+ "case_id": "case_161",
+ "request": {
+  "case_id": "case_161",
+  "campaign_id": "campaign_20",
+  "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window.",
+  "as_of": "2026-09-26",
+  "decision_deadline": "2026-09-29",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 1\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_208\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_208\"\n      },\n      \"note\": \"Incumbent ad meets the return rate limit (9.35% <= 10%) and is the only fundable option in the eligible California scope.\",\n      \"extra\": {\n        \"cost_per_outcome\": 9.83,\n        \"return_rate\": 9.35\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"scope\": {\n        \"scope_id\": \"scope_208\"\n      },\n      \"note\": \"Proposed variant failed the return rate limit (10.46% > 10%) when pooled, making it ineligible for funding.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.65,\n        \"return_rate\": 10.46\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"element\": \"Caption\",\n      \"proposed_change\": \"Incorporate a more direct size-guide link or visual size chart instead of the text-only reminder.\",\n      \"reference\": null,\n      \"reason\": \"The test showed that while the size reminder (ad_173) improved efficiency (lower cost per outcome), it failed to keep returns below the 10% threshold, suggesting the current copy is insufficient to prevent sizing-related returns.\",\n      \"source_id\": \"ab-test_161\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_161\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Caption text\"\n      ],\n      \"held_fixed\": [\n        \"Media\",\n        \"Offer\",\n        \"CTA\",\n        \"Body copy\"\n      ],\n      \"finding\": \"The incumbent (ad_92) had a 9.35% return rate (meets limit), while the variant (ad_173) had a 10.46% return rate (fails limit). Although the variant achieved a lower cost per outcome ($5.65 vs $9.83), it cannot be funded due to the return rate violation.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_161\",\n      \"detail\": \"Request to decide on Nike size message change based on returns review.\"\n    },\n    {\n      \"source_id\": \"ab-test_161\",\n      \"detail\": \"Comparison showing ad_173 failed the secondary return rate limit.\"\n    },\n    {\n      \"source_id\": \"scope_208\",\n      \"detail\": \"Only eligible scope for funding in California.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The incumbent ad (ad_92) is the only option that meets the 10% return rate limit in the eligible California scope (scope_208). While the proposed variant (ad_173) demonstrated better cost efficiency, its pooled return rate of 10.46% exceeds the secondary metric threshold, rendering it ineligible for funding. I have allocated the full $125 budget to ad_92. To reduce return risk in the future, I recommend replacing the text-only size reminder in ad_173 with a more interactive size-guide element.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6786,
+   "output_tokens": 949,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_20",
+    "campaign_briefs/nike.md"
+   ],
+   "result_chars": 751
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_208",
+    "scope_209",
+    "scope_210"
+   ],
+   "result_chars": 1189
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_173",
+    "ad_92",
+    "ad_93",
+    "delivery_647",
+    "delivery_648",
+    "delivery_649",
+    "delivery_650",
+    "outcome-report_1350",
+    "outcome-report_1352",
+    "outcome-report_1356",
+    "outcome-report_5217",
+    "scope_208",
+    "scope_209",
+    "secondary-report_2500",
+    "secondary-report_741",
+    "secondary-report_742",
+    "secondary-report_744"
+   ],
+   "result_chars": 4217
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_92",
+    "scope_208"
+   ],
+   "result_chars": 441
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_161",
+    "ad_173",
+    "ad_92",
+    "delivery_647",
+    "delivery_648",
+    "delivery_649",
+    "outcome-report_1350",
+    "outcome-report_1352",
+    "outcome-report_5217",
+    "scope_208",
+    "secondary-report_2500",
+    "secondary-report_741",
+    "secondary-report_742"
+   ],
+   "result_chars": 2919
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_161",
+  "ad_173",
+  "ad_92",
+  "ad_93",
+  "campaign_20",
+  "campaign_briefs/nike.md",
+  "delivery_647",
+  "delivery_648",
+  "delivery_649",
+  "delivery_650",
+  "outcome-report_1350",
+  "outcome-report_1352",
+  "outcome-report_1356",
+  "outcome-report_5217",
+  "scope_208",
+  "scope_209",
+  "scope_210",
+  "secondary-report_2500",
+  "secondary-report_741",
+  "secondary-report_742",
+  "secondary-report_744"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 1
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 1
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_161",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_208"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_208"
+    },
+    "spend_usd": 638.85,
+    "qualifying_outcomes": 65,
+    "delivery_ids": [
+     "delivery_647"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 9.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 50,
+     "denominator": 535
+    },
+    "secondary_margin_pp": 0.65,
+    "extra": {
+     "cost_per_outcome": 9.83,
+     "return_rate": 9.35,
+     "note": "Incumbent ad meets the return rate limit (9.35% <= 10%) and is the only fundable option in the eligible California scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_173",
+    "scope": {
+     "scope_id": "scope_208"
+    },
+    "spend_usd": 638.85,
+    "qualifying_outcomes": 113,
+    "delivery_ids": [
+     "delivery_648",
+     "delivery_649"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.65,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 10.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 57,
+     "denominator": 545
+    },
+    "secondary_margin_pp": -0.46,
+    "extra": {
+     "cost_per_outcome": 5.65,
+     "return_rate": 10.46,
+     "note": "Proposed variant failed the return rate limit (10.46% > 10%) when pooled, making it ineligible for funding."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_173",
+    "element": "Caption",
+    "proposed_change": "Incorporate a more direct size-guide link or visual size chart instead of the text-only reminder.",
+    "reference": null,
+    "reason": "The test showed that while the size reminder (ad_173) improved efficiency (lower cost per outcome), it failed to keep returns below the 10% threshold, suggesting the current copy is insufficient to prevent sizing-related returns.",
+    "source_id": "ab-test_161"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_161",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption text"
+    ],
+    "held_fixed": [
+     "Media",
+     "Offer",
+     "CTA",
+     "Body copy"
+    ],
+    "finding": "The incumbent (ad_92) had a 9.35% return rate (meets limit), while the variant (ad_173) had a 10.46% return rate (fails limit). Although the variant achieved a lower cost per outcome ($5.65 vs $9.83), it cannot be funded due to the return rate violation."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_161",
+    "detail": "Request to decide on Nike size message change based on returns review."
+   },
+   {
+    "source_id": "ab-test_161",
+    "detail": "Comparison showing ad_173 failed the secondary return rate limit."
+   },
+   {
+    "source_id": "scope_208",
+    "detail": "Only eligible scope for funding in California."
+   },
+   {
+    "source_id": "outcome-report_1350",
+    "detail": "ad_92 in scope_208: 65 qualifying retained_eligible_air_monarch_iv_order on $638.85 spend."
+   },
+   {
+    "source_id": "secondary-report_741",
+    "detail": "ad_92 in scope_208: eligible_air_monarch_iv_return_rate 50 of 535."
+   }
+  ],
+  "rationale": "The incumbent ad (ad_92) is the only option that meets the 10% return rate limit in the eligible California scope (scope_208). While the proposed variant (ad_173) demonstrated better cost efficiency, its pooled return rate of 10.46% exceeds the secondary metric threshold, rendering it ineligible for funding. I have allocated the full $125 budget to ad_92. To reduce return risk in the future, I recommend replacing the text-only size reminder in ad_173 with a more interactive size-guide element."
+ },
+ "seconds": 15.5,
+ "model_used": "gemini-3.1-flash-lite"
+}

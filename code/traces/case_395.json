@@ -1,0 +1,229 @@
+{
+ "case_id": "case_395",
+ "request": {
+  "case_id": "case_395",
+  "campaign_id": "campaign_19",
+  "question": "Which creative earns the next $120 when the client is optimizing for first paid delivered eligible app orders and caps the first-order delivery failure rate at 10%? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-21",
+  "decision_deadline": "2026-11-24",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_530\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_530\"\n      },\n      \"note\": \"Only fundable ad in an eligible scope; meets the delivery failure rate limit of <= 10% (actual 8.0%).\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.3\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_530\"\n      },\n      \"note\": \"Rejected: secondary metric (11.0%) exceeds the 10% limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.74\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_530\",\n      \"detail\": \"Eligible scope with $120 max spend.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1191\",\n      \"detail\": \"ad_86 secondary metric (8.0%) meets the <= 10% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1190\",\n      \"detail\": \"ad_85 secondary metric (11.0%) fails the <= 10% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 86 is the only fundable creative in the eligible scope (scope_530) that meets the secondary metric requirement of a delivery failure rate <= 10%. Ad 85 was rejected because its failure rate of 11.0% exceeds the limit. The full $120 budget is allocated to ad 86.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5479,
+   "output_tokens": 531,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_19",
+    "campaign_briefs/flipkart.md"
+   ],
+   "result_chars": 755
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_530",
+    "scope_531"
+   ],
+   "result_chars": 843
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_85",
+    "ad_86",
+    "delivery_1121",
+    "delivery_1122",
+    "delivery_1123",
+    "outcome-report_2336",
+    "outcome-report_2338",
+    "outcome-report_2340",
+    "scope_530",
+    "scope_531",
+    "secondary-report_1190",
+    "secondary-report_1191",
+    "secondary-report_1192"
+   ],
+   "result_chars": 3699
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_86",
+    "scope_530"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_85",
+  "ad_86",
+  "campaign_19",
+  "campaign_briefs/flipkart.md",
+  "delivery_1121",
+  "delivery_1122",
+  "delivery_1123",
+  "outcome-report_2336",
+  "outcome-report_2338",
+  "outcome-report_2340",
+  "scope_530",
+  "scope_531",
+  "secondary-report_1190",
+  "secondary-report_1191",
+  "secondary-report_1192"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_395",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "spend_usd": 826.54,
+    "qualifying_outcomes": 156,
+    "delivery_ids": [
+     "delivery_1122"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 104,
+     "denominator": 1300
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 5.3,
+     "note": "Only fundable ad in an eligible scope; meets the delivery failure rate limit of <= 10% (actual 8.0%)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "spend_usd": 826.54,
+    "qualifying_outcomes": 221,
+    "delivery_ids": [
+     "delivery_1121"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 11.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 143,
+     "denominator": 1300
+    },
+    "secondary_margin_pp": -1.0,
+    "extra": {
+     "cost_per_outcome": 3.74,
+     "note": "Rejected: secondary metric (11.0%) exceeds the 10% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_395",
+    "detail": "Request: $120 budget, objective cost_per_outcome, secondary first_order_delivery_failure_rate <= 10%, cutoff 2026-11-21."
+   },
+   {
+    "source_id": "scope_530",
+    "detail": "Eligible scope with $120 max spend."
+   },
+   {
+    "source_id": "secondary-report_1191",
+    "detail": "ad_86 secondary metric (8.0%) meets the <= 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1190",
+    "detail": "ad_85 secondary metric (11.0%) fails the <= 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2338",
+    "detail": "ad_86 in scope_530: 156 qualifying first_paid_delivered_eligible_app_order on $826.54 spend."
+   }
+  ],
+  "rationale": "Ad 86 is the only fundable creative in the eligible scope (scope_530) that meets the secondary metric requirement of a delivery failure rate <= 10%. Ad 85 was rejected because its failure rate of 11.0% exceeds the limit. The full $120 budget is allocated to ad 86."
+ },
+ "seconds": 12.6,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,294 @@
+{
+ "case_id": "case_265",
+ "request": {
+  "case_id": "case_265",
+  "campaign_id": "campaign_07",
+  "question": "The latest performance deck credits one creative for retained eligible case orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-14",
+  "decision_deadline": "2026-05-16",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_808\"\n      },\n      \"allocation_usd\": 75.0\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_809\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_808\"\n      },\n      \"note\": \"Most efficient fundable cell with cost_per_outcome at $3.08 and return rate 7.55% (meeting <=10% limit). Funded up to its $75 ad/scope spend cap.\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.08,\n        \"eligible_case_return_rate\": 7.55\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_808\"\n      },\n      \"note\": \"Less efficient than ad_33 in Mumbai ($4.40 vs $3.08 cost per outcome); skipped as ad_33 fills scope_808's $75 cap.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.40,\n        \"eligible_case_return_rate\": 8.51\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_809\"\n      },\n      \"note\": \"Eligible fundable cell in Delhi NCR with $35 max spend cap, cost per outcome $5.95, return rate 7.76%. Fully funded to utilize remaining budget.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.95,\n        \"eligible_case_return_rate\": 7.76\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_265\",\n      \"detail\": \"Request parameters, budget $150, objective cost_per_outcome, success event retained_eligible_stack_case_order.\"\n    },\n    {\n      \"source_id\": \"scope_808\",\n      \"detail\": \"Mumbai scope with $75 spend cap and ad limits for ad_33 and ad_34.\"\n    },\n    {\n      \"source_id\": \"scope_809\",\n      \"detail\": \"Delhi NCR scope with $35 spend cap.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3278\",\n      \"detail\": \"Confirmed outcomes and performance for ad_33 in scope_808.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1627\",\n      \"detail\": \"Confirmed return rate (7.55%) for ad_33 in scope_808 meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3280\",\n      \"detail\": \"Confirmed outcomes and performance for ad_34 in scope_809.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1628\",\n      \"detail\": \"Confirmed return rate (7.76%) for ad_34 in scope_809 meeting the <=10% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_33 in Mumbai (scope_808) up to its $75 spend cap because it achieves the best cost per outcome ($3.08) with a 7.55% return rate well below the 10% limit. We then fund ad_34 in Delhi NCR (scope_809) up to its $35 spend cap with a cost per outcome of $5.95 and a 7.76% return rate. This allocates a total of $110.00, leaving $40.00 unallocated due to scope spend caps and ad limit constraints.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5788,
+   "output_tokens": 1064,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_07",
+    "campaign_briefs/dailyobjects.md"
+   ],
+   "result_chars": 787
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_238",
+    "ad-limit_239",
+    "ad_33",
+    "ad_34",
+    "scope_808",
+    "scope_809"
+   ],
+   "result_chars": 1242
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_238",
+    "ad-limit_239",
+    "ad_33",
+    "ad_34",
+    "delivery_1557",
+    "delivery_1558",
+    "delivery_1559",
+    "outcome-report_3276",
+    "outcome-report_3278",
+    "outcome-report_3280",
+    "scope_808",
+    "scope_809",
+    "secondary-report_1626",
+    "secondary-report_1627",
+    "secondary-report_1628"
+   ],
+   "result_chars": 3924
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_33",
+    "ad_34",
+    "scope_808",
+    "scope_809"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_238",
+  "ad-limit_239",
+  "ad_33",
+  "ad_34",
+  "campaign_07",
+  "campaign_briefs/dailyobjects.md",
+  "delivery_1557",
+  "delivery_1558",
+  "delivery_1559",
+  "outcome-report_3276",
+  "outcome-report_3278",
+  "outcome-report_3280",
+  "scope_808",
+  "scope_809",
+  "secondary-report_1626",
+  "secondary-report_1627",
+  "secondary-report_1628"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_265",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_808"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_809"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 40,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_808"
+    },
+    "spend_usd": 554.58,
+    "qualifying_outcomes": 180,
+    "delivery_ids": [
+     "delivery_1558"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 108,
+     "denominator": 1431
+    },
+    "secondary_margin_pp": 2.45,
+    "extra": {
+     "cost_per_outcome": 3.08,
+     "eligible_case_return_rate": 7.55,
+     "note": "Most efficient fundable cell with cost_per_outcome at $3.08 and return rate 7.55% (meeting <=10% limit). Funded up to its $75 ad/scope spend cap."
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_808"
+    },
+    "spend_usd": 554.58,
+    "qualifying_outcomes": 126,
+    "delivery_ids": [
+     "delivery_1557"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 423
+    },
+    "secondary_margin_pp": 1.49,
+    "extra": {
+     "cost_per_outcome": 4.4,
+     "eligible_case_return_rate": 8.51,
+     "note": "Less efficient than ad_33 in Mumbai ($4.40 vs $3.08 cost per outcome); skipped as ad_33 fills scope_808's $75 cap."
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_809"
+    },
+    "spend_usd": 589.23,
+    "qualifying_outcomes": 99,
+    "delivery_ids": [
+     "delivery_1559"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 162,
+     "denominator": 2088
+    },
+    "secondary_margin_pp": 2.24,
+    "extra": {
+     "cost_per_outcome": 5.95,
+     "eligible_case_return_rate": 7.76,
+     "note": "Eligible fundable cell in Delhi NCR with $35 max spend cap, cost per outcome $5.95, return rate 7.76%. Fully funded to utilize remaining budget."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_265",
+    "detail": "Request parameters, budget $150, objective cost_per_outcome, success event retained_eligible_stack_case_order."
+   },
+   {
+    "source_id": "scope_808",
+    "detail": "Mumbai scope with $75 spend cap and ad limits for ad_33 and ad_34."
+   },
+   {
+    "source_id": "scope_809",
+    "detail": "Delhi NCR scope with $35 spend cap."
+   },
+   {
+    "source_id": "outcome-report_3278",
+    "detail": "Confirmed outcomes and performance for ad_33 in scope_808."
+   },
+   {
+    "source_id": "secondary-report_1627",
+    "detail": "Confirmed return rate (7.55%) for ad_33 in scope_808 meeting the <=10% limit."
+   },
+   {
+    "source_id": "outcome-report_3280",
+    "detail": "Confirmed outcomes and performance for ad_34 in scope_809."
+   },
+   {
+    "source_id": "secondary-report_1628",
+    "detail": "Confirmed return rate (7.76%) for ad_34 in scope_809 meeting the <=10% limit."
+   },
+   {
+    "source_id": "ad-limit_239",
+    "detail": "ad_33 in scope_808 capped at $75: Placement approval for this variant and segment."
+   }
+  ],
+  "rationale": "We fund ad_33 in Mumbai (scope_808) up to its $75 spend cap because it achieves the best cost per outcome ($3.08) with a 7.55% return rate well below the 10% limit. We then fund ad_34 in Delhi NCR (scope_809) up to its $35 spend cap with a cost per outcome of $5.95 and a 7.76% return rate. This allocates a total of $110.00, leaving $40.00 unallocated due to scope spend caps and ad limit constraints."
+ },
+ "seconds": 13.9,
+ "model_used": "gemini-2.5-flash"
+}

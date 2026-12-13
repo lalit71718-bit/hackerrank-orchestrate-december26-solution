@@ -1,0 +1,276 @@
+{
+ "case_id": "case_165",
+ "request": {
+  "case_id": "case_165",
+  "campaign_id": "campaign_29",
+  "question": "The client has $125 left. How many dollars can go into next week’s budget to support first submitted reviews of passing agent changes, and how would you test the second variant later? The shared cap covers ad_135 and ad_136 together. The shared cap published and effective on 2026-09-29 was $133. The shared cap published and effective on 2026-10-05 is $125. The draft creative question is ‘should the ad show a passing test result before the demo preview?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-06",
+  "decision_deadline": "2026-10-09",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1388\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1388\"\n      },\n      \"note\": \"Most efficient fundable cell (CPO $4.56, secondary test failure rate 9.09% <= 12%); absorbs the full $125 budget under its $125 ad limit.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.56,\n        \"secondary_rate_pct\": 9.09,\n        \"margin_pp\": 2.91,\n        \"if_one_more_event_pct\": 9.29,\n        \"max_events_within_limit\": 60\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_1389\"\n      },\n      \"note\": \"Fundable cell but less efficient (CPO $7.30) and restricted by its $53.00 ad limit for the current signed clearance.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 7.30,\n        \"secondary_rate_pct\": 10.47,\n        \"margin_pp\": 1.53\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"Video opening and demo preview\",\n      \"proposed_change\": \"Incorporate a passing test result before the demo preview to address developer trust and reduce test failure friction.\",\n      \"reference\": null,\n      \"reason\": \"Draft creative question asks whether the ad should show a passing test result before the demo preview.\",\n      \"source_id\": \"case_165\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Standard Demo)\",\n        \"Variant (Passing Test Result First)\"\n      ],\n      \"varied\": [\n        \"Showing a passing test result before the demo preview vs starting with the standard demo preview\"\n      ],\n      \"held_fixed\": [\n        \"Audience segment (US Northeast developers)\",\n        \"Starter repository and exercise environment\",\n        \"CTA and overall video length\"\n      ],\n      \"decision_rule\": \"Switch to the variant if it achieves a lower cost per first submitted review of a passing agent change while keeping the first exercise test failure rate <= 12% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_165\",\n      \"detail\": \"Request parameters: $125 budget, as_of 2026-10-06, success_event first_submitted_review_of_passing_agent_change, secondary metric first_exercise_test_failure_rate <= 12%.\"\n    },\n    {\n      \"source_id\": \"scope_1388\",\n      \"detail\": \"Eligible scope in US Northeast with max spend cap $125.00 and ad limit ad-limit_504 ($125.00 effective 2026-10-10 for ad_135).\"\n    },\n    {\n      \"source_id\": \"scope_1389\",\n      \"detail\": \"Eligible scope in US West Coast with max spend cap $125.00 and ad limit ad-limit_503 ($53.00 effective 2026-10-05 for ad_136).\"\n    },\n    {\n      \"source_id\": \"delivery_2385\",\n      \"detail\": \"Performance for ad_135 in scope_1388: 96 qualifying outcomes at $4.56 CPO, secondary failure rate 9.09% (46/506).\"\n    },\n    {\n      \"source_id\": \"delivery_2386\",\n      \"detail\": \"Performance for ad_136 in scope_1389: 60 qualifying outcomes at $7.30 CPO, secondary failure rate 10.47% (27/258).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"All $125 of the remaining budget is allocated to ad_135 in scope_1388, which is the most efficient fundable cell with a cost per outcome of $4.56 and a confirmed secondary test failure rate of 9.09% (well below the 12% limit). Ad_136 is less efficient ($7.30 CPO) and restricted by its $53.00 ad limit. The entire budget is fully exhausted with zero unallocated funds, perfectly matching the $125 limit. To address the draft creative question, a proposed A/B test comparing the standard demo against showing a passing test result first is recommended.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5394,
+   "output_tokens": 1270,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_29",
+    "campaign_briefs/cursor.md"
+   ],
+   "result_chars": 799
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_503",
+    "ad-limit_504",
+    "ad_135",
+    "ad_136",
+    "scope_1388",
+    "scope_1389"
+   ],
+   "result_chars": 1269
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_503",
+    "ad-limit_504",
+    "ad_135",
+    "ad_136",
+    "delivery_2385",
+    "delivery_2386",
+    "outcome-report_5006",
+    "outcome-report_5008",
+    "scope_1388",
+    "scope_1389",
+    "secondary-report_2396",
+    "secondary-report_2397"
+   ],
+   "result_chars": 2779
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_135",
+    "scope_1388"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_503",
+  "ad-limit_504",
+  "ad_135",
+  "ad_136",
+  "campaign_29",
+  "campaign_briefs/cursor.md",
+  "delivery_2385",
+  "delivery_2386",
+  "outcome-report_5006",
+  "outcome-report_5008",
+  "scope_1388",
+  "scope_1389",
+  "secondary-report_2396",
+  "secondary-report_2397"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_165",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1388"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1388"
+    },
+    "spend_usd": 438.06,
+    "qualifying_outcomes": 96,
+    "delivery_ids": [
+     "delivery_2385"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 46,
+     "denominator": 506
+    },
+    "secondary_margin_pp": 2.91,
+    "extra": {
+     "cost_per_outcome_usd": 4.56,
+     "secondary_rate_pct": 9.09,
+     "margin_pp": 2.91,
+     "if_one_more_event_pct": 9.29,
+     "max_events_within_limit": 60,
+     "note": "Most efficient fundable cell (CPO $4.56, secondary test failure rate 9.09% <= 12%); absorbs the full $125 budget under its $125 ad limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1389"
+    },
+    "spend_usd": 438.06,
+    "qualifying_outcomes": 60,
+    "delivery_ids": [
+     "delivery_2386"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 27,
+     "denominator": 258
+    },
+    "secondary_margin_pp": 1.53,
+    "extra": {
+     "cost_per_outcome_usd": 7.3,
+     "secondary_rate_pct": 10.47,
+     "margin_pp": 1.53,
+     "note": "Fundable cell but less efficient (CPO $7.30) and restricted by its $53.00 ad limit for the current signed clearance."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "element": "Video opening and demo preview",
+    "proposed_change": "Incorporate a passing test result before the demo preview to address developer trust and reduce test failure friction.",
+    "reference": null,
+    "reason": "Draft creative question asks whether the ad should show a passing test result before the demo preview.",
+    "source_id": "case_165"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control (Standard Demo)",
+     "Variant (Passing Test Result First)"
+    ],
+    "varied": [
+     "Showing a passing test result before the demo preview vs starting with the standard demo preview"
+    ],
+    "held_fixed": [
+     "Audience segment (US Northeast developers)",
+     "Starter repository and exercise environment",
+     "CTA and overall video length"
+    ],
+    "decision_rule": "Switch to the variant if it achieves a lower cost per first submitted review of a passing agent change while keeping the first exercise test failure rate <= 12% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_165",
+    "detail": "Request parameters: $125 budget, as_of 2026-10-06, success_event first_submitted_review_of_passing_agent_change, secondary metric first_exercise_test_failure_rate <= 12%."
+   },
+   {
+    "source_id": "scope_1388",
+    "detail": "Eligible scope in US Northeast with max spend cap $125.00 and ad limit ad-limit_504 ($125.00 effective 2026-10-10 for ad_135)."
+   },
+   {
+    "source_id": "scope_1389",
+    "detail": "Eligible scope in US West Coast with max spend cap $125.00 and ad limit ad-limit_503 ($53.00 effective 2026-10-05 for ad_136)."
+   },
+   {
+    "source_id": "delivery_2385",
+    "detail": "Performance for ad_135 in scope_1388: 96 qualifying outcomes at $4.56 CPO, secondary failure rate 9.09% (46/506)."
+   },
+   {
+    "source_id": "delivery_2386",
+    "detail": "Performance for ad_136 in scope_1389: 60 qualifying outcomes at $7.30 CPO, secondary failure rate 10.47% (27/258)."
+   },
+   {
+    "source_id": "outcome-report_5006",
+    "detail": "ad_135 in scope_1388: 96 qualifying first_submitted_review_of_passing_agent_change on $438.06 spend."
+   },
+   {
+    "source_id": "secondary-report_2396",
+    "detail": "ad_135 in scope_1388: first_exercise_test_failure_rate 46 of 506."
+   },
+   {
+    "source_id": "ad-limit_504",
+    "detail": "ad_135 in scope_1388 capped at $125: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "All $125 of the remaining budget is allocated to ad_135 in scope_1388, which is the most efficient fundable cell with a cost per outcome of $4.56 and a confirmed secondary test failure rate of 9.09% (well below the 12% limit). Ad_136 is less efficient ($7.30 CPO) and restricted by its $53.00 ad limit. The entire budget is fully exhausted with zero unallocated funds, perfectly matching the $125 limit. To address the draft creative question, a proposed A/B test comparing the standard demo against showing a passing test result first is recommended."
+ },
+ "seconds": 14.4,
+ "model_used": "gemini-2.5-flash"
+}

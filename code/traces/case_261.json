@@ -1,0 +1,301 @@
+{
+ "case_id": "case_261",
+ "request": {
+  "case_id": "case_261",
+  "campaign_id": "campaign_01",
+  "question": "The latest performance deck credits one creative for verified eligible kit requests. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-28",
+  "decision_deadline": "2026-01-31",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_804\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_805\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_804\"\n      },\n      \"note\": \"Most efficient fundable cell in scope_804 with confirmed outcomes and secondary rate 9.38% <= 12%. Reaches ad limit of $60.00.\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.13,\n        \"rejection_rate_pct\": 9.38\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_805\"\n      },\n      \"note\": \"Only eligible fundable cell in scope_805 with confirmed outcomes and secondary rate 9.73% <= 12%. Reaches scope max spend cap of $35.00.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.81,\n        \"rejection_rate_pct\": 9.73\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_804\"\n      },\n      \"note\": \"Less efficient than ad_05 in scope_804 ($4.38 vs $3.13 cost per outcome). Scope budget of $60.00 is fully exhausted by ad_05.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.38,\n        \"rejection_rate_pct\": 9.46\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_261\",\n      \"detail\": \"Request context, budget of $120.00, and success event definition.\"\n    },\n    {\n      \"source_id\": \"scope_804\",\n      \"detail\": \"New York City scope, eligible with max spend cap $60.00.\"\n    },\n    {\n      \"source_id\": \"scope_805\",\n      \"detail\": \"Chicago scope, eligible with max spend cap $35.00.\"\n    },\n    {\n      \"source_id\": \"delivery_1552\",\n      \"detail\": \"Performance delivery for ad_05 in scope_804 showing confirmed outcomes and valid secondary rejection rate.\"\n    },\n    {\n      \"source_id\": \"delivery_1553\",\n      \"detail\": \"Performance delivery for ad_05 in scope_805 showing confirmed outcomes and valid secondary rejection rate.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_05 in scope_804 ($60.00) and scope_805 ($35.00) based on cost-per-outcome efficiency and confirmed success metrics meeting the secondary rejection rate limit of <=12%. Ad_05 outperforms ad_01 in scope_804 ($3.13 vs $4.38 cost per outcome) and exhausts the available scope cap. An unallocated balance of $25.00 remains because scope_805 is capped at $35.00 and scope_804 placement approval caps ad_05 at $60.00.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5778,
+   "output_tokens": 948,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_01",
+    "campaign_briefs/ikea.md"
+   ],
+   "result_chars": 742
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_234",
+    "ad-limit_235",
+    "ad_01",
+    "ad_05",
+    "scope_804",
+    "scope_805"
+   ],
+   "result_chars": 1241
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_234",
+    "ad-limit_235",
+    "ad_01",
+    "ad_05",
+    "delivery_1551",
+    "delivery_1552",
+    "delivery_1553",
+    "outcome-report_3262",
+    "outcome-report_3264",
+    "outcome-report_3266",
+    "scope_804",
+    "scope_805",
+    "secondary-report_1620",
+    "secondary-report_1621",
+    "secondary-report_1622"
+   ],
+   "result_chars": 3939
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_05",
+    "scope_804",
+    "scope_805"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_234",
+  "ad-limit_235",
+  "ad_01",
+  "ad_05",
+  "campaign_01",
+  "campaign_briefs/ikea.md",
+  "delivery_1551",
+  "delivery_1552",
+  "delivery_1553",
+  "outcome-report_3262",
+  "outcome-report_3264",
+  "outcome-report_3266",
+  "scope_804",
+  "scope_805",
+  "secondary-report_1620",
+  "secondary-report_1621",
+  "secondary-report_1622"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_261",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_805"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "spend_usd": 328.35,
+    "qualifying_outcomes": 105,
+    "delivery_ids": [
+     "delivery_1552"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 45,
+     "denominator": 480
+    },
+    "secondary_margin_pp": 2.62,
+    "extra": {
+     "cost_per_outcome": 3.13,
+     "rejection_rate_pct": 9.38,
+     "note": "Most efficient fundable cell in scope_804 with confirmed outcomes and secondary rate 9.38% <= 12%. Reaches ad limit of $60.00."
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_805"
+    },
+    "spend_usd": 348.9,
+    "qualifying_outcomes": 60,
+    "delivery_ids": [
+     "delivery_1553"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 55,
+     "denominator": 565
+    },
+    "secondary_margin_pp": 2.27,
+    "extra": {
+     "cost_per_outcome": 5.81,
+     "rejection_rate_pct": 9.73,
+     "note": "Only eligible fundable cell in scope_805 with confirmed outcomes and secondary rate 9.73% <= 12%. Reaches scope max spend cap of $35.00."
+    }
+   },
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "spend_usd": 328.35,
+    "qualifying_outcomes": 75,
+    "delivery_ids": [
+     "delivery_1551"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 70,
+     "denominator": 740
+    },
+    "secondary_margin_pp": 2.54,
+    "extra": {
+     "cost_per_outcome": 4.38,
+     "rejection_rate_pct": 9.46,
+     "note": "Less efficient than ad_05 in scope_804 ($4.38 vs $3.13 cost per outcome). Scope budget of $60.00 is fully exhausted by ad_05."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_261",
+    "detail": "Request context, budget of $120.00, and success event definition."
+   },
+   {
+    "source_id": "scope_804",
+    "detail": "New York City scope, eligible with max spend cap $60.00."
+   },
+   {
+    "source_id": "scope_805",
+    "detail": "Chicago scope, eligible with max spend cap $35.00."
+   },
+   {
+    "source_id": "delivery_1552",
+    "detail": "Performance delivery for ad_05 in scope_804 showing confirmed outcomes and valid secondary rejection rate."
+   },
+   {
+    "source_id": "delivery_1553",
+    "detail": "Performance delivery for ad_05 in scope_805 showing confirmed outcomes and valid secondary rejection rate."
+   },
+   {
+    "source_id": "outcome-report_3264",
+    "detail": "ad_05 in scope_804: 105 qualifying confirmed_eligible_kit_request on $328.35 spend."
+   },
+   {
+    "source_id": "secondary-report_1621",
+    "detail": "ad_05 in scope_804: kit_eligibility_rejection_rate 45 of 480."
+   },
+   {
+    "source_id": "ad-limit_235",
+    "detail": "ad_05 in scope_804 capped at $60: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3266",
+    "detail": "ad_05 in scope_805: 60 qualifying confirmed_eligible_kit_request on $348.9 spend."
+   },
+   {
+    "source_id": "secondary-report_1622",
+    "detail": "ad_05 in scope_805: kit_eligibility_rejection_rate 55 of 565."
+   }
+  ],
+  "rationale": "We fund ad_05 in scope_804 ($60.00) and scope_805 ($35.00) based on cost-per-outcome efficiency and confirmed success metrics meeting the secondary rejection rate limit of <=12%. Ad_05 outperforms ad_01 in scope_804 ($3.13 vs $4.38 cost per outcome) and exhausts the available scope cap. An unallocated balance of $25.00 remains because scope_805 is capped at $35.00 and scope_804 placement approval caps ad_05 at $60.00."
+ },
+ "seconds": 14.1,
+ "model_used": "gemini-2.5-flash"
+}

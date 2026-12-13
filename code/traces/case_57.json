@@ -1,0 +1,236 @@
+{
+ "case_id": "case_57",
+ "request": {
+  "case_id": "case_57",
+  "campaign_id": "campaign_06",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for households with four active lines and completed ports? Use delivery_1967 as the reference extract for this review. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-15",
+  "decision_deadline": "2026-03-19",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1085\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1085\"\n      },\n      \"note\": \"Lowest cost_per_outcome ($5.10) among eligible, fundable cells.\",\n      \"extra\": {\n        \"cpo\": 5.1,\n        \"transfer_failure_rate\": 6.67\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_1085\"\n      },\n      \"note\": \"Eligible and fundable, but higher cost_per_outcome ($6.30) than ad_28.\",\n      \"extra\": {\n        \"cpo\": 6.3,\n        \"transfer_failure_rate\": 6.67\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1967\",\n      \"detail\": \"Reference delivery provided for benchmark review; it is not a usable benchmark as it lacks outcome reporting.\"\n    },\n    {\n      \"source_id\": \"scope_1085\",\n      \"detail\": \"Only eligible scope for current budget allocation.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4128\",\n      \"detail\": \"Confirmed outcomes and primary metric for ad_28 in scope_1085.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Delivery 1967 is not a usable benchmark because it lacks outcome reporting and secondary metric data. For the current budget, scope_1085 is the only eligible scope. Within this scope, ad_28 is selected over ad_29 because it offers a lower cost per outcome ($5.10 vs $6.30). The full $145 budget is allocated to ad_28 in scope_1085, as it meets the secondary metric requirement (6.67% < 10%).\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6080,
+   "output_tokens": 602,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_06",
+    "campaign_briefs/att.md"
+   ],
+   "result_chars": 1178
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1084",
+    "scope_1085",
+    "scope_1086"
+   ],
+   "result_chars": 1171
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_28",
+    "ad_29",
+    "delivery_1964",
+    "delivery_1965",
+    "delivery_1966",
+    "delivery_1967",
+    "outcome-report_4128",
+    "outcome-report_4130",
+    "outcome-report_4132",
+    "scope_1084",
+    "scope_1085",
+    "scope_1086",
+    "secondary-report_2032",
+    "secondary-report_2033",
+    "secondary-report_2034"
+   ],
+   "result_chars": 4857
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_28",
+    "scope_1085"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_28",
+  "ad_29",
+  "campaign_06",
+  "campaign_briefs/att.md",
+  "delivery_1964",
+  "delivery_1965",
+  "delivery_1966",
+  "delivery_1967",
+  "outcome-report_4128",
+  "outcome-report_4130",
+  "outcome-report_4132",
+  "scope_1084",
+  "scope_1085",
+  "scope_1086",
+  "secondary-report_2032",
+  "secondary-report_2033",
+  "secondary-report_2034"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_57",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1085"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1085"
+    },
+    "spend_usd": 428.28,
+    "qualifying_outcomes": 84,
+    "delivery_ids": [
+     "delivery_1964"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 180
+    },
+    "secondary_margin_pp": 3.33,
+    "extra": {
+     "cpo": 5.1,
+     "transfer_failure_rate": 6.67,
+     "note": "Lowest cost_per_outcome ($5.10) among eligible, fundable cells."
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1085"
+    },
+    "spend_usd": 428.28,
+    "qualifying_outcomes": 68,
+    "delivery_ids": [
+     "delivery_1965"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 240
+    },
+    "secondary_margin_pp": 3.33,
+    "extra": {
+     "cpo": 6.3,
+     "transfer_failure_rate": 6.67,
+     "note": "Eligible and fundable, but higher cost_per_outcome ($6.30) than ad_28."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_57",
+    "detail": "Request: $145 budget, objective cost_per_outcome, secondary number_transfer_failure_rate <= 10%, cutoff 2026-03-15."
+   },
+   {
+    "source_id": "delivery_1967",
+    "detail": "Reference delivery provided for benchmark review; it is not a usable benchmark as it lacks outcome reporting."
+   },
+   {
+    "source_id": "scope_1085",
+    "detail": "Only eligible scope for current budget allocation."
+   },
+   {
+    "source_id": "outcome-report_4128",
+    "detail": "Confirmed outcomes and primary metric for ad_28 in scope_1085."
+   },
+   {
+    "source_id": "secondary-report_2032",
+    "detail": "ad_28 in scope_1085: number_transfer_failure_rate 12 of 180."
+   }
+  ],
+  "rationale": "Delivery 1967 is not a usable benchmark because it lacks outcome reporting and secondary metric data. For the current budget, scope_1085 is the only eligible scope. Within this scope, ad_28 is selected over ad_29 because it offers a lower cost per outcome ($5.10 vs $6.30). The full $145 budget is allocated to ad_28 in scope_1085, as it meets the secondary metric requirement (6.67% < 10%)."
+ },
+ "seconds": 14.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

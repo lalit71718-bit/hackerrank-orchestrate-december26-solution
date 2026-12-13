@@ -1,0 +1,239 @@
+{
+ "case_id": "case_492",
+ "request": {
+  "case_id": "case_492",
+  "campaign_id": "campaign_26",
+  "question": "Which additional spend can we actually use for net contribution from retained Coastal Collection orders before the next operating cutoff? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-18",
+  "decision_deadline": "2026-06-21",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_966\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_966\"\n      },\n      \"note\": \"Highest net value per USD (11.29) and eligible for full remaining budget.\",\n      \"extra\": {\n        \"net_value_per_usd\": 11.2885,\n        \"return_rate_pct\": 4.76\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_967\"\n      },\n      \"note\": \"Lower net value per USD (8.08) and limited by ad-limit_389 (already spent 943.32, no additional capacity available).\",\n      \"extra\": {\n        \"net_value_per_usd\": 8.0828,\n        \"return_rate_pct\": 4.35\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_492\",\n      \"detail\": \"Request for net contribution optimization before next cutoff.\"\n    },\n    {\n      \"source_id\": \"scope_966\",\n      \"detail\": \"Eligible scope with $155 budget capacity.\"\n    },\n    {\n      \"source_id\": \"ad-limit_389\",\n      \"detail\": \"Ad limit for ad_124 restricts further spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3754\",\n      \"detail\": \"Confirmed performance for ad_123.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the full $155 budget to ad_123 in scope_966 because it provides the highest net value per USD (11.29) and has sufficient capacity. Ad_124 in scope_967 was excluded from additional funding because its ad limit (ad-limit_389) has already been reached. Both ads meet the secondary return rate requirement of <8%.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5333,
+   "output_tokens": 629,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_26",
+    "campaign_briefs/bose.md"
+   ],
+   "result_chars": 805
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_388",
+    "ad-limit_389",
+    "ad_123",
+    "ad_124",
+    "scope_966",
+    "scope_967"
+   ],
+   "result_chars": 1298
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_388",
+    "ad-limit_389",
+    "ad_123",
+    "ad_124",
+    "delivery_1787",
+    "delivery_1788",
+    "outcome-report_3754",
+    "outcome-report_3756",
+    "scope_966",
+    "scope_967",
+    "secondary-report_1856",
+    "secondary-report_1857"
+   ],
+   "result_chars": 2889
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "scope_966"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_388",
+  "ad-limit_389",
+  "ad_123",
+  "ad_124",
+  "campaign_26",
+  "campaign_briefs/bose.md",
+  "delivery_1787",
+  "delivery_1788",
+  "outcome-report_3754",
+  "outcome-report_3756",
+  "scope_966",
+  "scope_967",
+  "secondary-report_1856",
+  "secondary-report_1857"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_492",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_966"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_966"
+    },
+    "spend_usd": 943.32,
+    "qualifying_outcomes": 276,
+    "delivery_ids": [
+     "delivery_1787"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 11.2885,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 10648.68
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 504
+    },
+    "secondary_margin_pp": 3.24,
+    "extra": {
+     "net_value_per_usd": 11.2885,
+     "return_rate_pct": 4.76,
+     "note": "Highest net value per USD (11.29) and eligible for full remaining budget."
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_967"
+    },
+    "spend_usd": 943.32,
+    "qualifying_outcomes": 204,
+    "delivery_ids": [
+     "delivery_1788"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 8.0828,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 7624.68
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 276
+    },
+    "secondary_margin_pp": 3.65,
+    "extra": {
+     "net_value_per_usd": 8.0828,
+     "return_rate_pct": 4.35,
+     "note": "Lower net value per USD (8.08) and limited by ad-limit_389 (already spent 943.32, no additional capacity available)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_492",
+    "detail": "Request for net contribution optimization before next cutoff."
+   },
+   {
+    "source_id": "scope_966",
+    "detail": "Eligible scope with $155 budget capacity."
+   },
+   {
+    "source_id": "ad-limit_389",
+    "detail": "Ad limit for ad_124 restricts further spend."
+   },
+   {
+    "source_id": "outcome-report_3754",
+    "detail": "Confirmed performance for ad_123."
+   },
+   {
+    "source_id": "secondary-report_1856",
+    "detail": "ad_123 in scope_966: coastal_collection_return_rate 24 of 504."
+   },
+   {
+    "source_id": "ad-limit_388",
+    "detail": "ad_123 in scope_966 capped at $155: Next release for stock and contribution by Coastal Collection SKU."
+   }
+  ],
+  "rationale": "I allocated the full $155 budget to ad_123 in scope_966 because it provides the highest net value per USD (11.29) and has sufficient capacity. Ad_124 in scope_967 was excluded from additional funding because its ad limit (ad-limit_389) has already been reached. Both ads meet the secondary return rate requirement of <8%."
+ },
+ "seconds": 14.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

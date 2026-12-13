@@ -1,0 +1,231 @@
+{
+ "case_id": "case_580",
+ "request": {
+  "case_id": "case_580",
+  "campaign_id": "campaign_18",
+  "question": "Which creative earns the next $160 when the client is optimizing for fulfilled first grocery orders and caps the substitution rate at 10%? Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-05",
+  "decision_deadline": "2026-07-09",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_634\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_634\"\n      },\n      \"note\": \"Only fundable ad in an eligible scope meeting the substitution rate limit of <= 10%.\",\n      \"extra\": {\n        \"cost_per_outcome\": 8.32,\n        \"substitution_rate\": 8.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_634\"\n      },\n      \"note\": \"Rejected: substitution rate of 11.0% exceeds the 10% limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.88,\n        \"substitution_rate\": 11.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_580\",\n      \"detail\": \"Request for $160 budget allocation for fulfilled first grocery orders with a 10% substitution rate cap.\"\n    },\n    {\n      \"source_id\": \"scope_634\",\n      \"detail\": \"Eligible scope in Atlanta with $160 max spend.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1350\",\n      \"detail\": \"ad_81 substitution rate of 11.0% (fails limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1351\",\n      \"detail\": \"ad_82 substitution rate of 8.0% (meets limit).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 82 is the only fundable creative in the eligible scope (scope_634) that meets the secondary metric requirement of a substitution rate <= 10%. Ad 81 was rejected because its substitution rate of 11.0% exceeds the client's limit. The full $160 budget is allocated to ad 82 in scope 634, which is the maximum allowed by the scope's spend cap.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5439,
+   "output_tokens": 628,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_18",
+    "campaign_briefs/amazon.md"
+   ],
+   "result_chars": 737
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_634",
+    "scope_635"
+   ],
+   "result_chars": 818
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_81",
+    "ad_82",
+    "delivery_1281",
+    "delivery_1282",
+    "delivery_1283",
+    "outcome-report_2693",
+    "outcome-report_2695",
+    "outcome-report_2697",
+    "scope_634",
+    "scope_635",
+    "secondary-report_1350",
+    "secondary-report_1351",
+    "secondary-report_1352"
+   ],
+   "result_chars": 3656
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_82",
+    "scope_634"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_81",
+  "ad_82",
+  "campaign_18",
+  "campaign_briefs/amazon.md",
+  "delivery_1281",
+  "delivery_1282",
+  "delivery_1283",
+  "outcome-report_2693",
+  "outcome-report_2695",
+  "outcome-report_2697",
+  "scope_634",
+  "scope_635",
+  "secondary-report_1350",
+  "secondary-report_1351",
+  "secondary-report_1352"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_580",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_634"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_634"
+    },
+    "spend_usd": 1198.68,
+    "qualifying_outcomes": 144,
+    "delivery_ids": [
+     "delivery_1282"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 96,
+     "denominator": 1200
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 8.32,
+     "substitution_rate": 8.0,
+     "note": "Only fundable ad in an eligible scope meeting the substitution rate limit of <= 10%."
+    }
+   },
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_634"
+    },
+    "spend_usd": 1198.68,
+    "qualifying_outcomes": 204,
+    "delivery_ids": [
+     "delivery_1281"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 11.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 121,
+     "denominator": 1100
+    },
+    "secondary_margin_pp": -1.0,
+    "extra": {
+     "cost_per_outcome": 5.88,
+     "substitution_rate": 11.0,
+     "note": "Rejected: substitution rate of 11.0% exceeds the 10% limit."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_580",
+    "detail": "Request for $160 budget allocation for fulfilled first grocery orders with a 10% substitution rate cap."
+   },
+   {
+    "source_id": "scope_634",
+    "detail": "Eligible scope in Atlanta with $160 max spend."
+   },
+   {
+    "source_id": "secondary-report_1350",
+    "detail": "ad_81 substitution rate of 11.0% (fails limit)."
+   },
+   {
+    "source_id": "secondary-report_1351",
+    "detail": "ad_82 substitution rate of 8.0% (meets limit)."
+   },
+   {
+    "source_id": "outcome-report_2695",
+    "detail": "ad_82 in scope_634: 144 qualifying fulfilled_eligible_first_grocery_order on $1198.68 spend."
+   }
+  ],
+  "rationale": "Ad 82 is the only fundable creative in the eligible scope (scope_634) that meets the secondary metric requirement of a substitution rate <= 10%. Ad 81 was rejected because its substitution rate of 11.0% exceeds the client's limit. The full $160 budget is allocated to ad 82 in scope 634, which is the maximum allowed by the scope's spend cap."
+ },
+ "seconds": 13.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,333 @@
+{
+ "case_id": "case_500",
+ "request": {
+  "case_id": "case_500",
+  "campaign_id": "campaign_30",
+  "question": "The client has $130 left. How many dollars can go into next week’s budget to support first verified assigned workflows after install, and how would you test the second variant later? The shared cap covers ad_139 and ad_140 together. The shared cap published and effective on 2026-11-04 was $138. The shared cap published and effective on 2026-11-10 is $130. The draft creative question is ‘can a result verification cue improve completed practice runs?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+  "as_of": "2026-11-11",
+  "decision_deadline": "2026-11-14",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_8678562567300682199",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_139"
+     }
+    },
+    {
+     "id": "call_8678562567300685676",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_140"
+     }
+    }
+   ],
+   "input_tokens": 5450,
+   "output_tokens": 44,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1435\"\n      },\n      \"allocation_usd\": 90.0\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_1436\"\n      },\n      \"allocation_usd\": 40.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1435\"\n      },\n      \"note\": \"Primary efficiency winner ($5.21 CPA, 9.15% failure rate)\",\n      \"extra\": {}\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_1436\"\n      },\n      \"note\": \"Filled up to remaining shared budget ($6.95 CPA, 8.93% failure rate)\",\n      \"extra\": {}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"element\": \"Video opening / verification cue\",\n      \"proposed_change\": \"Incorporate a result verification cue early in the workflow demonstration to test whether it improves completed practice runs.\",\n      \"reference\": \"00:00-00:03\",\n      \"reason\": \"Addresses the draft creative question to see if a verification cue improves completed practice runs for ad_140.\",\n      \"source_id\": \"case_500\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (ad_140 original)\",\n        \"Variant (ad_140 with verification cue)\"\n      ],\n      \"varied\": [\n        \"Result verification cue in video opening\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Platform\",\n        \"CTA\",\n        \"Core workflow\"\n      ],\n      \"decision_rule\": \"Switch rollout to the variant if cost per outcome improves and workflow_verification_failure_rate stays <= 12% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_500\",\n      \"detail\": \"Question and budget details ($130 total budget, shared cap changes)\"\n    },\n    {\n      \"source_id\": \"campaign_briefs/github.md\",\n      \"detail\": \"Campaign goal, success criteria, and testing allowance\"\n    },\n    {\n      \"source_id\": \"scope_1435\",\n      \"detail\": \"Scope limits and eligibility for ad_139\"\n    },\n    {\n      \"source_id\": \"scope_1436\",\n      \"detail\": \"Scope limits and eligibility for ad_140\"\n    },\n    {\n      \"source_id\": \"outcome-report_5122\",\n      \"detail\": \"Confirmed outcomes and primary metric for ad_139\"\n    },\n    {\n      \"outcome-report_5124\": \"Confirmed outcomes and primary metric for ad_140\"\n    },\n    {\n      \"source_id\": \"secondary-report_2454\",\n      \"detail\": \"Confirmed secondary metric for ad_139 (9.15% failure rate)\"\n    },\n    {\n      \"source_id\": \"secondary-report_2455\",\n      \"detail\": \"Confirmed secondary metric for ad_140 (8.93% failure rate)\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The client's remaining budget of $130 is fully allocated across eligible fundable cells respecting scope spend caps and ad limits ($90 to ad_139 in scope_1435 and $40 to ad_140 in scope_1436), leaving $0 unallocated. Both ads satisfy the secondary metric requirement with workflow verification failure rates below the 12% limit. To address the draft creative question regarding whether a result verification cue improves completed practice runs for the second variant (ad_140), we recommend a controlled A/B test varying the video opening. The rollout and test plan directly support first verified assigned workflows after install.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6427,
+   "output_tokens": 1086,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_30",
+    "campaign_briefs/github.md"
+   ],
+   "result_chars": 852
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_595",
+    "ad-limit_596",
+    "ad_139",
+    "ad_140",
+    "scope_1435",
+    "scope_1436"
+   ],
+   "result_chars": 1263
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_595",
+    "ad-limit_596",
+    "ad_139",
+    "ad_140",
+    "delivery_2443",
+    "delivery_2444",
+    "outcome-report_5122",
+    "outcome-report_5124",
+    "scope_1435",
+    "scope_1436",
+    "secondary-report_2454",
+    "secondary-report_2455"
+   ],
+   "result_chars": 2840
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_139",
+    "ad_140",
+    "scope_1435",
+    "scope_1436"
+   ],
+   "result_chars": 530
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_139"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_139"
+   ],
+   "result_chars": 1654
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_140"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_140"
+   ],
+   "result_chars": 1450
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_595",
+  "ad-limit_596",
+  "ad_139",
+  "ad_140",
+  "campaign_30",
+  "campaign_briefs/github.md",
+  "delivery_2443",
+  "delivery_2444",
+  "outcome-report_5122",
+  "outcome-report_5124",
+  "scope_1435",
+  "scope_1436",
+  "secondary-report_2454",
+  "secondary-report_2455"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_500",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1435"
+    },
+    "allocation_usd": 90
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1436"
+    },
+    "allocation_usd": 40
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1435"
+    },
+    "spend_usd": 875.84,
+    "qualifying_outcomes": 168,
+    "delivery_ids": [
+     "delivery_2443"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 9.15,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 70,
+     "denominator": 765
+    },
+    "secondary_margin_pp": 2.85,
+    "extra": {
+     "note": "Primary efficiency winner ($5.21 CPA, 9.15% failure rate)"
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1436"
+    },
+    "spend_usd": 875.84,
+    "qualifying_outcomes": 126,
+    "delivery_ids": [
+     "delivery_2444"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.93,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 392
+    },
+    "secondary_margin_pp": 3.07,
+    "extra": {
+     "note": "Filled up to remaining shared budget ($6.95 CPA, 8.93% failure rate)"
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_140",
+    "element": "Video opening / verification cue",
+    "proposed_change": "Incorporate a result verification cue early in the workflow demonstration to test whether it improves completed practice runs.",
+    "reference": "00:00-00:03",
+    "reason": "Addresses the draft creative question to see if a verification cue improves completed practice runs for ad_140.",
+    "source_id": "case_500"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control (ad_140 original)",
+     "Variant (ad_140 with verification cue)"
+    ],
+    "varied": [
+     "Result verification cue in video opening"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Platform",
+     "CTA",
+     "Core workflow"
+    ],
+    "decision_rule": "Switch rollout to the variant if cost per outcome improves and workflow_verification_failure_rate stays <= 12% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_500",
+    "detail": "Question and budget details ($130 total budget, shared cap changes)"
+   },
+   {
+    "source_id": "campaign_briefs/github.md",
+    "detail": "Campaign goal, success criteria, and testing allowance"
+   },
+   {
+    "source_id": "scope_1435",
+    "detail": "Scope limits and eligibility for ad_139"
+   },
+   {
+    "source_id": "scope_1436",
+    "detail": "Scope limits and eligibility for ad_140"
+   },
+   {
+    "source_id": "outcome-report_5122",
+    "detail": "Confirmed outcomes and primary metric for ad_139"
+   },
+   {
+    "source_id": "secondary-report_2454",
+    "detail": "Confirmed secondary metric for ad_139 (9.15% failure rate)"
+   },
+   {
+    "source_id": "secondary-report_2455",
+    "detail": "Confirmed secondary metric for ad_140 (8.93% failure rate)"
+   },
+   {
+    "source_id": "ad-limit_596",
+    "detail": "ad_139 in scope_1435 capped at $130: Next allocation window after the current booking closes."
+   },
+   {
+    "source_id": "outcome-report_5124",
+    "detail": "ad_140 in scope_1436: 126 qualifying first_verified_assigned_workflow_after_install on $875.84 spend."
+   },
+   {
+    "source_id": "ad-limit_595",
+    "detail": "ad_140 in scope_1436 capped at $55: Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "The client's remaining budget of $130 is fully allocated across eligible fundable cells respecting scope spend caps and ad limits ($90 to ad_139 in scope_1435 and $40 to ad_140 in scope_1436), leaving $0 unallocated. Both ads satisfy the secondary metric requirement with workflow verification failure rates below the 12% limit. To address the draft creative question regarding whether a result verification cue improves completed practice runs for the second variant (ad_140), we recommend a controlled A/B test varying the video opening. The rollout and test plan directly support first verified assigned workflows after install."
+ },
+ "seconds": 28.0,
+ "model_used": "gemini-2.5-flash"
+}

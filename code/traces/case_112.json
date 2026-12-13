@@ -1,0 +1,283 @@
+{
+ "case_id": "case_112",
+ "request": {
+  "case_id": "case_112",
+  "campaign_id": "campaign_19",
+  "question": "The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-20",
+  "decision_deadline": "2026-11-23",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_172\",\n      \"scope\": {\n        \"scope_id\": \"scope_204\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_172\",\n      \"scope\": {\n        \"scope_id\": \"scope_204\"\n      },\n      \"note\": \"Most efficient ad variant (CPO $3.85) in the only eligible scope.\",\n      \"extra\": {\n        \"cpo_usd\": 3.85,\n        \"secondary_rate_pct\": 8.85\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_204\"\n      },\n      \"note\": \"Control variant; less efficient (CPO $7.71).\",\n      \"extra\": {\n        \"cpo_usd\": 7.71,\n        \"secondary_rate_pct\": 9.09\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_172\",\n      \"element\": \"Ad Copy and CTA\",\n      \"proposed_change\": \"Use the opening line 'Check delivery for your PIN code before browsing the first-order offer.' and the 'Learn More' CTA.\",\n      \"reference\": null,\n      \"reason\": \"This combination significantly improved performance in the A/B test (CPO $3.85 vs $7.71).\",\n      \"source_id\": \"ab-test_112\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_112\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"opening line\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"media asset\",\n        \"offer\",\n        \"body copy\"\n      ],\n      \"finding\": \"Arm B (ad_172) achieved 224 outcomes at $3.85 CPO with an 8.85% failure rate, outperforming Arm A (ad_85) which had 112 outcomes at $7.71 CPO with a 9.09% failure rate. Both met the <10% secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_112\",\n      \"detail\": \"A/B test confirming the improvement in first paid delivered eligible app orders from the creative edit.\"\n    },\n    {\n      \"source_id\": \"scope_204\",\n      \"detail\": \"Only eligible scope for funding.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The creative edit in ad_172 (new opening line and 'Learn More' CTA) successfully improved performance, doubling outcomes compared to the control (ad_85) while maintaining a delivery failure rate below the 10% limit. I have allocated the full $120 budget to ad_172 in scope_204, as it is the most efficient eligible variant. No other scopes are eligible for funding. This plan maximizes confirmed outcomes within the budget and secondary metric constraints.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6315,
+   "output_tokens": 853,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_19",
+    "campaign_briefs/flipkart.md"
+   ],
+   "result_chars": 755
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_204",
+    "scope_205"
+   ],
+   "result_chars": 815
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_172",
+    "ad_85",
+    "ad_86",
+    "delivery_640",
+    "delivery_641",
+    "delivery_642",
+    "outcome-report_1336",
+    "outcome-report_1338",
+    "outcome-report_1340",
+    "scope_204",
+    "scope_205",
+    "secondary-report_734",
+    "secondary-report_735",
+    "secondary-report_736"
+   ],
+   "result_chars": 3658
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_172",
+    "scope_204"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_112",
+    "ad_172",
+    "ad_85",
+    "delivery_640",
+    "delivery_641",
+    "outcome-report_1336",
+    "outcome-report_1338",
+    "scope_204",
+    "secondary-report_734",
+    "secondary-report_735"
+   ],
+   "result_chars": 2679
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_112",
+  "ad_172",
+  "ad_85",
+  "ad_86",
+  "campaign_19",
+  "campaign_briefs/flipkart.md",
+  "delivery_640",
+  "delivery_641",
+  "delivery_642",
+  "outcome-report_1336",
+  "outcome-report_1338",
+  "outcome-report_1340",
+  "scope_204",
+  "scope_205",
+  "secondary-report_734",
+  "secondary-report_735",
+  "secondary-report_736"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_112",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_172",
+    "scope": {
+     "scope_id": "scope_204"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_172",
+    "scope": {
+     "scope_id": "scope_204"
+    },
+    "spend_usd": 863.12,
+    "qualifying_outcomes": 224,
+    "delivery_ids": [
+     "delivery_641"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.85,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 8.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 80,
+     "denominator": 904
+    },
+    "secondary_margin_pp": 1.15,
+    "extra": {
+     "cpo_usd": 3.85,
+     "secondary_rate_pct": 8.85,
+     "note": "Most efficient ad variant (CPO $3.85) in the only eligible scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_204"
+    },
+    "spend_usd": 863.12,
+    "qualifying_outcomes": 112,
+    "delivery_ids": [
+     "delivery_640"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 55,
+     "denominator": 605
+    },
+    "secondary_margin_pp": 0.91,
+    "extra": {
+     "cpo_usd": 7.71,
+     "secondary_rate_pct": 9.09,
+     "note": "Control variant; less efficient (CPO $7.71)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_172",
+    "element": "Ad Copy and CTA",
+    "proposed_change": "Use the opening line 'Check delivery for your PIN code before browsing the first-order offer.' and the 'Learn More' CTA.",
+    "reference": null,
+    "reason": "This combination significantly improved performance in the A/B test (CPO $3.85 vs $7.71).",
+    "source_id": "ab-test_112"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_112",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line",
+     "CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "media asset",
+     "offer",
+     "body copy"
+    ],
+    "finding": "Arm B (ad_172) achieved 224 outcomes at $3.85 CPO with an 8.85% failure rate, outperforming Arm A (ad_85) which had 112 outcomes at $7.71 CPO with a 9.09% failure rate. Both met the <10% secondary limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_112",
+    "detail": "Request: $120 budget, objective cost_per_outcome, secondary first_order_delivery_failure_rate <= 10%, cutoff 2026-11-20."
+   },
+   {
+    "source_id": "ab-test_112",
+    "detail": "A/B test confirming the improvement in first paid delivered eligible app orders from the creative edit."
+   },
+   {
+    "source_id": "scope_204",
+    "detail": "Only eligible scope for funding."
+   },
+   {
+    "source_id": "outcome-report_1338",
+    "detail": "ad_172 in scope_204: 224 qualifying first_paid_delivered_eligible_app_order on $863.12 spend."
+   },
+   {
+    "source_id": "secondary-report_735",
+    "detail": "ad_172 in scope_204: first_order_delivery_failure_rate 80 of 904."
+   }
+  ],
+  "rationale": "The creative edit in ad_172 (new opening line and 'Learn More' CTA) successfully improved performance, doubling outcomes compared to the control (ad_85) while maintaining a delivery failure rate below the 10% limit. I have allocated the full $120 budget to ad_172 in scope_204, as it is the most efficient eligible variant. No other scopes are eligible for funding. This plan maximizes confirmed outcomes within the budget and secondary metric constraints."
+ },
+ "seconds": 11.7,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,227 @@
+{
+ "case_id": "case_487",
+ "request": {
+  "case_id": "case_487",
+  "campaign_id": "campaign_01",
+  "question": "Can we commit the last $120 today? The client needs verified eligible kit requests and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-27",
+  "decision_deadline": "2026-01-30",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 9\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_576\"\n      },\n      \"allocation_usd\": 60\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_576\"\n      },\n      \"note\": \"Ad 05 is the only fundable option; it has 11 confirmed outcomes and meets the secondary metric limit.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 8.12,\n        \"kit_eligibility_rejection_rate_pct\": 9.88\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_576\"\n      },\n      \"note\": \"Ad 01 is not fundable because its primary outcomes are pending until 2026-01-31.\",\n      \"extra\": {\n        \"kit_eligibility_rejection_rate_pct\": 9.52\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_487\",\n      \"detail\": \"Budget of $120 and requirement for 9+ confirmed outcomes.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Ad 05 has 11 confirmed outcomes and a 9.88% rejection rate (meets <12% limit). Ad 01 outcomes are pending.\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Ad 05 in scope_576 has a $60 spend limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We can commit $60 to Ad 05, which is the only fundable option as it has 11 confirmed outcomes and meets the secondary metric limit. Ad 01 is excluded because its outcomes are pending until 2026-01-31. The remaining $60 cannot be allocated because Ad 05 has reached its $60 spend limit and no other options are currently fundable.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 4997,
+   "output_tokens": 602,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_01",
+    "campaign_briefs/ikea.md"
+   ],
+   "result_chars": 742
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_114",
+    "ad_05",
+    "scope_576"
+   ],
+   "result_chars": 657
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_114",
+    "ad_01",
+    "ad_05",
+    "delivery_1190",
+    "delivery_1191",
+    "outcome-report_2490",
+    "outcome-report_2491",
+    "scope_576",
+    "secondary-report_1259",
+    "secondary-report_1260"
+   ],
+   "result_chars": 2677
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_05",
+    "scope_576"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_114",
+  "ad_01",
+  "ad_05",
+  "campaign_01",
+  "campaign_briefs/ikea.md",
+  "delivery_1190",
+  "delivery_1191",
+  "outcome-report_2490",
+  "outcome-report_2491",
+  "scope_576",
+  "secondary-report_1259",
+  "secondary-report_1260"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 9
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 9
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_487",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "spend_usd": 89.35,
+    "qualifying_outcomes": 11,
+    "delivery_ids": [
+     "delivery_1191"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 8,
+     "denominator": 81
+    },
+    "secondary_margin_pp": 2.12,
+    "extra": {
+     "cost_per_outcome_usd": 8.12,
+     "kit_eligibility_rejection_rate_pct": 9.88,
+     "note": "Ad 05 is the only fundable option; it has 11 confirmed outcomes and meets the secondary metric limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "spend_usd": 89.35,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_1190"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 10,
+     "denominator": 105
+    },
+    "secondary_margin_pp": 2.48,
+    "extra": {
+     "kit_eligibility_rejection_rate_pct": 9.52,
+     "note": "Ad 01 is not fundable because its primary outcomes are pending until 2026-01-31."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_487",
+    "detail": "Budget of $120 and requirement for 9+ confirmed outcomes."
+   },
+   {
+    "source_id": "scope_576",
+    "detail": "Eligible New York City placement for Dresser owners who opened the model checker; scope cap $None."
+   },
+   {
+    "source_id": "outcome-report_2490",
+    "detail": "ad_05 in scope_576: 11 qualifying confirmed_eligible_kit_request on $89.35 spend."
+   },
+   {
+    "source_id": "secondary-report_1260",
+    "detail": "ad_05 in scope_576: kit_eligibility_rejection_rate 8 of 81."
+   },
+   {
+    "source_id": "ad-limit_114",
+    "detail": "ad_05 in scope_576 capped at $60: Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "We can commit $60 to Ad 05, which is the only fundable option as it has 11 confirmed outcomes and meets the secondary metric limit. Ad 01 is excluded because its outcomes are pending until 2026-01-31. The remaining $60 cannot be allocated because Ad 05 has reached its $60 spend limit and no other options are currently fundable."
+ },
+ "seconds": 13.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

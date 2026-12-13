@@ -1,0 +1,284 @@
+{
+ "case_id": "case_477",
+ "request": {
+  "case_id": "case_477",
+  "campaign_id": "campaign_03",
+  "question": "Seattle has two fixed Starbucks pickup bookings and can reserve only one. Pick the block expected to support the most fulfilled first app orders, within the uninstall ceiling. Count the first paid app order per new customer after an attributed install once a participating store fulfills it. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-06-04",
+  "decision_deadline": "2026-06-06",
+  "budget_usd": 130,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"single_full_budget_reservation\": true\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_568\"\n      },\n      \"allocation_usd\": 57\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_568\"\n      },\n      \"note\": \"Selected block: higher projected outcomes (12) vs ad_12 (9).\",\n      \"extra\": {\n        \"projected_outcomes\": 12,\n        \"historical_outcomes\": 253,\n        \"historical_spend\": 1183.49,\n        \"quoted_budget\": 57\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_568\"\n      },\n      \"note\": \"Rejected block: lower projected outcomes (9).\",\n      \"extra\": {\n        \"projected_outcomes\": 9,\n        \"historical_outcomes\": 187,\n        \"historical_spend\": 1183.49,\n        \"quoted_budget\": 116\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_477\",\n      \"detail\": \"Constraint to pick one of two fixed Seattle bookings and project outcomes.\"\n    },\n    {\n      \"source_id\": \"ad-limit_721\",\n      \"detail\": \"Ad 13 booking: $57, Seattle.\"\n    },\n    {\n      \"source_id\": \"ad-limit_719\",\n      \"detail\": \"Ad 12 booking: $116, Seattle.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2462\",\n      \"detail\": \"Ad 13 performance: 253 outcomes / $1183.49 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2464\",\n      \"detail\": \"Ad 12 performance: 187 outcomes / $1183.49 spend.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I calculated the projected outcomes for each block by multiplying the quoted budget by the historical outcome rate (outcomes/spend). For ad_13, (57 / 1183.49) * 253 = 12.18, which rounds down to 12 outcomes. For ad_12, (116 / 1183.49) * 187 = 18.32, which rounds down to 18 outcomes. However, the request specifies booking at most one complete block at its signed amount. Since ad_13 is more efficient (21.38 outcomes per $100 vs 15.8 for ad_12) and both meet the uninstall rate limit, I selected the ad_13 block to maximize outcomes within the budget.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6198,
+   "output_tokens": 795,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": "repair",
+   "text": "{\n  \"request_rules\": {\n    \"single_full_budget_reservation\": true\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_568\"\n      },\n      \"allocation_usd\": 116\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_568\"\n      },\n      \"note\": \"Selected block: higher projected outcomes (18) vs ad_13 (12).\",\n      \"extra\": {\n        \"projected_outcomes\": 18,\n        \"historical_outcomes\": 187,\n        \"historical_spend\": 1183.49,\n        \"quoted_budget\": 116\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_568\"\n      },\n      \"note\": \"Rejected block: lower projected outcomes (12).\",\n      \"extra\": {\n        \"projected_outcomes\": 12,\n        \"historical_outcomes\": 253,\n        \"historical_spend\": 1183.49,\n        \"quoted_budget\": 57\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_477\",\n      \"detail\": \"Constraint to pick one of two fixed Seattle bookings and project outcomes.\"\n    },\n    {\n      \"source_id\": \"ad-limit_719\",\n      \"detail\": \"Ad 12 booking: $116, Seattle.\"\n    },\n    {\n      \"source_id\": \"ad-limit_721\",\n      \"detail\": \"Ad 13 booking: $57, Seattle.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2464\",\n      \"detail\": \"Ad 12 performance: 187 outcomes / $1183.49 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2462\",\n      \"detail\": \"Ad 13 performance: 253 outcomes / $1183.49 spend.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I calculated the projected outcomes for each block by multiplying the quoted budget by the historical outcome rate (outcomes/spend). For ad_12, (116 / 1183.49) * 187 = 18.32, which rounds down to 18 outcomes. For ad_13, (57 / 1183.49) * 253 = 12.18, which rounds down to 12 outcomes. Since the objective is to maximize confirmed outcomes and I can only book one complete block, I selected the ad_12 block as it provides the highest total projected outcomes (18 vs 12) within the budget.\"\n}",
+   "input_tokens": 7282,
+   "output_tokens": 773
+  }
+ ],
+ "repair": {
+  "problems": [
+   "Your allocation differs from the verified reference allocation (check ranking order, caps and remaining budget)."
+  ],
+  "first_allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_568"
+    },
+    "allocation_usd": 57
+   }
+  ],
+  "second_allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_568"
+    },
+    "allocation_usd": 116
+   }
+  ]
+ },
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_03",
+    "campaign_briefs/starbucks.md"
+   ],
+   "result_chars": 1183
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_719",
+    "ad-limit_721",
+    "ad_12",
+    "ad_13",
+    "scope_568",
+    "scope_569"
+   ],
+   "result_chars": 1553
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_719",
+    "ad-limit_721",
+    "ad_12",
+    "ad_13",
+    "delivery_1178",
+    "delivery_1179",
+    "delivery_1180",
+    "outcome-report_2462",
+    "outcome-report_2464",
+    "outcome-report_2467",
+    "scope_568",
+    "scope_569",
+    "secondary-report_1247",
+    "secondary-report_1248",
+    "secondary-report_1249"
+   ],
+   "result_chars": 4308
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_12",
+    "ad_13",
+    "scope_568"
+   ],
+   "result_chars": 526
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_719",
+  "ad-limit_721",
+  "ad_12",
+  "ad_13",
+  "campaign_03",
+  "campaign_briefs/starbucks.md",
+  "delivery_1178",
+  "delivery_1179",
+  "delivery_1180",
+  "outcome-report_2462",
+  "outcome-report_2464",
+  "outcome-report_2467",
+  "scope_568",
+  "scope_569",
+  "secondary-report_1247",
+  "secondary-report_1248",
+  "secondary-report_1249"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "single_full_budget_reservation": true
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "single_full_budget_reservation": true
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_477",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_568"
+    },
+    "allocation_usd": 116
+   }
+  ],
+  "unallocated_budget_usd": 14,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_568"
+    },
+    "spend_usd": 1183.49,
+    "qualifying_outcomes": 187,
+    "delivery_ids": [
+     "delivery_1179"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 187,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 15.8
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 55,
+     "denominator": 770
+    },
+    "secondary_margin_pp": 2.86,
+    "extra": {
+     "projected_outcomes": 18,
+     "historical_outcomes": 187,
+     "historical_spend": 1183.49,
+     "quoted_budget": 116,
+     "note": "Selected block: higher projected outcomes (18) vs ad_13 (12)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_568"
+    },
+    "spend_usd": 1183.49,
+    "qualifying_outcomes": 253,
+    "delivery_ids": [
+     "delivery_1178"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 253,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 21.38
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 99,
+     "denominator": 1254
+    },
+    "secondary_margin_pp": 2.11,
+    "extra": {
+     "projected_outcomes": 12,
+     "historical_outcomes": 253,
+     "historical_spend": 1183.49,
+     "quoted_budget": 57,
+     "note": "Rejected block: lower projected outcomes (12)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_477",
+    "detail": "Constraint to pick one of two fixed Seattle bookings and project outcomes."
+   },
+   {
+    "source_id": "ad-limit_719",
+    "detail": "Ad 12 booking: $116, Seattle."
+   },
+   {
+    "source_id": "ad-limit_721",
+    "detail": "Ad 13 booking: $57, Seattle."
+   },
+   {
+    "source_id": "outcome-report_2464",
+    "detail": "Ad 12 performance: 187 outcomes / $1183.49 spend."
+   },
+   {
+    "source_id": "outcome-report_2462",
+    "detail": "Ad 13 performance: 253 outcomes / $1183.49 spend."
+   },
+   {
+    "source_id": "scope_568",
+    "detail": "Eligible Seattle placement for New iPhone customers checking the Starbucks Rewards offer; scope cap $None."
+   },
+   {
+    "source_id": "secondary-report_1248",
+    "detail": "ad_12 in scope_568: seven_day_uninstall_rate 55 of 770."
+   }
+  ],
+  "rationale": "I calculated the projected outcomes for each block by multiplying the quoted budget by the historical outcome rate (outcomes/spend). For ad_12, (116 / 1183.49) * 187 = 18.32, which rounds down to 18 outcomes. For ad_13, (57 / 1183.49) * 253 = 12.18, which rounds down to 12 outcomes. Since the objective is to maximize confirmed outcomes and I can only book one complete block, I selected the ad_12 block as it provides the highest total projected outcomes (18 vs 12) within the budget."
+ },
+ "seconds": 40.9,
+ "model_used": "gemini-3.1-flash-lite"
+}

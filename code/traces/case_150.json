@@ -1,0 +1,301 @@
+{
+ "case_id": "case_150",
+ "request": {
+  "case_id": "case_150",
+  "campaign_id": "campaign_11",
+  "question": "The latest performance deck credits one creative for net contribution from retained eligible playsets. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": 26,
+  "incentive_cost_usd": null,
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_723\"\n      },\n      \"allocation_usd\": 62.0\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_724\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_723\"\n      },\n      \"note\": \"Top-performing cell by net value per USD (7.1195) in scope_723, fully funding up to the ad/scope spend cap of $62.\",\n      \"extra\": {\n        \"net_value_per_usd\": 7.1195,\n        \"late_gift_delivery_rate_pct\": 5.88\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_723\"\n      },\n      \"note\": \"Credited in planning deck for 184 outcomes, but ranks lower in net value per USD (5.0014) than ad_50 and is bound by ad_50's cap in scope_723.\",\n      \"extra\": {\n        \"net_value_per_usd\": 5.0014,\n        \"late_gift_delivery_rate_pct\": 5.45\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_724\"\n      },\n      \"note\": \"Funded in scope_724 up to the scope max spend cap of $35.\",\n      \"extra\": {\n        \"net_value_per_usd\": 3.6518,\n        \"late_gift_delivery_rate_pct\": 5.43\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_150\",\n      \"detail\": \"Request parameters including total budget $125 and objective net_value.\"\n    },\n    {\n      \"source_id\": \"scope_723\",\n      \"detail\": \"Eligible scope in US Northeast with max spend $62 and ad limits for ad_50 and ad_51.\"\n    },\n    {\n      \"source_id\": \"scope_724\",\n      \"detail\": \"Eligible scope in US Midwest with max spend $35.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2977\",\n      \"detail\": \"Confirmed outcomes and primary net value performance for ad_50 in scope_723.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2979\",\n      \"detail\": \"Confirmed outcomes and primary net value performance for ad_51 in scope_723.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2981\",\n      \"detail\": \"Confirmed outcomes and primary net value performance for ad_51 in scope_724.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_50 in scope_723 up to its $62 cap and ad_51 in scope_724 up to its $35 cap, allocating a total of $97 and leaving $28 unallocated due to scope and ad limit constraints. Although the latest planning deck incorrectly credited ad_51 for outcomes belonging to ad_50 in scope_723, performance data confirms ad_50 achieves the highest net value per USD (7.1195) and easily satisfies the late gift delivery rate limit of <=8% (actual 5.88%). Both funded cells meet all eligibility, outcome, and secondary metric criteria under the requested net_value objective.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5928,
+   "output_tokens": 1011,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_11",
+    "campaign_briefs/barnes-and-noble.md"
+   ],
+   "result_chars": 920
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_184",
+    "ad-limit_185",
+    "ad_50",
+    "ad_51",
+    "scope_723",
+    "scope_724"
+   ],
+   "result_chars": 1246
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_184",
+    "ad-limit_185",
+    "ad_50",
+    "ad_51",
+    "delivery_1414",
+    "delivery_1415",
+    "delivery_1416",
+    "outcome-report_2977",
+    "outcome-report_2979",
+    "outcome-report_2981",
+    "scope_723",
+    "scope_724",
+    "secondary-report_1483",
+    "secondary-report_1484",
+    "secondary-report_1485"
+   ],
+   "result_chars": 4118
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_50",
+    "ad_51",
+    "scope_723",
+    "scope_724"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_184",
+  "ad-limit_185",
+  "ad_50",
+  "ad_51",
+  "campaign_11",
+  "campaign_briefs/barnes-and-noble.md",
+  "delivery_1414",
+  "delivery_1415",
+  "delivery_1416",
+  "outcome-report_2977",
+  "outcome-report_2979",
+  "outcome-report_2981",
+  "scope_723",
+  "scope_724",
+  "secondary-report_1483",
+  "secondary-report_1484",
+  "secondary-report_1485"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_150",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_723"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_724"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 28,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_723"
+    },
+    "spend_usd": 589.2,
+    "qualifying_outcomes": 184,
+    "delivery_ids": [
+     "delivery_1414"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 7.1195,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 4194.8
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 544
+    },
+    "secondary_margin_pp": 2.12,
+    "extra": {
+     "net_value_per_usd": 7.1195,
+     "late_gift_delivery_rate_pct": 5.88,
+     "note": "Top-performing cell by net value per USD (7.1195) in scope_723, fully funding up to the ad/scope spend cap of $62."
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_723"
+    },
+    "spend_usd": 589.2,
+    "qualifying_outcomes": 136,
+    "delivery_ids": [
+     "delivery_1415"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 5.0014,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 2946.8
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 660
+    },
+    "secondary_margin_pp": 2.55,
+    "extra": {
+     "net_value_per_usd": 5.0014,
+     "late_gift_delivery_rate_pct": 5.45,
+     "note": "Credited in planning deck for 184 outcomes, but ranks lower in net value per USD (5.0014) than ad_50 and is bound by ad_50's cap in scope_723."
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_724"
+    },
+    "spend_usd": 626,
+    "qualifying_outcomes": 112,
+    "delivery_ids": [
+     "delivery_1416"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 3.6518,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 2286.0
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.43,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 49,
+     "denominator": 903
+    },
+    "secondary_margin_pp": 2.57,
+    "extra": {
+     "net_value_per_usd": 3.6518,
+     "late_gift_delivery_rate_pct": 5.43,
+     "note": "Funded in scope_724 up to the scope max spend cap of $35."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_150",
+    "detail": "Request parameters including total budget $125 and objective net_value."
+   },
+   {
+    "source_id": "scope_723",
+    "detail": "Eligible scope in US Northeast with max spend $62 and ad limits for ad_50 and ad_51."
+   },
+   {
+    "source_id": "scope_724",
+    "detail": "Eligible scope in US Midwest with max spend $35."
+   },
+   {
+    "source_id": "outcome-report_2977",
+    "detail": "Confirmed outcomes and primary net value performance for ad_50 in scope_723."
+   },
+   {
+    "source_id": "outcome-report_2979",
+    "detail": "Confirmed outcomes and primary net value performance for ad_51 in scope_723."
+   },
+   {
+    "source_id": "outcome-report_2981",
+    "detail": "Confirmed outcomes and primary net value performance for ad_51 in scope_724."
+   },
+   {
+    "source_id": "secondary-report_1483",
+    "detail": "ad_50 in scope_723: late_gift_delivery_rate 32 of 544."
+   },
+   {
+    "source_id": "ad-limit_184",
+    "detail": "ad_50 in scope_723 capped at $62: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "secondary-report_1485",
+    "detail": "ad_51 in scope_724: late_gift_delivery_rate 49 of 903."
+   }
+  ],
+  "rationale": "We fund ad_50 in scope_723 up to its $62 cap and ad_51 in scope_724 up to its $35 cap, allocating a total of $97 and leaving $28 unallocated due to scope and ad limit constraints. Although the latest planning deck incorrectly credited ad_51 for outcomes belonging to ad_50 in scope_723, performance data confirms ad_50 achieves the highest net value per USD (7.1195) and easily satisfies the late gift delivery rate limit of <=8% (actual 5.88%). Both funded cells meet all eligibility, outcome, and secondary metric criteria under the requested net_value objective."
+ },
+ "seconds": 13.3,
+ "model_used": "gemini-2.5-flash"
+}

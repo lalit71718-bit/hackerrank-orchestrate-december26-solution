@@ -1,0 +1,353 @@
+{
+ "case_id": "case_313",
+ "request": {
+  "case_id": "case_313",
+  "campaign_id": "campaign_18",
+  "question": "How should we split $160 across the two approved markets for fulfilled first grocery orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘should the ZIP availability check appear before the basket example?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-01",
+  "decision_deadline": "2026-07-05",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1403\"\n      },\n      \"allocation_usd\": 70\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_1404\"\n      },\n      \"allocation_usd\": 90\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1403\"\n      },\n      \"note\": \"Atlanta (scope_1403) fundable cell, cost per outcome $4.10, substitution rate 6.67% <= 10%\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.10,\n        \"substitution_rate_pct\": 6.67\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_1404\"\n      },\n      \"note\": \"Chicago (scope_1404) fundable cell, cost per outcome $5.90, substitution rate 7.89% <= 10%, capped at $90\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.90,\n        \"substitution_rate_pct\": 7.89\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_84\",\n      \"scope\": {\n        \"scope_id\": \"scope_1403\"\n      },\n      \"note\": \"Rejected alternative in Atlanta: substitution rate 14.95% fails secondary limit <= 10%\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 3.04,\n        \"substitution_rate_pct\": 14.95\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"ZIP availability check and basket example ordering\",\n      \"proposed_change\": \"Place the ZIP availability check before the basket example in the creative flow.\",\n      \"reference\": null,\n      \"reason\": \"Addresses the draft creative question to see if early verification improves qualified conversion efficiency.\",\n      \"source_id\": \"case_313\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (basket first)\",\n        \"Variant (ZIP check first)\"\n      ],\n      \"varied\": [\n        \"Position of ZIP availability check relative to basket example\"\n      ],\n      \"held_fixed\": [\n        \"Targeting\",\n        \"Offer\",\n        \"Overall visual style and CTA\"\n      ],\n      \"decision_rule\": \"Switch rollout allocation to the new creative variant if it maintains a substitution rate <= 10% and achieves a lower cost per fulfilled first grocery order than ad_81 after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_313\",\n      \"detail\": \"Request parameters: $160 budget across two approved markets for first grocery orders.\"\n    },\n    {\n      \"source_id\": \"scope_1403\",\n      \"detail\": \"Atlanta scope eligibility and max spend cap ($160).\"\n    },\n    {\n      \"source_id\": \"scope_1404\",\n      \"detail\": \"Chicago scope eligibility and max spend cap ($100), with ad_82 limit of $90.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5044\",\n      \"detail\": \"ad_81 in Atlanta: confirmed outcomes, cost $4.10 per outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2415\",\n      \"detail\": \"ad_81 substitution rate 6.67% (meets <= 10% limit).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5046\",\n      \"detail\": \"ad_82 in Chicago: confirmed outcomes, cost $5.90 per outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2416\",\n      \"detail\": \"ad_82 substitution rate 7.89% (meets <= 10% limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2417\",\n      \"detail\": \"ad_84 substitution rate 14.95% (fails <= 10% limit, non-fundable).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the $160 budget across the two approved markets by ranking fundable cells on cost per outcome while strictly respecting secondary limits and spend caps. Chicago (scope_1404) is funded up to its ad limit of $90 using ad_82 ($5.90 cost per outcome, 7.89% substitution rate). The remaining $70 of the $160 budget is allocated to Atlanta (scope_1403) using ad_81 ($4.10 cost per outcome, 6.67% substitution rate), while ad_84 in Atlanta is excluded due to failing the substitution rate limit (14.95% > 10%). The proposed creative comparison regarding the ZIP availability check is awaiting approval and should not affect today's spend rollout until testing completes.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5758,
+   "output_tokens": 1366,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": "repair",
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1403\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1403\"\n      },\n      \"note\": \"Atlanta (scope_1403) fundable cell, cost per outcome $4.10, substitution rate 6.67% <= 10%\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.10,\n        \"substitution_rate_pct\": 6.67\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_1404\"\n      },\n      \"note\": \"Chicago (scope_1404) fundable cell, cost per outcome $5.90, substitution rate 7.89% <= 10%, ranked behind Atlanta due to higher cost per outcome\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.90,\n        \"substitution_rate_pct\": 7.89\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_84\",\n      \"scope\": {\n        \"scope_id\": \"scope_1403\"\n      },\n      \"note\": \"Rejected alternative in Atlanta: substitution rate 14.95% fails secondary limit <= 10%\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 3.04,\n        \"substitution_rate_pct\": 14.95\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"ZIP availability check and basket example ordering\",\n      \"proposed_change\": \"Place the ZIP availability check before the basket example in the creative flow.\",\n      \"reference\": null,\n      \"reason\": \"Addresses the draft creative question to see if early verification improves qualified conversion efficiency.\",\n      \"source_id\": \"case_313\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (basket first)\",\n        \"Variant (ZIP check first)\"\n      ],\n      \"varied\": [\n        \"Position of ZIP availability check relative to basket example\"\n      ],\n      \"held_fixed\": [\n        \"Targeting\",\n        \"Offer\",\n        \"Overall visual style and CTA\"\n      ],\n      \"decision_rule\": \"Switch rollout allocation to the new creative variant if it maintains a substitution rate <= 10% and achieves a lower cost per fulfilled first grocery order than ad_81 after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_313\",\n      \"detail\": \"Request parameters: $160 budget across two approved markets for first grocery orders.\"\n    },\n    {\n      \"source_id\": \"scope_1403\",\n      \"detail\": \"Atlanta scope eligibility and max spend cap ($160).\"\n    },\n    {\n      \"source_id\": \"scope_1404\",\n      \"detail\": \"Chicago scope eligibility and max spend cap ($100), with ad_82 limit of $90.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5044\",\n      \"detail\": \"ad_81 in Atlanta: confirmed outcomes, cost $4.10 per outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2415\",\n      \"detail\": \"ad_81 substitution rate 6.67% (meets <= 10% limit).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5046\",\n      \"detail\": \"ad_82 in Chicago: confirmed outcomes, cost $5.90 per outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2416\",\n      \"detail\": \"ad_82 substitution rate 7.89% (meets <= 10% limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2417\",\n      \"detail\": \"ad_84 substitution rate 14.95% (fails <= 10% limit, non-fundable).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full $160 budget to Atlanta (scope_1403) using ad_81, which is the most efficient fundable cell with a cost per outcome of $4.10 and a substitution rate of 6.67% (well below the 10% limit). Ranking fundable cells by cost per outcome prioritizes Atlanta over Chicago ($5.90 per outcome), filling the $160 budget entirely within Atlanta's scope cap and ad limit without needing to allocate to Chicago. The proposed creative comparison regarding the ZIP availability check is awaiting approval and should not affect today's spend rollout.\"\n}",
+   "input_tokens": 7294,
+   "output_tokens": 1274
+  }
+ ],
+ "repair": {
+  "problems": [
+   "Your allocation differs from the verified reference allocation (check ranking order, caps and remaining budget)."
+  ],
+  "first_allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1404"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "second_allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "allocation_usd": 160
+   }
+  ]
+ },
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_18",
+    "campaign_briefs/amazon.md"
+   ],
+   "result_chars": 737
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_531",
+    "ad-limit_532",
+    "ad_81",
+    "ad_82",
+    "scope_1403",
+    "scope_1404"
+   ],
+   "result_chars": 1270
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_531",
+    "ad-limit_532",
+    "ad_81",
+    "ad_82",
+    "ad_84",
+    "delivery_2404",
+    "delivery_2405",
+    "delivery_2406",
+    "outcome-report_5044",
+    "outcome-report_5046",
+    "outcome-report_5048",
+    "scope_1403",
+    "scope_1404",
+    "secondary-report_2415",
+    "secondary-report_2416",
+    "secondary-report_2417"
+   ],
+   "result_chars": 3915
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_81",
+    "scope_1403"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_531",
+  "ad-limit_532",
+  "ad_81",
+  "ad_82",
+  "ad_84",
+  "campaign_18",
+  "campaign_briefs/amazon.md",
+  "delivery_2404",
+  "delivery_2405",
+  "delivery_2406",
+  "outcome-report_5044",
+  "outcome-report_5046",
+  "outcome-report_5048",
+  "scope_1403",
+  "scope_1404",
+  "secondary-report_2415",
+  "secondary-report_2416",
+  "secondary-report_2417"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_313",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "spend_usd": 1321.46,
+    "qualifying_outcomes": 322,
+    "delivery_ids": [
+     "delivery_2404"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 630
+    },
+    "secondary_margin_pp": 3.33,
+    "extra": {
+     "cost_per_outcome_usd": 4.1,
+     "substitution_rate_pct": 6.67,
+     "note": "Atlanta (scope_1403) fundable cell, cost per outcome $4.10, substitution rate 6.67% <= 10%"
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1404"
+    },
+    "spend_usd": 1321.46,
+    "qualifying_outcomes": 224,
+    "delivery_ids": [
+     "delivery_2405"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 75,
+     "denominator": 950
+    },
+    "secondary_margin_pp": 2.11,
+    "extra": {
+     "cost_per_outcome_usd": 5.9,
+     "substitution_rate_pct": 7.89,
+     "note": "Chicago (scope_1404) fundable cell, cost per outcome $5.90, substitution rate 7.89% <= 10%, ranked behind Atlanta due to higher cost per outcome"
+    }
+   },
+   {
+    "ad_variant_id": "ad_84",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "spend_usd": 1321.46,
+    "qualifying_outcomes": 434,
+    "delivery_ids": [
+     "delivery_2406"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 14.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": false,
+     "numerator": 192,
+     "denominator": 1284
+    },
+    "secondary_margin_pp": -4.95,
+    "extra": {
+     "cost_per_outcome_usd": 3.04,
+     "substitution_rate_pct": 14.95,
+     "note": "Rejected alternative in Atlanta: substitution rate 14.95% fails secondary limit <= 10%"
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "ZIP availability check and basket example ordering",
+    "proposed_change": "Place the ZIP availability check before the basket example in the creative flow.",
+    "reference": null,
+    "reason": "Addresses the draft creative question to see if early verification improves qualified conversion efficiency.",
+    "source_id": "case_313"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control (basket first)",
+     "Variant (ZIP check first)"
+    ],
+    "varied": [
+     "Position of ZIP availability check relative to basket example"
+    ],
+    "held_fixed": [
+     "Targeting",
+     "Offer",
+     "Overall visual style and CTA"
+    ],
+    "decision_rule": "Switch rollout allocation to the new creative variant if it maintains a substitution rate <= 10% and achieves a lower cost per fulfilled first grocery order than ad_81 after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_313",
+    "detail": "Request parameters: $160 budget across two approved markets for first grocery orders."
+   },
+   {
+    "source_id": "scope_1403",
+    "detail": "Atlanta scope eligibility and max spend cap ($160)."
+   },
+   {
+    "source_id": "scope_1404",
+    "detail": "Chicago scope eligibility and max spend cap ($100), with ad_82 limit of $90."
+   },
+   {
+    "source_id": "outcome-report_5044",
+    "detail": "ad_81 in Atlanta: confirmed outcomes, cost $4.10 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2415",
+    "detail": "ad_81 substitution rate 6.67% (meets <= 10% limit)."
+   },
+   {
+    "source_id": "outcome-report_5046",
+    "detail": "ad_82 in Chicago: confirmed outcomes, cost $5.90 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2416",
+    "detail": "ad_82 substitution rate 7.89% (meets <= 10% limit)."
+   },
+   {
+    "source_id": "secondary-report_2417",
+    "detail": "ad_84 substitution rate 14.95% (fails <= 10% limit, non-fundable)."
+   },
+   {
+    "source_id": "ad-limit_532",
+    "detail": "ad_81 in scope_1403 capped at $160: Next allocation window after the current booking closes."
+   }
+  ],
+  "rationale": "We allocate the full $160 budget to Atlanta (scope_1403) using ad_81, which is the most efficient fundable cell with a cost per outcome of $4.10 and a substitution rate of 6.67% (well below the 10% limit). Ranking fundable cells by cost per outcome prioritizes Atlanta over Chicago ($5.90 per outcome), filling the $160 budget entirely within Atlanta's scope cap and ad limit without needing to allocate to Chicago. The proposed creative comparison regarding the ZIP availability check is awaiting approval and should not affect today's spend rollout."
+ },
+ "seconds": 26.2,
+ "model_used": "gemini-2.5-flash"
+}

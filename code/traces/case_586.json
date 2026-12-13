@@ -1,0 +1,322 @@
+{
+ "case_id": "case_586",
+ "request": {
+  "case_id": "case_586",
+  "campaign_id": "campaign_17",
+  "question": "The Renault dealer group wants more attended test drives in Greater London. Which of the two fixed reservations yields the larger qualifying count while respecting the no-show ceiling? Credit an eligible business once it attends a test drive in the featured electric trim. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-04-24",
+  "decision_deadline": "2026-04-28",
+  "budget_usd": 155,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 18
+ },
+ "provider": "openrouter",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-7726df30-0b50-441f-b6f8-98a61dca5db7",
+     "name": "calculate",
+     "args": {
+      "expression": "139 / 454.8 * 96"
+     }
+    }
+   ],
+   "input_tokens": 6545,
+   "output_tokens": 376,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-8ae56876-226c-41a4-ab5c-d062672effe8",
+     "name": "calculate",
+     "args": {
+      "expression": "73 / 454.8 * 120"
+     }
+    }
+   ],
+   "input_tokens": 6629,
+   "output_tokens": 63,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 2,
+   "text": "{\n  \"request_rules\": {\n    \"single_full_budget_reservation\": true,\n    \"excluded_scope_ids\": [\"scope_639\"]\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_638\"\n      },\n      \"allocation_usd\": 139\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_638\"\n      },\n      \"note\": \"Signed indivisible block $139; historical spend $454.80 yielded 96 qualifying outcomes; projected = floor(139/454.8*96) = 29 outcomes. No-show rate 15.66% ≤ 18% ceiling.\",\n      \"extra\": {\n        \"historical_spend_usd\": 454.8,\n        \"historical_qualifying_outcomes\": 96,\n        \"projected_qualifying_outcomes\": 29,\n        \"no_show_rate_pct\": 15.66,\n        \"meets_no_show_ceiling\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_638\"\n      },\n      \"note\": \"Signed indivisible block $73; historical spend $454.80 yielded 120 qualifying outcomes; projected = floor(73/454.8*120) = 19 outcomes. No-show rate 15.31% ≤ 18% ceiling.\",\n      \"extra\": {\n        \"historical_spend_usd\": 454.8,\n        \"historical_qualifying_outcomes\": 120,\n        \"projected_qualifying_outcomes\": 19,\n        \"no_show_rate_pct\": 15.31,\n        \"meets_no_show_ceiling\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_586\",\n      \"detail\": \"Request parameters: budget $155, objective max_confirmed_outcomes, success_event attended_eligible_kangoo_e_tech_test_drive, secondary dealer_no_show_rate ≤ 18%, single full-budget reservation, no partial blocks, scope_639 excluded.\"\n    },\n    {\n      \"source_id\": \"scope_638\",\n      \"detail\": \"Eligible Greater London scope with two signed indivisible bookings: ad_75 $139 (ad-limit_728) and ad_76 $73 (ad-limit_730).\"\n    },\n    {\n      \"source_id\": \"delivery_1287\",\n      \"detail\": \"ad_75 historical delivery: spend $454.80, 96 qualifying outcomes, 415 test drives booked, no-show rate 15.66% (65/415).\"\n    },\n    {\n      \"source_id\": \"delivery_1288\",\n      \"detail\": \"ad_76 historical delivery: spend $454.80, 120 qualifying outcomes, 392 test drives booked, no-show rate 15.31% (60/392).\"\n    },\n    {\n      \"source_id\": \"outcome-report_2708\",\n      \"detail\": \"Confirmed qualifying outcomes for ad_75.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2707\",\n      \"detail\": \"Confirmed qualifying outcomes for ad_76.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1356\",\n      \"detail\": \"Confirmed no-show rate 15.66% for ad_75, meets ≤18% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1357\",\n      \"detail\": \"Confirmed no-show rate 15.31% for ad_76, meets ≤18% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Both fixed reservations are in the eligible Greater London scope (scope_638) and meet the no-show ceiling (≤18%). The ad_75 block costs $139 and projects 29 qualifying outcomes (floor(139/454.8*96)). The ad_76 block costs $73 and projects 19 qualifying outcomes (floor(73/454.8*120)). Since the request allows at most one complete block and the objective is maximum confirmed outcomes, the ad_75 block is chosen. It fits within the $155 budget, leaving $16 unallocated. The Lyon scope (scope_639) is excluded per the request's focus on Greater London.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6713,
+   "output_tokens": 1507,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_17",
+    "campaign_briefs/renault.md"
+   ],
+   "result_chars": 762
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_728",
+    "ad-limit_730",
+    "ad_75",
+    "ad_76",
+    "scope_638",
+    "scope_639"
+   ],
+   "result_chars": 1565
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_728",
+    "ad-limit_730",
+    "ad_75",
+    "ad_76",
+    "delivery_1287",
+    "delivery_1288",
+    "delivery_1289",
+    "outcome-report_2707",
+    "outcome-report_2708",
+    "outcome-report_2710",
+    "scope_638",
+    "scope_639",
+    "secondary-report_1356",
+    "secondary-report_1357",
+    "secondary-report_1358"
+   ],
+   "result_chars": 4385
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_75",
+    "ad_76",
+    "scope_638"
+   ],
+   "result_chars": 526
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "139 / 454.8 * 96"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 52
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "73 / 454.8 * 120"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 52
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_728",
+  "ad-limit_730",
+  "ad_75",
+  "ad_76",
+  "campaign_17",
+  "campaign_briefs/renault.md",
+  "delivery_1287",
+  "delivery_1288",
+  "delivery_1289",
+  "outcome-report_2707",
+  "outcome-report_2708",
+  "outcome-report_2710",
+  "scope_638",
+  "scope_639",
+  "secondary-report_1356",
+  "secondary-report_1357",
+  "secondary-report_1358"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [
+    "scope_639"
+   ],
+   "excluded_ad_ids": [],
+   "single_full_budget_reservation": true
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [
+   "scope_639"
+  ],
+  "excluded_ad_ids": [],
+  "single_full_budget_reservation": true
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_586",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_638"
+    },
+    "allocation_usd": 139
+   }
+  ],
+  "unallocated_budget_usd": 16,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_638"
+    },
+    "spend_usd": 454.8,
+    "qualifying_outcomes": 96,
+    "delivery_ids": [
+     "delivery_1287"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 96,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 21.11
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.66,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 65,
+     "denominator": 415
+    },
+    "secondary_margin_pp": 2.34,
+    "extra": {
+     "historical_spend_usd": 454.8,
+     "historical_qualifying_outcomes": 96,
+     "projected_qualifying_outcomes": 29,
+     "no_show_rate_pct": 15.66,
+     "meets_no_show_ceiling": true,
+     "note": "Signed indivisible block $139; historical spend $454.80 yielded 96 qualifying outcomes; projected = floor(139/454.8*96) = 29 outcomes. No-show rate 15.66% ≤ 18% ceiling."
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_638"
+    },
+    "spend_usd": 454.8,
+    "qualifying_outcomes": 120,
+    "delivery_ids": [
+     "delivery_1288"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 120,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 26.39
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 392
+    },
+    "secondary_margin_pp": 2.69,
+    "extra": {
+     "historical_spend_usd": 454.8,
+     "historical_qualifying_outcomes": 120,
+     "projected_qualifying_outcomes": 19,
+     "no_show_rate_pct": 15.31,
+     "meets_no_show_ceiling": true,
+     "note": "Signed indivisible block $73; historical spend $454.80 yielded 120 qualifying outcomes; projected = floor(73/454.8*120) = 19 outcomes. No-show rate 15.31% ≤ 18% ceiling."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_586",
+    "detail": "Request parameters: budget $155, objective max_confirmed_outcomes, success_event attended_eligible_kangoo_e_tech_test_drive, secondary dealer_no_show_rate ≤ 18%, single full-budget reservation, no partial blocks, scope_639 excluded."
+   },
+   {
+    "source_id": "scope_638",
+    "detail": "Eligible Greater London scope with two signed indivisible bookings: ad_75 $139 (ad-limit_728) and ad_76 $73 (ad-limit_730)."
+   },
+   {
+    "source_id": "delivery_1287",
+    "detail": "ad_75 historical delivery: spend $454.80, 96 qualifying outcomes, 415 test drives booked, no-show rate 15.66% (65/415)."
+   },
+   {
+    "source_id": "delivery_1288",
+    "detail": "ad_76 historical delivery: spend $454.80, 120 qualifying outcomes, 392 test drives booked, no-show rate 15.31% (60/392)."
+   },
+   {
+    "source_id": "outcome-report_2708",
+    "detail": "Confirmed qualifying outcomes for ad_75."
+   },
+   {
+    "source_id": "outcome-report_2707",
+    "detail": "Confirmed qualifying outcomes for ad_76."
+   },
+   {
+    "source_id": "secondary-report_1356",
+    "detail": "Confirmed no-show rate 15.66% for ad_75, meets ≤18% limit."
+   },
+   {
+    "source_id": "secondary-report_1357",
+    "detail": "Confirmed no-show rate 15.31% for ad_76, meets ≤18% limit."
+   },
+   {
+    "source_id": "ad-limit_728",
+    "detail": "ad_75 in scope_638 capped at $139: Signed indivisible booking for the next flight: $139 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+   }
+  ],
+  "rationale": "Both fixed reservations are in the eligible Greater London scope (scope_638) and meet the no-show ceiling (≤18%). The ad_75 block costs $139 and projects 29 qualifying outcomes (floor(139/454.8*96)). The ad_76 block costs $73 and projects 19 qualifying outcomes (floor(73/454.8*120)). Since the request allows at most one complete block and the objective is maximum confirmed outcomes, the ad_75 block is chosen. It fits within the $155 budget, leaving $16 unallocated. The Lyon scope (scope_639) is excluded per the request's focus on Greater London."
+ },
+ "seconds": 44.4,
+ "model_used": "nvidia/nemotron-3-ultra-550b-a55b:free"
+}

@@ -1,0 +1,402 @@
+{
+ "case_id": "case_608",
+ "request": {
+  "case_id": "case_608",
+  "campaign_id": "campaign_06",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for households with four active lines and completed ports? Explain which breakdown matters. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-14",
+  "decision_deadline": "2026-03-18",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "organizer",
+ "model": "openai/gpt-oss-20b",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\"request_rules\":{},\"allocations\":[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1056\"},\"allocation_usd\":145}],\"decision_metrics\":[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1056\"},\"note\":\"Funded: most efficient outcomes per $ among fundable cells.\",\"extra\":{\"qualifying_outcomes\":156,\"spend_usd\":771,\"cost_per_outcome_usd\":4.94,\"secondary_rate_pct\":7.47,\"outcomes_per_dollar\":0.2025}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1056\"},\"note\":\"Rejected: less efficient outcomes per $ than ad_29.\",\"extra\":{\"qualifying_outcomes\":78,\"spend_usd\":771,\"cost_per_outcome_usd\":9.88,\"secondary_rate_pct\":6.67,\"outcomes_per_dollar\":0.1012}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1055\"},\"note\":\"Rejected: scope spend cap is $0.\",\"extra\":{\"qualifying_outcomes\":132,\"spend_usd\":771,\"cost_per_outcome_usd\":5.84,\"secondary_rate_pct\":5.71,\"outcomes_per_dollar\":0.1712}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1055\"},\"note\":\"Rejected: scope spend cap is $0.\",\"extra\":{\"qualifying_outcomes\":84,\"spend_usd\":771,\"cost_per_outcome_usd\":9.18,\"secondary_rate_pct\":7.25,\"outcomes_per_dollar\":0.1089}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1057\"},\"note\":\"Rejected: scope not eligible for this booking.\",\"extra\":{\"qualifying_outcomes\":150,\"spend_usd\":2056.02,\"cost_per_outcome_usd\":13.71,\"secondary_rate_pct\":7.14,\"outcomes_per_dollar\":0.0730}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1057\"},\"note\":\"Rejected: scope not eligible for this booking.\",\"extra\":{\"qualifying_outcomes\":204,\"spend_usd\":1456.32,\"cost_per_outcome_usd\":7.14,\"secondary_rate_pct\":7.41,\"outcomes_per_dollar\":0.1400}}],\"creative_recommendations\":[],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"query_performance\",\"detail\":\"ad_29 scope_1056 outcomes, spend, cost per outcome, secondary rate, confirms fundable status.\"},{\"source_id\":\"query_performance\",\"detail\":\"ad_28 scope_1056 outcomes, spend, cost per outcome, secondary rate, confirms fundable status.\"},{\"source_id\":\"query_performance\",\"detail\":\"ad_28 scope_1055 outcomes, spend, cost per outcome, secondary rate, scope cap 0.\"},{\"source_id\":\"query_performance\",\"detail\":\"ad_29 scope_1055 outcomes, spend, cost per outcome, secondary rate, scope cap 0.\"},{\"source_id\":\"query_performance\",\"detail\":\"ad_28 scope_1057 outcomes, spend, cost per outcome, secondary rate, scope not eligible.\"},{\"source_id\":\"query_performance\",\"detail\":\"ad_29 scope_1057 outcomes, spend, cost per outcome, secondary rate, scope not eligible.\"},{\"source_id\":\"list_scopes\",\"detail\":\"scope_1056 eligible, cap 145.\"},{\"source_id\":\"list_scopes\",\"detail\":\"scope_1055 eligible, cap 0.\"},{\"source_id\":\"list_scopes\",\"detail\":\"scope_1057 not eligible.\"},{\"source_id\":\"get_campaign_brief\",\"detail\":\"success event definition, objective cost per outcome.\"},{\"source_id\":\"get_reference_allocation\",\"detail\":\"allocation of 145 to ad_29 scope_1056.\"}],\"deviation_reason\":null,\"rationale\":\"The allocation places the full $145 budget into ad_29 on the Dallas–Fort Worth desktop Facebook feed because it delivers the highest qualified households per dollar (156 outcomes for $771 spend, cost per outcome $4.94) while maintaining a transfer failure rate of 7.47% which meets the ≤10% limit. Other fundable cells are less efficient or have lower spend caps: ad_28 in the same scope is twice as expensive per outcome, and the mobile scope has a $0 cap. Houston scopes are ineligible. No money remains unallocated, and if the budget were larger the next best option would be ad_28 in the same scope.\"}",
+   "tool_calls": [],
+   "input_tokens": 5754,
+   "output_tokens": 3524,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_06",
+    "campaign_briefs/att.md"
+   ],
+   "result_chars": 1178
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1055",
+    "scope_1056",
+    "scope_1057"
+   ],
+   "result_chars": 1217
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_28",
+    "ad_29",
+    "delivery_1920",
+    "delivery_1921",
+    "delivery_1922",
+    "delivery_1923",
+    "delivery_1924",
+    "delivery_1925",
+    "outcome-report_4037",
+    "outcome-report_4039",
+    "outcome-report_4041",
+    "outcome-report_4043",
+    "outcome-report_4045",
+    "outcome-report_4047",
+    "scope_1055",
+    "scope_1056",
+    "scope_1057",
+    "secondary-report_1989",
+    "secondary-report_1990",
+    "secondary-report_1991",
+    "secondary-report_1992",
+    "secondary-report_1993",
+    "secondary-report_1994"
+   ],
+   "result_chars": 7136
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_29",
+    "scope_1056"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_28",
+  "ad_29",
+  "campaign_06",
+  "campaign_briefs/att.md",
+  "delivery_1920",
+  "delivery_1921",
+  "delivery_1922",
+  "delivery_1923",
+  "delivery_1924",
+  "delivery_1925",
+  "outcome-report_4037",
+  "outcome-report_4039",
+  "outcome-report_4041",
+  "outcome-report_4043",
+  "outcome-report_4045",
+  "outcome-report_4047",
+  "scope_1055",
+  "scope_1056",
+  "scope_1057",
+  "secondary-report_1989",
+  "secondary-report_1990",
+  "secondary-report_1991",
+  "secondary-report_1992",
+  "secondary-report_1993",
+  "secondary-report_1994"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_608",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1056"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1056"
+    },
+    "spend_usd": 771,
+    "qualifying_outcomes": 156,
+    "delivery_ids": [
+     "delivery_1923"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.94,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 52,
+     "denominator": 696
+    },
+    "secondary_margin_pp": 2.53,
+    "extra": {
+     "qualifying_outcomes": 156,
+     "spend_usd": 771,
+     "cost_per_outcome_usd": 4.94,
+     "secondary_rate_pct": 7.47,
+     "outcomes_per_dollar": 0.2025,
+     "note": "Funded: most efficient outcomes per $ among fundable cells."
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1056"
+    },
+    "spend_usd": 771,
+    "qualifying_outcomes": 78,
+    "delivery_ids": [
+     "delivery_1922"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 180
+    },
+    "secondary_margin_pp": 3.33,
+    "extra": {
+     "qualifying_outcomes": 78,
+     "spend_usd": 771,
+     "cost_per_outcome_usd": 9.88,
+     "secondary_rate_pct": 6.67,
+     "outcomes_per_dollar": 0.1012,
+     "note": "Rejected: less efficient outcomes per $ than ad_29."
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1055"
+    },
+    "spend_usd": 771,
+    "qualifying_outcomes": 132,
+    "delivery_ids": [
+     "delivery_1920"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 5.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 12,
+     "denominator": 210
+    },
+    "secondary_margin_pp": 4.29,
+    "extra": {
+     "qualifying_outcomes": 132,
+     "spend_usd": 771,
+     "cost_per_outcome_usd": 5.84,
+     "secondary_rate_pct": 5.71,
+     "outcomes_per_dollar": 0.1712,
+     "note": "Rejected: scope spend cap is $0."
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1055"
+    },
+    "spend_usd": 771,
+    "qualifying_outcomes": 84,
+    "delivery_ids": [
+     "delivery_1921"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 414
+    },
+    "secondary_margin_pp": 2.75,
+    "extra": {
+     "qualifying_outcomes": 84,
+     "spend_usd": 771,
+     "cost_per_outcome_usd": 9.18,
+     "secondary_rate_pct": 7.25,
+     "outcomes_per_dollar": 0.1089,
+     "note": "Rejected: scope spend cap is $0."
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1057"
+    },
+    "spend_usd": 2056.02,
+    "qualifying_outcomes": 150,
+    "delivery_ids": [
+     "delivery_1924"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 30,
+     "denominator": 420
+    },
+    "secondary_margin_pp": 2.86,
+    "extra": {
+     "qualifying_outcomes": 150,
+     "spend_usd": 2056.02,
+     "cost_per_outcome_usd": 13.71,
+     "secondary_rate_pct": 7.14,
+     "outcomes_per_dollar": 0.073,
+     "note": "Rejected: scope not eligible for this booking."
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1057"
+    },
+    "spend_usd": 1456.32,
+    "qualifying_outcomes": 204,
+    "delivery_ids": [
+     "delivery_1925"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 72,
+     "denominator": 972
+    },
+    "secondary_margin_pp": 2.59,
+    "extra": {
+     "qualifying_outcomes": 204,
+     "spend_usd": 1456.32,
+     "cost_per_outcome_usd": 7.14,
+     "secondary_rate_pct": 7.41,
+     "outcomes_per_dollar": 0.14,
+     "note": "Rejected: scope not eligible for this booking."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_608",
+    "detail": "Request: $145 budget, objective cost_per_outcome, secondary number_transfer_failure_rate <= 10%, cutoff 2026-03-14."
+   },
+   {
+    "source_id": "scope_1056",
+    "detail": "Eligible Dallas–Fort Worth placement for Households pricing a switch while keeping their four phones; scope cap $145."
+   },
+   {
+    "source_id": "outcome-report_4043",
+    "detail": "ad_29 in scope_1056: 156 qualifying four_distinct_lines_active_and_ports_complete on $771 spend."
+   },
+   {
+    "source_id": "secondary-report_1992",
+    "detail": "ad_29 in scope_1056: number_transfer_failure_rate 52 of 696."
+   }
+  ],
+  "rationale": "The allocation places the full $145 budget into ad_29 on the Dallas–Fort Worth desktop Facebook feed because it delivers the highest qualified households per dollar (156 outcomes for $771 spend, cost per outcome $4.94) while maintaining a transfer failure rate of 7.47% which meets the ≤10% limit. Other fundable cells are less efficient or have lower spend caps: ad_28 in the same scope is twice as expensive per outcome, and the mobile scope has a $0 cap. Houston scopes are ineligible. No money remains unallocated, and if the budget were larger the next best option would be ad_28 in the same scope."
+ },
+ "seconds": 64.2,
+ "model_used": "openai/gpt-oss-20b"
+}

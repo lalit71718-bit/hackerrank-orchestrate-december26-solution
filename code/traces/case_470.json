@@ -1,0 +1,236 @@
+{
+ "case_id": "case_470",
+ "request": {
+  "case_id": "case_470",
+  "campaign_id": "campaign_22",
+  "question": "The Los Angeles CHAGEE pickup campaign has been asked to pay back its own media cost. Compare the signed whole-order contribution for each approved booking and say whether either is worth reserving. Credit one paid and fulfilled featured tiramisu drink order per order ID. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-07-24",
+  "decision_deadline": "2026-07-26",
+  "budget_usd": 135,
+  "objective": "net_value",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": 0.6,
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"incentive_per_outcome_usd\": 0.6,\n    \"single_full_budget_reservation\": true\n  },\n  \"allocations\": [],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_564\"\n      },\n      \"note\": \"Historical performance: 144 outcomes / $988.47 = 0.14568 outcomes/$. Projected outcomes: floor(135 * 0.14568) = 19. Net value: 19 * ($5.85 - $0.60) - $135 = -$35.25.\",\n      \"extra\": {\n        \"projected_outcomes\": 19,\n        \"net_value_usd\": -35.25\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_564\"\n      },\n      \"note\": \"Historical performance: 108 outcomes / $988.47 = 0.10926 outcomes/$. Projected outcomes: floor(135 * 0.10926) = 14. Net value: 14 * ($7.10 - $0.60) - $135 = -$44.00.\",\n      \"extra\": {\n        \"projected_outcomes\": 14,\n        \"net_value_usd\": -44.00\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_470\",\n      \"detail\": \"Request to evaluate full-budget reservations for ad_101 and ad_102 based on net contribution.\"\n    },\n    {\n      \"source_id\": \"ad-limit_740\",\n      \"detail\": \"Signed contribution for ad_101 is $5.85 per order.\"\n    },\n    {\n      \"source_id\": \"ad-limit_742\",\n      \"detail\": \"Signed contribution for ad_102 is $7.10 per order.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2451\",\n      \"detail\": \"Historical outcomes for ad_101 in scope_564.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2452\",\n      \"detail\": \"Historical outcomes for ad_102 in scope_564.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Both ad_101 and ad_102 fail to generate positive net value when projecting outcomes based on historical performance and subtracting the reservation cost and incentives. For ad_101, the projected net value is -$35.25, and for ad_102, it is -$44.00. Since neither reservation offers positive net value, the budget remains unallocated as requested.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6184,
+   "output_tokens": 759,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_22",
+    "campaign_briefs/chagee.md"
+   ],
+   "result_chars": 777
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_740",
+    "ad-limit_741",
+    "ad-limit_742",
+    "ad_101",
+    "ad_102",
+    "scope_564",
+    "scope_565"
+   ],
+   "result_chars": 1645
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_740",
+    "ad-limit_742",
+    "ad_101",
+    "ad_102",
+    "delivery_1172",
+    "delivery_1173",
+    "delivery_1174",
+    "outcome-report_2451",
+    "outcome-report_2452",
+    "outcome-report_2454",
+    "scope_564",
+    "scope_565",
+    "secondary-report_1241",
+    "secondary-report_1242",
+    "secondary-report_1243"
+   ],
+   "result_chars": 4675
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 358
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_740",
+  "ad-limit_741",
+  "ad-limit_742",
+  "ad_101",
+  "ad_102",
+  "campaign_22",
+  "campaign_briefs/chagee.md",
+  "delivery_1172",
+  "delivery_1173",
+  "delivery_1174",
+  "outcome-report_2451",
+  "outcome-report_2452",
+  "outcome-report_2454",
+  "scope_564",
+  "scope_565",
+  "secondary-report_1241",
+  "secondary-report_1242",
+  "secondary-report_1243"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "incentive_per_outcome_usd": 0.6,
+   "single_full_budget_reservation": true
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "incentive_per_outcome_usd": 0.6,
+  "single_full_budget_reservation": true
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_470",
+  "allocations_json": [],
+  "unallocated_budget_usd": 135,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_564"
+    },
+    "spend_usd": 988.47,
+    "qualifying_outcomes": 144,
+    "delivery_ids": [
+     "delivery_1173"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": -1.0874,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": -1074.87
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.19,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 54,
+     "denominator": 873
+    },
+    "secondary_margin_pp": 1.81,
+    "extra": {
+     "projected_outcomes": 19,
+     "net_value_usd": -35.25,
+     "note": "Historical performance: 144 outcomes / $988.47 = 0.14568 outcomes/$. Projected outcomes: floor(135 * 0.14568) = 19. Net value: 19 * ($5.85 - $0.60) - $135 = -$35.25."
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_564"
+    },
+    "spend_usd": 988.47,
+    "qualifying_outcomes": 108,
+    "delivery_ids": [
+     "delivery_1172"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": -1.0656,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": -1053.27
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 595
+    },
+    "secondary_margin_pp": 2.12,
+    "extra": {
+     "projected_outcomes": 14,
+     "net_value_usd": -44.0,
+     "note": "Historical performance: 108 outcomes / $988.47 = 0.10926 outcomes/$. Projected outcomes: floor(135 * 0.10926) = 14. Net value: 14 * ($7.10 - $0.60) - $135 = -$44.00."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_470",
+    "detail": "Request to evaluate full-budget reservations for ad_101 and ad_102 based on net contribution."
+   },
+   {
+    "source_id": "ad-limit_740",
+    "detail": "Signed contribution for ad_101 is $5.85 per order."
+   },
+   {
+    "source_id": "ad-limit_742",
+    "detail": "Signed contribution for ad_102 is $7.10 per order."
+   },
+   {
+    "source_id": "outcome-report_2451",
+    "detail": "Historical outcomes for ad_101 in scope_564."
+   },
+   {
+    "source_id": "outcome-report_2452",
+    "detail": "Historical outcomes for ad_102 in scope_564."
+   }
+  ],
+  "rationale": "Both ad_101 and ad_102 fail to generate positive net value when projecting outcomes based on historical performance and subtracting the reservation cost and incentives. For ad_101, the projected net value is -$35.25, and for ad_102, it is -$44.00. Since neither reservation offers positive net value, the budget remains unallocated as requested."
+ },
+ "seconds": 5.9,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,469 @@
+{
+ "case_id": "case_72",
+ "request": {
+  "case_id": "case_72",
+  "campaign_id": "campaign_19",
+  "question": "Can we use Meesho to set an engagement target for the next creative test? Which client spend still makes sense for first paid delivered eligible app orders? Use delivery_1984 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-21",
+  "decision_deadline": "2026-11-24",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_14029346403041953112",
+     "name": "get_video_segments",
+     "args": {}
+    },
+    {
+     "id": "call_14029346403041955253",
+     "name": "get_peer_ads",
+     "args": {}
+    },
+    {
+     "id": "call_14029346403041953298",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_85"
+     }
+    },
+    {
+     "id": "call_14029346403041955439",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_86"
+     }
+    }
+   ],
+   "input_tokens": 5507,
+   "output_tokens": 66,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call_11155947119652658113",
+     "name": "calculate",
+     "args": {
+      "expression": "7868 / 312970"
+     }
+    }
+   ],
+   "input_tokens": 8342,
+   "output_tokens": 25,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": 2,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\",\n        \"region\": \"Hyderabad\",\n        \"channel\": \"facebook_feed\"\n      },\n      \"note\": \"Most efficient fundable cell for first-order app shoppers in Hyderabad, delivering at $5.23 per outcome with a 6.25% delivery failure rate (well within the <=10% limit).\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.23,\n        \"delivery_failure_rate_pct\": 6.25,\n        \"spend_usd\": 768.74,\n        \"qualifying_outcomes\": 147\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\",\n        \"region\": \"Hyderabad\",\n        \"channel\": \"facebook_feed\"\n      },\n      \"note\": \"Higher cost per outcome ($6.46) than ad_85 ($5.23); left unfunded as the $120 budget is exhausted by ad_85.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 6.46,\n        \"delivery_failure_rate_pct\": 6.9,\n        \"spend_usd\": 768.74,\n        \"qualifying_outcomes\": 119\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_1098\",\n        \"region\": \"Pune\",\n        \"channel\": \"facebook_feed\"\n      },\n      \"note\": \"Pune scope is ineligible (eligible=0) for this request and cannot be booked.\",\n      \"extra\": {\n        \"eligible\": 0,\n        \"cost_per_outcome_usd\": 4.17,\n        \"delivery_failure_rate_pct\": 7.69\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"Ad copy and visual hook\",\n      \"proposed_change\": \"Incorporate explicit welcome pricing or a specific discount percentage (such as 'up to 35% off') inspired by the Meesho peer creative to lift initial engagement and conversion rates.\",\n      \"reference\": \"Meesho ad_91 copy: 'Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns'\",\n      \"reason\": \"Peer delivery_1984 (Meesho) achieved an interaction/engagement rate of 2.51% (7,868 interactions across 312,970 impressions) in Hyderabad using prominent value propositions, providing a clear benchmark for setting engagement targets.\",\n      \"source_id\": \"delivery_1984\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Flipkart Standard Copy (ad_85)\",\n        \"Meesho-Inspired Value Copy\"\n      ],\n      \"varied\": [\n        \"Ad copy featuring explicit percentage discount and fulfillment benefits\"\n      ],\n      \"held_fixed\": [\n        \"Scope (scope_1097)\",\n        \"Placement (Facebook Feed)\",\n        \"Target Audience (First-time app shoppers browsing clothes)\"\n      ],\n      \"decision_rule\": \"Switch to the Meesho-inspired value copy if cost per first paid delivered eligible app order decreases below $5.23 and the first-order delivery failure rate stays <= 10% after settling.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_72\",\n      \"detail\": \"Request budget of $120, objective cost_per_outcome, success_event first_paid_delivered_eligible_app_order, and secondary metric first_order_delivery_failure_rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_1097\",\n      \"detail\": \"Eligible Hyderabad mobile iOS scope with max spend cap of $120.\"\n    },\n    {\n      \"source_id\": \"scope_1098\",\n      \"detail\": \"Pune Android scope with eligibility set to 0.\"\n    },\n    {\n      \"source_id\": \"delivery_1981\",\n      \"detail\": \"Performance data for ad_85 in scope_1097: $5.23 cost per outcome, 6.25% delivery failure rate, 147 confirmed qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"delivery_1982\",\n      \"detail\": \"Performance data for ad_86 in scope_1097: $6.46 cost per outcome, 6.90% delivery failure rate, 119 confirmed qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"delivery_1984\",\n      \"detail\": \"Meesho peer reference extract showing 7,868 interactions and 154 qualifying outcomes in Hyderabad.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full $120 budget to ad_85 in scope_1097 (Hyderabad) as it delivers the most efficient cost per qualifying outcome ($5.23) while maintaining a delivery failure rate of 6.25%, comfortably below the 10% ceiling. Ad_86 in scope_1097 is less efficient ($6.46 per outcome) and Pune scope_1098 is ineligible. Using Meesho reference delivery_1984, engagement can be targeted at an interaction rate of ~2.51%, and we recommend incorporating explicit discount messaging inspired by peer ad_91 for future creative tests.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 8406,
+   "output_tokens": 1488,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_19",
+    "campaign_briefs/flipkart.md"
+   ],
+   "result_chars": 755
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1097",
+    "scope_1098"
+   ],
+   "result_chars": 828
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_85",
+    "ad_86",
+    "delivery_1981",
+    "delivery_1982",
+    "delivery_1983",
+    "outcome-report_4163",
+    "outcome-report_4165",
+    "outcome-report_4167",
+    "scope_1097",
+    "scope_1098",
+    "secondary-report_2047",
+    "secondary-report_2048",
+    "secondary-report_2049"
+   ],
+   "result_chars": 3715
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_85",
+    "scope_1097"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {},
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 14
+  },
+  {
+   "tool": "get_peer_ads",
+   "args": {},
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_88",
+    "ad_91",
+    "delivery_1984",
+    "delivery_2187",
+    "delivery_734",
+    "delivery_735",
+    "delivery_736",
+    "delivery_737",
+    "outcome-report_1069",
+    "outcome-report_1070",
+    "outcome-report_1071",
+    "outcome-report_1072",
+    "outcome-report_1073",
+    "outcome-report_1074",
+    "outcome-report_1075",
+    "outcome-report_1076",
+    "outcome-report_4169",
+    "outcome-report_4170",
+    "outcome-report_4594",
+    "outcome-report_4595",
+    "scope_1096",
+    "scope_1242",
+    "scope_271",
+    "scope_272",
+    "scope_273",
+    "scope_274",
+    "secondary-report_596",
+    "secondary-report_597",
+    "secondary-report_598",
+    "secondary-report_599"
+   ],
+   "result_chars": 5799
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_85"
+   ],
+   "result_chars": 1189
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_86"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_86"
+   ],
+   "result_chars": 1320
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "7868 / 312970"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 48
+  }
+ ],
+ "retrieved_ids": [
+  "ad_85",
+  "ad_86",
+  "ad_88",
+  "ad_91",
+  "campaign_19",
+  "campaign_briefs/flipkart.md",
+  "delivery_1981",
+  "delivery_1982",
+  "delivery_1983",
+  "delivery_1984",
+  "delivery_2187",
+  "delivery_734",
+  "delivery_735",
+  "delivery_736",
+  "delivery_737",
+  "outcome-report_1069",
+  "outcome-report_1070",
+  "outcome-report_1071",
+  "outcome-report_1072",
+  "outcome-report_1073",
+  "outcome-report_1074",
+  "outcome-report_1075",
+  "outcome-report_1076",
+  "outcome-report_4163",
+  "outcome-report_4165",
+  "outcome-report_4167",
+  "outcome-report_4169",
+  "outcome-report_4170",
+  "outcome-report_4594",
+  "outcome-report_4595",
+  "scope_1096",
+  "scope_1097",
+  "scope_1098",
+  "scope_1242",
+  "scope_271",
+  "scope_272",
+  "scope_273",
+  "scope_274",
+  "secondary-report_2047",
+  "secondary-report_2048",
+  "secondary-report_2049",
+  "secondary-report_596",
+  "secondary-report_597",
+  "secondary-report_598",
+  "secondary-report_599"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_72",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1097"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1097"
+    },
+    "spend_usd": 768.74,
+    "qualifying_outcomes": 147,
+    "delivery_ids": [
+     "delivery_1981"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 14,
+     "denominator": 224
+    },
+    "secondary_margin_pp": 3.75,
+    "extra": {
+     "cost_per_outcome_usd": 5.23,
+     "delivery_failure_rate_pct": 6.25,
+     "spend_usd": 768.74,
+     "qualifying_outcomes": 147,
+     "note": "Most efficient fundable cell for first-order app shoppers in Hyderabad, delivering at $5.23 per outcome with a 6.25% delivery failure rate (well within the <=10% limit)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1097"
+    },
+    "spend_usd": 768.74,
+    "qualifying_outcomes": 119,
+    "delivery_ids": [
+     "delivery_1982"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 6.9,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 406
+    },
+    "secondary_margin_pp": 3.1,
+    "extra": {
+     "cost_per_outcome_usd": 6.46,
+     "delivery_failure_rate_pct": 6.9,
+     "spend_usd": 768.74,
+     "qualifying_outcomes": 119,
+     "note": "Higher cost per outcome ($6.46) than ad_85 ($5.23); left unfunded as the $120 budget is exhausted by ad_85."
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1098"
+    },
+    "spend_usd": 905.38,
+    "qualifying_outcomes": 217,
+    "delivery_ids": [
+     "delivery_1983"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 63,
+     "denominator": 819
+    },
+    "secondary_margin_pp": 2.31,
+    "extra": {
+     "eligible": 0,
+     "cost_per_outcome_usd": 4.17,
+     "delivery_failure_rate_pct": 7.69,
+     "note": "Pune scope is ineligible (eligible=0) for this request and cannot be booked."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "element": "Ad copy and visual hook",
+    "proposed_change": "Incorporate explicit welcome pricing or a specific discount percentage (such as 'up to 35% off') inspired by the Meesho peer creative to lift initial engagement and conversion rates.",
+    "reference": "Meesho ad_91 copy: 'Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns'",
+    "reason": "Peer delivery_1984 (Meesho) achieved an interaction/engagement rate of 2.51% (7,868 interactions across 312,970 impressions) in Hyderabad using prominent value propositions, providing a clear benchmark for setting engagement targets.",
+    "source_id": "delivery_1984"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Flipkart Standard Copy (ad_85)",
+     "Meesho-Inspired Value Copy"
+    ],
+    "varied": [
+     "Ad copy featuring explicit percentage discount and fulfillment benefits"
+    ],
+    "held_fixed": [
+     "Scope (scope_1097)",
+     "Placement (Facebook Feed)",
+     "Target Audience (First-time app shoppers browsing clothes)"
+    ],
+    "decision_rule": "Switch to the Meesho-inspired value copy if cost per first paid delivered eligible app order decreases below $5.23 and the first-order delivery failure rate stays <= 10% after settling."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_72",
+    "detail": "Request budget of $120, objective cost_per_outcome, success_event first_paid_delivered_eligible_app_order, and secondary metric first_order_delivery_failure_rate <= 10%."
+   },
+   {
+    "source_id": "scope_1097",
+    "detail": "Eligible Hyderabad mobile iOS scope with max spend cap of $120."
+   },
+   {
+    "source_id": "scope_1098",
+    "detail": "Pune Android scope with eligibility set to 0."
+   },
+   {
+    "source_id": "delivery_1981",
+    "detail": "Performance data for ad_85 in scope_1097: $5.23 cost per outcome, 6.25% delivery failure rate, 147 confirmed qualifying outcomes."
+   },
+   {
+    "source_id": "delivery_1982",
+    "detail": "Performance data for ad_86 in scope_1097: $6.46 cost per outcome, 6.90% delivery failure rate, 119 confirmed qualifying outcomes."
+   },
+   {
+    "source_id": "delivery_1984",
+    "detail": "Meesho peer reference extract showing 7,868 interactions and 154 qualifying outcomes in Hyderabad."
+   },
+   {
+    "source_id": "outcome-report_4163",
+    "detail": "ad_85 in scope_1097: 147 qualifying first_paid_delivered_eligible_app_order on $768.74 spend."
+   },
+   {
+    "source_id": "secondary-report_2047",
+    "detail": "ad_85 in scope_1097: first_order_delivery_failure_rate 14 of 224."
+   }
+  ],
+  "rationale": "We allocate the full $120 budget to ad_85 in scope_1097 (Hyderabad) as it delivers the most efficient cost per qualifying outcome ($5.23) while maintaining a delivery failure rate of 6.25%, comfortably below the 10% ceiling. Ad_86 in scope_1097 is less efficient ($6.46 per outcome) and Pune scope_1098 is ineligible. Using Meesho reference delivery_1984, engagement can be targeted at an interaction rate of ~2.51%, and we recommend incorporating explicit discount messaging inspired by peer ad_91 for future creative tests."
+ },
+ "seconds": 39.6,
+ "model_used": "gemini-2.5-flash"
+}

@@ -1,0 +1,297 @@
+{
+ "case_id": "case_474",
+ "request": {
+  "case_id": "case_474",
+  "campaign_id": "campaign_26",
+  "question": "Review the A/B report for net contribution from retained Coastal Collection orders. Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-20",
+  "decision_deadline": "2026-06-23",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": 42,
+  "incentive_cost_usd": null,
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"scope\": {\n        \"scope_id\": \"scope_231\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"scope\": {\n        \"scope_id\": \"scope_231\",\n        \"region\": \"New York\"\n      },\n      \"note\": \"Treatment ad variant (ad_182) from A/B test ab-test_474 with updated caption. Delivers superior net value per USD (10.51) while keeping the return rate (7.53%) safely below the 8% limit.\",\n      \"extra\": {\n        \"net_contribution_usd\": 6749.68,\n        \"gross_value_usd\": 7392.0,\n        \"spend_usd\": 642.32,\n        \"qualifying_outcomes\": 176,\n        \"return_rate_pct\": 7.53\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_231\",\n        \"region\": \"New York\"\n      },\n      \"note\": \"Control ad variant (ad_123) from A/B test ab-test_474. Lower net value per USD (5.80) and fewer outcomes (104) compared to the treatment variant.\",\n      \"extra\": {\n        \"net_contribution_usd\": 3725.68,\n        \"gross_value_usd\": 4368.0,\n        \"spend_usd\": 642.32,\n        \"qualifying_outcomes\": 104,\n        \"return_rate_pct\": 6.61\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"element\": \"Ad copy caption opening\",\n      \"proposed_change\": \"Use the winning treatment caption opening: \\u201cCheck availability for the Coastal Collection open earbuds first.\\u201d\",\n      \"reference\": \"A/B test ab-test_474 Arm B\",\n      \"reason\": \"The treatment variant successfully generated 176 confirmed qualifying outcomes and a net value of $10.51 per USD in New York, outperforming the control variant while maintaining a return rate of 7.53% (below the 8% limit).\",\n      \"source_id\": \"ab-test_474\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_474\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Ad copy caption opening line: Arm A uses \\u201cLooking for the open-er option? Check availability for Bose Sport Open Earbuds in the Coastal…\\u201d; Arm B uses \\u201cCheck availability for the Coastal Collection open earbuds first.\\u201d\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement (Instagram feed)\",\n        \"Delivery dates (2026-06-03)\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"CTA label (\\u201cShop Now\\u201d)\",\n        \"Total arm spend ($642.32)\"\n      ],\n      \"finding\": \"Arm A (ad_123, control) spent $642.32, achieved 104 confirmed outcomes ($6.18 cost per outcome) with a 6.61% return rate (40/605, meeting limit). Arm B (ad_182, treatment) spent $642.32, achieved 176 confirmed outcomes ($3.65 cost per outcome) with a 7.53% return rate (56/744, meeting limit). Arm B delivered higher efficiency and net value per USD (10.5083 vs 5.8003), confirming the creative edit can be applied in New York.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_474\",\n      \"detail\": \"Request parameters for case_474 including New York scope, $155 budget, and objective net_value with success event retained_eligible_coastal_collection_order.\"\n    },\n    {\n      \"source_id\": \"campaign_26\",\n      \"detail\": \"Campaign brief for Bose Coastal Collection outlining scope in New York and Massachusetts and success criteria.\"\n    },\n    {\n      \"source_id\": \"scope_231\",\n      \"detail\": \"Eligible scope in New York with max spend cap of $155.0.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance records for ad_123 and ad_182 in scope_231 confirming net contribution, outcome counts, and return rates.\"\n    },\n    {\n      \"source_id\": \"ab-test_474\",\n      \"completed_ab_test\": \"Analyzed A/B test comparing control (ad_123) and treatment (ad_182) in New York.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The team can safely apply the proposed creative edit in New York before the next flight. A/B test ab-test_474 demonstrates that treatment variant ad_182 significantly outperforms control ad_123, delivering 176 confirmed qualifying outcomes and a net value of $10.51 per USD while keeping the return rate at 7.53%, which satisfies the <=8% limit. Accordingly, the full $155.0 budget for scope_231 is allocated to ad_182. There is no unallocated budget remaining, and the plan meets all campaign and secondary constraint requirements.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6384,
+   "output_tokens": 1495,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_26",
+    "campaign_briefs/bose.md"
+   ],
+   "result_chars": 805
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_231",
+    "scope_232"
+   ],
+   "result_chars": 817
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_123",
+    "ad_124",
+    "ad_182",
+    "delivery_681",
+    "delivery_682",
+    "delivery_683",
+    "outcome-report_1418",
+    "outcome-report_1420",
+    "outcome-report_1422",
+    "scope_231",
+    "scope_232",
+    "secondary-report_777",
+    "secondary-report_778",
+    "secondary-report_779"
+   ],
+   "result_chars": 3832
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_182",
+    "scope_231"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_474",
+    "ad_123",
+    "ad_182",
+    "delivery_681",
+    "delivery_682",
+    "outcome-report_1418",
+    "outcome-report_1420",
+    "scope_231",
+    "secondary-report_777",
+    "secondary-report_778"
+   ],
+   "result_chars": 2553
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_474",
+  "ad_123",
+  "ad_124",
+  "ad_182",
+  "campaign_26",
+  "campaign_briefs/bose.md",
+  "delivery_681",
+  "delivery_682",
+  "delivery_683",
+  "outcome-report_1418",
+  "outcome-report_1420",
+  "outcome-report_1422",
+  "scope_231",
+  "scope_232",
+  "secondary-report_777",
+  "secondary-report_778",
+  "secondary-report_779"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_474",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_182",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_182",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "spend_usd": 642.32,
+    "qualifying_outcomes": 176,
+    "delivery_ids": [
+     "delivery_682"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 10.5083,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 6749.68
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 7.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 56,
+     "denominator": 744
+    },
+    "secondary_margin_pp": 0.47,
+    "extra": {
+     "net_contribution_usd": 6749.68,
+     "gross_value_usd": 7392.0,
+     "spend_usd": 642.32,
+     "qualifying_outcomes": 176,
+     "return_rate_pct": 7.53,
+     "note": "Treatment ad variant (ad_182) from A/B test ab-test_474 with updated caption. Delivers superior net value per USD (10.51) while keeping the return rate (7.53%) safely below the 8% limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "spend_usd": 642.32,
+    "qualifying_outcomes": 104,
+    "delivery_ids": [
+     "delivery_681"
+    ],
+    "primary": {
+     "name": "net_value_per_usd",
+     "value": 5.8003,
+     "unit": "USD per USD",
+     "status": "confirmed",
+     "net_contribution_usd": 3725.68
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 605
+    },
+    "secondary_margin_pp": 1.39,
+    "extra": {
+     "net_contribution_usd": 3725.68,
+     "gross_value_usd": 4368.0,
+     "spend_usd": 642.32,
+     "qualifying_outcomes": 104,
+     "return_rate_pct": 6.61,
+     "note": "Control ad variant (ad_123) from A/B test ab-test_474. Lower net value per USD (5.80) and fewer outcomes (104) compared to the treatment variant."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_182",
+    "element": "Ad copy caption opening",
+    "proposed_change": "Use the winning treatment caption opening: “Check availability for the Coastal Collection open earbuds first.”",
+    "reference": "A/B test ab-test_474 Arm B",
+    "reason": "The treatment variant successfully generated 176 confirmed qualifying outcomes and a net value of $10.51 per USD in New York, outperforming the control variant while maintaining a return rate of 7.53% (below the 8% limit).",
+    "source_id": "ab-test_474"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_474",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Ad copy caption opening line: Arm A uses “Looking for the open-er option? Check availability for Bose Sport Open Earbuds in the Coastal…”; Arm B uses “Check availability for the Coastal Collection open earbuds first.”"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement (Instagram feed)",
+     "Delivery dates (2026-06-03)",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (“Shop Now”)",
+     "Total arm spend ($642.32)"
+    ],
+    "finding": "Arm A (ad_123, control) spent $642.32, achieved 104 confirmed outcomes ($6.18 cost per outcome) with a 6.61% return rate (40/605, meeting limit). Arm B (ad_182, treatment) spent $642.32, achieved 176 confirmed outcomes ($3.65 cost per outcome) with a 7.53% return rate (56/744, meeting limit). Arm B delivered higher efficiency and net value per USD (10.5083 vs 5.8003), confirming the creative edit can be applied in New York."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_474",
+    "detail": "Request parameters for case_474 including New York scope, $155 budget, and objective net_value with success event retained_eligible_coastal_collection_order."
+   },
+   {
+    "source_id": "campaign_26",
+    "detail": "Campaign brief for Bose Coastal Collection outlining scope in New York and Massachusetts and success criteria."
+   },
+   {
+    "source_id": "scope_231",
+    "detail": "Eligible scope in New York with max spend cap of $155.0."
+   },
+   {
+    "source_id": "ab-test_474",
+    "detail": ""
+   },
+   {
+    "source_id": "outcome-report_1420",
+    "detail": "ad_182 in scope_231: 176 qualifying retained_eligible_coastal_collection_order on $642.32 spend."
+   },
+   {
+    "source_id": "secondary-report_778",
+    "detail": "ad_182 in scope_231: coastal_collection_return_rate 56 of 744."
+   }
+  ],
+  "rationale": "The team can safely apply the proposed creative edit in New York before the next flight. A/B test ab-test_474 demonstrates that treatment variant ad_182 significantly outperforms control ad_123, delivering 176 confirmed qualifying outcomes and a net value of $10.51 per USD while keeping the return rate at 7.53%, which satisfies the <=8% limit. Accordingly, the full $155.0 budget for scope_231 is allocated to ad_182. There is no unallocated budget remaining, and the plan meets all campaign and secondary constraint requirements."
+ },
+ "seconds": 13.0,
+ "model_used": "gemini-2.5-flash"
+}

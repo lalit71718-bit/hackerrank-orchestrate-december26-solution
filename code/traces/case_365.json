@@ -1,0 +1,233 @@
+{
+ "case_id": "case_365",
+ "request": {
+  "case_id": "case_365",
+  "campaign_id": "campaign_27",
+  "question": "Which additional spend can we actually use for retained orders containing a featured Creme Bar before the next operating cutoff? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-06",
+  "decision_deadline": "2026-05-10",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_877\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_877\"\n      },\n      \"note\": \"Most efficient ad (CPO $4.79) with sufficient capacity.\",\n      \"extra\": {\n        \"cpo_usd\": 4.79,\n        \"substitution_rate_pct\": 6.38\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_878\"\n      },\n      \"note\": \"Rejected: ad limit of $80 is already exceeded by previous spend, and it is less efficient (CPO $6.39) than ad_127.\",\n      \"extra\": {\n        \"cpo_usd\": 6.39,\n        \"substitution_rate_pct\": 7.59\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_365\",\n      \"detail\": \"Request for additional spend allocation for retained orders.\"\n    },\n    {\n      \"source_id\": \"scope_877\",\n      \"detail\": \"Eligible scope with $160 max spend and confirmed performance.\"\n    },\n    {\n      \"source_id\": \"ad-limit_298\",\n      \"detail\": \"Ad limit of $160 for ad_127.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3495\",\n      \"detail\": \"Confirmed primary performance for ad_127.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1731\",\n      \"detail\": \"Confirmed secondary performance (6.38%) for ad_127, meeting the <10% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the full $160 budget to ad_127 in scope_877 because it is the most efficient performer (CPO $4.79) and meets the secondary substitution rate limit of 6.38% (<10%). Ad_128 in scope_878 was rejected because its ad limit of $80 is already fully exhausted by previous spend and it has a higher CPO of $6.39. No further budget is available for allocation.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5282,
+   "output_tokens": 673,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_27",
+    "campaign_briefs/hersheys.md"
+   ],
+   "result_chars": 790
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_298",
+    "ad-limit_299",
+    "ad_127",
+    "ad_128",
+    "scope_877",
+    "scope_878"
+   ],
+   "result_chars": 1251
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_298",
+    "ad-limit_299",
+    "ad_127",
+    "ad_128",
+    "delivery_1662",
+    "delivery_1663",
+    "outcome-report_3495",
+    "outcome-report_3497",
+    "scope_877",
+    "scope_878",
+    "secondary-report_1731",
+    "secondary-report_1732"
+   ],
+   "result_chars": 2783
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_127",
+    "scope_877"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_298",
+  "ad-limit_299",
+  "ad_127",
+  "ad_128",
+  "campaign_27",
+  "campaign_briefs/hersheys.md",
+  "delivery_1662",
+  "delivery_1663",
+  "outcome-report_3495",
+  "outcome-report_3497",
+  "scope_877",
+  "scope_878",
+  "secondary-report_1731",
+  "secondary-report_1732"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_365",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_877"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_877"
+    },
+    "spend_usd": 1609.58,
+    "qualifying_outcomes": 336,
+    "delivery_ids": [
+     "delivery_1662"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 658
+    },
+    "secondary_margin_pp": 3.62,
+    "extra": {
+     "cpo_usd": 4.79,
+     "substitution_rate_pct": 6.38,
+     "note": "Most efficient ad (CPO $4.79) with sufficient capacity."
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_878"
+    },
+    "spend_usd": 1609.58,
+    "qualifying_outcomes": 252,
+    "delivery_ids": [
+     "delivery_1663"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.39,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.59,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 110,
+     "denominator": 1450
+    },
+    "secondary_margin_pp": 2.41,
+    "extra": {
+     "cpo_usd": 6.39,
+     "substitution_rate_pct": 7.59,
+     "note": "Rejected: ad limit of $80 is already exceeded by previous spend, and it is less efficient (CPO $6.39) than ad_127."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_365",
+    "detail": "Request for additional spend allocation for retained orders."
+   },
+   {
+    "source_id": "scope_877",
+    "detail": "Eligible scope with $160 max spend and confirmed performance."
+   },
+   {
+    "source_id": "ad-limit_298",
+    "detail": "Ad limit of $160 for ad_127."
+   },
+   {
+    "source_id": "outcome-report_3495",
+    "detail": "Confirmed primary performance for ad_127."
+   },
+   {
+    "source_id": "secondary-report_1731",
+    "detail": "Confirmed secondary performance (6.38%) for ad_127, meeting the <10% limit."
+   }
+  ],
+  "rationale": "I allocated the full $160 budget to ad_127 in scope_877 because it is the most efficient performer (CPO $4.79) and meets the secondary substitution rate limit of 6.38% (<10%). Ad_128 in scope_878 was rejected because its ad limit of $80 is already fully exhausted by previous spend and it has a higher CPO of $6.39. No further budget is available for allocation."
+ },
+ "seconds": 14.4,
+ "model_used": "gemini-3.1-flash-lite"
+}

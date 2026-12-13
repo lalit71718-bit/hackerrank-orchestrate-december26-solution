@@ -1,0 +1,227 @@
+{
+ "case_id": "case_76",
+ "request": {
+  "case_id": "case_76",
+  "campaign_id": "campaign_04",
+  "question": "Cadbury wants the London budget to support the participating Secret Santa poster network. Check the source audit before comparing cost per confirmed gift claim. Count only eligible claims confirmed for dispatch. The audited rate must be at least 88%. Divide audited QR sessions initiated at signed Greater London campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.",
+  "as_of": "2026-12-11",
+  "decision_deadline": "2026-12-13",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "approved_poster_share_of_qr_entries",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": 88
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"allocation_usd\": 135\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"note\": \"Only fundable ad in the eligible Greater London scope; meets the 88% secondary metric requirement.\",\n      \"extra\": {\n        \"audited_qr_share_pct\": 88.18\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"note\": \"Rejected; secondary metric (83.33%) is below the required 88% threshold.\",\n      \"extra\": {\n        \"audited_qr_share_pct\": 83.33\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_353\",\n      \"detail\": \"Eligible scope for Greater London with a $135 spend cap.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2512\",\n      \"detail\": \"Confirmed secondary metric for ad_23 (88.18%) meets the >= 88% requirement.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2511\",\n      \"detail\": \"Confirmed secondary metric for ad_21 (83.33%) fails the >= 88% requirement.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Ad 23 is the only variant in the eligible Greater London scope that satisfies the required 88% secondary metric threshold (88.18%). Ad 21 was rejected because its secondary metric of 83.33% falls below the mandatory 88% floor. The entire $135 budget is allocated to ad 23 in scope 353.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5537,
+   "output_tokens": 569,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_04",
+    "campaign_briefs/cadbury.md"
+   ],
+   "result_chars": 1158
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_353",
+    "scope_354"
+   ],
+   "result_chars": 849
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_21",
+    "ad_23",
+    "delivery_850",
+    "delivery_851",
+    "delivery_852",
+    "outcome-report_1710",
+    "outcome-report_1712",
+    "outcome-report_1715",
+    "scope_353",
+    "scope_354",
+    "secondary-report_2511",
+    "secondary-report_2512"
+   ],
+   "result_chars": 3575
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_23",
+    "scope_353"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_21",
+  "ad_23",
+  "campaign_04",
+  "campaign_briefs/cadbury.md",
+  "delivery_850",
+  "delivery_851",
+  "delivery_852",
+  "outcome-report_1710",
+  "outcome-report_1712",
+  "outcome-report_1715",
+  "scope_353",
+  "scope_354",
+  "secondary-report_2511",
+  "secondary-report_2512"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_76",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_353"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_353"
+    },
+    "spend_usd": 1234.08,
+    "qualifying_outcomes": 192,
+    "delivery_ids": [
+     "delivery_851"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "value": 88.18,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 88,
+     "meets_limit": true,
+     "numerator": 97,
+     "denominator": 110
+    },
+    "secondary_margin_pp": 0.18,
+    "extra": {
+     "audited_qr_share_pct": 88.18,
+     "note": "Only fundable ad in the eligible Greater London scope; meets the 88% secondary metric requirement."
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_353"
+    },
+    "spend_usd": 1234.08,
+    "qualifying_outcomes": 288,
+    "delivery_ids": [
+     "delivery_850"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "value": 83.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 88,
+     "meets_limit": false,
+     "numerator": 90,
+     "denominator": 108
+    },
+    "secondary_margin_pp": -4.67,
+    "extra": {
+     "audited_qr_share_pct": 83.33,
+     "note": "Rejected; secondary metric (83.33%) is below the required 88% threshold."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_76",
+    "detail": "Request: $135 budget, objective cost_per_outcome, secondary approved_poster_share_of_qr_entries >= 88%, cutoff 2026-12-11."
+   },
+   {
+    "source_id": "scope_353",
+    "detail": "Eligible scope for Greater London with a $135 spend cap."
+   },
+   {
+    "source_id": "secondary-report_2512",
+    "detail": "Confirmed secondary metric for ad_23 (88.18%) meets the >= 88% requirement."
+   },
+   {
+    "source_id": "secondary-report_2511",
+    "detail": "Confirmed secondary metric for ad_21 (83.33%) fails the >= 88% requirement."
+   },
+   {
+    "source_id": "outcome-report_1712",
+    "detail": "ad_23 in scope_353: 192 qualifying confirmed_eligible_gift_claim on $1234.08 spend."
+   }
+  ],
+  "rationale": "Ad 23 is the only variant in the eligible Greater London scope that satisfies the required 88% secondary metric threshold (88.18%). Ad 21 was rejected because its secondary metric of 83.33% falls below the mandatory 88% floor. The entire $135 budget is allocated to ad 23 in scope 353."
+ },
+ "seconds": 13.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

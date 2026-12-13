@@ -1,0 +1,284 @@
+{
+ "case_id": "case_85",
+ "request": {
+  "case_id": "case_85",
+  "campaign_id": "campaign_21",
+  "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-17",
+  "decision_deadline": "2026-10-21",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_213\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_213\"\n      },\n      \"note\": \"Funded as the only eligible ad in Colorado with confirmed outcomes and a secondary metric meeting the limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.68,\n        \"seven_day_uninstall_rate\": 9.47\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_174\",\n      \"scope\": {\n        \"scope_id\": \"scope_213\"\n      },\n      \"note\": \"Rejected: secondary metric (seven_day_uninstall_rate) is pending until 2026-10-22.\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.24\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_174\",\n      \"element\": \"Caption opening line\",\n      \"proposed_change\": \"Apply the opening line from ad_174 ('Check the PUMA app for products you can order during the drop.') to the control ad.\",\n      \"reference\": null,\n      \"reason\": \"The treatment (ad_174) showed significantly better efficiency (3.24 vs 5.68 cost_per_outcome) in the A/B test, though it cannot be funded until the secondary metric settles.\",\n      \"source_id\": \"ab-test_85\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_85\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm A (ad_97) had 84 outcomes at $5.68 CPO and 9.47% uninstall rate (meets limit). Arm B (ad_174) had 147 outcomes at $3.24 CPO, but the uninstall rate is pending. The team should wait for the secondary metric to settle on 2026-10-22 before fully adopting the edit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_85\",\n      \"detail\": \"Request for review of A/B test and Colorado creative application.\"\n    },\n    {\n      \"source_id\": \"scope_213\",\n      \"detail\": \"Only eligible scope for funding in Colorado.\"\n    },\n    {\n      \"source_id\": \"secondary-report_749\",\n      \"detail\": \"Secondary metric for ad_174 is pending until 2026-10-22.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the full $130 budget to ad_97 because it is the only ad in the eligible Colorado scope with both confirmed primary outcomes and a confirmed secondary metric that meets the 10% limit. While ad_174 demonstrated superior efficiency in the A/B test, its secondary metric is pending until 2026-10-22, making it ineligible for funding today. The team should wait for the secondary metric to settle before applying the creative edit from ad_174 to the active campaign.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6255,
+   "output_tokens": 963,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_21",
+    "campaign_briefs/puma.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_213",
+    "scope_214"
+   ],
+   "result_chars": 814
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_174",
+    "ad_97",
+    "ad_98",
+    "delivery_654",
+    "delivery_655",
+    "delivery_656",
+    "outcome-report_1364",
+    "outcome-report_1366",
+    "outcome-report_1368",
+    "scope_213",
+    "scope_214",
+    "secondary-report_748",
+    "secondary-report_749",
+    "secondary-report_751"
+   ],
+   "result_chars": 3621
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_97",
+    "scope_213"
+   ],
+   "result_chars": 441
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_85",
+    "ad_174",
+    "ad_97",
+    "delivery_654",
+    "delivery_655",
+    "outcome-report_1364",
+    "outcome-report_1366",
+    "scope_213",
+    "secondary-report_748",
+    "secondary-report_749"
+   ],
+   "result_chars": 2567
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_85",
+  "ad_174",
+  "ad_97",
+  "ad_98",
+  "campaign_21",
+  "campaign_briefs/puma.md",
+  "delivery_654",
+  "delivery_655",
+  "delivery_656",
+  "outcome-report_1364",
+  "outcome-report_1366",
+  "outcome-report_1368",
+  "scope_213",
+  "scope_214",
+  "secondary-report_748",
+  "secondary-report_749",
+  "secondary-report_751"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_85",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "spend_usd": 476.84,
+    "qualifying_outcomes": 84,
+    "delivery_ids": [
+     "delivery_654"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 9.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 63,
+     "denominator": 665
+    },
+    "secondary_margin_pp": 0.53,
+    "extra": {
+     "cost_per_outcome": 5.68,
+     "seven_day_uninstall_rate": 9.47,
+     "note": "Funded as the only eligible ad in Colorado with confirmed outcomes and a secondary metric meeting the limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "spend_usd": 476.84,
+    "qualifying_outcomes": 147,
+    "delivery_ids": [
+     "delivery_655"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": null,
+     "numerator": null,
+     "denominator": 791
+    },
+    "extra": {
+     "cost_per_outcome": 3.24,
+     "note": "Rejected: secondary metric (seven_day_uninstall_rate) is pending until 2026-10-22."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_174",
+    "element": "Caption opening line",
+    "proposed_change": "Apply the opening line from ad_174 ('Check the PUMA app for products you can order during the drop.') to the control ad.",
+    "reference": null,
+    "reason": "The treatment (ad_174) showed significantly better efficiency (3.24 vs 5.68 cost_per_outcome) in the A/B test, though it cannot be funded until the secondary metric settles.",
+    "source_id": "ab-test_85"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_85",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "caption opening line"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "finding": "Arm A (ad_97) had 84 outcomes at $5.68 CPO and 9.47% uninstall rate (meets limit). Arm B (ad_174) had 147 outcomes at $3.24 CPO, but the uninstall rate is pending. The team should wait for the secondary metric to settle on 2026-10-22 before fully adopting the edit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_85",
+    "detail": "Request for review of A/B test and Colorado creative application."
+   },
+   {
+    "source_id": "scope_213",
+    "detail": "Only eligible scope for funding in Colorado."
+   },
+   {
+    "source_id": "secondary-report_749",
+    "detail": "Secondary metric for ad_174 is pending until 2026-10-22."
+   },
+   {
+    "source_id": "outcome-report_1364",
+    "detail": "ad_97 in scope_213: 84 qualifying fulfilled_first_app_order_from_new_install on $476.84 spend."
+   },
+   {
+    "source_id": "secondary-report_748",
+    "detail": "ad_97 in scope_213: seven_day_uninstall_rate 63 of 665."
+   }
+  ],
+  "rationale": "I have allocated the full $130 budget to ad_97 because it is the only ad in the eligible Colorado scope with both confirmed primary outcomes and a confirmed secondary metric that meets the 10% limit. While ad_174 demonstrated superior efficiency in the A/B test, its secondary metric is pending until 2026-10-22, making it ineligible for funding today. The team should wait for the secondary metric to settle before applying the creative edit from ad_174 to the active campaign."
+ },
+ "seconds": 14.2,
+ "model_used": "gemini-3.1-flash-lite"
+}

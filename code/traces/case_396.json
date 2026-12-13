@@ -1,0 +1,294 @@
+{
+ "case_id": "case_396",
+ "request": {
+  "case_id": "case_396",
+  "campaign_id": "campaign_10",
+  "question": "The latest performance deck credits one creative for unique confirmed AI factory guide downloads. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-20",
+  "decision_deadline": "2026-08-23",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_898\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_899\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_898\"\n      },\n      \"note\": \"Most efficient fundable cell with cost_per_outcome of $3.60 and failed guide delivery rate of 6.06%. Filled to ad limit / scope cap of $60.00.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 3.60,\n        \"failed_guide_delivery_rate_pct\": 6.06\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_898\"\n      },\n      \"note\": \"Higher cost per outcome ($5.26) than ad_46 ($3.60) in scope_898. Ad limit of $60.00 prevents funding after scope_898 is fully allocated to ad_46.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.26,\n        \"failed_guide_delivery_rate_pct\": 5.84\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_899\"\n      },\n      \"note\": \"Fundable cell in West Coast (scope_899) with cost_per_outcome of $7.26 and failed guide delivery rate of 4.84%. Allocated full scope cap of $35.00.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 7.26,\n        \"failed_guide_delivery_rate_pct\": 4.84\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_396\",\n      \"detail\": \"Request parameters including total budget $120, objective cost_per_outcome, success event unique_confirmed_ai_factory_guide_download, and secondary metric failed_guide_delivery_rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_898\",\n      \"detail\": \"Northeast scope with max spend cap $60.00 and ad limits for ad_46 and ad_47.\"\n    },\n    {\n      \"source_id\": \"scope_899\",\n      \"detail\": \"West Coast scope with max spend cap $35.00.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3558\",\n      \"detail\": \"Confirmed outcomes and performance for ad_46 in scope_898 ($3.60 cost per outcome).\"\n    },\n    {\n      \"source_id\": \"outcome-report_3562\",\n      \"detail\": \"Confirmed outcomes and performance for ad_47 in scope_899 ($7.26 cost per outcome).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We fund ad_46 in the Northeast (scope_898) up to its ad limit and scope cap of $60.00 due to its superior efficiency ($3.60 per outcome), and ad_47 in the West Coast (scope_899) up to its scope cap of $35.00 ($7.26 per outcome). Both variants satisfy the secondary metric requirement for failed guide delivery rate (<= 8%). $25.00 of the $120.00 budget remains unallocated because scope caps and ad limits prevent further spending in these approved markets.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5758,
+   "output_tokens": 1017,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_10",
+    "campaign_briefs/nvidia.md"
+   ],
+   "result_chars": 788
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_318",
+    "ad-limit_319",
+    "ad_46",
+    "ad_47",
+    "scope_898",
+    "scope_899"
+   ],
+   "result_chars": 1254
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_318",
+    "ad-limit_319",
+    "ad_46",
+    "ad_47",
+    "delivery_1693",
+    "delivery_1694",
+    "delivery_1695",
+    "outcome-report_3558",
+    "outcome-report_3560",
+    "outcome-report_3562",
+    "scope_898",
+    "scope_899",
+    "secondary-report_1762",
+    "secondary-report_1763",
+    "secondary-report_1764"
+   ],
+   "result_chars": 3938
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_46",
+    "ad_47",
+    "scope_898",
+    "scope_899"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_318",
+  "ad-limit_319",
+  "ad_46",
+  "ad_47",
+  "campaign_10",
+  "campaign_briefs/nvidia.md",
+  "delivery_1693",
+  "delivery_1694",
+  "delivery_1695",
+  "outcome-report_3558",
+  "outcome-report_3560",
+  "outcome-report_3562",
+  "scope_898",
+  "scope_899",
+  "secondary-report_1762",
+  "secondary-report_1763",
+  "secondary-report_1764"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_396",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_898"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_899"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_898"
+    },
+    "spend_usd": 478.38,
+    "qualifying_outcomes": 133,
+    "delivery_ids": [
+     "delivery_1693"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 462
+    },
+    "secondary_margin_pp": 1.94,
+    "extra": {
+     "cost_per_outcome_usd": 3.6,
+     "failed_guide_delivery_rate_pct": 6.06,
+     "note": "Most efficient fundable cell with cost_per_outcome of $3.60 and failed guide delivery rate of 6.06%. Filled to ad limit / scope cap of $60.00."
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_898"
+    },
+    "spend_usd": 478.38,
+    "qualifying_outcomes": 91,
+    "delivery_ids": [
+     "delivery_1694"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 822
+    },
+    "secondary_margin_pp": 2.16,
+    "extra": {
+     "cost_per_outcome_usd": 5.26,
+     "failed_guide_delivery_rate_pct": 5.84,
+     "note": "Higher cost per outcome ($5.26) than ad_46 ($3.60) in scope_898. Ad limit of $60.00 prevents funding after scope_898 is fully allocated to ad_46."
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_899"
+    },
+    "spend_usd": 508.27,
+    "qualifying_outcomes": 70,
+    "delivery_ids": [
+     "delivery_1695"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 21,
+     "denominator": 434
+    },
+    "secondary_margin_pp": 3.16,
+    "extra": {
+     "cost_per_outcome_usd": 7.26,
+     "failed_guide_delivery_rate_pct": 4.84,
+     "note": "Fundable cell in West Coast (scope_899) with cost_per_outcome of $7.26 and failed guide delivery rate of 4.84%. Allocated full scope cap of $35.00."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_396",
+    "detail": "Request parameters including total budget $120, objective cost_per_outcome, success event unique_confirmed_ai_factory_guide_download, and secondary metric failed_guide_delivery_rate <= 8%."
+   },
+   {
+    "source_id": "scope_898",
+    "detail": "Northeast scope with max spend cap $60.00 and ad limits for ad_46 and ad_47."
+   },
+   {
+    "source_id": "scope_899",
+    "detail": "West Coast scope with max spend cap $35.00."
+   },
+   {
+    "source_id": "outcome-report_3558",
+    "detail": "Confirmed outcomes and performance for ad_46 in scope_898 ($3.60 cost per outcome)."
+   },
+   {
+    "source_id": "outcome-report_3562",
+    "detail": "Confirmed outcomes and performance for ad_47 in scope_899 ($7.26 cost per outcome)."
+   },
+   {
+    "source_id": "secondary-report_1762",
+    "detail": "ad_46 in scope_898: failed_guide_delivery_rate 28 of 462."
+   },
+   {
+    "source_id": "ad-limit_318",
+    "detail": "ad_46 in scope_898 capped at $60: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "secondary-report_1764",
+    "detail": "ad_47 in scope_899: failed_guide_delivery_rate 21 of 434."
+   }
+  ],
+  "rationale": "We fund ad_46 in the Northeast (scope_898) up to its ad limit and scope cap of $60.00 due to its superior efficiency ($3.60 per outcome), and ad_47 in the West Coast (scope_899) up to its scope cap of $35.00 ($7.26 per outcome). Both variants satisfy the secondary metric requirement for failed guide delivery rate (<= 8%). $25.00 of the $120.00 budget remains unallocated because scope caps and ad limits prevent further spending in these approved markets."
+ },
+ "seconds": 13.0,
+ "model_used": "gemini-2.5-flash"
+}

@@ -1,0 +1,277 @@
+{
+ "case_id": "case_77",
+ "request": {
+  "case_id": "case_77",
+  "campaign_id": "campaign_10",
+  "question": "The account team credits a single creative edit for the improvement in unique confirmed AI factory guide downloads. What can we claim and where could we repeat it? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-22",
+  "decision_deadline": "2026-08-25",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"scope\": {\n        \"scope_id\": \"scope_167\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"scope\": {\n        \"scope_id\": \"scope_167\"\n      },\n      \"note\": \"Highest efficiency (lowest cost_per_outcome) in the only eligible scope.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.45,\n        \"failed_guide_delivery_rate\": 7.14\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_167\"\n      },\n      \"note\": \"Rejected: higher cost_per_outcome (9.23) compared to ad_158.\",\n      \"extra\": {\n        \"cost_per_outcome\": 9.23,\n        \"failed_guide_delivery_rate\": 7.14\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_77\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"opening line\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_158) achieved a significantly lower cost per outcome ($4.45 vs $9.23) while maintaining an identical failed guide delivery rate (7.14%) compared to Arm A (ad_46). The combination of the new opening line 'Start here if you are planning AI factory infrastructure.' and the 'See Details' CTA is highly effective.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_77\",\n      \"detail\": \"A/B test confirming the performance improvement of ad_158 over ad_46.\"\n    },\n    {\n      \"source_id\": \"scope_167\",\n      \"detail\": \"Only eligible scope for funding.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The A/B test (ab-test_77) confirms that the creative edits in ad_158—specifically the new opening line and 'See Details' CTA—drove a 52% reduction in cost per outcome compared to the control (ad_46). Since ad_158 is the most efficient performer and meets the secondary metric limit, I have allocated the full $120 budget to it in scope_167. No other scopes are eligible for funding. We can claim that the new opening line and CTA combination is responsible for the improved performance and should be repeated in future campaigns targeting infrastructure leads.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6258,
+   "output_tokens": 784,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_10",
+    "campaign_briefs/nvidia.md"
+   ],
+   "result_chars": 788
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_167",
+    "scope_168"
+   ],
+   "result_chars": 826
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_158",
+    "ad_46",
+    "ad_47",
+    "delivery_584",
+    "delivery_585",
+    "delivery_586",
+    "outcome-report_1224",
+    "outcome-report_1226",
+    "outcome-report_1228",
+    "scope_167",
+    "scope_168",
+    "secondary-report_675",
+    "secondary-report_676",
+    "secondary-report_677"
+   ],
+   "result_chars": 3606
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_158",
+    "scope_167"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_77",
+    "ad_158",
+    "ad_46",
+    "delivery_584",
+    "delivery_585",
+    "outcome-report_1224",
+    "outcome-report_1226",
+    "scope_167",
+    "secondary-report_675",
+    "secondary-report_676"
+   ],
+   "result_chars": 2666
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_77",
+  "ad_158",
+  "ad_46",
+  "ad_47",
+  "campaign_10",
+  "campaign_briefs/nvidia.md",
+  "delivery_584",
+  "delivery_585",
+  "delivery_586",
+  "outcome-report_1224",
+  "outcome-report_1226",
+  "outcome-report_1228",
+  "scope_167",
+  "scope_168",
+  "secondary-report_675",
+  "secondary-report_676",
+  "secondary-report_677"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_77",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_158",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_158",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "spend_usd": 720.12,
+    "qualifying_outcomes": 162,
+    "delivery_ids": [
+     "delivery_585"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 672
+    },
+    "secondary_margin_pp": 0.86,
+    "extra": {
+     "cost_per_outcome": 4.45,
+     "failed_guide_delivery_rate": 7.14,
+     "note": "Highest efficiency (lowest cost_per_outcome) in the only eligible scope."
+    }
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "spend_usd": 720.12,
+    "qualifying_outcomes": 78,
+    "delivery_ids": [
+     "delivery_584"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 36,
+     "denominator": 504
+    },
+    "secondary_margin_pp": 0.86,
+    "extra": {
+     "cost_per_outcome": 9.23,
+     "failed_guide_delivery_rate": 7.14,
+     "note": "Rejected: higher cost_per_outcome (9.23) compared to ad_158."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_77",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line",
+     "CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "total arm spend"
+    ],
+    "finding": "Arm B (ad_158) achieved a significantly lower cost per outcome ($4.45 vs $9.23) while maintaining an identical failed guide delivery rate (7.14%) compared to Arm A (ad_46). The combination of the new opening line 'Start here if you are planning AI factory infrastructure.' and the 'See Details' CTA is highly effective."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_77",
+    "detail": "Request: $120 budget, objective cost_per_outcome, secondary failed_guide_delivery_rate <= 8%, cutoff 2026-08-22."
+   },
+   {
+    "source_id": "ab-test_77",
+    "detail": "A/B test confirming the performance improvement of ad_158 over ad_46."
+   },
+   {
+    "source_id": "scope_167",
+    "detail": "Only eligible scope for funding."
+   },
+   {
+    "source_id": "outcome-report_1226",
+    "detail": "ad_158 in scope_167: 162 qualifying unique_confirmed_ai_factory_guide_download on $720.12 spend."
+   },
+   {
+    "source_id": "secondary-report_676",
+    "detail": "ad_158 in scope_167: failed_guide_delivery_rate 48 of 672."
+   }
+  ],
+  "rationale": "The A/B test (ab-test_77) confirms that the creative edits in ad_158—specifically the new opening line and 'See Details' CTA—drove a 52% reduction in cost per outcome compared to the control (ad_46). Since ad_158 is the most efficient performer and meets the secondary metric limit, I have allocated the full $120 budget to it in scope_167. No other scopes are eligible for funding. We can claim that the new opening line and CTA combination is responsible for the improved performance and should be repeated in future campaigns targeting infrastructure leads."
+ },
+ "seconds": 14.3,
+ "model_used": "gemini-3.1-flash-lite"
+}

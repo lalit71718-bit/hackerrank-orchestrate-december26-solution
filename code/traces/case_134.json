@@ -1,0 +1,286 @@
+{
+ "case_id": "case_134",
+ "request": {
+  "case_id": "case_134",
+  "campaign_id": "campaign_04",
+  "question": "The account team credits a single creative edit for the improvement in confirmed free-gift claims. What can we claim and where could we repeat it? A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-12",
+  "decision_deadline": "2026-12-14",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_148\",\n      \"scope\": {\n        \"scope_id\": \"scope_142\"\n      },\n      \"allocation_usd\": 135\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_148\",\n      \"scope\": {\n        \"scope_id\": \"scope_142\"\n      },\n      \"note\": \"Highest efficiency (lowest cost_per_outcome) and meets secondary limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 3.37,\n        \"secondary_rate\": 6.54\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_142\"\n      },\n      \"note\": \"Rejected due to higher cost_per_outcome (7.67) compared to ad_148.\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.67,\n        \"secondary_rate\": 7.27\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_148\",\n      \"element\": \"Caption opening and CTA\",\n      \"proposed_change\": \"Use the caption 'Find a participating Secret Santa poster to start your gift claim.' and the CTA 'See Details'.\",\n      \"reference\": \"ab-test_134\",\n      \"reason\": \"The A/B test (ab-test_134) demonstrated that this combination significantly improved performance, reducing cost per outcome from $7.67 to $3.37 while maintaining a secondary rate below the 8% limit.\",\n      \"source_id\": \"ab-test_134\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_134\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Caption opening\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Platform\",\n        \"Placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_148) achieved 150 outcomes at $3.37/outcome (6.54% secondary rate) compared to Arm A (ad_21) with 66 outcomes at $7.67/outcome (7.27% secondary rate). Both met the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_134\",\n      \"detail\": \"A/B test confirming the effectiveness of the creative edits in ad_148.\"\n    },\n    {\n      \"source_id\": \"scope_142\",\n      \"detail\": \"Eligible scope for funding.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The creative edit in ad_148 (caption opening and 'See Details' CTA) is the clear driver of improved performance, reducing the cost per confirmed gift claim by over 50% compared to the control. I have allocated the full $135 budget to ad_148 in scope_142, as it is the most efficient performer and meets the secondary metric requirement. No other eligible scopes are available for funding at this time.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6381,
+   "output_tokens": 882,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_04",
+    "campaign_briefs/cadbury.md"
+   ],
+   "result_chars": 1158
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_142",
+    "scope_143"
+   ],
+   "result_chars": 807
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_148",
+    "ad_21",
+    "ad_23",
+    "delivery_546",
+    "delivery_547",
+    "delivery_548",
+    "outcome-report_1148",
+    "outcome-report_1150",
+    "outcome-report_1152",
+    "scope_142",
+    "scope_143",
+    "secondary-report_636",
+    "secondary-report_637",
+    "secondary-report_638"
+   ],
+   "result_chars": 3610
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_148",
+    "scope_142"
+   ],
+   "result_chars": 442
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_134",
+    "ad_148",
+    "ad_21",
+    "delivery_546",
+    "delivery_547",
+    "outcome-report_1148",
+    "outcome-report_1150",
+    "scope_142",
+    "secondary-report_636",
+    "secondary-report_637"
+   ],
+   "result_chars": 2686
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_134",
+  "ad_148",
+  "ad_21",
+  "ad_23",
+  "campaign_04",
+  "campaign_briefs/cadbury.md",
+  "delivery_546",
+  "delivery_547",
+  "delivery_548",
+  "outcome-report_1148",
+  "outcome-report_1150",
+  "outcome-report_1152",
+  "scope_142",
+  "scope_143",
+  "secondary-report_636",
+  "secondary-report_637",
+  "secondary-report_638"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_134",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_148",
+    "scope": {
+     "scope_id": "scope_142"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_148",
+    "scope": {
+     "scope_id": "scope_142"
+    },
+    "spend_usd": 506.16,
+    "qualifying_outcomes": 150,
+    "delivery_ids": [
+     "delivery_547"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 42,
+     "denominator": 642
+    },
+    "secondary_margin_pp": 1.46,
+    "extra": {
+     "cost_per_outcome": 3.37,
+     "secondary_rate": 6.54,
+     "note": "Highest efficiency (lowest cost_per_outcome) and meets secondary limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_142"
+    },
+    "spend_usd": 506.16,
+    "qualifying_outcomes": 66,
+    "delivery_ids": [
+     "delivery_546"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 7.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 660
+    },
+    "secondary_margin_pp": 0.73,
+    "extra": {
+     "cost_per_outcome": 7.67,
+     "secondary_rate": 7.27,
+     "note": "Rejected due to higher cost_per_outcome (7.67) compared to ad_148."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_148",
+    "element": "Caption opening and CTA",
+    "proposed_change": "Use the caption 'Find a participating Secret Santa poster to start your gift claim.' and the CTA 'See Details'.",
+    "reference": "ab-test_134",
+    "reason": "The A/B test (ab-test_134) demonstrated that this combination significantly improved performance, reducing cost per outcome from $7.67 to $3.37 while maintaining a secondary rate below the 8% limit.",
+    "source_id": "ab-test_134"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_134",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening",
+     "CTA"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Platform",
+     "Placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "Arm B (ad_148) achieved 150 outcomes at $3.37/outcome (6.54% secondary rate) compared to Arm A (ad_21) with 66 outcomes at $7.67/outcome (7.27% secondary rate). Both met the secondary limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_134",
+    "detail": "Request: $135 budget, objective cost_per_outcome, secondary rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-12."
+   },
+   {
+    "source_id": "ab-test_134",
+    "detail": "A/B test confirming the effectiveness of the creative edits in ad_148."
+   },
+   {
+    "source_id": "scope_142",
+    "detail": "Eligible scope for funding."
+   },
+   {
+    "source_id": "outcome-report_1150",
+    "detail": "ad_148 in scope_142: 150 qualifying confirmed_eligible_gift_claim on $506.16 spend."
+   },
+   {
+    "source_id": "secondary-report_637",
+    "detail": "ad_148 in scope_142: rejected_eligible_area_claim_rate 42 of 642."
+   }
+  ],
+  "rationale": "The creative edit in ad_148 (caption opening and 'See Details' CTA) is the clear driver of improved performance, reducing the cost per confirmed gift claim by over 50% compared to the control. I have allocated the full $135 budget to ad_148 in scope_142, as it is the most efficient performer and meets the secondary metric requirement. No other eligible scopes are available for funding at this time."
+ },
+ "seconds": 13.7,
+ "model_used": "gemini-3.1-flash-lite"
+}

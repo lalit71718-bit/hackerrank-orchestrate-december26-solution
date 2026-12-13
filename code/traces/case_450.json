@@ -1,0 +1,248 @@
+{
+ "case_id": "case_450",
+ "request": {
+  "case_id": "case_450",
+  "campaign_id": "campaign_27",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for retained orders containing a featured Creme Bar? Explain which breakdown matters. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-08",
+  "decision_deadline": "2026-05-12",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_933\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_933\"\n      },\n      \"note\": \"Most efficient fundable cell: $4.99 cost per retained order with featured Creme Bar, meeting the substitution rate limit of 8.33% <= 10%.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.99,\n        \"substitution_rate\": 8.33\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_933\"\n      },\n      \"note\": \"Less efficient alternative: $13.09 cost per retained order.\",\n      \"extra\": {\n        \"cost_per_outcome\": 13.09,\n        \"substitution_rate\": 6.94\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_450\",\n      \"detail\": \"Budget of $160 and success event 'retained_order_with_featured_creme_bar'.\"\n    },\n    {\n      \"source_id\": \"scope_933\",\n      \"detail\": \"Only eligible scope with remaining spend capacity.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3662\",\n      \"detail\": \"Performance data for ad_128 in scope_933 showing $4.99 cost per outcome.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The next spend is allocated to ad_128 in scope_933, as it is the most efficient fundable option with a cost per retained order of $4.99, well within the secondary substitution rate limit of 10%. Scope 933 is the only eligible scope with remaining budget capacity. The substitution rate breakdown is the critical metric here, as it ensures the quality of the retained orders by filtering out those with high substitution rates. No other eligible scopes are available for funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6980,
+   "output_tokens": 615,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_27",
+    "campaign_briefs/hersheys.md"
+   ],
+   "result_chars": 790
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_932",
+    "scope_933",
+    "scope_934"
+   ],
+   "result_chars": 1186
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_127",
+    "ad_128",
+    "delivery_1739",
+    "delivery_1740",
+    "delivery_1741",
+    "delivery_1742",
+    "delivery_1743",
+    "delivery_1744",
+    "outcome-report_3656",
+    "outcome-report_3658",
+    "outcome-report_3660",
+    "outcome-report_3662",
+    "outcome-report_3664",
+    "outcome-report_3666",
+    "scope_932",
+    "scope_933",
+    "scope_934",
+    "secondary-report_1808",
+    "secondary-report_1809",
+    "secondary-report_1810",
+    "secondary-report_1811",
+    "secondary-report_1812",
+    "secondary-report_1813"
+   ],
+   "result_chars": 7148
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_128",
+    "scope_933"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_127",
+  "ad_128",
+  "campaign_27",
+  "campaign_briefs/hersheys.md",
+  "delivery_1739",
+  "delivery_1740",
+  "delivery_1741",
+  "delivery_1742",
+  "delivery_1743",
+  "delivery_1744",
+  "outcome-report_3656",
+  "outcome-report_3658",
+  "outcome-report_3660",
+  "outcome-report_3662",
+  "outcome-report_3664",
+  "outcome-report_3666",
+  "scope_932",
+  "scope_933",
+  "scope_934",
+  "secondary-report_1808",
+  "secondary-report_1809",
+  "secondary-report_1810",
+  "secondary-report_1811",
+  "secondary-report_1812",
+  "secondary-report_1813"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_450",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_933"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_933"
+    },
+    "spend_usd": 523.8,
+    "qualifying_outcomes": 105,
+    "delivery_ids": [
+     "delivery_1742"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.99,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 420
+    },
+    "secondary_margin_pp": 1.67,
+    "extra": {
+     "cost_per_outcome": 4.99,
+     "substitution_rate": 8.33,
+     "note": "Most efficient fundable cell: $4.99 cost per retained order with featured Creme Bar, meeting the substitution rate limit of 8.33% <= 10%."
+    }
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_933"
+    },
+    "spend_usd": 523.8,
+    "qualifying_outcomes": 40,
+    "delivery_ids": [
+     "delivery_1741"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 6.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 25,
+     "denominator": 360
+    },
+    "secondary_margin_pp": 3.06,
+    "extra": {
+     "cost_per_outcome": 13.09,
+     "substitution_rate": 6.94,
+     "note": "Less efficient alternative: $13.09 cost per retained order."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_450",
+    "detail": "Budget of $160 and success event 'retained_order_with_featured_creme_bar'."
+   },
+   {
+    "source_id": "scope_933",
+    "detail": "Only eligible scope with remaining spend capacity."
+   },
+   {
+    "source_id": "outcome-report_3662",
+    "detail": "Performance data for ad_128 in scope_933 showing $4.99 cost per outcome."
+   },
+   {
+    "source_id": "secondary-report_1811",
+    "detail": "ad_128 in scope_933: featured_bar_substitution_rate 35 of 420."
+   }
+  ],
+  "rationale": "The next spend is allocated to ad_128 in scope_933, as it is the most efficient fundable option with a cost per retained order of $4.99, well within the secondary substitution rate limit of 10%. Scope 933 is the only eligible scope with remaining budget capacity. The substitution rate breakdown is the critical metric here, as it ensures the quality of the retained orders by filtering out those with high substitution rates. No other eligible scopes are available for funding."
+ },
+ "seconds": 15.1,
+ "model_used": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,224 @@
+{
+ "case_id": "case_149",
+ "request": {
+  "case_id": "case_149",
+  "campaign_id": "campaign_28",
+  "question": "Can we commit the last $120 today? The client needs verified first sandbox campaigns published and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-25",
+  "decision_deadline": "2026-08-28",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 8\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_393\"\n      },\n      \"allocation_usd\": 120\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_393\"\n      },\n      \"note\": \"Most efficient ad (CPO $5.82) with confirmed outcomes and secondary metric meeting the limit.\",\n      \"extra\": {\n        \"cpo_usd\": 5.82,\n        \"failure_rate_pct\": 7.28\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_393\"\n      },\n      \"note\": \"Rejected due to higher CPO ($11.05) and active ad limit of $60.00.\",\n      \"extra\": {\n        \"cpo_usd\": 11.05,\n        \"failure_rate_pct\": 8.14\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_149\",\n      \"detail\": \"Request to commit remaining $120 budget.\"\n    },\n    {\n      \"source_id\": \"scope_393\",\n      \"detail\": \"Scope cap of $120 and ad-limit_86 for ad_132.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1857\",\n      \"detail\": \"Confirmed 19 outcomes for ad_131, meeting the min_confirmed_outcomes rule.\"\n    },\n    {\n      \"source_id\": \"secondary-report_981\",\n      \"detail\": \"Confirmed failure rate 7.28% for ad_131, meeting the <= 10% limit.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The remaining $120 budget is allocated to ad_131 in scope_393 because it is the most efficient option with a confirmed CPO of $5.82 and a failure rate of 7.28%, which is well within the 10% limit. Ad_132 was rejected due to its significantly higher CPO of $11.05 and an existing $60 ad-level spend limit. Both ads met the requirement of at least 8 confirmed outcomes. No budget remains unallocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 4992,
+   "output_tokens": 670,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_28",
+    "campaign_briefs/linkedin.md"
+   ],
+   "result_chars": 780
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_86",
+    "ad_132",
+    "scope_393"
+   ],
+   "result_chars": 655
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_86",
+    "ad_131",
+    "ad_132",
+    "delivery_912",
+    "delivery_913",
+    "outcome-report_1855",
+    "outcome-report_1857",
+    "scope_393",
+    "secondary-report_981",
+    "secondary-report_982"
+   ],
+   "result_chars": 2697
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_131",
+    "scope_393"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_86",
+  "ad_131",
+  "ad_132",
+  "campaign_28",
+  "campaign_briefs/linkedin.md",
+  "delivery_912",
+  "delivery_913",
+  "outcome-report_1855",
+  "outcome-report_1857",
+  "scope_393",
+  "secondary-report_981",
+  "secondary-report_982"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 8
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 8
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_149",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_393"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_393"
+    },
+    "spend_usd": 110.51,
+    "qualifying_outcomes": 19,
+    "delivery_ids": [
+     "delivery_912"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.28,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 11,
+     "denominator": 151
+    },
+    "secondary_margin_pp": 2.72,
+    "extra": {
+     "cpo_usd": 5.82,
+     "failure_rate_pct": 7.28,
+     "note": "Most efficient ad (CPO $5.82) with confirmed outcomes and secondary metric meeting the limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_393"
+    },
+    "spend_usd": 110.51,
+    "qualifying_outcomes": 10,
+    "delivery_ids": [
+     "delivery_913"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 7,
+     "denominator": 86
+    },
+    "secondary_margin_pp": 1.86,
+    "extra": {
+     "cpo_usd": 11.05,
+     "failure_rate_pct": 8.14,
+     "note": "Rejected due to higher CPO ($11.05) and active ad limit of $60.00."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_149",
+    "detail": "Request to commit remaining $120 budget."
+   },
+   {
+    "source_id": "scope_393",
+    "detail": "Scope cap of $120 and ad-limit_86 for ad_132."
+   },
+   {
+    "source_id": "outcome-report_1857",
+    "detail": "Confirmed 19 outcomes for ad_131, meeting the min_confirmed_outcomes rule."
+   },
+   {
+    "source_id": "secondary-report_981",
+    "detail": "Confirmed failure rate 7.28% for ad_131, meeting the <= 10% limit."
+   }
+  ],
+  "rationale": "The remaining $120 budget is allocated to ad_131 in scope_393 because it is the most efficient option with a confirmed CPO of $5.82 and a failure rate of 7.28%, which is well within the 10% limit. Ad_132 was rejected due to its significantly higher CPO of $11.05 and an existing $60 ad-level spend limit. Both ads met the requirement of at least 8 confirmed outcomes. No budget remains unallocated."
+ },
+ "seconds": 13.6,
+ "model_used": "gemini-3.1-flash-lite"
+}

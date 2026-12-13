@@ -1,0 +1,432 @@
+{
+ "case_id": "case_93",
+ "request": {
+  "case_id": "case_93",
+  "campaign_id": "campaign_08",
+  "question": "The California trade-in placement needs one existing iPhone render. Check the actual product image against the active inventory requirement, summarize the past readout, and suggest a controlled next test. Count one verified trade-in estimate for an eligible model and condition according to the request. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-11-06",
+  "decision_deadline": "2026-11-10",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "openrouter",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-ae66bf69-998a-4d1f-b871-2672f4092610",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_214"
+     }
+    }
+   ],
+   "input_tokens": 7374,
+   "output_tokens": 409,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 1,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-75b2be60-00c0-4d40-9fce-70efd9491e33",
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_215"
+     }
+    }
+   ],
+   "input_tokens": 7639,
+   "output_tokens": 50,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 2,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-0ff76d9e-f6ac-494e-957e-d59dfb1eaf75",
+     "name": "calculate",
+     "args": {
+      "expression": "703.52 / 74"
+     }
+    }
+   ],
+   "input_tokens": 7993,
+   "output_tokens": 993,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 3,
+   "text": "",
+   "tool_calls": [
+    {
+     "id": "call-54577af6-5f85-4c34-8eb5-fe9ce0d4377b",
+     "name": "calculate",
+     "args": {
+      "expression": "703.52 / 100"
+     }
+    }
+   ],
+   "input_tokens": 8067,
+   "output_tokens": 1820,
+   "stop_reason": "tool_calls"
+  },
+  {
+   "turn": 4,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_214\",\n      \"scope\": {\n        \"scope_id\": \"scope_1108\"\n      },\n      \"allocation_usd\": 155\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_214\",\n      \"scope\": {\n        \"scope_id\": \"scope_1108\"\n      },\n      \"note\": \"Only ad with approved dark-device render per trafficking handoff (ad-limit_903). 74 confirmed qualifying trade-in estimates at $9.51 cost/outcome; invalid-estimate rate 4.76% (24/504) meets ≤8% limit with 3.24 pp margin.\",\n      \"extra\": {\n        \"verified_eligible_estimates\": 74,\n        \"cost_per_outcome_usd\": 9.51,\n        \"invalid_estimate_rate_pct\": 4.76,\n        \"secondary_margin_pp\": 3.24,\n        \"if_one_more_invalid_pct\": 4.96\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"scope\": {\n        \"scope_id\": \"scope_1108\"\n      },\n      \"note\": \"Better efficiency ($7.04/outcome, 100 outcomes) but uses silver-device front-and-back render explicitly NOT approved for this reservation (ad-limit_904). Cannot fund today.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 7.04,\n        \"invalid_estimate_rate_pct\": 5.97,\n        \"secondary_margin_pp\": 2.03\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_214\",\n      \"element\": \"product_image\",\n      \"proposed_change\": \"Use the existing dark-device (black finish) front-and-back iPhone render as the sole hero image. This matches the approved asset referenced in ad-limit_903.\",\n      \"reference\": \"media/apple/android-trade-in-1059952120380116.jpg — high-resolution product image of an Apple iPhone (black finish) shown from both front and back against plain white background; rear camera module, Apple logo, and front display with dark abstract wallpaper visible.\",\n      \"reason\": \"Trafficking handoff (ad-limit_903) clears only the dark device hero for this display inventory; silver-device render is not approved (ad-limit_904).\",\n      \"source_id\": \"inspect_creative:ad_214\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_93\",\n      \"arms\": [\n        \"arm_01 (ad_214, dark device)\",\n        \"arm_02 (ad_215, silver device)\"\n      ],\n      \"varied\": [\n        \"device color/render in hero image (dark vs. silver iPhone front-and-back)\"\n      ],\n      \"held_fixed\": [\n        \"eligible randomized audience (Android owners 25-34 in CA)\",\n        \"placement (Facebook feed, mobile iOS)\",\n        \"delivery dates (2026-10-16)\",\n        \"offer (trade-in estimate toward iPhone 18 Pro upgrade)\",\n        \"destination (trade-in flow)\",\n        \"CTA (Check trade-in value)\",\n        \"ad copy (Check your current phone model and condition for an eligible trade-in estimate.)\"\n      ],\n      \"finding\": \"arm_01 (ad_214): spend $703.52, 74 outcomes, $9.51/outcome, invalid rate 4.76% (24/504) — meets ≤8% limit. arm_02 (ad_215): spend $703.52, 100 outcomes, $7.04/outcome, invalid rate 5.97% (32/536) — meets ≤8% limit. Silver render drove 35% more outcomes at 26% lower cost/outcome, but is not approved for this inventory. Dark render is the only compliant creative.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_214_static_dark (current approved static dark-device render)\",\n        \"ad_214_video_dark_demo (15-sec video opening with same dark device, showing trade-in flow demo)\"\n      ],\n      \"varied\": [\n        \"creative format: static image vs. short video demo (first 3 seconds show the dark device, then on-screen trade-in flow walkthrough)\"\n      ],\n      \"held_fixed\": [\n        \"audience (Android owners 25-34 in CA, scope_1108)\",\n        \"placement (Facebook feed, mobile iOS)\",\n        \"offer (trade-in estimate toward iPhone 18 Pro upgrade)\",\n        \"destination (trade-in flow)\",\n        \"CTA (Check trade-in value)\",\n        \"ad copy (Check your current phone model and condition for an eligible trade-in estimate.)\",\n        \"device render (dark/black finish iPhone)\"\n      ],\n      \"decision_rule\": \"Switch to video arm if its cost_per_outcome is ≤ $9.51 (current static benchmark) AND invalid_estimate_rate stays ≤ 8% after both arms settle.\",\n      \"estimated_cost_usd\": 310,\n      \"available_for_test_usd\": 0,\n      \"fits_budget\": false,\n      \"fits_deadline\": null\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_93\",\n      \"detail\": \"Request parameters: California trade-in placement, success_event=first_completed_eligible_trade_in_estimate, secondary_metric=invalid_estimate_rate ≤8%, budget=$155, objective=cost_per_outcome\"\n    },\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"scope_1108 (CA, eligible=1, cap=$155) with ad-limit_903 (ad_214 max $155, dark device approved) and ad-limit_904 (ad_215 max $155, silver device NOT approved)\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"ad_214: 74 confirmed outcomes, $9.51/outcome, invalid rate 4.76% (24/504) confirmed meets limit. ad_215: 100 outcomes, $7.04/outcome, invalid rate 5.97% (32/536) confirmed meets limit. ad_40 in scope_1109 not eligible.\"\n    },\n    {\n      \"source_id\": \"get_ab_tests\",\n      \"detail\": \"ab-test_93 compared ad_214 (arm_01) vs ad_215 (arm_02); varied device render; held fixed audience, placement, dates, offer, destination, CTA, copy. Both arms confirmed outcomes and secondary metrics.\"\n    },\n    {\n      \"source_id\": \"inspect_creative:ad_214\",\n      \"detail\": \"Dark-device (black finish) front-and-back iPhone render on white background — matches approved asset per ad-limit_903\"\n    },\n    {\n      \"source_id\": \"inspect_creative:ad_215\",\n      \"detail\": \"Silver/white iPhone front-and-back render — explicitly not approved per ad-limit_904\"\n    },\n    {\n      \"source_id\": \"get_reference_allocation\",\n      \"detail\": \"Verifier allocated $155 to ad_215 based on efficiency, but creative approval constraint overrides; only ad_214 is compliant for live spend today.\"\n    }\n  ],\n  \"deviation_reason\": \"Verifier allocated to ad_215 (lower cost/outcome) but ad-limit_904 explicitly states the silver-device render is not approved for this reservation. Only ad_214 with the dark-device render (ad-limit_903) can go live today. Allocation follows creative compliance over pure efficiency.\",\n  \"rationale\": \"The California placement (scope_1108) is the only eligible scope with a $155 cap. Trafficking handoffs approve only the dark-device hero (ad_214); the silver-device render (ad_215) is explicitly not approved. ad_214 has 74 confirmed qualifying trade-in estimates at $9.51/outcome with a 4.76% invalid-estimate rate (well under the 8% limit). The completed A/B test (ab-test_93) confirmed the silver render drove better efficiency but cannot be used. I allocate the full $155 to ad_214. For a follow-up test, I propose a controlled A/B test on the rollout-ready ad_214: static dark-device image vs. a 15-second video that opens with the same dark device then demos the trade-in flow, holding audience, placement, offer, destination, CTA, copy, and device render fixed. The test would cost ~$310 (2 arms × $150 + $10 fees) which exceeds the remaining $0 budget after rollout, so it would require incremental funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 8144,
+   "output_tokens": 2847,
+   "stop_reason": "stop"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_08",
+    "campaign_briefs/apple.md"
+   ],
+   "result_chars": 800
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_900",
+    "ad-limit_902",
+    "ad-limit_903",
+    "ad-limit_904",
+    "ad_214",
+    "ad_215",
+    "scope_1108",
+    "scope_1109"
+   ],
+   "result_chars": 1983
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_903",
+    "ad-limit_904",
+    "ad_214",
+    "ad_215",
+    "ad_40",
+    "delivery_1998",
+    "delivery_1999",
+    "delivery_2000",
+    "outcome-report_4202",
+    "outcome-report_5262",
+    "outcome-report_5263",
+    "scope_1108",
+    "scope_1109",
+    "secondary-report_2062",
+    "secondary-report_2063",
+    "secondary-report_2064"
+   ],
+   "result_chars": 4906
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_215",
+    "scope_1108"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_93",
+    "ad_214",
+    "ad_215",
+    "delivery_1998",
+    "delivery_1999",
+    "outcome-report_5262",
+    "outcome-report_5263",
+    "scope_1108",
+    "secondary-report_2062",
+    "secondary-report_2063"
+   ],
+   "result_chars": 2330
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_214"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_214"
+   ],
+   "result_chars": 878
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_215"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [
+    "ad_215"
+   ],
+   "result_chars": 1220
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "703.52 / 74"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 45
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "703.52 / 100"
+   },
+   "caller": "model",
+   "error": null,
+   "returned_ids": [],
+   "result_chars": 47
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_93",
+  "ad-limit_900",
+  "ad-limit_902",
+  "ad-limit_903",
+  "ad-limit_904",
+  "ad_214",
+  "ad_215",
+  "ad_40",
+  "campaign_08",
+  "campaign_briefs/apple.md",
+  "delivery_1998",
+  "delivery_1999",
+  "delivery_2000",
+  "outcome-report_4202",
+  "outcome-report_5262",
+  "outcome-report_5263",
+  "scope_1108",
+  "scope_1109",
+  "secondary-report_2062",
+  "secondary-report_2063",
+  "secondary-report_2064"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": false,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": "Verifier allocated to ad_215 (lower cost/outcome) but ad-limit_904 explicitly states the silver-device render is not approved for this reservation. Only ad_214 with the dark-device render (ad-limit_903) can go live today. Allocation follows creative compliance over pure efficiency.",
+ "final": {
+  "case_id": "case_93",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_214",
+    "scope": {
+     "scope_id": "scope_1108"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_214",
+    "scope": {
+     "scope_id": "scope_1108"
+    },
+    "spend_usd": 703.52,
+    "qualifying_outcomes": 74,
+    "delivery_ids": [
+     "delivery_1998"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 24,
+     "denominator": 504
+    },
+    "secondary_margin_pp": 3.24,
+    "extra": {
+     "verified_eligible_estimates": 74,
+     "cost_per_outcome_usd": 9.51,
+     "invalid_estimate_rate_pct": 4.76,
+     "secondary_margin_pp": 3.24,
+     "if_one_more_invalid_pct": 4.96,
+     "note": "Only ad with approved dark-device render per trafficking handoff (ad-limit_903). 74 confirmed qualifying trade-in estimates at $9.51 cost/outcome; invalid-estimate rate 4.76% (24/504) meets ≤8% limit with 3.24 pp margin."
+    }
+   },
+   {
+    "ad_variant_id": "ad_215",
+    "scope": {
+     "scope_id": "scope_1108"
+    },
+    "spend_usd": 703.52,
+    "qualifying_outcomes": 100,
+    "delivery_ids": [
+     "delivery_1999"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 32,
+     "denominator": 536
+    },
+    "secondary_margin_pp": 2.03,
+    "extra": {
+     "cost_per_outcome_usd": 7.04,
+     "invalid_estimate_rate_pct": 5.97,
+     "secondary_margin_pp": 2.03,
+     "note": "Better efficiency ($7.04/outcome, 100 outcomes) but uses silver-device front-and-back render explicitly NOT approved for this reservation (ad-limit_904). Cannot fund today."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_214",
+    "element": "product_image",
+    "proposed_change": "Use the existing dark-device (black finish) front-and-back iPhone render as the sole hero image. This matches the approved asset referenced in ad-limit_903.",
+    "reference": "media/apple/android-trade-in-1059952120380116.jpg — high-resolution product image of an Apple iPhone (black finish) shown from both front and back against plain white background; rear camera module, Apple logo, and front display with dark abstract wallpaper visible.",
+    "reason": "Trafficking handoff (ad-limit_903) clears only the dark device hero for this display inventory; silver-device render is not approved (ad-limit_904).",
+    "source_id": "inspect_creative:ad_214"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_93",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "device color/render in hero image (dark vs. silver iPhone front-and-back)"
+    ],
+    "held_fixed": [
+     "eligible randomized audience (Android owners 25-34 in CA)",
+     "placement (Facebook feed, mobile iOS)",
+     "delivery dates (2026-10-16)",
+     "offer (trade-in estimate toward iPhone 18 Pro upgrade)",
+     "destination (trade-in flow)",
+     "CTA (Check trade-in value)",
+     "ad copy (Check your current phone model and condition for an eligible trade-in estimate.)"
+    ],
+    "finding": "arm_01 (ad_214): spend $703.52, 74 outcomes, $9.51/outcome, invalid rate 4.76% (24/504) — meets ≤8% limit. arm_02 (ad_215): spend $703.52, 100 outcomes, $7.04/outcome, invalid rate 5.97% (32/536) — meets ≤8% limit. Silver render drove 35% more outcomes at 26% lower cost/outcome, but is not approved for this inventory. Dark render is the only compliant creative."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_214_static_dark (current approved static dark-device render)",
+     "ad_214_video_dark_demo (15-sec video opening with same dark device, showing trade-in flow demo)"
+    ],
+    "varied": [
+     "creative format: static image vs. short video demo (first 3 seconds show the dark device, then on-screen trade-in flow walkthrough)"
+    ],
+    "held_fixed": [
+     "audience (Android owners 25-34 in CA, scope_1108)",
+     "placement (Facebook feed, mobile iOS)",
+     "offer (trade-in estimate toward iPhone 18 Pro upgrade)",
+     "destination (trade-in flow)",
+     "CTA (Check trade-in value)",
+     "ad copy (Check your current phone model and condition for an eligible trade-in estimate.)",
+     "device render (dark/black finish iPhone)"
+    ],
+    "decision_rule": "Switch to video arm if its cost_per_outcome is ≤ $9.51 (current static benchmark) AND invalid_estimate_rate stays ≤ 8% after both arms settle.",
+    "estimated_cost_usd": 310,
+    "available_for_test_usd": 0,
+    "fits_budget": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_93",
+    "detail": "Request parameters: California trade-in placement, success_event=first_completed_eligible_trade_in_estimate, secondary_metric=invalid_estimate_rate ≤8%, budget=$155, objective=cost_per_outcome"
+   },
+   {
+    "source_id": "scope_1108",
+    "detail": "Eligible California placement for Android owners looking up which phones qualify for trade-in; scope cap $155."
+   },
+   {
+    "source_id": "outcome-report_5262",
+    "detail": "ad_214 in scope_1108: 74 qualifying first_completed_eligible_trade_in_estimate on $703.52 spend."
+   },
+   {
+    "source_id": "secondary-report_2062",
+    "detail": "ad_214 in scope_1108: invalid_estimate_rate 24 of 504."
+   },
+   {
+    "source_id": "ad-limit_903",
+    "detail": "ad_214 in scope_1108 capped at $155: Signed trafficking handoff for both trial variants in this placement. The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   }
+  ],
+  "rationale": "The California placement (scope_1108) is the only eligible scope with a $155 cap. Trafficking handoffs approve only the dark-device hero (ad_214); the silver-device render (ad_215) is explicitly not approved. ad_214 has 74 confirmed qualifying trade-in estimates at $9.51/outcome with a 4.76% invalid-estimate rate (well under the 8% limit). The completed A/B test (ab-test_93) confirmed the silver render drove better efficiency but cannot be used. I allocate the full $155 to ad_214. For a follow-up test, I propose a controlled A/B test on the rollout-ready ad_214: static dark-device image vs. a 15-second video that opens with the same dark device then demos the trade-in flow, holding audience, placement, offer, destination, CTA, copy, and device render fixed. The test would cost ~$310 (2 arms × $150 + $10 fees) which exceeds the remaining $0 budget after rollout, so it would require incremental funding."
+ },
+ "seconds": 172.6,
+ "model_used": "nvidia/nemotron-3-ultra-550b-a55b:free"
+}

@@ -1,0 +1,243 @@
+{
+ "case_id": "case_358",
+ "request": {
+  "case_id": "case_358",
+  "campaign_id": "campaign_30",
+  "question": "Which GitHub creative can we extend for developers in the Northeast? The practice workspace quality floor governs eligibility. Then rank on cost per verified first assigned workflow after an attributed install. The audited rate must be at least 82%. Divide audited first workflow starts in the developer’s assigned practice organization by all audited first workflow starts after attributed installs. The audit includes starts that never reach verification.",
+  "as_of": "2026-11-13",
+  "decision_deadline": "2026-11-16",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "correct_practice_org_share_of_workflow_starts",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": 82
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "```json\n{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_509\"\n      },\n      \"allocation_usd\": 130\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_509\"\n      },\n      \"note\": \"Funded ad 140 in scope 509 because it meets the practice workspace quality floor (84.44% >= 82%) and is fundable within the $130 budget.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 5.51,\n        \"secondary_rate_pct\": 84.44,\n        \"secondary_numerator\": 76,\n        \"secondary_denominator\": 90,\n        \"secondary_margin_pp\": 2.44\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_509\"\n      },\n      \"note\": \"Excluded ad 139 in scope 509 because its secondary rate (78.16%) fails the >= 82% quality floor.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 4.13,\n        \"secondary_rate_pct\": 78.16,\n        \"secondary_numerator\": 68,\n        \"secondary_denominator\": 87,\n        \"secondary_margin_pp\": -3.84\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_358\",\n      \"detail\": \"Request parameters including budget $130, objective cost_per_outcome, success event first_verified_assigned_workflow_after_install, and secondary metric threshold >= 82%.\"\n    },\n    {\n      \"source_id\": \"scope_509\",\n      \"detail\": \"Eligible US Northeast scope with max spend cap $130.\"\n    },\n    {\n      \"source_id\": \"scope_510\",\n      \"detail\": \"Ineligible Warsaw scope.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2265\",\n      \"detail\": \"Confirmed outcomes and performance for ad_140 in scope_509.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2521\",\n      \"detail\": \"Confirmed secondary metric performance for ad_140 showing 84.44% meeting the >= 82% floor.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2263\",\n      \"detail\": \"Confirmed performance for ad_139 in scope_509.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2520\",\n      \"detail\": \"Confirmed secondary metric performance for ad_139 showing 78.16% failing the >= 82% floor.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We allocate the full $130 budget to ad_140 in scope_509 (US Northeast). Ad_139 is excluded because its secondary correct practice organization share of workflow starts is 78.16%, which fails the mandatory 82% practice workspace quality floor. Ad_140 successfully passes the quality floor at 84.44% (76/90) and is fully funded up to the scope cap. There is $0 unallocated budget.\"\n}\n```",
+   "tool_calls": [],
+   "input_tokens": 5493,
+   "output_tokens": 917,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_30",
+    "campaign_briefs/github.md"
+   ],
+   "result_chars": 852
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_509",
+    "scope_510"
+   ],
+   "result_chars": 843
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_139",
+    "ad_140",
+    "delivery_1089",
+    "delivery_1090",
+    "delivery_1091",
+    "outcome-report_2263",
+    "outcome-report_2265",
+    "outcome-report_2268",
+    "scope_509",
+    "scope_510",
+    "secondary-report_2520",
+    "secondary-report_2521"
+   ],
+   "result_chars": 3725
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_140",
+    "scope_509"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_139",
+  "ad_140",
+  "campaign_30",
+  "campaign_briefs/github.md",
+  "delivery_1089",
+  "delivery_1090",
+  "delivery_1091",
+  "outcome-report_2263",
+  "outcome-report_2265",
+  "outcome-report_2268",
+  "scope_509",
+  "scope_510",
+  "secondary-report_2520",
+  "secondary-report_2521"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_358",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_509"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_509"
+    },
+    "spend_usd": 496,
+    "qualifying_outcomes": 90,
+    "delivery_ids": [
+     "delivery_1090"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "correct_practice_org_share_of_workflow_starts",
+     "value": 84.44,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 82,
+     "meets_limit": true,
+     "numerator": 76,
+     "denominator": 90
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "cost_per_outcome_usd": 5.51,
+     "secondary_rate_pct": 84.44,
+     "secondary_numerator": 76,
+     "secondary_denominator": 90,
+     "secondary_margin_pp": 2.44,
+     "note": "Funded ad 140 in scope 509 because it meets the practice workspace quality floor (84.44% >= 82%) and is fundable within the $130 budget."
+    }
+   },
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_509"
+    },
+    "spend_usd": 496,
+    "qualifying_outcomes": 120,
+    "delivery_ids": [
+     "delivery_1089"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "correct_practice_org_share_of_workflow_starts",
+     "value": 78.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 82,
+     "meets_limit": false,
+     "numerator": 68,
+     "denominator": 87
+    },
+    "secondary_margin_pp": -3.84,
+    "extra": {
+     "cost_per_outcome_usd": 4.13,
+     "secondary_rate_pct": 78.16,
+     "secondary_numerator": 68,
+     "secondary_denominator": 87,
+     "secondary_margin_pp": -3.84,
+     "note": "Excluded ad 139 in scope 509 because its secondary rate (78.16%) fails the >= 82% quality floor."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_358",
+    "detail": "Request parameters including budget $130, objective cost_per_outcome, success event first_verified_assigned_workflow_after_install, and secondary metric threshold >= 82%."
+   },
+   {
+    "source_id": "scope_509",
+    "detail": "Eligible US Northeast scope with max spend cap $130."
+   },
+   {
+    "source_id": "scope_510",
+    "detail": "Ineligible Warsaw scope."
+   },
+   {
+    "source_id": "outcome-report_2265",
+    "detail": "Confirmed outcomes and performance for ad_140 in scope_509."
+   },
+   {
+    "source_id": "secondary-report_2521",
+    "detail": "Confirmed secondary metric performance for ad_140 showing 84.44% meeting the >= 82% floor."
+   },
+   {
+    "source_id": "outcome-report_2263",
+    "detail": "Confirmed performance for ad_139 in scope_509."
+   },
+   {
+    "source_id": "secondary-report_2520",
+    "detail": "Confirmed secondary metric performance for ad_139 showing 78.16% failing the >= 82% floor."
+   }
+  ],
+  "rationale": "We allocate the full $130 budget to ad_140 in scope_509 (US Northeast). Ad_139 is excluded because its secondary correct practice organization share of workflow starts is 78.16%, which fails the mandatory 82% practice workspace quality floor. Ad_140 successfully passes the quality floor at 84.44% (76/90) and is fully funded up to the scope cap. There is $0 unallocated budget."
+ },
+ "seconds": 13.1,
+ "model_used": "gemini-2.5-flash"
+}

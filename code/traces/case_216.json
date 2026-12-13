@@ -1,0 +1,373 @@
+{
+ "case_id": "case_216",
+ "request": {
+  "case_id": "case_216",
+  "campaign_id": "campaign_09",
+  "question": "The California Fold8 team wants to renew one of the two edits actually shown to switchers. Check the video playback window and check the current brief for the placement. How much of the observed lift can the team use, and what should a follow-up isolate? Count one paid, fulfilled Fold8 switcher order per eligible household after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-03-26",
+  "decision_deadline": "2026-03-29",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_195\",\n      \"scope\": {\n        \"scope_id\": \"scope_1169\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_195\",\n      \"scope\": {\n        \"scope_id\": \"scope_1169\"\n      },\n      \"note\": \"Lower cost per outcome ($8.34 vs $11.24) and lower return rate (6.56% vs 7.46%) in California placement scope_1169.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 8.34,\n        \"eligible_fold8_return_rate_pct\": 6.56\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_194\",\n      \"scope\": {\n        \"scope_id\": \"scope_1169\"\n      },\n      \"note\": \"Higher cost per outcome ($11.24) and higher return rate (7.46%); not selected for renewal.\",\n      \"extra\": {\n        \"cost_per_outcome_usd\": 11.24,\n        \"eligible_fold8_return_rate_pct\": 7.46\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_195\",\n      \"element\": \"Video opening / hook\",\n      \"proposed_change\": \"Shift the opening hook to feature the high-engagement segment from 00:02-00:04 (where CTA clicks per 100 playbacks reach 0.83) as the primary introduction instead of the standard 00:00-00:02 opening.\",\n      \"reference\": \"video-segment_523 (window 00:02-00:04)\",\n      \"reason\": \"Segment engagement data shows higher initial interaction and intent in the 00:02-00:04 window compared to the opening seconds.\",\n      \"source_id\": \"video-segment_523\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_216\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Ad variant presentation (ad_194 vs ad_195)\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience\",\n        \"Placement\",\n        \"Delivery dates\",\n        \"Qualifying cohort\",\n        \"Offer\",\n        \"Destination\"\n      ],\n      \"finding\": \"Arm 02 (ad_195) achieved 93 confirmed outcomes at $8.34 per outcome with a 6.56% return rate (numerator 28, denominator 427), meeting the <=10% limit. Arm 01 (ad_194) achieved 69 confirmed outcomes at $11.24 per outcome with a 7.46% return rate (numerator 40, denominator 536), also meeting the limit. Ad_195 demonstrated superior efficiency.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Standard ad_195)\",\n        \"Test (Reordered 00:02-00:04 hook)\"\n      ],\n      \"varied\": [\n        \"Video opening segment\"\n      ],\n      \"held_fixed\": [\n        \"Approved cast-led opening cue\",\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch if cost per outcome decreases and eligible_fold8_return_rate stays <= 10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_216\",\n      \"detail\": \"Campaign request specifications, budget of USD 160, and secondary metric constraints.\"\n    },\n    {\n      \"source_id\": \"scope_1169\",\n      \"detail\": \"Eligible California scope with max spend cap USD 160 and ad limits for ad_194 and ad_195.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance metrics showing ad_195 with 93 outcomes at $8.34 cost per outcome and 6.56% return rate.\"\n    },\n    {\n      \"source_id\": \"ab-test_216\",\n      \"detail\": \"Analyzed account experiment comparing ad_194 and ad_195.\"\n    },\n    {\n      \"source_id\": \"video-segment_523\",\n      \"detail\": \"Segment 00:02-00:04 showing higher engagement for ad_195.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The team renews ad_195 in California scope_1169 for the full $160 budget because it delivers superior efficiency with a cost per outcome of $8.34 and a return rate of 6.56%, which easily satisfies the secondary limit of <=10%. Ad_194 is rejected due to its higher cost per outcome ($11.24) and higher return rate (7.46%). Segment engagement data for ad_195 indicates strong response during the 00:02-00:04 window, supporting a follow-up A/B test on the video opening while keeping all approved elements fixed.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 9065,
+   "output_tokens": 1401,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_09",
+    "campaign_briefs/samsung.md"
+   ],
+   "result_chars": 850
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_780",
+    "ad-limit_782",
+    "ad-limit_783",
+    "ad-limit_784",
+    "ad_194",
+    "ad_195",
+    "scope_1169",
+    "scope_1170"
+   ],
+   "result_chars": 1929
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_783",
+    "ad-limit_784",
+    "ad_194",
+    "ad_195",
+    "ad_45",
+    "delivery_2083",
+    "delivery_2084",
+    "delivery_2085",
+    "outcome-report_4381",
+    "outcome-report_5222",
+    "outcome-report_5223",
+    "scope_1169",
+    "scope_1170",
+    "secondary-report_2134",
+    "secondary-report_2135",
+    "secondary-report_2136"
+   ],
+   "result_chars": 4888
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_195",
+    "scope_1169"
+   ],
+   "result_chars": 443
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ab-test_216",
+    "ad_194",
+    "ad_195",
+    "delivery_2083",
+    "delivery_2084",
+    "outcome-report_5222",
+    "outcome-report_5223",
+    "scope_1169",
+    "secondary-report_2134",
+    "secondary-report_2135"
+   ],
+   "result_chars": 2361
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_194",
+    "ad_195",
+    "delivery_2083",
+    "delivery_2084",
+    "scope_1169",
+    "video-segment_519",
+    "video-segment_520",
+    "video-segment_521",
+    "video-segment_522",
+    "video-segment_523",
+    "video-segment_524"
+   ],
+   "result_chars": 2150
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_194"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_194"
+   ],
+   "result_chars": 1255
+  },
+  {
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_195"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_195"
+   ],
+   "result_chars": 1255
+  }
+ ],
+ "retrieved_ids": [
+  "ab-test_216",
+  "ad-limit_780",
+  "ad-limit_782",
+  "ad-limit_783",
+  "ad-limit_784",
+  "ad_194",
+  "ad_195",
+  "ad_45",
+  "campaign_09",
+  "campaign_briefs/samsung.md",
+  "delivery_2083",
+  "delivery_2084",
+  "delivery_2085",
+  "outcome-report_4381",
+  "outcome-report_5222",
+  "outcome-report_5223",
+  "scope_1169",
+  "scope_1170",
+  "secondary-report_2134",
+  "secondary-report_2135",
+  "secondary-report_2136",
+  "video-segment_519",
+  "video-segment_520",
+  "video-segment_521",
+  "video-segment_522",
+  "video-segment_523",
+  "video-segment_524"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_216",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_195",
+    "scope": {
+     "scope_id": "scope_1169"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_195",
+    "scope": {
+     "scope_id": "scope_1169"
+    },
+    "spend_usd": 775.44,
+    "qualifying_outcomes": 93,
+    "delivery_ids": [
+     "delivery_2083"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 28,
+     "denominator": 427
+    },
+    "secondary_margin_pp": 3.44,
+    "extra": {
+     "cost_per_outcome_usd": 8.34,
+     "eligible_fold8_return_rate_pct": 6.56,
+     "note": "Lower cost per outcome ($8.34 vs $11.24) and lower return rate (6.56% vs 7.46%) in California placement scope_1169."
+    }
+   },
+   {
+    "ad_variant_id": "ad_194",
+    "scope": {
+     "scope_id": "scope_1169"
+    },
+    "spend_usd": 775.44,
+    "qualifying_outcomes": 69,
+    "delivery_ids": [
+     "delivery_2084"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 40,
+     "denominator": 536
+    },
+    "secondary_margin_pp": 2.54,
+    "extra": {
+     "cost_per_outcome_usd": 11.24,
+     "eligible_fold8_return_rate_pct": 7.46,
+     "note": "Higher cost per outcome ($11.24) and higher return rate (7.46%); not selected for renewal."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_195",
+    "element": "Video opening / hook",
+    "proposed_change": "Shift the opening hook to feature the high-engagement segment from 00:02-00:04 (where CTA clicks per 100 playbacks reach 0.83) as the primary introduction instead of the standard 00:00-00:02 opening.",
+    "reference": "video-segment_523 (window 00:02-00:04)",
+    "reason": "Segment engagement data shows higher initial interaction and intent in the 00:02-00:04 window compared to the opening seconds.",
+    "source_id": "video-segment_523"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_216",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Ad variant presentation (ad_194 vs ad_195)"
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "Arm 02 (ad_195) achieved 93 confirmed outcomes at $8.34 per outcome with a 6.56% return rate (numerator 28, denominator 427), meeting the <=10% limit. Arm 01 (ad_194) achieved 69 confirmed outcomes at $11.24 per outcome with a 7.46% return rate (numerator 40, denominator 536), also meeting the limit. Ad_195 demonstrated superior efficiency."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control (Standard ad_195)",
+     "Test (Reordered 00:02-00:04 hook)"
+    ],
+    "varied": [
+     "Video opening segment"
+    ],
+    "held_fixed": [
+     "Approved cast-led opening cue",
+     "Audience",
+     "Placement",
+     "Offer",
+     "Destination",
+     "CTA"
+    ],
+    "decision_rule": "Switch if cost per outcome decreases and eligible_fold8_return_rate stays <= 10% after both arms settle."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_216",
+    "detail": "Campaign request specifications, budget of USD 160, and secondary metric constraints."
+   },
+   {
+    "source_id": "scope_1169",
+    "detail": "Eligible California scope with max spend cap USD 160 and ad limits for ad_194 and ad_195."
+   },
+   {
+    "source_id": "ab-test_216",
+    "detail": "Analyzed account experiment comparing ad_194 and ad_195."
+   },
+   {
+    "source_id": "video-segment_523",
+    "detail": "Segment 00:02-00:04 showing higher engagement for ad_195."
+   },
+   {
+    "source_id": "outcome-report_5222",
+    "detail": "ad_195 in scope_1169: 93 qualifying retained_eligible_fold8_switcher_order on $775.44 spend."
+   },
+   {
+    "source_id": "secondary-report_2134",
+    "detail": "ad_195 in scope_1169: eligible_fold8_return_rate 28 of 427."
+   },
+   {
+    "source_id": "ad-limit_783",
+    "detail": "ad_195 in scope_1169 capped at $160: Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   }
+  ],
+  "rationale": "The team renews ad_195 in California scope_1169 for the full $160 budget because it delivers superior efficiency with a cost per outcome of $8.34 and a return rate of 6.56%, which easily satisfies the secondary limit of <=10%. Ad_194 is rejected due to its higher cost per outcome ($11.24) and higher return rate (7.46%). Segment engagement data for ad_195 indicates strong response during the 00:02-00:04 window, supporting a follow-up A/B test on the video opening while keeping all approved elements fixed."
+ },
+ "seconds": 3.8,
+ "model_used": "gemini-2.5-flash"
+}

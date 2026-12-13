@@ -1,0 +1,233 @@
+{
+ "case_id": "case_312",
+ "request": {
+  "case_id": "case_312",
+  "campaign_id": "campaign_15",
+  "question": "Which additional spend can we actually use for fulfilled featured multipack orders before the next operating cutoff? Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 8
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_838\"\n      },\n      \"allocation_usd\": 145\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_838\"\n      },\n      \"note\": \"Most efficient cell (cost_per_outcome: $4.75); fully utilizes the $145 ad limit.\",\n      \"extra\": {\n        \"cancellation_rate_pct\": 5.56,\n        \"max_events_within_limit\": 63\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_839\"\n      },\n      \"note\": \"Rejected; less efficient (cost_per_outcome: $7.13) and the ad limit is $72.0, but the total budget is exhausted by the more efficient ad_67.\",\n      \"extra\": {\n        \"cancellation_rate_pct\": 6.35,\n        \"max_events_within_limit\": 55\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_312\",\n      \"detail\": \"Budget of $145 for the current request.\"\n    },\n    {\n      \"source_id\": \"ad-limit_270\",\n      \"detail\": \"Ad limit of $145 for ad_67 in scope_838.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3369\",\n      \"detail\": \"Confirmed performance for ad_67 in scope_838.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I allocated the full $145 budget to ad_67 in scope_838 because it is the most efficient cell with a cost per outcome of $4.75 and a cancellation rate of 5.56%, which is well within the 8% limit. Ad_68 in scope_839 was rejected as it is less efficient ($7.13 per outcome) and the total budget is exhausted by the higher-performing ad_67. No further spend can be used for this campaign as the budget is fully allocated.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5231,
+   "output_tokens": 635,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_15",
+    "campaign_briefs/red-bull.md"
+   ],
+   "result_chars": 740
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_270",
+    "ad-limit_271",
+    "ad_67",
+    "ad_68",
+    "scope_838",
+    "scope_839"
+   ],
+   "result_chars": 1289
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_270",
+    "ad-limit_271",
+    "ad_67",
+    "ad_68",
+    "delivery_1602",
+    "delivery_1603",
+    "outcome-report_3369",
+    "outcome-report_3371",
+    "scope_838",
+    "scope_839",
+    "secondary-report_1671",
+    "secondary-report_1672"
+   ],
+   "result_chars": 2755
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_67",
+    "scope_838"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_270",
+  "ad-limit_271",
+  "ad_67",
+  "ad_68",
+  "campaign_15",
+  "campaign_briefs/red-bull.md",
+  "delivery_1602",
+  "delivery_1603",
+  "outcome-report_3369",
+  "outcome-report_3371",
+  "scope_838",
+  "scope_839",
+  "secondary-report_1671",
+  "secondary-report_1672"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_312",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_838"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_838"
+    },
+    "spend_usd": 941.05,
+    "qualifying_outcomes": 198,
+    "delivery_ids": [
+     "delivery_1602"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 792
+    },
+    "secondary_margin_pp": 2.44,
+    "extra": {
+     "cancellation_rate_pct": 5.56,
+     "max_events_within_limit": 63,
+     "note": "Most efficient cell (cost_per_outcome: $4.75); fully utilizes the $145 ad limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_839"
+    },
+    "spend_usd": 941.05,
+    "qualifying_outcomes": 132,
+    "delivery_ids": [
+     "delivery_1603"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8,
+     "meets_limit": true,
+     "numerator": 44,
+     "denominator": 693
+    },
+    "secondary_margin_pp": 1.65,
+    "extra": {
+     "cancellation_rate_pct": 6.35,
+     "max_events_within_limit": 55,
+     "note": "Rejected; less efficient (cost_per_outcome: $7.13) and the ad limit is $72.0, but the total budget is exhausted by the more efficient ad_67."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_312",
+    "detail": "Budget of $145 for the current request."
+   },
+   {
+    "source_id": "ad-limit_270",
+    "detail": "Ad limit of $145 for ad_67 in scope_838."
+   },
+   {
+    "source_id": "outcome-report_3369",
+    "detail": "Confirmed performance for ad_67 in scope_838."
+   },
+   {
+    "source_id": "scope_838",
+    "detail": "Eligible Greater London placement for Grocery shoppers who opened the retailer finder for a festive pack; scope cap $None."
+   },
+   {
+    "source_id": "secondary-report_1671",
+    "detail": "ad_67 in scope_838: stock_related_cancellation_rate 44 of 792."
+   }
+  ],
+  "rationale": "I allocated the full $145 budget to ad_67 in scope_838 because it is the most efficient cell with a cost per outcome of $4.75 and a cancellation rate of 5.56%, which is well within the 8% limit. Ad_68 in scope_839 was rejected as it is less efficient ($7.13 per outcome) and the total budget is exhausted by the higher-performing ad_67. No further spend can be used for this campaign as the budget is fully allocated."
+ },
+ "seconds": 14.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

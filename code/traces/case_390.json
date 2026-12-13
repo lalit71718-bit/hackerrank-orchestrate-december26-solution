@@ -1,0 +1,231 @@
+{
+ "case_id": "case_390",
+ "request": {
+  "case_id": "case_390",
+  "campaign_id": "campaign_25",
+  "question": "Can we commit the last $150 today? The client needs retained Soundgear Clips orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-14",
+  "decision_deadline": "2026-07-17",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 9\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_529\"\n      },\n      \"allocation_usd\": 75\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_529\"\n      },\n      \"note\": \"Funded ad_118 up to its ad-specific limit of $75. It has 11 confirmed outcomes and meets the secondary return rate limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.46,\n        \"return_rate\": 8.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_529\"\n      },\n      \"note\": \"Rejected: primary outcome status is pending until 2026-07-18, failing the requirement for confirmed outcomes.\",\n      \"extra\": {\n        \"return_rate\": 7.14\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_390\",\n      \"detail\": \"Requirement for 9 confirmed outcomes and $150 budget.\"\n    },\n    {\n      \"source_id\": \"ad-limit_107\",\n      \"detail\": \"Ad-specific limit of $75 for ad_118.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2332\",\n      \"detail\": \"Confirmed outcomes for ad_118.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2333\",\n      \"detail\": \"Pending outcomes for ad_117.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"We can only commit $75 of the requested $150 today. Ad_118 is the only fundable option as it has 11 confirmed outcomes (meeting the 9-outcome minimum) and a return rate of 8.0%, which is within the 10% limit. Ad_117 is rejected because its primary outcomes are pending until July 18th. The remaining $75 cannot be allocated because ad_118 has reached its specific $75 limit and no other ads are currently eligible for funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5011,
+   "output_tokens": 638,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_25",
+    "campaign_briefs/jbl.md"
+   ],
+   "result_chars": 719
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_107",
+    "ad_118",
+    "scope_529"
+   ],
+   "result_chars": 658
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_107",
+    "ad_117",
+    "ad_118",
+    "delivery_1119",
+    "delivery_1120",
+    "outcome-report_2332",
+    "outcome-report_2333",
+    "scope_529",
+    "secondary-report_1188",
+    "secondary-report_1189"
+   ],
+   "result_chars": 2711
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_118",
+    "scope_529"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_107",
+  "ad_117",
+  "ad_118",
+  "campaign_25",
+  "campaign_briefs/jbl.md",
+  "delivery_1119",
+  "delivery_1120",
+  "outcome-report_2332",
+  "outcome-report_2333",
+  "scope_529",
+  "secondary-report_1188",
+  "secondary-report_1189"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "min_confirmed_outcomes": 9
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "min_confirmed_outcomes": 9
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_390",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_529"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 75,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_529"
+    },
+    "spend_usd": 82.11,
+    "qualifying_outcomes": 11,
+    "delivery_ids": [
+     "delivery_1120"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 4,
+     "denominator": 50
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 7.46,
+     "return_rate": 8.0,
+     "note": "Funded ad_118 up to its ad-specific limit of $75. It has 11 confirmed outcomes and meets the secondary return rate limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_529"
+    },
+    "spend_usd": 82.11,
+    "qualifying_outcomes": null,
+    "delivery_ids": [
+     "delivery_1119"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 3,
+     "denominator": 42
+    },
+    "secondary_margin_pp": 2.86,
+    "extra": {
+     "return_rate": 7.14,
+     "note": "Rejected: primary outcome status is pending until 2026-07-18, failing the requirement for confirmed outcomes."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_390",
+    "detail": "Requirement for 9 confirmed outcomes and $150 budget."
+   },
+   {
+    "source_id": "ad-limit_107",
+    "detail": "Ad-specific limit of $75 for ad_118."
+   },
+   {
+    "source_id": "outcome-report_2332",
+    "detail": "Confirmed outcomes for ad_118."
+   },
+   {
+    "source_id": "outcome-report_2333",
+    "detail": "Pending outcomes for ad_117."
+   },
+   {
+    "source_id": "scope_529",
+    "detail": "Eligible California placement for JBL shoppers who opened the clips fit guide; scope cap $150."
+   },
+   {
+    "source_id": "secondary-report_1189",
+    "detail": "ad_118 in scope_529: eligible_soundgear_clips_return_rate 4 of 50."
+   }
+  ],
+  "rationale": "We can only commit $75 of the requested $150 today. Ad_118 is the only fundable option as it has 11 confirmed outcomes (meeting the 9-outcome minimum) and a return rate of 8.0%, which is within the 10% limit. Ad_117 is rejected because its primary outcomes are pending until July 18th. The remaining $75 cannot be allocated because ad_118 has reached its specific $75 limit and no other ads are currently eligible for funding."
+ },
+ "seconds": 13.2,
+ "model_used": "gemini-3.1-flash-lite"
+}

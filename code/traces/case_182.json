@@ -1,0 +1,289 @@
+{
+ "case_id": "case_182",
+ "request": {
+  "case_id": "case_182",
+  "campaign_id": "campaign_12",
+  "question": "Ramp wants more qualified demo attendees from finance teams. Design a comparison that tests whether a concrete cost-ownership example makes the offer clearer. Use the mature evidence to fund the approved rollout placements in Northeast and West Coast up to their applicable caps. Assess a separate test slot in Northeast using the balance after those rollout allocations. A useful comparison requires at least $24 of media per arm plus a one-time $12 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-13",
+  "decision_deadline": "2026-01-17",
+  "budget_usd": 196,
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 20
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_307\"\n      },\n      \"allocation_usd\": 60\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_308\"\n      },\n      \"allocation_usd\": 73\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_307\"\n      },\n      \"note\": \"Funded up to ad-limit_40 ($60). Performance: $4.08 CPO, 17.31% no-show rate.\",\n      \"extra\": {\n        \"cpo\": 4.08,\n        \"no_show_rate\": 17.31\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_308\"\n      },\n      \"note\": \"Funded up to scope_308 cap ($73). Performance: $5.10 CPO, 18.0% no-show rate.\",\n      \"extra\": {\n        \"cpo\": 5.1,\n        \"no_show_rate\": 18.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Ad Copy\",\n      \"proposed_change\": \"Incorporate a concrete cost-ownership example (e.g., 'See exactly which team owns the $500 SaaS subscription cost') to improve offer clarity for finance teams.\",\n      \"reference\": null,\n      \"reason\": \"The request specifically asks to test whether a concrete cost-ownership example makes the offer clearer for finance teams.\",\n      \"source_id\": \"case_182\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control\",\n        \"Cost-Ownership Example\"\n      ],\n      \"varied\": [\n        \"Ad copy\"\n      ],\n      \"held_fixed\": [\n        \"Targeting\",\n        \"Creative visual\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch to the 'Cost-Ownership Example' variant if it achieves a lower cost per attended demo while maintaining a qualified_demo_no_show_rate <= 20%.\",\n      \"estimated_cost_usd\": 60,\n      \"available_for_test_usd\": 63,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_182\",\n      \"detail\": \"Request to test concrete cost-ownership example and fund rollout placements.\"\n    },\n    {\n      \"source_id\": \"ad-limit_40\",\n      \"detail\": \"Limits ad_54 in scope_307 to $60.\"\n    },\n    {\n      \"source_id\": \"scope_308\",\n      \"detail\": \"Scope cap of $73 for West Coast.\"\n    },\n    {\n      \"source_id\": \"secondary-report_849\",\n      \"detail\": \"ad_54 in scope_307 meets secondary limit (17.31% <= 20%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_850\",\n      \"detail\": \"ad_55 in scope_308 meets secondary limit (18.0% <= 20%).\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I have allocated the remaining budget to the eligible rollout placements: $60 for ad_54 in Northeast (hitting its ad limit) and $73 for ad_55 in West Coast (hitting its scope cap). This leaves $63 unallocated, which fully supports the proposed A/B test ($60 total: $24 per arm + $12 fee). The test is feasible within the budget and deadline, and will evaluate whether adding a concrete cost-ownership example improves performance.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 5740,
+   "output_tokens": 1070,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_12",
+    "campaign_briefs/ramp.md"
+   ],
+   "result_chars": 831
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_40",
+    "ad-limit_41",
+    "ad_54",
+    "scope_307",
+    "scope_308"
+   ],
+   "result_chars": 1013
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_40",
+    "ad_54",
+    "ad_55",
+    "delivery_780",
+    "delivery_781",
+    "delivery_782",
+    "outcome-report_1559",
+    "outcome-report_1561",
+    "outcome-report_1563",
+    "scope_307",
+    "scope_308",
+    "secondary-report_849",
+    "secondary-report_850",
+    "secondary-report_851"
+   ],
+   "result_chars": 3659
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_54",
+    "ad_55",
+    "scope_307",
+    "scope_308"
+   ],
+   "result_chars": 527
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_40",
+  "ad-limit_41",
+  "ad_54",
+  "ad_55",
+  "campaign_12",
+  "campaign_briefs/ramp.md",
+  "delivery_780",
+  "delivery_781",
+  "delivery_782",
+  "outcome-report_1559",
+  "outcome-report_1561",
+  "outcome-report_1563",
+  "scope_307",
+  "scope_308",
+  "secondary-report_849",
+  "secondary-report_850",
+  "secondary-report_851"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_182",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_307"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_308"
+    },
+    "allocation_usd": 73
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_307"
+    },
+    "spend_usd": 102,
+    "qualifying_outcomes": 25,
+    "delivery_ids": [
+     "delivery_780"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 52
+    },
+    "secondary_margin_pp": 2.69,
+    "extra": {
+     "cpo": 4.08,
+     "no_show_rate": 17.31,
+     "note": "Funded up to ad-limit_40 ($60). Performance: $4.08 CPO, 17.31% no-show rate."
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_308"
+    },
+    "spend_usd": 102,
+    "qualifying_outcomes": 20,
+    "delivery_ids": [
+     "delivery_781"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20,
+     "meets_limit": true,
+     "numerator": 9,
+     "denominator": 50
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cpo": 5.1,
+     "no_show_rate": 18.0,
+     "note": "Funded up to scope_308 cap ($73). Performance: $5.10 CPO, 18.0% no-show rate."
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "Ad Copy",
+    "proposed_change": "Incorporate a concrete cost-ownership example (e.g., 'See exactly which team owns the $500 SaaS subscription cost') to improve offer clarity for finance teams.",
+    "reference": null,
+    "reason": "The request specifically asks to test whether a concrete cost-ownership example makes the offer clearer for finance teams.",
+    "source_id": "case_182"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Control",
+     "Cost-Ownership Example"
+    ],
+    "varied": [
+     "Ad copy"
+    ],
+    "held_fixed": [
+     "Targeting",
+     "Creative visual",
+     "CTA"
+    ],
+    "decision_rule": "Switch to the 'Cost-Ownership Example' variant if it achieves a lower cost per attended demo while maintaining a qualified_demo_no_show_rate <= 20%.",
+    "estimated_cost_usd": 60,
+    "available_for_test_usd": 63,
+    "fits_budget": true,
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_182",
+    "detail": "Request to test concrete cost-ownership example and fund rollout placements."
+   },
+   {
+    "source_id": "ad-limit_40",
+    "detail": "Limits ad_54 in scope_307 to $60."
+   },
+   {
+    "source_id": "scope_308",
+    "detail": "Scope cap of $73 for West Coast."
+   },
+   {
+    "source_id": "secondary-report_849",
+    "detail": "ad_54 in scope_307 meets secondary limit (17.31% <= 20%)."
+   },
+   {
+    "source_id": "secondary-report_850",
+    "detail": "ad_55 in scope_308 meets secondary limit (18.0% <= 20%)."
+   },
+   {
+    "source_id": "scope_307",
+    "detail": "Eligible Northeast placement for qualified finance and operations teams; scope cap $98."
+   },
+   {
+    "source_id": "outcome-report_1559",
+    "detail": "ad_54 in scope_307: 25 qualifying attended_qualified_token_spend_demo on $102 spend."
+   },
+   {
+    "source_id": "outcome-report_1561",
+    "detail": "ad_55 in scope_308: 20 qualifying attended_qualified_token_spend_demo on $102 spend."
+   }
+  ],
+  "rationale": "I have allocated the remaining budget to the eligible rollout placements: $60 for ad_54 in Northeast (hitting its ad limit) and $73 for ad_55 in West Coast (hitting its scope cap). This leaves $63 unallocated, which fully supports the proposed A/B test ($60 total: $24 per arm + $12 fee). The test is feasible within the budget and deadline, and will evaluate whether adding a concrete cost-ownership example improves performance."
+ },
+ "seconds": 13.9,
+ "model_used": "gemini-3.1-flash-lite"
+}

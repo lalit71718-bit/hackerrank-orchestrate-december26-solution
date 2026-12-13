@@ -1,0 +1,240 @@
+{
+ "case_id": "case_240",
+ "request": {
+  "case_id": "case_240",
+  "campaign_id": "campaign_29",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first submitted reviews of passing agent changes? Use delivery_2106 as the reference extract for this review. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-10",
+  "decision_deadline": "2026-10-13",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 12
+ },
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1184\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1184\"\n      },\n      \"note\": \"Best efficiency in eligible scope 1184 with confirmed outcomes and secondary metric within limit.\",\n      \"extra\": {\n        \"cost_per_outcome\": 5.60,\n        \"first_exercise_test_failure_rate\": 10.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_1184\"\n      },\n      \"note\": \"Higher cost per outcome ($7.09) than ad_135 in scope 1184; budget exhausted by ad_135.\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.09,\n        \"first_exercise_test_failure_rate\": 9.8\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_240\",\n      \"detail\": \"Request case ID and parameters\"\n    },\n    {\n      \"source_id\": \"scope_1184\",\n      \"detail\": \"Eligible scope for booking with max spend cap of 125.0 USD\"\n    },\n    {\n      \"source_id\": \"delivery_2106\",\n      \"detail\": \"Reference delivery referenced in question; located in scope_1183 which is ineligible (eligible=0) and has no outcome/secondary reports.\"\n    },\n    {\n      \"source_id\": \"delivery_2103\",\n      \"detail\": \"Delivery for ad_135 in scope_1184 yielding confirmed outcomes and a passing first exercise test failure rate of 10.0%.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"Delivery_2106 (referenced in the request) took place in scope_1183, which has eligibility set to 0 and lacks outcome and secondary reports, so it cannot serve as a valid booking benchmark for this request. For our active request, scope_1184 is the only eligible scope. We allocate the full $125 budget to ad_135 in scope_1184, which achieves the best cost per outcome ($5.60) while maintaining a first exercise test failure rate of 10.0% (meeting the <= 12% limit). Ad_136 in scope_1184 is a less efficient alternative and is left unallocated as the budget is fully exhausted.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6057,
+   "output_tokens": 721,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_29",
+    "campaign_briefs/cursor.md"
+   ],
+   "result_chars": 799
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_1183",
+    "scope_1184",
+    "scope_1185"
+   ],
+   "result_chars": 1176
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_135",
+    "ad_136",
+    "delivery_2103",
+    "delivery_2104",
+    "delivery_2105",
+    "delivery_2106",
+    "outcome-report_4418",
+    "outcome-report_4420",
+    "outcome-report_4422",
+    "scope_1183",
+    "scope_1184",
+    "scope_1185",
+    "secondary-report_2152",
+    "secondary-report_2153",
+    "secondary-report_2154"
+   ],
+   "result_chars": 4951
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_135",
+    "scope_1184"
+   ],
+   "result_chars": 443
+  }
+ ],
+ "retrieved_ids": [
+  "ad_135",
+  "ad_136",
+  "campaign_29",
+  "campaign_briefs/cursor.md",
+  "delivery_2103",
+  "delivery_2104",
+  "delivery_2105",
+  "delivery_2106",
+  "outcome-report_4418",
+  "outcome-report_4420",
+  "outcome-report_4422",
+  "scope_1183",
+  "scope_1184",
+  "scope_1185",
+  "secondary-report_2152",
+  "secondary-report_2153",
+  "secondary-report_2154"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_240",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1184"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1184"
+    },
+    "spend_usd": 425.6,
+    "qualifying_outcomes": 76,
+    "delivery_ids": [
+     "delivery_2103"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 16,
+     "denominator": 160
+    },
+    "secondary_margin_pp": 2.0,
+    "extra": {
+     "cost_per_outcome": 5.6,
+     "first_exercise_test_failure_rate": 10.0,
+     "note": "Best efficiency in eligible scope 1184 with confirmed outcomes and secondary metric within limit."
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1184"
+    },
+    "spend_usd": 425.6,
+    "qualifying_outcomes": 60,
+    "delivery_ids": [
+     "delivery_2104"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12,
+     "meets_limit": true,
+     "numerator": 20,
+     "denominator": 204
+    },
+    "secondary_margin_pp": 2.2,
+    "extra": {
+     "cost_per_outcome": 7.09,
+     "first_exercise_test_failure_rate": 9.8,
+     "note": "Higher cost per outcome ($7.09) than ad_135 in scope 1184; budget exhausted by ad_135."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_240",
+    "detail": "Request case ID and parameters"
+   },
+   {
+    "source_id": "scope_1184",
+    "detail": "Eligible scope for booking with max spend cap of 125.0 USD"
+   },
+   {
+    "source_id": "delivery_2106",
+    "detail": "Reference delivery referenced in question; located in scope_1183 which is ineligible (eligible=0) and has no outcome/secondary reports."
+   },
+   {
+    "source_id": "delivery_2103",
+    "detail": "Delivery for ad_135 in scope_1184 yielding confirmed outcomes and a passing first exercise test failure rate of 10.0%."
+   },
+   {
+    "source_id": "outcome-report_4418",
+    "detail": "ad_135 in scope_1184: 76 qualifying first_submitted_review_of_passing_agent_change on $425.6 spend."
+   },
+   {
+    "source_id": "secondary-report_2152",
+    "detail": "ad_135 in scope_1184: first_exercise_test_failure_rate 16 of 160."
+   }
+  ],
+  "rationale": "Delivery_2106 (referenced in the request) took place in scope_1183, which has eligibility set to 0 and lacks outcome and secondary reports, so it cannot serve as a valid booking benchmark for this request. For our active request, scope_1184 is the only eligible scope. We allocate the full $125 budget to ad_135 in scope_1184, which achieves the best cost per outcome ($5.60) while maintaining a first exercise test failure rate of 10.0% (meeting the <= 12% limit). Ad_136 in scope_1184 is a less efficient alternative and is left unallocated as the budget is fully exhausted."
+ },
+ "seconds": 15.7,
+ "model_used": "gemini-2.5-flash"
+}

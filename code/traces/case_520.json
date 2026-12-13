@@ -1,0 +1,278 @@
+{
+ "case_id": "case_520",
+ "request": {
+  "case_id": "case_520",
+  "campaign_id": "campaign_03",
+  "question": "Starbucks needs to turn one Seattle placement booking into as many fulfilled first orders as possible. Check the booked amounts and the seven-day uninstall rate before committing. Count one first paid, fulfilled app order at a participating store per attributed new install. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-06-04",
+  "decision_deadline": "2026-06-06",
+  "budget_usd": 130,
+  "objective": "max_confirmed_outcomes",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"single_full_budget_reservation\": true\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_596\"\n      },\n      \"allocation_usd\": 60\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_596\"\n      },\n      \"note\": \"Projected outcomes: (60 / 811.3) * 119 = 8.79 -> 8 outcomes. Efficiency: 14.67 outcomes per $100.\",\n      \"extra\": {\n        \"projected_outcomes\": 8\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_596\"\n      },\n      \"note\": \"Projected outcomes: (123 / 811.3) * 91 = 13.79 -> 13 outcomes. Efficiency: 11.22 outcomes per $100.\",\n      \"extra\": {\n        \"projected_outcomes\": 13\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_520\",\n      \"detail\": \"Constraint to book at most one complete block at its signed amount.\"\n    },\n    {\n      \"source_id\": \"ad-limit_722\",\n      \"detail\": \"Ad 12 block price $60.\"\n    },\n    {\n      \"source_id\": \"ad-limit_724\",\n      \"detail\": \"Ad 13 block price $123.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2557\",\n      \"detail\": \"Ad 12 historical performance in scope 596.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2558\",\n      \"detail\": \"Ad 13 historical performance in scope 596.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"I evaluated the two available blocks in Seattle (scope 596). Ad 12 offers 14.67 outcomes per $100, while Ad 13 offers 11.22 outcomes per $100. Since the request requires booking at most one complete block, I selected the more efficient Ad 12 block for $60. Both ads meet the seven-day uninstall rate limit of <= 10%.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6198,
+   "output_tokens": 674,
+   "stop_reason": "FinishReason.STOP"
+  },
+  {
+   "turn": "repair",
+   "text": "{\n  \"request_rules\": {\n    \"single_full_budget_reservation\": true\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_596\"\n      },\n      \"allocation_usd\": 123\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_596\"\n      },\n      \"note\": \"Projected outcomes: floor((60 / 811.3) * 119) = 8 outcomes.\",\n      \"extra\": {\n        \"projected_outcomes\": 8\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_596\"\n      },\n      \"note\": \"Projected outcomes: floor((123 / 811.3) * 91) = 13 outcomes.\",\n      \"extra\": {\n        \"projected_outcomes\": 13\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_520\",\n      \"detail\": \"Constraint to book at most one complete block at its signed amount.\"\n    },\n    {\n      \"source_id\": \"ad-limit_722\",\n      \"detail\": \"Ad 12 block price $60.\"\n    },\n    {\n      \"source_id\": \"ad-limit_724\",\n      \"detail\": \"Ad 13 block price $123.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2557\",\n      \"detail\": \"Ad 12 historical performance in scope 596.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2558\",\n      \"detail\": \"Ad 13 historical performance in scope 596.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The goal is to maximize the total number of confirmed outcomes from a single block booking. Ad 12 is projected to deliver 8 outcomes (floor of 8.79), while Ad 13 is projected to deliver 13 outcomes (floor of 13.79). Therefore, booking the Ad 13 block for $123 is the optimal choice to maximize total outcomes within the budget and constraints.\"\n}",
+   "input_tokens": 7158,
+   "output_tokens": 629
+  }
+ ],
+ "repair": {
+  "problems": [
+   "Your allocation differs from the verified reference allocation (check ranking order, caps and remaining budget)."
+  ],
+  "first_allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_596"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "second_allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_596"
+    },
+    "allocation_usd": 123
+   }
+  ]
+ },
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_03",
+    "campaign_briefs/starbucks.md"
+   ],
+   "result_chars": 1183
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_722",
+    "ad-limit_724",
+    "ad_12",
+    "ad_13",
+    "scope_596",
+    "scope_597"
+   ],
+   "result_chars": 1553
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad-limit_722",
+    "ad-limit_724",
+    "ad_12",
+    "ad_13",
+    "delivery_1221",
+    "delivery_1222",
+    "delivery_1223",
+    "outcome-report_2557",
+    "outcome-report_2558",
+    "outcome-report_2560",
+    "scope_596",
+    "scope_597",
+    "secondary-report_1290",
+    "secondary-report_1291",
+    "secondary-report_1292"
+   ],
+   "result_chars": 4415
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_12",
+    "ad_13",
+    "scope_596"
+   ],
+   "result_chars": 526
+  }
+ ],
+ "retrieved_ids": [
+  "ad-limit_722",
+  "ad-limit_724",
+  "ad_12",
+  "ad_13",
+  "campaign_03",
+  "campaign_briefs/starbucks.md",
+  "delivery_1221",
+  "delivery_1222",
+  "delivery_1223",
+  "outcome-report_2557",
+  "outcome-report_2558",
+  "outcome-report_2560",
+  "scope_596",
+  "scope_597",
+  "secondary-report_1290",
+  "secondary-report_1291",
+  "secondary-report_1292"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": [],
+   "single_full_budget_reservation": true
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": [],
+  "single_full_budget_reservation": true
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_520",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_596"
+    },
+    "allocation_usd": 123
+   }
+  ],
+  "unallocated_budget_usd": 7,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_596"
+    },
+    "spend_usd": 811.3,
+    "qualifying_outcomes": 119,
+    "delivery_ids": [
+     "delivery_1222"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 119,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 14.67
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 35,
+     "denominator": 490
+    },
+    "secondary_margin_pp": 2.86,
+    "extra": {
+     "projected_outcomes": 8,
+     "note": "Projected outcomes: floor((60 / 811.3) * 119) = 8 outcomes."
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_596"
+    },
+    "spend_usd": 811.3,
+    "qualifying_outcomes": 91,
+    "delivery_ids": [
+     "delivery_1221"
+    ],
+    "primary": {
+     "name": "confirmed_outcomes",
+     "value": 91,
+     "unit": "count",
+     "status": "confirmed",
+     "outcomes_per_100_usd": 11.22
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 63,
+     "denominator": 798
+    },
+    "secondary_margin_pp": 2.11,
+    "extra": {
+     "projected_outcomes": 13,
+     "note": "Projected outcomes: floor((123 / 811.3) * 91) = 13 outcomes."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_520",
+    "detail": "Constraint to book at most one complete block at its signed amount."
+   },
+   {
+    "source_id": "ad-limit_722",
+    "detail": "Ad 12 block price $60."
+   },
+   {
+    "source_id": "ad-limit_724",
+    "detail": "Ad 13 block price $123."
+   },
+   {
+    "source_id": "outcome-report_2557",
+    "detail": "Ad 12 historical performance in scope 596."
+   },
+   {
+    "source_id": "outcome-report_2558",
+    "detail": "Ad 13 historical performance in scope 596."
+   },
+   {
+    "source_id": "scope_596",
+    "detail": "Eligible Seattle placement for New iPhone customers checking the Starbucks Rewards offer; scope cap $None."
+   },
+   {
+    "source_id": "secondary-report_1290",
+    "detail": "ad_13 in scope_596: seven_day_uninstall_rate 63 of 798."
+   }
+  ],
+  "rationale": "The goal is to maximize the total number of confirmed outcomes from a single block booking. Ad 12 is projected to deliver 8 outcomes (floor of 8.79), while Ad 13 is projected to deliver 13 outcomes (floor of 13.79). Therefore, booking the Ad 13 block for $123 is the optimal choice to maximize total outcomes within the budget and constraints."
+ },
+ "seconds": 13.0,
+ "model_used": "gemini-3.1-flash-lite"
+}

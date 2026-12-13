@@ -1,0 +1,248 @@
+{
+ "case_id": "case_387",
+ "request": {
+  "case_id": "case_387",
+  "campaign_id": "campaign_18",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled first grocery orders? Explain which breakdown matters. Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-04",
+  "decision_deadline": "2026-07-08",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {\n    \"min_confirmed_outcomes\": 0\n  },\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_892\"\n      },\n      \"allocation_usd\": 160\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_892\"\n      },\n      \"note\": \"Most efficient eligible cell (cost_per_outcome: $4.57).\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.57,\n        \"substitution_rate\": 7.27\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_892\"\n      },\n      \"note\": \"Less efficient eligible alternative (cost_per_outcome: $7.89).\",\n      \"extra\": {\n        \"cost_per_outcome\": 7.89,\n        \"substitution_rate\": 7.94\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_387\",\n      \"detail\": \"Request for efficient allocation of $160 budget.\"\n    },\n    {\n      \"source_id\": \"scope_892\",\n      \"detail\": \"Only eligible scope with available budget.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3534\",\n      \"detail\": \"Performance data for ad_81 in scope_892.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The entire $160 budget is allocated to ad_81 in scope_892, as it is the most efficient eligible cell with a confirmed cost per outcome of $4.57 and a substitution rate of 7.27%, well within the 10% limit. Other scopes are ineligible for funding. No further budget remains for additional allocations.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6921,
+   "output_tokens": 542,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_18",
+    "campaign_briefs/amazon.md"
+   ],
+   "result_chars": 737
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_892",
+    "scope_893",
+    "scope_894"
+   ],
+   "result_chars": 1195
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_81",
+    "ad_82",
+    "delivery_1681",
+    "delivery_1682",
+    "delivery_1683",
+    "delivery_1684",
+    "delivery_1685",
+    "delivery_1686",
+    "outcome-report_3534",
+    "outcome-report_3536",
+    "outcome-report_3538",
+    "outcome-report_3540",
+    "outcome-report_3542",
+    "outcome-report_3544",
+    "scope_892",
+    "scope_893",
+    "scope_894",
+    "secondary-report_1750",
+    "secondary-report_1751",
+    "secondary-report_1752",
+    "secondary-report_1753",
+    "secondary-report_1754",
+    "secondary-report_1755"
+   ],
+   "result_chars": 7112
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_81",
+    "scope_892"
+   ],
+   "result_chars": 441
+  }
+ ],
+ "retrieved_ids": [
+  "ad_81",
+  "ad_82",
+  "campaign_18",
+  "campaign_briefs/amazon.md",
+  "delivery_1681",
+  "delivery_1682",
+  "delivery_1683",
+  "delivery_1684",
+  "delivery_1685",
+  "delivery_1686",
+  "outcome-report_3534",
+  "outcome-report_3536",
+  "outcome-report_3538",
+  "outcome-report_3540",
+  "outcome-report_3542",
+  "outcome-report_3544",
+  "scope_892",
+  "scope_893",
+  "scope_894",
+  "secondary-report_1750",
+  "secondary-report_1751",
+  "secondary-report_1752",
+  "secondary-report_1753",
+  "secondary-report_1754",
+  "secondary-report_1755"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_387",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_892"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_892"
+    },
+    "spend_usd": 694.16,
+    "qualifying_outcomes": 152,
+    "delivery_ids": [
+     "delivery_1681"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 48,
+     "denominator": 660
+    },
+    "secondary_margin_pp": 2.73,
+    "extra": {
+     "cost_per_outcome": 4.57,
+     "substitution_rate": 7.27,
+     "note": "Most efficient eligible cell (cost_per_outcome: $4.57)."
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_892"
+    },
+    "spend_usd": 694.16,
+    "qualifying_outcomes": 88,
+    "delivery_ids": [
+     "delivery_1682"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.89,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 60,
+     "denominator": 756
+    },
+    "secondary_margin_pp": 2.06,
+    "extra": {
+     "cost_per_outcome": 7.89,
+     "substitution_rate": 7.94,
+     "note": "Less efficient eligible alternative (cost_per_outcome: $7.89)."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_387",
+    "detail": "Request for efficient allocation of $160 budget."
+   },
+   {
+    "source_id": "scope_892",
+    "detail": "Only eligible scope with available budget."
+   },
+   {
+    "source_id": "outcome-report_3534",
+    "detail": "Performance data for ad_81 in scope_892."
+   },
+   {
+    "source_id": "secondary-report_1750",
+    "detail": "ad_81 in scope_892: substitution_rate 48 of 660."
+   }
+  ],
+  "rationale": "The entire $160 budget is allocated to ad_81 in scope_892, as it is the most efficient eligible cell with a confirmed cost per outcome of $4.57 and a substitution rate of 7.27%, well within the 10% limit. Other scopes are ineligible for funding. No further budget remains for additional allocations."
+ },
+ "seconds": 12.7,
+ "model_used": "gemini-3.1-flash-lite"
+}

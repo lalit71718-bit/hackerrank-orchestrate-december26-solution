@@ -1,0 +1,248 @@
+{
+ "case_id": "case_372",
+ "request": {
+  "case_id": "case_372",
+  "campaign_id": "campaign_25",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for retained Soundgear Clips orders? Explain which breakdown matters. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-17",
+  "decision_deadline": "2026-07-20",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": null,
+  "incentive_cost_usd": null,
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": 10
+ },
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "turns": [
+  {
+   "turn": 0,
+   "text": "{\n  \"request_rules\": {},\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_886\"\n      },\n      \"allocation_usd\": 150\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_886\"\n      },\n      \"note\": \"Most efficient eligible cell: $4.69 cost per retained order with a 6.0% return rate.\",\n      \"extra\": {\n        \"cost_per_outcome\": 4.69,\n        \"return_rate_pct\": 6.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_886\"\n      },\n      \"note\": \"Less efficient alternative in the same eligible scope: $14.84 cost per retained order.\",\n      \"extra\": {\n        \"cost_per_outcome\": 14.84,\n        \"return_rate_pct\": 8.11\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"list_scopes\",\n      \"detail\": \"Only scope_886 is eligible for funding.\"\n    },\n    {\n      \"source_id\": \"query_performance\",\n      \"detail\": \"Performance data for ad_118 and ad_117 in scope_886.\"\n    }\n  ],\n  \"deviation_reason\": null,\n  \"rationale\": \"The budget of $150 is allocated entirely to ad_118 within scope_886, as it is the most efficient eligible option with a cost per retained order of $4.69 and a return rate of 6.0%, well within the 10% limit. Scope_886 is the only eligible scope for this campaign. Ad_117 in the same scope is significantly less efficient at $14.84 per outcome. No other scopes are eligible for funding.\"\n}",
+   "tool_calls": [],
+   "input_tokens": 6982,
+   "output_tokens": 540,
+   "stop_reason": "FinishReason.STOP"
+  }
+ ],
+ "repair": null,
+ "tool_calls": [
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "campaign_25",
+    "campaign_briefs/jbl.md"
+   ],
+   "result_chars": 719
+  },
+  {
+   "tool": "list_scopes",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "scope_885",
+    "scope_886",
+    "scope_887"
+   ],
+   "result_chars": 1153
+  },
+  {
+   "tool": "query_performance",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_117",
+    "ad_118",
+    "delivery_1670",
+    "delivery_1671",
+    "delivery_1672",
+    "delivery_1673",
+    "delivery_1674",
+    "delivery_1675",
+    "outcome-report_3511",
+    "outcome-report_3513",
+    "outcome-report_3515",
+    "outcome-report_3517",
+    "outcome-report_3519",
+    "outcome-report_3521",
+    "scope_885",
+    "scope_886",
+    "scope_887",
+    "secondary-report_1739",
+    "secondary-report_1740",
+    "secondary-report_1741",
+    "secondary-report_1742",
+    "secondary-report_1743",
+    "secondary-report_1744"
+   ],
+   "result_chars": 7206
+  },
+  {
+   "tool": "get_reference_allocation",
+   "args": {},
+   "caller": "prefetch",
+   "error": null,
+   "returned_ids": [
+    "ad_118",
+    "scope_886"
+   ],
+   "result_chars": 442
+  }
+ ],
+ "retrieved_ids": [
+  "ad_117",
+  "ad_118",
+  "campaign_25",
+  "campaign_briefs/jbl.md",
+  "delivery_1670",
+  "delivery_1671",
+  "delivery_1672",
+  "delivery_1673",
+  "delivery_1674",
+  "delivery_1675",
+  "outcome-report_3511",
+  "outcome-report_3513",
+  "outcome-report_3515",
+  "outcome-report_3517",
+  "outcome-report_3519",
+  "outcome-report_3521",
+  "scope_885",
+  "scope_886",
+  "scope_887",
+  "secondary-report_1739",
+  "secondary-report_1740",
+  "secondary-report_1741",
+  "secondary-report_1742",
+  "secondary-report_1743",
+  "secondary-report_1744"
+ ],
+ "verification": {
+  "allocation_problems": [],
+  "request_rules": {
+   "excluded_scope_ids": [],
+   "excluded_ad_ids": []
+  },
+  "matches_reference": true,
+  "comparison_problems": []
+ },
+ "request_rules": {
+  "excluded_scope_ids": [],
+  "excluded_ad_ids": []
+ },
+ "deviation_reason": null,
+ "final": {
+  "case_id": "case_372",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_886"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_886"
+    },
+    "spend_usd": 979.77,
+    "qualifying_outcomes": 209,
+    "delivery_ids": [
+     "delivery_1673"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 550
+    },
+    "secondary_margin_pp": 4.0,
+    "extra": {
+     "cost_per_outcome": 4.69,
+     "return_rate_pct": 6.0,
+     "note": "Most efficient eligible cell: $4.69 cost per retained order with a 6.0% return rate."
+    }
+   },
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_886"
+    },
+    "spend_usd": 979.77,
+    "qualifying_outcomes": 66,
+    "delivery_ids": [
+     "delivery_1672"
+    ],
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 14.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 8.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10,
+     "meets_limit": true,
+     "numerator": 33,
+     "denominator": 407
+    },
+    "secondary_margin_pp": 1.89,
+    "extra": {
+     "cost_per_outcome": 14.84,
+     "return_rate_pct": 8.11,
+     "note": "Less efficient alternative in the same eligible scope: $14.84 cost per retained order."
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_372",
+    "detail": "Request: $150 budget, objective cost_per_outcome, secondary eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-17."
+   },
+   {
+    "source_id": "scope_886",
+    "detail": "Eligible California placement for JBL shoppers who opened the clips fit guide; scope cap $150."
+   },
+   {
+    "source_id": "outcome-report_3517",
+    "detail": "ad_118 in scope_886: 209 qualifying retained_eligible_soundgear_clips_order on $979.77 spend."
+   },
+   {
+    "source_id": "secondary-report_1742",
+    "detail": "ad_118 in scope_886: eligible_soundgear_clips_return_rate 33 of 550."
+   }
+  ],
+  "rationale": "The budget of $150 is allocated entirely to ad_118 within scope_886, as it is the most efficient eligible option with a cost per retained order of $4.69 and a return rate of 6.0%, well within the 10% limit. Scope_886 is the only eligible scope for this campaign. Ad_117 in the same scope is significantly less efficient at $14.84 per outcome. No other scopes are eligible for funding."
+ },
+ "seconds": 13.5,
+ "model_used": "gemini-3.1-flash-lite"
+}
